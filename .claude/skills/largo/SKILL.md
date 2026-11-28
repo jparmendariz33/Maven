@@ -106,7 +106,9 @@ de esa misma escena (evita números como cue si puedes).
 **Todo se lee tal cual (regla de JP):** el video se sube como está, con la voz de JP encima. Por eso NO hay pantallas de
 "habla libre", indicaciones ni temporizadores: **cada escena lleva su texto completo en `say`** y lo que se ve en pantalla es parte del
 video para la audiencia. Incluye siempre:
-- Una escena `personal` de presentación al inicio, por ejemplo: "Soy JP Armendáriz y esto es Costa Studio Finance…" (varía la frase).
+- **NADA de presentación al inicio (JP, 28 nov 2026).** Se quitó para siempre: "soy JP Armendáriz y esto es Costa
+  Studio Finance" no va en ningún largo. El video arranca con el gancho y se queda en el tema; quién habla ya está en
+  la firma de pantalla y en el canal. (Me lo pidió una vez, no lo anoté aquí, y volvió a salir en el largo del 29.)
 - Una escena `personal` a mitad del video con una **pregunta a la audiencia** ("Ahora piénsalo tú: …") que invite a comentar.
 - **Nunca inventes datos personales de JP** (edad, experiencias, cuánto invierte, anécdotas). Usa solo lo que sabemos: su nombre, que
   hace Costa Studio Finance (división de finanzas de la agencia Costa Studio) y que comparte lo que aprende sobre inversiones.
