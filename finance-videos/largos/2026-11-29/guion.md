@@ -1,49 +1,41 @@
-# Largo · domingo 29 de noviembre de 2026 · v5 — GUION COMPLETO
+# Largo · domingo 29 de noviembre de 2026 · v6 — GUION FINAL
 
 **Así invertiría hoy en México y en Latinoamérica si empezara desde cero**
 
-**Formato:** 16:9 · 25 escenas · **1,560 palabras ≈ 11:00–13:00 min** · voz de JP (CapCut)
-**Estado:** 🚦 Esperando tu OK para construir.
+**Formato:** 16:9 · 26 escenas · **1,621 palabras ≈ 11:30–13:30 min** · voz de JP (CapCut)
+**Estado:** ✅ Aprobado por JP el 29 nov 2026. **A construir.**
 
-> **Qué cambió en la v5 (tus 25 comentarios del 29 nov):** son **seis pasos**, no cinco. Cada título de
-> paso dice el OBJETO, no solo la acción. El cete ya no se menciona antes de explicarlo. Las opciones y
-> las tasas van ANTES de la advertencia de protección. Y el alcance es Latinoamérica, con el análogo de
-> cada país mencionado de pasada.
-
----
-
-## Las tres decisiones que necesito que confirmes
-
-**1. Se duplicó la duración, y es consecuencia directa de tus correcciones.** Son **1,560 palabras**:
-entre 11 y 13 minutos. El formato son 6–7 min / 720–850 palabras. No se infló por adorno: me pediste
-ampliar cada frase, explicar el objeto de cada paso, agregar los análogos de cuatro países, el spread de
-cambio y el porqué de cada cosa. Todo eso suma palabras. Lo tienes que decidir tú:
-> - **(a) Dejarlo en 11–13 min.** Un largo es justo el formato de búsqueda y horas de reproducción, y
->   éste es un video de referencia al que la gente vuelve. Es el que yo recomiendo.
-> - **(b) Partirlo en dos domingos.** Parte 1 los pasos 1 a 3 (deudas, plazo, corto plazo), parte 2 los
->   pasos 4 a 6 (largo plazo, qué comprar, constancia). Salen dos videos de ~6:30 de una sola
->   investigación, y el 1 engancha al 2. Es la más eficiente en créditos.
-> - **(c) Recortar a 7 min.** Se van los análogos de países, el spread de cambio y la escena 22. Deshace
->   parte de lo que me acabas de pedir.
->
-> El título ya no cuenta minutos: *"Así invertiría hoy en México y en Latinoamérica si empezara desde
-> cero"*, justo para no prometer un reloj.
-
-**2. Las tasas van como forma, no como cifra.** Busqué las de tu lista y los comparadores se contradicen:
-Plata anuncia 15% pero es **promoción de 60 días** sobre los primeros $25,000 y después baja a 7%;
-Revolut da 15% solo sobre los primeros $25,000 y **pidiendo 4 compras de $50 al mes**; de Mercado Pago
-una fuente dice 12% con tope, otra 15% solo en apartados con Meli+, y un comparador del 27 de noviembre
-dice 15% a la vista. Tu regla de las cifras que no coinciden aplica. Así que la escena 12 dice la forma
-del negocio —hasta 15%, casi siempre sobre los primeros $25,000, a veces solo dos meses, y después entre
-4% y 8%— que es verdad, es más útil y no envejece. **Si prefieres las cifras exactas, las pongo con su
-condición pegada.**
-
-**3. Latinoamérica tiene un hueco y no lo voy a rellenar inventando.** El único análogo exacto de
-cetesdirecto es **Tesouro Direto** en Brasil. En Colombia la plataforma directa es un proyecto; lo que
-existe es **GXTESCOL**, un fondo de TES desde $60,000 COP. En Chile y Perú se llega por casa de bolsa.
-Así lo digo.
+> **Qué cambió en la v6:** las tasas van **con cifra exacta, fecha y condición**, no como rango (JP:
+> *"no hay que intentar adivinar el futuro… hasta que no lo haya, no adivinemos"*). Duración aprobada
+> en 11–13 min. El resto viene de la v5: seis pasos, cada título con su objeto, el cete ya no se
+> menciona antes de explicarlo, las opciones antes de la advertencia de protección, y alcance
+> Latinoamérica con el análogo real de cada país.
 
 ---
+
+## Lo que quedó decidido
+
+**Duración: 11–13 minutos, aprobado.** JP: *"está perfecto dejarlo en 11 a 13 minutos, la verdad es que
+no me importa."* Es un video de referencia y los largos son el formato de búsqueda del canal.
+
+**Tasas: con cifra exacta, fecha y condición.** JP: *"sí vale la pena ser específicos con las tasas…
+no hay que intentar adivinar el futuro. No sabemos qué vaya a cambiar en enero. Pero hasta que no lo
+haya, no adivinemos."* Así que la escena 12 da el número de noviembre de 2026 con su letra chica
+pegada, y cierra pidiendo que se revise el día de abrir la cuenta.
+
+**Latinoamérica: solo los análogos que existen de verdad.** JP: *"si ahí tienen análogos de cetesdirecto,
+ponerlos, y si no, no pasa absolutamente nada."* Brasil tiene Tesouro Direto; Colombia tiene el fondo
+GXTESCOL y la plataforma directa en proyecto; Chile y Perú se atienden por casa de bolsa. No hay más
+y no se inventa.
+
+**El título ya no cuenta minutos** y ninguna escena promete un reloj: la escena 1 abre con la promesa y
+la 2 enumera los seis pasos, sin decir cuánto duran.
+
+> ⚠️ **Tres tasas que NO entran por falta de dato de noviembre.** De **Nu**, **Klar** y **Finsus** lo más
+> reciente que encontré es de julio de 2026 (Nu 6.5% en Cajitas; Klar 15% **solo Platino**, base 3%;
+> Finsus 13%, dato de abril). No las presento como vigentes. Klar y Finsus aparecen en la tabla de
+> protección como SOFIPOs, que es donde importan y donde no hace falta citar tasa. Si JP las tiene en el
+> celular y dice qué marcan hoy, entran a la escena 12 en un minuto.
 
 ## Datos verificados que entran
 
@@ -121,17 +113,26 @@ Así lo digo.
 
 **VE:** cuatro renglones con **bandera + logo**: 🇧🇷 Tesouro Direto · 🇨🇴 GXTESCOL · 🇨🇱 🇵🇪 casa de bolsa
 
-### 12 · `list` — **las apps y sus tasas (va ANTES de la advertencia)**
-> «La otra opción a corto plazo son las apps que te pagan rendimiento todos los días, como Nu, Plata, Mercado Pago, Revolut, Klar o Finsus. Varias de ellas anuncian hasta 15% anual, y ahí hay que leer la letra chica, porque ese 15% casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y en algunas es una promoción que dura solo los primeros dos meses. Cuando se acaba la promoción, lo que queda normalmente está entre 4% y 8%. Así que antes de abrir una, busca tres cosas: sobre cuánto saldo te pagan esa tasa, cuánto tiempo te la sostienen, y qué te piden a cambio.»
+### 12 · `list` — **las apps y sus tasas, con la letra chica**
+> «La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato. Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes. Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%.»
 
-**VE:** seis logos · ficha grande `HASTA 15%` con tres asteriscos: `solo los primeros $25,000` ·
-`a veces solo 2 meses` · `después: 4%–8%` · pie: *"condiciones de noviembre de 2026"*
+**VE:** cuatro renglones con logo, cifra grande y la condición en chico debajo de cada una:
+`PLATA 15%` → *primeros $25,000 · promoción 60 días · después 7%* ·
+`REVOLUT 15%` → *primeros $25,000 · 4 compras al mes con la tarjeta* ·
+`MERCADO PAGO 12%` → *15% con Meli+* ·
+`GBM 4%` → *efectivo sin invertir* · pie: **"tasas de noviembre de 2026"**
+
+### 12b · `statement` — el patrón que se repite
+> «Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses. No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido.»
+
+**VE:** dos fichas: `TOPE DE SALDO · normalmente $25,000` y `LA TASA CAMBIA · revísala el día que entres`
 
 ### 13 · `table` — **la advertencia, después de las opciones**
 > «Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual. Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito. No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero.»
 
 **VE:** tabla de tres renglones con logos · `BANCO · IPAB · $3,572,990` / `SOFIPO · Prosofipo · $223,312`
 / `FONDO · sin seguro de depósito`
+> Y lo mismo, en otro renglón: lo que pagan las plataformas de cripto —Binance Earn daba 4.77% en dólares digitales— tampoco tiene seguro de depósito de ningún país.
 > *Nota: Nu dejó de ser SOFIPO el 6 de agosto de 2026 y hoy es banco. Revolut es banco en México desde octubre de 2025.*
 
 ### 14 · `chapter` — Paso 4
@@ -208,7 +209,7 @@ la historia del jueves
   cargándola. Ahí se entiende qué es un ETF sin una sola palabra técnica.
 - **Logos:** cetesdirecto, Tesouro Direto, GXTESCOL, GBM, Actinver, Kuspit, Binance, Bitso, Robinhood,
   Nu, Revolut, Klar, Finsus, Mercado Pago, Vanguard, VanEck, ARK, SPDR, y los de la canasta.
-- **Gráficas:** 36.7% vs 6–15% (4), cara vs barata (5), 2 años (8), tasas con asteriscos (12), tabla de
+- **Gráficas:** 36.7% vs 6–15% (4), cara vs barata (5), 2 años (8), las cuatro tasas con su condición (12), tabla de
   protección (13), las tres plataformas (17), los tres costos (18), los cinco ETFs (21), la curva (24).
 - **Miniatura:** `DESDE CERO` grande + las banderas + el bloque de logos.
 
