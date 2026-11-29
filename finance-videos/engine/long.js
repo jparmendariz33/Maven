@@ -473,8 +473,11 @@ R.rows = (s, t) => {
   const rows = s.rows || []; if (!rows.length) return;
   const BOT = s.source ? 856 : 892;
   const rh = Math.min(s.row_h || 132, (BOT - top) / rows.length);
-  const LOGO = Math.min(84, rh - 30), PAD = 22;
-  const nameX = L + LOGO + 38;
+  // Un logotipo de palabra (Mercado Pago, Bitso, cetesdirecto) metido en una caja CUADRADA sale
+  // diminuto: 'contain' respeta la proporción, así que 4:1 en 84 px de alto mide 84 de ancho y 20 de
+  // alto. El hueco es ancho y la altura es la que manda. (29 nov 2026)
+  const LOGO = Math.min(76, rh - 34), LOGOW = s.logo_w || 180, PAD = 22;
+  const nameX = L + LOGOW + 34;
   rows.forEach((r, i) => {
     const tc = cueOf(r, cueT(s, 'cue_rows', .9) + i * (s.stagger ?? .55));
     const k = seg(t, tc, tc + .45); if (k <= 0) return;
@@ -488,12 +491,14 @@ R.rows = (s, t) => {
     const im = img(r.logo);
     if (im) {
       const plate = r.logo_card ? '#FFFFFF' : logoPlate(r.logo, im, dk);
-      if (plate) { rr(L - 6, cy - LOGO / 2 - 8, LOGO + 28, LOGO + 16, 14); C.fillStyle = plate; C.fill(); contain(im, L + 2, cy - LOGO / 2, LOGO + 12, LOGO); }
-      else contain(im, L, cy - LOGO / 2, LOGO + 12, LOGO);
+      if (plate) { rr(L - 8, cy - LOGO / 2 - 10, LOGOW + 16, LOGO + 20, 14); C.fillStyle = plate; C.fill(); }
+      contain(im, L, cy - LOGO / 2, LOGOW, LOGO);
     } else {
-      rr(L, cy - LOGO / 2, LOGO, LOGO, 18); C.fillStyle = dk ? 'rgba(235,230,186,.16)' : 'rgba(10,10,10,.08)'; C.fill();
-      const ini = (r.badge || r.name || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase();
-      txt(ini, L + LOGO / 2, cy + 13, { f: F.d, w: 800, s: 36, al: 'center', c: ink, a: .75 });
+      // Sin logo: placa con la etiqueta. Si no se declara `badge`, NO se inventa una con las dos
+      // primeras letras del nombre: junto a 'SMH' una placa que dice 'SM' se lee como un error.
+      if (r.badge) { rr(L + (LOGOW - LOGO) / 2, cy - LOGO / 2, LOGO, LOGO, 18);
+        C.fillStyle = dk ? 'rgba(235,230,186,.16)' : 'rgba(10,10,10,.08)'; C.fill();
+        txt(String(r.badge).toUpperCase(), L + LOGOW / 2, cy + 12, { f: F.d, w: 800, s: fit(String(r.badge), F.d, 800, 34, LOGO - 16, 18), al: 'center', c: ink, a: .8 }); }
     }
 
     // el valor manda el ancho que le queda al nombre
@@ -504,14 +509,14 @@ R.rows = (s, t) => {
       vs = fit(str, F.d, 800, s.value_size || 62, 560, 32);
       vw = tw(str, F.d, 800, vs) + 40;
     }
-    const maxName = CW - LOGO - 38 - vw - PAD;
+    const maxName = CW - LOGOW - 34 - vw - PAD;
     const ns = fit(r.name || '', F.d, 700, s.name_size || 46, maxName, 26);
     const haySub = !!(r.sub || '').trim();
-    txt(r.name || '', nameX, haySub ? cy - 6 : cy + ns * .34, { f: F.d, w: 700, s: ns, c: ink });
-    if (haySub) {
-      const ss = fit(r.sub, F.b, 500, 30, maxName, 20);
-      txt(r.sub, nameX, cy + 36, { f: F.b, w: 500, s: ss, c: ink, a: .72 });
-    }
+    // el subtítulo se PARTE, no se encoge (regla de la maquetación): a 30 px en dos líneas se lee;
+    // encogido a 18 px en una sola, no. Y el nombre sube cuando el subtítulo ocupa dos líneas.
+    const sl = haySub ? wrap(r.sub, F.b, 500, 30, maxName).slice(0, 2) : [];
+    txt(r.name || '', nameX, haySub ? cy - 4 - (sl.length - 1) * 16 : cy + ns * .34, { f: F.d, w: 700, s: ns, c: ink });
+    sl.forEach((ln, j) => txt(ln, nameX, cy + 30 - (sl.length - 1) * 16 + j * 32, { f: F.b, w: 500, s: 30, c: ink, a: .72 }));
     if (str) {
       const col = r.tone === 'down' ? B.terracota : r.tone === 'up' ? (dk ? '#DDE8B8' : B.musgo) : r.tone === 'flat' ? (dk ? B.azulClaro : B.azul) : ink;
       txt(str, RX, cy + vs * .34, { f: F.d, w: 800, s: vs, al: 'right', c: col });
@@ -521,6 +526,68 @@ R.rows = (s, t) => {
     if (i < rows.length - 1) { C.globalAlpha *= .18; C.fillStyle = ink; C.fillRect(L, y + rh - 1, CW, 1); }
     C.restore();
   });
+};
+
+
+// La canasta del ETF (JP, 29 nov 2026): "una canasta en la que metes el logo de Tesla y luego el de
+// Google". Los logos CAEN dentro, uno por uno, y la pared delantera se dibuja encima de ellos, que es
+// lo que hace que se lean como adentro y no como pegados delante.
+R.canasta = (s, t) => {
+  const ink = inkOf(s), dk = themeOf(s) === 'blue';
+  const logos = (s.logos || []).slice(0, 8);
+  kicker(s.kicker, L, 250, s.t0 + .1, t, ink);          // la cabecera NO: el título lo pongo yo, a la izquierda
+
+  const CXB = 1340, RIM = 600, BOT = 900;               // la canasta, a la derecha
+  const WT = 480, WB = 340, H2 = BOT - RIM;
+  const cuerpo = dk ? '#1B2A42' : '#9C7F45';            // mimbre con cuerpo: sobre arena, un tostado claro no se ve
+  const mimbre = dk ? 'rgba(235,230,186,.30)' : 'rgba(60,44,18,.34)';
+
+  const ka = seg(t, s.t0 + .2, s.t0 + .9);
+  if (ka > 0) { C.save(); C.globalAlpha *= ka; C.strokeStyle = cuerpo; C.lineWidth = 18; C.lineCap = 'round';
+    C.beginPath(); C.arc(CXB, RIM, WT * .40, Math.PI * 1.06, Math.PI * 1.94); C.stroke(); C.restore(); }
+
+  // Los logos descansan ASOMANDO por encima del borde: la pared delantera se dibuja después y les tapa
+  // solo la parte de abajo. Si se quedan por debajo del borde, la pared opaca los esconde enteros.
+  const filas = logos.length > 3 ? 2 : 1, porFila = Math.ceil(logos.length / filas), LS = 112;
+  logos.forEach((lg, i) => {
+    const im = img(lg); if (!im) return;
+    const fila = Math.floor(i / porFila), col = i % porFila;
+    const nf = Math.min(porFila, logos.length - fila * porFila);
+    const ancho = WT - 40, paso = ancho / nf;
+    const dx = CXB - ancho / 2 + paso * (col + .5) + (fila ? paso / 2 * (nf === porFila ? 0 : 1) : 0);
+    const dy = RIM - 34 - fila * 100;                   // AMBAS filas asoman: a RIM+18 la de abajo quedaba tapada entera
+    const t1 = cueT(s, 'cue_logos', 1.1) + i * .34, k = seg(t, t1, t1 + .62);
+    if (k <= 0) return;
+    const caida = 1 - Math.pow(1 - k, 2.4);
+    const reb = k > .86 ? Math.sin((k - .86) / .14 * Math.PI) * 10 : 0;
+    const y = -160 + (dy + 160) * caida + reb;
+    C.save(); C.globalAlpha *= Math.min(1, k * 3);
+    const plate = logoPlate(lg, im, dk);
+    rr(dx - LS / 2 - 10, y - LS / 2 - 10, LS + 20, LS + 20, 18);
+    C.fillStyle = plate || (dk ? 'rgba(235,230,186,.10)' : '#FFFFFF'); C.fill();   // ficha: los separa del mimbre
+    contain(im, dx - LS / 2, y - LS / 2, LS, LS);
+    C.restore();
+  });
+
+  // pared delantera: tapa la mitad de abajo de la fila 0 y mete los logos en la canasta
+  const kb = ex(seg(t, s.t0 + .25, s.t0 + 1));
+  C.save(); C.globalAlpha *= kb;
+  C.beginPath(); C.moveTo(CXB - WT / 2, RIM); C.lineTo(CXB + WT / 2, RIM);
+  C.lineTo(CXB + WB / 2, BOT); C.lineTo(CXB - WB / 2, BOT); C.closePath();
+  C.fillStyle = cuerpo; C.fill();
+  C.save(); C.clip();
+  C.strokeStyle = mimbre; C.lineWidth = 3;
+  for (let i = -7; i <= 7; i++) C.beginPath(), C.moveTo(CXB + (WT / 2) * (i / 7), RIM), C.lineTo(CXB + (WB / 2) * (i / 7), BOT), C.stroke();
+  for (let j = 1; j < 6; j++) { const y = RIM + H2 * j / 6, ww = WT + (WB - WT) * (j / 6);
+    C.beginPath(); C.moveTo(CXB - ww / 2, y); C.lineTo(CXB + ww / 2, y); C.stroke(); }
+  C.restore();
+  rr(CXB - WT / 2 - 16, RIM - 20, WT + 32, 40, 20); C.fillStyle = cuerpo; C.fill();
+  C.restore();
+
+  const size = s.size || 78, tl = wrap(s.title || '', F.d, 800, size, 820);
+  riseLines(tl, L, 470, size * 1.16, cueT(s, 'cue_title', .3), t, { f: F.d, w: 800, s: size, c: ink });
+  if (s.caption) riseLines(wrap(s.caption, F.b, 500, 40, 800), L, 470 + tl.length * size * 1.16 + 50, 54,
+    cueT(s, 'cue_caption', 1), t, { f: F.b, w: 500, s: 40, c: ink, a: .8 });
 };
 
 R.news = (s, t) => {

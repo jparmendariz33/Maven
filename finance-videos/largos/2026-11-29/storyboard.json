@@ -10,8 +10,6 @@
    "type": "hook",
    "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
    "title": "Así invertiría hoy si empezara desde cero",
-   "question": "Seis pasos, en orden.",
-   "cue_question": "Latinoamérica",
    "host": {
     "act": "saluda",
     "mood": "up",
@@ -149,7 +147,12 @@
    "title": "¿En cuánto tiempo vas a necesitar ese dinero?",
    "sub": "El que te sobra después de las deudas y el fondo",
    "chapter_name": "Tu horizonte de tiempo",
-   "say": "Paso dos: decidir en cuánto tiempo vas a necesitar el dinero que vas a invertir. Y hablo del dinero que te sobra después de pagar tus deudas caras y de armar tu fondo: ése es el dinero que se invierte."
+   "say": "Paso dos: decidir en cuánto tiempo vas a necesitar el dinero que vas a invertir. Y hablo del dinero que te sobra después de pagar tus deudas caras y de armar tu fondo: ése es el dinero que se invierte.",
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "pos": "br"
+   }
   },
   {
    "type": "statement",
@@ -400,7 +403,12 @@
    "title": "Dónde, si es a más de 2 años",
    "sub": "Largo plazo",
    "chapter_name": "Dónde invertir a largo plazo",
-   "say": "Paso cuatro: si tu dinero es a largo plazo, más de dos años, dónde abres la cuenta."
+   "say": "Paso cuatro: si tu dinero es a largo plazo, más de dos años, dónde abres la cuenta.",
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "pos": "br"
+   }
   },
   {
    "type": "rows",
@@ -669,7 +677,12 @@
    "title": "La constancia",
    "sub": "El que más gente deja a medias",
    "chapter_name": "La constancia",
-   "say": "Y paso seis: la constancia. Éste es el que más gente deja a medias, y es el que más peso tiene de todos."
+   "say": "Y paso seis: la constancia. Éste es el que más gente deja a medias, y es el que más peso tiene de todos.",
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "pos": "br"
+   }
   },
   {
    "type": "statement",
