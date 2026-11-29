@@ -713,7 +713,14 @@ R.rows = (s, t) => {
 
     // logo, o placa con iniciales
     const im = img(r.logo);
-    if (im) {
+    if (im && r.foto) {                     // retrato: recorte circular, no un logo dentro de una caja
+      const d2 = LOGO + 8, ccx = L + LOGOW / 2, ccy = cy;
+      C.save(); C.beginPath(); C.arc(ccx, ccy, d2 / 2, 0, 7); C.clip();
+      cover(im, ccx - d2 / 2, ccy - d2 / 2, d2, d2, 1, r.focus ? r.focus[0] : .5, r.focus ? r.focus[1] : .38);
+      C.restore();
+      C.beginPath(); C.arc(ccx, ccy, d2 / 2, 0, 7); C.strokeStyle = dk ? 'rgba(235,230,186,.45)' : 'rgba(10,10,10,.22)';
+      C.lineWidth = 3; C.stroke();
+    } else if (im) {
       const plate = r.logo_card ? '#FFFFFF' : logoPlate(r.logo, im, dk);
       if (plate) { rr(L - 8, cy - LOGO / 2 - 10, LOGOW + 16, LOGO + 20, 14); C.fillStyle = plate; C.fill(); }
       contain(im, L, cy - LOGO / 2, LOGOW, LOGO);
@@ -903,7 +910,6 @@ R.news = (s, t) => {
     if (b.sub) txt(b.sub, L + 80, y + 44, { f: F.b, w: 400, s: 32, c: sub2(s), a: seg(t, tc + .3, tc + .8) });
     C.restore(); y += b.sub ? 120 : 84;
   });
-  if (s.source) txt('Fuente: ' + s.source, L, 868, { f: F.b, w: 500, s: 24, c: sub2(s), a: seg(t, s.t0 + 1, s.t0 + 1.5) });
 };
 
 R.catalyst = (s, t) => {
@@ -1035,6 +1041,12 @@ function drawScene(ctx, s, t) {
   else if (s.icono && ICON[s.icono]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
     if (k > 0) { C.save(); C.globalAlpha *= k * .15; const ic = ICON[s.icono], w = 420, h = w / ic.ar;
       ic.draw(1290, 470 - h / 2 + (1 - ex(k)) * 24, w, h, inkOf(s), inkOf(s), t - s.t0); C.restore(); } }
+  // Pie de fuente GLOBAL (29 nov 2026). Vivía dentro de R.news, así que todas las escenas de filas
+  // -las del IPAB, Prosofipo, Banxico y las tasas de las apps- salían SIN fuente en pantalla, contra
+  // la regla de que todo número lleva la suya. Se aparta del anfitrión si éste va al mismo lado.
+  if (s.source) { const hp = s.host ? ((typeof s.host === 'object' && s.host.pos) || 'br') : null;
+    const der = hp === 'bl', k = seg(t, s.t0 + 1, s.t0 + 1.6);
+    txt('Fuente: ' + s.source, der ? RX : L, 902, { f: F.b, w: 500, s: 23, al: der ? 'right' : 'left', c: inkOf(s), a: k * .62 }); }
   drawProp(s, t);
   drawHost(s, t);
   chrome(s, t);

@@ -180,5 +180,11 @@
   "credit": "Bandera: flag-icons (MIT)",
   "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/pe.svg",
   "kind": "logo"
+ },
+ "images/cathie_wood.jpg": {
+  "title": "cathie_wood",
+  "credit": "Foto: Caroline Wood · CC BY-SA 4.0 · Wikimedia Commons",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Cathie_Wood_ARK_Invest_Photo.jpg/1280px-Cathie_Wood_ARK_Invest_Photo.jpg",
+  "kind": "photo"
  }
 }

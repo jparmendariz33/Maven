@@ -737,7 +737,13 @@
      "sub": "Innovación · de Cathie Wood",
      "value": "Se mueve más",
      "tone": "down",
-     "cue": "ARKK"
+     "cue": "ARKK",
+     "logo": "images/cathie_wood.jpg",
+     "foto": true,
+     "focus": [
+      0.5,
+      0.3
+     ]
     },
     {
      "name": "XBI",
@@ -748,8 +754,9 @@
     }
    ],
    "value_size": 40,
-   "source": "VanEck (SMH) · ARK Invest (ARKK) · SPDR (XBI)",
-   "say": "Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve."
+   "source": "VanEck (SMH) · ARK Invest (ARKK) · SPDR (XBI) · Foto: Caroline Wood · CC BY-SA 4.0 · Wikimedia Commons",
+   "say": "Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve.",
+   "row_h": 150
   },
   {
    "type": "statement",
