@@ -281,8 +281,9 @@ R.hook = (s, t) => {
       const dx = CXN + Math.cos(a) * RX1 * anillo, dy = CYN + Math.sin(a) * RY1 * anillo + fl;
       const sz = (i % 2 ? 96 : 124) * (.6 + .4 * ex(k));
       C.save(); C.globalAlpha *= Math.min(1, k * 1.6);
-      rr(dx - sz / 2 - 14, dy - sz / 2 - 14, sz + 28, sz + 28, 26);
-      C.fillStyle = 'rgba(255,255,255,.96)'; C.fill();
+      // PNG directo sobre el fondo del video, sin ficha (JP, 29 nov 2026: "se tiene que ver el fondo
+      // del video, literal"). Una sombra suave los despega del azul sin meter una caja blanca.
+      C.shadowColor = 'rgba(0,0,0,.45)'; C.shadowBlur = 26; C.shadowOffsetY = 6;
       contain(im, dx - sz / 2, dy - sz / 2, sz, sz);
       C.restore();
     });
@@ -441,7 +442,24 @@ R.bars = (s, t) => {
   const x0 = L + 40, x1 = RX - 40, base = 820, topY = Math.max(top + 70, 450), gw = (x1 - x0) / items.length, bw = Math.min(110, gw * (pair && !stack ? .3 : .5));
   if (s.legend) [[B.azul, s.legend[0]], [stack ? B.mostaza : B.negro, s.legend[1]]].forEach(([c, l], i) => { if (!l) return; const k = seg(t, s.t0 + .6 + i * .3, s.t0 + 1 + i * .3);
     C.save(); C.globalAlpha *= k; C.fillStyle = c; rr(RX - 520 + i * 270, 196, 28, 28, 7); C.fill(); txt(l, RX - 480 + i * 270, 220, { f: F.b, w: 700, s: 28, c: ink }); C.restore(); });
-  C.fillStyle = ink; C.fillRect(x0 - 20, base, x1 - x0 + 40, 2);
+  // Ejes (JP, 29 nov 2026). Antes solo habia una linea base suelta; sin eje, una columna pictorica
+  // flota en el aire. El eje Y va tenue y con marcas, para que la altura se pueda leer.
+  const kejes = seg(t, s.t0 + .25, s.t0 + .8);
+  C.save(); C.globalAlpha *= kejes;
+  if (s.eje_y !== false) {
+    const pasos = s.pasos_y || 4;
+    for (let g = 1; g <= pasos; g++) {
+      const yv = base - (base - topY) * g / pasos;
+      C.globalAlpha = kejes * .16; C.fillStyle = ink; C.fillRect(x0 - 20, yv, x1 - x0 + 40, 1);
+      C.globalAlpha = kejes * .55;
+      txt((s.prefix || '') + fmtNum(maxv * g / pasos, s.decimals_y ?? 0) + (s.suffix || ''),
+        x0 - 34, yv + 10, { f: F.b, w: 600, s: 24, al: 'right', c: ink });
+    }
+    C.globalAlpha = kejes * .45; C.fillStyle = ink; C.fillRect(x0 - 22, topY, 2, base - topY);
+  }
+  C.globalAlpha = kejes; C.fillStyle = ink; C.fillRect(x0 - 22, base, x1 - x0 + 42, 3);
+  items.forEach((_, i) => { C.globalAlpha = kejes * .6; C.fillRect(x0 + gw * (i + .5) - 1, base, 2, 10); });
+  C.restore();
   items.forEach((it, i) => {
     const cx = x0 + gw * (i + .5), tc = cueOf(it, cueT(s, 'cue_bars', .9) + i * (s.stagger ?? .18)), k = eo(seg(t, tc, tc + .7));
     const h1 = (it.value || 0) / maxv * (base - topY) * k, h2 = (it.value2 || 0) / maxv * (base - topY) * k;

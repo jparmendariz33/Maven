@@ -17,14 +17,14 @@
    },
    "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica.",
    "logos": [
-    "images/logo_cetesdirecto.png",
-    "images/logo_gbm.png",
+    "images/logo_plata.png",
     "images/logo_nubank.png",
     "images/logo_binance.png",
     "images/logo_revolut.png",
-    "images/logo_mercadopago.png",
-    "images/logo_plata.png",
-    "images/logo_bitso.png"
+    "images/logo_gbm.png",
+    "images/logo_klar.png",
+    "images/logo_actinver.png",
+    "images/logo_robinhood.png"
    ],
    "flags": [
     "images/flag_mx.png",
@@ -102,7 +102,7 @@
      "label": "Más riesgo",
      "value": 15,
      "cue": "más riesgo",
-     "icon": "moneda",
+     "icon": "billete",
      "tone": "flat"
     }
    ],
