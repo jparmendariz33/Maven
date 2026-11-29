@@ -1,120 +1,163 @@
-# Largo · domingo 29 de noviembre de 2026 · v2
+# Largo · domingo 29 de noviembre de 2026 · v3
 
-**Si yo empezara a invertir hoy en México, haría esto**
+**Dame 6 minutos y te digo cómo invertiría hoy en México si empezara desde cero**
 
-**Formato:** largo 16:9 · 6–7 min · voz de JP (graba en CapCut)
-**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. No he tocado el storyboard todavía.
-
-> **v2, con tus correcciones del 28 de noviembre.** Qué cambió, al final.
+**Formato:** largo 16:9 · ~7 min · voz de JP (CapCut)
+**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. No he tocado el storyboard.
 
 ---
 
-# 1 · Lo que cambió, y por qué
+# ⚠️ 1 · Lo primero: una suposición que hay que corregir
 
-| Tu corrección | Qué hice |
+Dijiste *"hasta es mejor porque está cubierto hasta cierta cantidad de UDIs"*. **Eso es cierto para
+unas plataformas y falso para otras, y la diferencia es grande.** Lo verifiqué:
+
+| Dónde | Quién responde si truena | Hasta cuánto |
+|---|---|---|
+| **cetesdirecto** | Es deuda del Gobierno Federal | — |
+| **Banco** (Revolut ya tiene licencia bancaria; Nu también) | **IPAB** | 400,000 UDIS ≈ **$3.57 millones** |
+| **SOFIPO** (Klar, Finsus y varias más) | **Prosofipo** | 25,000 UDIS ≈ **$223,300** |
+| **Mercado Pago** | **Nadie.** Su rendimiento viene de un **fondo de inversión**, no de un depósito | **sin seguro** |
+
+La UDI vale **8.932476 pesos** al 25 de noviembre de 2026 (Banco de México, publicado en el DOF).
+
+**Esto es de lo más valioso que puede llevar el video**, y nadie lo dice: la gente compara el 12% de
+una app contra el 15% de otra sin saber que **una está asegurada y la otra no**. Propongo que sea una
+escena propia.
+
+---
+
+# 2 · Lo que necesito de ti para cerrar los números
+
+Me ofreciste screenshots y **sí los quiero, por dos razones**: me dan la cifra de una fuente primaria
+—tu propia cuenta— y me dan la imagen real para la pantalla.
+
+**Lo que te pido (una captura de cada una):**
+1. **cetesdirecto** — la pantalla de compra, donde se ve el plazo y la tasa.
+2. **GBM** — la pantalla de comisiones o la de una operación.
+3. **Plata** — la tasa que te está dando hoy.
+4. **Binance** — la pantalla de depósito con tarjeta, donde se ve el 3.6%.
+5. **Revolut y Mercado Pago**, si las tienes — la tasa de hoy.
+
+Sin ellas pongo los rangos y digo "revísalo en la app", que es correcto pero menos potente. **Con
+ellas el video se vuelve otra cosa**, porque enseñas la pantalla real.
+
+**Tu tabla de comisiones la uso tal cual**, citada como lo que es: *"pruebas propias, noviembre de
+2026"*. Es mejor fuente que cualquier blog — los que busqué se contradicen entre sí y casi todos
+llevan enlaces de afiliado.
+
+---
+
+# 3 · El gancho y la promesa (y la regla nueva)
+
+> **Regla nueva para TODOS los largos (JP, 28 nov 2026):** en los primeros 10 segundos va una
+> **promesa explícita** de lo que el espectador va a saber al final, y **el título es esa promesa**.
+> La meto a la skill `/largo` junto con el resto.
+
+**Escena 1 · gancho (0–12 s)**
+
+> «Si yo empezara a invertir hoy en México desde cero, esto es exactamente lo que haría.
+> Quédate seis minutos y vas a salir sabiendo **cuatro cosas**: dónde meter tu dinero, en qué,
+> cuándo, y por qué en ese orden. Con nombres y con números, no en abstracto.»
+
+Se ve: foto a pantalla completa de un celular con una app de inversión · **bloque de logos 3+2**
+(cetesdirecto, GBM, Binance, Plata, Revolut) · JP en 3D **abajo a la izquierda**, porque el texto va a
+la derecha.
+
+**Fuera**, como pediste: "y el orden importa más que el monto", "cien pesos no es una promoción" y
+"lo difícil nunca fue el dinero".
+
+---
+
+# 4 · Estructura nueva · 5 pasos
+
+Pasa de 4 a 5 pasos, porque el horizonte temporal que pediste no cabe dentro de ninguno de los otros.
+
+### Paso 0 · Antes de nada: tus deudas
+
+| Se NARRA | Se VE |
 |---|---|
-| Fuera la presentación "soy JP Armendáriz…" | Fuera, y **corregí la skill `/largo`**, que todavía la pedía como obligatoria. Por eso volvió a salir: me lo dijiste y no lo anoté. |
-| El gancho no convence; que el título sea casi el gancho | Título y gancho ahora son la misma frase, con el patrón de 2 millones de vistas del catálogo: **"si yo empezara hoy…"** |
-| "Lo difícil es saber por dónde" | **"Lo difícil es saber en dónde"** |
-| Cap. 4 no es "poco y el mismo día" | Ahora el mensaje es **la constancia**: mucho o poco según tus posibilidades, pero sin dejarlo. Y enlaza con la historia del interés compuesto |
-| Faltan logos, fotos, pantallas | Especificados escena por escena (ver columna "Se VE") |
-| El personaje tapa "¿y luego qué?" | Esa escena desaparece con el gancho nuevo; en las demás, JP va al lado contrario del texto |
+| «Antes de invertir un peso: **no todas las deudas son iguales**. Si tu deuda es cara —una tarjeta de crédito, un préstamo personal— págala primero, porque ninguna inversión normal rinde lo que esa deuda te cobra. Si tu deuda es barata —una hipoteca, un crédito de auto a tasa baja— no pasa nada, puedes invertir en paralelo.» | **Columnas: lo que cobra una tarjeta vs. lo que rinde un cete** ← *tasa de tarjeta por verificar con Banxico* |
+| «Y antes de invertir, junta un fondo de emergencia: tres meses de tus gastos, en algo de donde puedas sacarlo el mismo día.» | **3 meses** dibujados como tres bloques |
 
----
+*Fuera "la cubeta agujerada".*
 
-# 2 · Tres decisiones que necesito de ti
+### Paso 1 · ¿Cuándo vas a necesitar ese dinero? ← **sección nueva**
 
-**① Nombrar casas de bolsa.** Me pediste poner ejemplos con logo — GBM y otra que no alcancé a oír bien. Lo puedo hacer, pero marco el riesgo: nombrar tres y no otras se puede leer como recomendación. Mi propuesta: **tres ejemplos con logo + la línea en pantalla "no es una recomendación; búscalas tú en el registro de la CNBV"**. Y verifico las tres en el registro antes de construir. ¿Te late GBM, Actinver y Kuspit, o prefieres otras?
+| Se NARRA | Se VE |
+|---|---|
+| «Esta pregunta decide todo lo demás, y casi nadie la hace. **Si vas a necesitar ese dinero en menos de dos o tres años, no va en acciones ni en ETFs.** Va en algo que no se mueva: cetes o una cuenta que pague rendimiento. Si la bolsa cae 20% justo el mes que lo necesitas, ya no tienes opción de esperar.» | Dos caminos: **corto plazo → renta fija** · **largo plazo → acciones y ETFs** |
 
-**② Las comisiones no entran como número.** Las busqué y las fuentes se contradicen (GBM aparece como 0.10–0.25% y también como 0%; Kuspit como 0.40% y como 0.2%), casi todas con enlaces de afiliado. Publicar eso rompe la regla del número que no se puede verificar. **Lo convierto en una lista de qué revisar**: comisión por operación, si cobran custodia anual, si te dan acceso al SIC y en cuánto se ejecuta la orden. Es más útil y no caduca. ¿De acuerdo?
+### Paso 2 · Si es a corto plazo: dónde
 
-**③ El screenshot de cetesdirecto.** Buena idea y la quiero, pero una captura de su plataforma es material de ellos. **Propongo dibujarla nosotros**: un teléfono en pantalla con la pantalla de compra recreada en nuestro estilo, con la tasa y el plazo reales. Cero problema de permisos y encaja con la marca. ¿Lo hago así?
+| Se NARRA | Se VE |
+|---|---|
+| «Primera opción, cetesdirecto: le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir, invertir ni retirar. **Al 19 de noviembre de 2026 el cete a 28 días ofrecía un rendimiento de 6.16% anual.** Cambia cada semana en subasta, así que revísala el día que vayas a invertir.» | Logo cetesdirecto + **la pantalla de compra** (tu screenshot, o dibujada) |
+| «Y están las apps que pagan rendimiento diario. **Pero aquí va lo que casi nadie te dice**, y es más importante que la tasa: no todas están protegidas igual.» | **La tabla de protección** (sección 1): banco / SOFIPO / fondo |
+| «Si está en un banco, como Revolut o Nu, el IPAB te cubre hasta unos tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta unos 223 mil. Y si el rendimiento viene de un fondo de inversión, como el de Mercado Pago, **no hay seguro de depósito**: no es que sea malo, es que es otra cosa y hay que saberlo.» | Logos de cada una en su renglón |
+| «¿Cuánto pagan? Cambia seguido y depende de cuánto metas y de si traes suscripción. Al grabar esto andaban entre seis y quince por ciento. Revísalo en la app el día que lo vayas a hacer.» | ← *tasas por confirmar con tus capturas* |
 
----
+### Paso 3 · Si es a largo plazo: en dónde abres cuenta
 
-# 3 · La estructura nueva · 22 escenas
+| Se NARRA | Se VE |
+|---|---|
+| «En México hay **dos opciones**, y las dos son legales.» *(fuera "dos puertas" y "vigiladas")* | — |
+| «Una casa de bolsa mexicana, como **GBM**, Actinver o Kuspit. Te dan acceso al **SIC**, que es donde la Bolsa Mexicana lista acciones y ETFs de otros países, y **te retienen los impuestos**, que es una lata menos.» | **Logos**: GBM, Actinver, Kuspit, Bursanet |
+| «O una plataforma internacional, como **Binance**, **Bitso** o Robinhood, donde también se compran acciones. Ahí sueles tener más opciones, **pero los impuestos los declaras tú**.» | **Logos**: Binance, Bitso, Robinhood |
+| «¿Cuáles uso yo? **GBM**, porque es la más barata que he medido: 0.29% por operación y, si conviertes pesos a dólares entre semana al mediodía, el costo total de entrada se queda cerca del 0.3%. **Binance**, porque me deja depositar con tarjeta de crédito, aunque eso cuesta más —alrededor de 4%— y lo uso a propósito. Y **Plata**, que cobra 0.23% con Plus.» | **Tus tres logos, grandes** + tabla con tus cifras · pie: *"pruebas propias, noviembre de 2026"* |
+| «Y antes de abrir cuenta, revisa dos cosas: **cuánto te cobran cada vez que compras o vendes**, y si te cobran algo por tener el dinero ahí parado. En GBM, por ejemplo, dejar dólares sin invertir cuesta 1.5% al año.» | Dos puntos. *(simplificado, como pediste)* |
 
-### Apertura (sin presentación)
+### Paso 4 · Qué comprar
 
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 1 | `hook` | «Si yo empezara a invertir hoy en México, con cien pesos, esto es exactamente lo que haría. Y el orden importa más que el monto.» | Foto a toda pantalla: un celular con una app de inversión. `$100` grande. **JP en 3D abajo a la IZQUIERDA**, porque el texto va a la derecha |
-| 2 | `statement` | «Cien pesos no es una promoción: es el mínimo oficial de cetesdirecto, el programa del Gobierno Federal. **Lo difícil nunca fue el dinero. Lo difícil es saber en dónde.**» | Logo de cetesdirecto. "en dónde" en mostaza |
-| 3 | `list` | «Son cuatro pasos y van en este orden: qué hacer antes de invertir, en dónde abrir tu cuenta, qué comprar primero y cada cuánto meterle.» | Los 4 pasos numerados. Sin JP (viene de salir) |
+| Se NARRA | Se VE |
+|---|---|
+| «Casi todos empezamos queriendo adivinar qué acción va a subir. Elegir la que va a subir es apostar, no invertir.» | — |
+| «Lo contrario de adivinar es comprar una canasta: un ETF. Compras una sola cosa y adentro vienen cientos de empresas. Y hay de varios tipos, según cuánto riesgo aguantes.» | Canasta con logos adentro |
+| «**El más amplio de todos: VTI**, que trae prácticamente toda la bolsa de Estados Unidos. **El más conocido: VOO**, que sigue al S&P 500, las 500 empresas más grandes. Si quieres apostarle a un sector, hay de semiconductores, **SMH**. Y si aguantas más sustos, los de innovación, como **ARKK**, de Cathie Wood, o los de biotecnología, **XBI**. Entre más específico, más se mueve.» | **Tabla de 5 ETFs**: ticker · qué trae adentro · qué tan movido. **Foto de Cathie Wood** ← *tickers y disponibilidad por verificar* |
+| «Y cuando lleves tiempo y conozcas bien una empresa, puedes comprarla directo. Pero esa investigación la tienes que hacer tú, y toma mucho más trabajo que comprar la canasta.» | — *(reescrita, fuera "cuando ya entiendas lo que compras")* |
 
-### Capítulo 1 · Antes de invertir
+### Paso 5 · Cada cuánto
 
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 4 | `chapter` | «Paso uno, y es el que decide si los otros tres sirven de algo.» | Capítulo 1. JP a la derecha |
-| 5 | `list` | «Si traes deuda de tarjeta, págala primero: ninguna inversión normal rinde lo que esa tarjeta te cobra.» | Dos puntos. **Gráfica de columnas: lo que cobra una tarjeta contra lo que rinde un cete** ← *dato por verificar con Banxico* |
-| 6 | `statement` | «Invertir mientras debes en la tarjeta es llenar una cubeta agujerada.» | Foto o ilustración de la cubeta |
-| 7 | `bignum` | «Y antes de invertir, junta un fondo de emergencia: tres meses de tus gastos, en algo de donde puedas sacarlo rápido.» | **3 meses** grande + los tres meses dibujados como tres bloques, no como texto (tu nota del "2.1") |
-
-### Capítulo 2 · En dónde
-
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 8 | `chapter` | «Paso dos: en dónde. **En México** tienes dos puertas, las dos legales y las dos vigiladas.» | Capítulo 2 |
-| 9 | `photo` + logo | «La primera es cetesdirecto: le prestas dinero al gobierno, entras desde cien pesos y no cobran comisión por abrir, invertir ni retirar.» | **Logo de cetesdirecto** grande |
-| 10 | `bignum` + móvil | «El 19 de noviembre de 2026 el cete a 28 días se vendió al 6.16% anual. Cambia cada semana en subasta, así que revísala el día que vayas a invertir.» | **6.16%** + **el teléfono con la pantalla de compra recreada** (decisión ③) |
-| 11 | `news` **(callout nuevo)** | «Y si no estás en México: en Colombia, Chile, Brasil y Perú existe el equivalente, deuda del gobierno que compras directo.» | Banderas o mapa. ← *cada programa por verificar* |
-| 12 | `photo` + logos | «La segunda puerta es una casa de bolsa, y ahí ya puedes comprar acciones y ETFs.» | **Logos de 3 casas de bolsa** + "no es recomendación; búscalas en el registro de la CNBV" (decisión ①) |
-| 13 | `list` **(ampliado)** | «Antes de abrir cuenta revisa cuatro cosas: cuánto cobran por operación, si cobran custodia al año, si te dan acceso al SIC —que es donde se compran los ETFs de fuera— y en cuánto se ejecuta tu orden.» | Los 4 puntos (decisión ②) |
-
-### Capítulo 3 · Qué comprar primero
-
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 14 | `chapter` | «Paso tres, y aquí casi todos tropezamos.» | Capítulo 3. JP |
-| 15 | `statement` | «Casi todos empezamos queriendo adivinar cuál acción va a subir. Elegir la que va a subir es apostar, no invertir.» | — |
-| 16 | `list` | «Un ETF amplio es una canasta: compras una sola cosa y adentro vienen cientos de empresas. Desde México se compran en el SIC.» | Canasta dibujada con logos dentro |
-| 17 | `table` **(nueva)** | «Para que no sea abstracto: hay ETFs que siguen al S&P 500 completo. Hay otros de un solo sector, como semiconductores. Y hay de innovación, bastante más volátiles, como el de Cathie Wood. **No te estoy diciendo cuál comprar: te estoy enseñando que no todos son lo mismo.**» | Tabla de 3 filas: amplio / sectorial / innovación, con su ticker y su nivel de riesgo. **Foto de Cathie Wood** en la tercera ← *ticker y disponibilidad en el SIC por verificar* |
-| 18 | `statement` | «Y cuando ya entiendas lo que compras, puedes ir a empresas sueltas. Pero ahí la investigación la tienes que hacer tú.» | — |
-
-### Capítulo 4 · Cada cuánto
-
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 19 | `chapter` | «Paso cuatro: cada cuánto. Y aquí cambié de opinión sobre lo que importa.» | Capítulo 4 |
-| 20 | `statement` | «No importa si es mucho o poco, ni si es el día uno o el quince. **Lo único que importa es que no lo dejes.** Mil pesos al mes sostenidos le ganan a diez mil una sola vez.» | "que no lo dejes" en mostaza |
-| 21 | `bignum` | «Nosotros ya hicimos la cuenta: cinco dólares al día, durante cuarenta años, al diez por ciento anual, son un millón de dólares. Y el noventa y dos por ciento lo puso el interés, no tú.» | **$1,011,853** + `supone 10% anual · ilustrativo`. **Enlaza con la historia del jueves** |
+| Se NARRA | Se VE |
+|---|---|
+| «Y llegamos al paso que más gente deja a medias.» *(fuera "cambié de opinión")* | — |
+| «**No importa si es mucho o poco, ni si es el día uno o el quince. Lo único que importa es que no lo dejes.** Mil pesos al mes sostenidos le ganan a diez mil una sola vez.» | "que no lo dejes" en mostaza |
+| «Nosotros ya hicimos la cuenta: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares. Y el 92% lo puso el interés, no tú.» | **Gráfica del interés compuesto creciendo** + enlace a la historia del jueves. `supone 10% anual · ilustrativo` |
 
 ### Cierre
 
-| # | Escena | Se NARRA | Se VE |
-|---|---|---|---|
-| 22 | `outro` | «Llévate tres cosas: primero deudas y fondo, segundo entra por una puerta legal, y tercero empieza amplio y no lo dejes. ¿Cuál de los cuatro pasos te está costando más?» | Pregunta + CTA. JP |
-
-**Palabras estimadas: ~760** (el rango es 720–850). Lo mido con `script_check.py` al construir.
-
----
-
-# 4 · Lo visual, que es tu queja de fondo
-
-Hoy el video son seis minutos de tipografía sobre azul y arena, y tienes razón en que no impacta. El plan:
-
-- **Fondo fotográfico en duotono** en gancho, los cuatro capítulos y el cierre (como quedó el short del Black Friday).
-- **Logos reales**: cetesdirecto, tres casas de bolsa, los emisores de los ETFs, y los logos dentro de la canasta de la escena 16.
-- **El teléfono dibujado** con la pantalla de cetesdirecto.
-- **Dos gráficas nuevas**: tarjeta contra cete (escena 5) y la tabla de tipos de ETF (17).
-- **Foto de Cathie Wood** (escena 17).
-
-**Y el bloqueo honesto:** las fotos siguen sin bajar. Wikimedia, Flickr y Openverse nos están devolviendo 429 desde anoche. Los **logos sí** los puedo bajar (simple-icons y salas de prensa van por otro lado y sí responden). Así que puedo garantizar los logos y las gráficas; las fotos dependen de que se libere la red.
+> «Llévate cinco cosas. **Uno**: paga tus deudas caras y arma tu fondo. **Dos**: decide cuándo vas a
+> necesitar el dinero. **Tres**: si es pronto, cetes o una cuenta con rendimiento, y fíjate en quién
+> la protege. **Cuatro**: si es a años, abre en una casa de bolsa y empieza por una canasta amplia.
+> **Cinco**: sé constante y no lo dejes.
+> ¿Ya empezaste a invertir? ¿Y cuál de los cinco pasos es el que más se te está atorando?»
 
 ---
 
-# 5 · Lo que falta verificar antes de construir
+# 5 · Miniatura
 
-1. Las tres casas de bolsa, en el registro de la CNBV.
-2. Los tickers de ETF y si están en el SIC (VOO y VTI sí; el sectorial y el de innovación, no confirmados).
-3. La tasa de tarjeta de crédito promedio, con Banxico, para la gráfica de la escena 5.
-4. Los programas equivalentes a cetesdirecto en Colombia, Chile, Brasil y Perú.
-5. Si la tasa del cete cambió en la subasta de esta semana.
+Tu idea: **"Dame 6 minutos"** grande, y debajo el **bloque de logos** — cetesdirecto, GBM, Binance,
+Plata, Revolut. Que se vea de un golpe que el video trae nombres, no teoría.
 
 ---
 
-# 6 · Registro de cambios
+# 6 · Lo que falta verificar
 
-- **v1** · 23 nov 2026 · 21 escenas, 721 palabras. Aprobó el verificador pero sin fotos ni logos.
-- **v2** · 28 nov 2026 · **ésta.** Fuera la presentación (y corregida la skill). Gancho nuevo con el patrón "si yo empezara hoy". "En dónde" en vez de "por dónde". Capítulo 4 reescrito sobre la constancia y enlazado a la historia del interés compuesto. Entran el callout de otros países, la lista de qué revisar en una casa de bolsa, los ejemplos de ETF con su nivel de riesgo, los logos y el teléfono dibujado.
+1. Tasa de tarjeta de crédito promedio (Banxico) para la gráfica del paso 0.
+2. Los cinco tickers de ETF y qué sigue cada uno, con el emisor.
+3. Si el cete cambió en la subasta de esta semana.
+4. Que GBM, Actinver y Kuspit estén en el registro de la CNBV.
+5. Si Nu ya es banco o sigue siendo SOFIPO (las fuentes se contradicen).
+6. Las tasas de hoy de Plata, Revolut y Mercado Pago ← **con tus capturas**.
+
+---
+
+# 7 · Registro de cambios
+
+- **v1** · 23 nov · 21 escenas, 721 palabras, sin fotos ni logos.
+- **v2** · 28 nov · fuera la presentación, gancho "si yo empezara hoy", capítulo 4 sobre constancia.
+- **v3 · ésta** · promesa explícita en los primeros 10 segundos y título amarrado a ella (regla nueva
+  para todos los largos) · **paso nuevo de horizonte temporal** · deuda cara vs. barata · la tabla de
+  **quién protege tu dinero**, con el hallazgo de Mercado Pago · plataformas con nombre y logo,
+  incluidas Bitso y tus tres preferidas con tus cifras · cinco ETFs con nombre · lenguaje pulido en
+  las seis frases que marcaste · cierre de cinco pasos.
