@@ -9,13 +9,30 @@
   {
    "type": "hook",
    "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
-   "title": "Así invertiría hoy si empezara desde cero",
+   "title": "Así invertiría desde cero",
    "host": {
     "act": "saluda",
     "mood": "up",
     "pos": "bl"
    },
-   "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica."
+   "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica.",
+   "logos": [
+    "images/logo_cetesdirecto.png",
+    "images/logo_gbm.png",
+    "images/logo_nubank.png",
+    "images/logo_binance.png",
+    "images/logo_revolut.png",
+    "images/logo_mercadopago.png",
+    "images/logo_plata.png",
+    "images/logo_bitso.png"
+   ],
+   "flags": [
+    "images/flag_mx.png",
+    "images/flag_br.png",
+    "images/flag_co.png",
+    "images/flag_cl.png",
+    "images/flag_pe.png"
+   ]
   },
   {
    "type": "list",
@@ -70,23 +87,30 @@
     {
      "label": "Tarjeta de crédito",
      "value": 36.7,
-     "cue": "Compáralo"
+     "cue": "Compáralo",
+     "icon": "tarjeta",
+     "tone": "down"
     },
     {
      "label": "Bajo riesgo",
      "value": 6,
-     "cue": "bajo riesgo"
+     "cue": "bajo riesgo",
+     "icon": "moneda",
+     "tone": "up"
     },
     {
      "label": "Más riesgo",
      "value": 15,
-     "cue": "más riesgo"
+     "cue": "más riesgo",
+     "icon": "moneda",
+     "tone": "flat"
     }
    ],
    "suffix": "%",
    "decimals": 1,
    "source": "Banxico · cete a 28 días, nov 2026",
-   "say": "Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%."
+   "say": "Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%.",
+   "unidades": 8
   },
   {
    "type": "statement",
@@ -231,10 +255,10 @@
    "rows": [
     {
      "name": "Tesouro Direto",
-     "badge": "BR",
      "sub": "La plataforma del Tesoro brasileño. Existe desde 2002.",
      "value": "Brasil",
-     "cue": "Brasil"
+     "cue": "Brasil",
+     "logo": "images/flag_br.png"
     }
    ],
    "value_size": 46,
@@ -248,17 +272,17 @@
    "rows": [
     {
      "name": "Colombia · GXTESCOL",
-     "badge": "CO",
      "sub": "La plataforma directa está en camino. Hoy entras por este fondo.",
      "value": "Desde $60,000",
-     "cue": "Colombia"
+     "cue": "Colombia",
+     "logo": "images/flag_co.png"
     },
     {
      "name": "Chile y Perú",
-     "badge": "CL",
      "sub": "Se llega por una casa de bolsa.",
      "value": "Casa de bolsa",
-     "cue": "Chile"
+     "cue": "Chile",
+     "logo": "images/flag_cl.png"
     }
    ],
    "value_size": 46,
@@ -448,27 +472,27 @@
    "rows": [
     {
      "name": "Colombia",
-     "badge": "CO",
      "sub": "Casas de bolsa locales",
-     "cue": "Colombia"
+     "cue": "Colombia",
+     "logo": "images/flag_co.png"
     },
     {
      "name": "Chile",
-     "badge": "CL",
      "sub": "Casas de bolsa locales",
-     "cue": "Chile"
+     "cue": "Chile",
+     "logo": "images/flag_cl.png"
     },
     {
      "name": "Perú",
-     "badge": "PE",
      "sub": "Casas de bolsa locales",
-     "cue": "Perú"
+     "cue": "Perú",
+     "logo": "images/flag_pe.png"
     },
     {
      "name": "Brasil",
-     "badge": "BR",
      "sub": "Casas de bolsa locales",
-     "cue": "Brasil"
+     "cue": "Brasil",
+     "logo": "images/flag_br.png"
     }
    ],
    "value_size": 40,

@@ -127,6 +127,73 @@ function credit(s, key, x, y, col, al = 'left', a = .75) {
 }
 
 // ---------------- fondos y marco ----------------
+// ── Iconos vectoriales para las gráficas pictóricas (JP, 29 nov 2026) ───────────────────────────
+// "en vez de que la columna sea solamente azul, puedes literal poner una tarjeta de crédito".
+// Cada icono se dibuja dentro de una caja (x, y, w, h) y declara su proporción, para que una pila
+// de iconos tenga unidades del mismo alto sin importar el dato.
+const ICON = {
+  tarjeta: { ar: 1.58, draw(x, y, w, h, c, ink) {
+    rr(x, y, w, h, h * .12); C.fillStyle = c; C.fill();
+    C.fillStyle = 'rgba(0,0,0,.30)'; C.fillRect(x, y + h * .20, w, h * .17);              // banda magnética
+    rr(x + w * .09, y + h * .52, w * .19, h * .20, h * .05); C.fillStyle = 'rgba(255,255,255,.80)'; C.fill();  // chip
+    C.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 3; i++) C.fillRect(x + w * .36 + i * w * .13, y + h * .62, w * .09, h * .07);
+  } },
+  billete: { ar: 2.05, draw(x, y, w, h, c, ink) {
+    rr(x, y, w, h, h * .10); C.fillStyle = c; C.fill();
+    C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1, h * .045);
+    rr(x + w * .05, y + h * .11, w * .90, h * .78, h * .07); C.stroke();
+    C.beginPath(); C.arc(x + w / 2, y + h / 2, h * .26, 0, 7); C.fillStyle = 'rgba(255,255,255,.22)'; C.fill();
+    txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.95)' });
+  } },
+  vela: { ar: .62, draw(x, y, w, h, c, ink) {                                             // vela japonesa
+    C.strokeStyle = c; C.lineWidth = Math.max(2, w * .12);
+    C.beginPath(); C.moveTo(x + w / 2, y); C.lineTo(x + w / 2, y + h); C.stroke();        // mecha
+    rr(x + w * .12, y + h * .22, w * .76, h * .56, w * .10); C.fillStyle = c; C.fill();
+  } },
+  moneda: { ar: 1, draw(x, y, w, h, c, ink) {
+    C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 7); C.fillStyle = c; C.fill();
+    C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) * .38, 0, 7);
+    C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1, w * .05); C.stroke();
+    txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.92)' });
+  } },
+  reloj: { ar: 1, draw(x, y, w, h, c, ink) {
+    const r = Math.min(w, h) / 2, cx = x + w / 2, cy = y + h / 2;
+    C.beginPath(); C.arc(cx, cy, r, 0, 7); C.fillStyle = c; C.fill();
+    C.strokeStyle = 'rgba(255,255,255,.90)'; C.lineWidth = Math.max(2, r * .11); C.lineCap = 'round';
+    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx, cy - r * .55); C.moveTo(cx, cy); C.lineTo(cx + r * .40, cy); C.stroke();
+  } },
+  escudo: { ar: .84, draw(x, y, w, h, c, ink) {
+    C.beginPath(); C.moveTo(x + w / 2, y); C.lineTo(x + w, y + h * .20); C.lineTo(x + w, y + h * .55);
+    C.quadraticCurveTo(x + w, y + h * .88, x + w / 2, y + h); C.quadraticCurveTo(x, y + h * .88, x, y + h * .55);
+    C.lineTo(x, y + h * .20); C.closePath(); C.fillStyle = c; C.fill();
+    C.strokeStyle = 'rgba(255,255,255,.90)'; C.lineWidth = Math.max(2, w * .09); C.lineCap = 'round'; C.lineJoin = 'round';
+    C.beginPath(); C.moveTo(x + w * .30, y + h * .50); C.lineTo(x + w * .45, y + h * .65); C.lineTo(x + w * .72, y + h * .34); C.stroke();
+  } },
+  paraguas: { ar: 1.05, draw(x, y, w, h, c, ink) {
+    C.beginPath(); C.moveTo(x, y + h * .52); C.quadraticCurveTo(x + w / 2, y - h * .14, x + w, y + h * .52); C.closePath();
+    C.fillStyle = c; C.fill();
+    C.strokeStyle = c; C.lineWidth = Math.max(2, w * .07); C.lineCap = 'round';
+    C.beginPath(); C.moveTo(x + w / 2, y + h * .52); C.lineTo(x + w / 2, y + h * .86);
+    C.quadraticCurveTo(x + w / 2, y + h, x + w * .33, y + h); C.stroke();
+  } },
+  flecha: { ar: .70, draw(x, y, w, h, c, ink) {                                            // crecimiento
+    C.strokeStyle = c; C.lineWidth = Math.max(3, w * .17); C.lineCap = 'round'; C.lineJoin = 'round';
+    C.beginPath(); C.moveTo(x + w * .12, y + h * .86); C.lineTo(x + w * .44, y + h * .46); C.lineTo(x + w * .64, y + h * .64); C.lineTo(x + w * .90, y + h * .18); C.stroke();
+    C.beginPath(); C.moveTo(x + w * .90, y + h * .18); C.lineTo(x + w * .58, y + h * .20); C.lineTo(x + w * .88, y + h * .50); C.closePath(); C.fillStyle = c; C.fill();
+  } },
+};
+
+// Una columna hecha de la cosa: se apilan unidades del MISMO alto desde la base, recortadas a la
+// altura del dato. Como todas las pilas usan la misma unidad, las alturas se siguen comparando.
+function pila(nombre, cx, base, uh, alto, col, ink) {
+  const ic = ICON[nombre]; if (!ic || alto <= 0) return;
+  const w = uh * ic.ar, x = cx - w / 2, hueco = uh * .16;
+  C.save(); C.beginPath(); C.rect(x - 3, base - alto, w + 6, alto + 3); C.clip();
+  for (let y = base - uh; y > base - alto - uh; y -= uh + hueco) ic.draw(x, y, w, uh, col, ink);
+  C.restore();
+}
+
 const THEME = { personal: 'blue', hook: 'blue', statement: 'blue', chapter: 'blue', catalyst: 'blue', outro: 'blue', quote: 'blue' };
 const _lt = {};
 function logoLight(k, im) {   // ¿el logo es casi del color de la arena? (luminancia media de los píxeles opacos)
@@ -187,7 +254,7 @@ const R = {};
 R.hook = (s, t) => {
   const ink = B.arena;
   kicker(s.kicker, L, 250, s.t0 + .1, t, ink);
-  const tl = wrap(s.title || '', F.d, 800, s.title_size || 88, s.value != null ? 980 : CW);
+  const tl = wrap(s.title || '', F.d, 800, s.title_size || 88, s.value != null ? 980 : (s.logos ? 880 : CW));
   riseLines(tl, L, 370, (s.title_size || 88) * 1.15, s.t0 + .2, t, { f: F.d, w: 800, s: s.title_size || 88, c: ink });
   if (s.value != null) {
     const tv = cueT(s, 'cue_value', .9), k = eo(seg(t, tv, tv + 1.4)), dec = s.decimals ?? 0;
@@ -199,6 +266,38 @@ R.hook = (s, t) => {
     if (s.caption) { const tc = tv + .8; rise(s.caption, RX, 700, seg(t, tc, tc + .6), { f: F.b, w: 500, s: 42, al: 'right', c: ink }); }
   }
   if (s.question) { const tq = cueT(s, 'cue_question', 3); rise(s.question, L, 820, seg(t, tq - .1, tq + .5), { f: F.s, w: 400, s: 118, c: B.mostaza }); }
+
+  // Nube de plataformas a la derecha (JP, 29 nov 2026: "la primera escena tiene que ser la que más
+  // impacto visual tenga… no me gustaría que permaneciera tan estática"). Las fichas entran una por
+  // una, flotan despacio y nunca quedan quietas: el lado derecho era azul liso.
+  const nube = s.logos || [];
+  if (nube.length) {
+    const CXN = 1400, CYN = 505, RX1 = 275, RY1 = 215;   // a la derecha del título, encima de las banderas
+    nube.forEach((lg, i) => {
+      const im = img(lg); if (!im) return;
+      const a = (i / nube.length) * Math.PI * 2 - .7, anillo = i % 2 ? .62 : 1;
+      const t1 = s.t0 + .5 + i * .22, k = seg(t, t1, t1 + .7); if (k <= 0) return;
+      const fl = Math.sin((t - s.t0) * .9 + i * 1.7) * 9;                  // flotación lenta, nunca quieta
+      const dx = CXN + Math.cos(a) * RX1 * anillo, dy = CYN + Math.sin(a) * RY1 * anillo + fl;
+      const sz = (i % 2 ? 96 : 124) * (.6 + .4 * ex(k));
+      C.save(); C.globalAlpha *= Math.min(1, k * 1.6);
+      rr(dx - sz / 2 - 14, dy - sz / 2 - 14, sz + 28, sz + 28, 26);
+      C.fillStyle = 'rgba(255,255,255,.96)'; C.fill();
+      contain(im, dx - sz / 2, dy - sz / 2, sz, sz);
+      C.restore();
+    });
+  }
+  // banderas abajo a la derecha: dicen "esto es para toda la región" sin que la voz lo explique
+  const bs = s.flags || [];
+  bs.forEach((fg, i) => {
+    const im = img(fg); if (!im) return;
+    const t1 = s.t0 + 1.9 + i * .16, k = seg(t, t1, t1 + .5); if (k <= 0) return;
+    const w = 92, x = 1130 + i * 104, y = 790;            // bajo la nube y por encima de la píldora del subtítulo
+    C.save(); C.globalAlpha *= k; C.translate(0, (1 - ex(k)) * 14);
+    rr(x, y, w, w * .66, 8); C.save(); C.clip(); cover(im, x, y, w, w * .66, 1, .5, .5); C.restore();
+    C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = 2; rr(x, y, w, w * .66, 8); C.stroke();
+    C.restore();
+  });
 };
 
 R.statement = (s, t) => {
@@ -346,6 +445,19 @@ R.bars = (s, t) => {
   items.forEach((it, i) => {
     const cx = x0 + gw * (i + .5), tc = cueOf(it, cueT(s, 'cue_bars', .9) + i * (s.stagger ?? .18)), k = eo(seg(t, tc, tc + .7));
     const h1 = (it.value || 0) / maxv * (base - topY) * k, h2 = (it.value2 || 0) / maxv * (base - topY) * k;
+    if (it.icon) {                                   // columna pictórica: la barra ES la cosa
+      const col = it.color || (it.tone === 'down' ? B.terracota : it.tone === 'up' ? B.musgo : B.azul);
+      const uh = Math.min((base - topY) / (s.unidades || 7), gw * .50 / (ICON[it.icon] || { ar: 1 }).ar);
+      if (it.pictorial === 'single' || s.pictorial === 'single') {
+        const ic = ICON[it.icon], bwp = Math.min(150, gw * .62);
+        if (ic) { C.save(); C.beginPath(); C.rect(cx - bwp / 2 - 2, base - h1, bwp + 4, h1 + 2); C.clip();
+          ic.draw(cx - bwp / 2, base - Math.max(h1, bwp / ic.ar), bwp, Math.max(h1, bwp / ic.ar), col, ink); C.restore(); }
+      } else pila(it.icon, cx, base, uh, h1, col, ink);
+      txt(it.label || '', cx, base + 44, { f: F.b, w: 600, s: 30, al: 'center', c: ink, a: .85 });
+      if (it.value != null && k > .6) txt((s.prefix || '') + fmtNum(it.value, s.decimals ?? 0) + (s.suffix || ''),
+        cx, base - h1 - 26, { f: F.d, w: 800, s: 46, al: 'center', c: ink });
+      return;
+    }
     const c1 = it.tone ? toneC(it.tone) : B.azul;
     if (stack) { C.fillStyle = c1; rr(cx - bw / 2, base - h1, bw, h1, 0); C.fill(); C.fillStyle = B.mostaza; rr(cx - bw / 2, base - h1 - h2, bw, h2, [10, 10, 0, 0]); C.fill();
       if (k > .9) txt(fmtV((it.value || 0) + (it.value2 || 0), s), cx, base - h1 - h2 - 16, { f: F.b, w: 700, s: 26, al: 'center', c: ink }); }
@@ -563,8 +675,9 @@ R.canasta = (s, t) => {
     const y = -160 + (dy + 160) * caida + reb;
     C.save(); C.globalAlpha *= Math.min(1, k * 3);
     const plate = logoPlate(lg, im, dk);
-    rr(dx - LS / 2 - 10, y - LS / 2 - 10, LS + 20, LS + 20, 18);
-    C.fillStyle = plate || (dk ? 'rgba(235,230,186,.10)' : '#FFFFFF'); C.fill();   // ficha: los separa del mimbre
+    // Ficha SOLO si el logo la necesita (JP, 29 nov 2026): "todos los iconos tienen el fondo blanco,
+    // se ve muy mal". Un logo a color sobre el mimbre se lee solo; la ficha era un parche mío.
+    if (plate) { rr(dx - LS / 2 - 10, y - LS / 2 - 10, LS + 20, LS + 20, 18); C.fillStyle = plate; C.fill(); }
     contain(im, dx - LS / 2, y - LS / 2, LS, LS);
     C.restore();
   });

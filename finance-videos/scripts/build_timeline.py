@@ -125,7 +125,8 @@ def main(vdir):
         if isinstance(o, dict):
             for k, v in o.items():
                 if k in ('image', 'bg_image', 'logo') and isinstance(v, str): used.add(v)
-                elif k == 'logos' and isinstance(v, list):
+                elif k in ('logos', 'flags') and isinstance(v, list):   # 'flags' faltaba: la bandera
+                    # de México solo vivía en la lista del gancho y no se incrustaba (29 nov 2026)
                     for u in v:
                         if isinstance(u, str): used.add(u)
                 else: grab_imgs(v)

@@ -150,5 +150,35 @@
  "logo_revolut.png": {
   "credit": "Logo: revolut (marca registrada de su titular)",
   "source": "Entregado por JP, 29 nov 2026"
+ },
+ "images/flag_mx.png": {
+  "title": "flag_mx",
+  "credit": "Bandera: flag-icons (MIT)",
+  "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/mx.svg",
+  "kind": "logo"
+ },
+ "images/flag_br.png": {
+  "title": "flag_br",
+  "credit": "Bandera: flag-icons (MIT)",
+  "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/br.svg",
+  "kind": "logo"
+ },
+ "images/flag_co.png": {
+  "title": "flag_co",
+  "credit": "Bandera: flag-icons (MIT)",
+  "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/co.svg",
+  "kind": "logo"
+ },
+ "images/flag_cl.png": {
+  "title": "flag_cl",
+  "credit": "Bandera: flag-icons (MIT)",
+  "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cl.svg",
+  "kind": "logo"
+ },
+ "images/flag_pe.png": {
+  "title": "flag_pe",
+  "credit": "Bandera: flag-icons (MIT)",
+  "source_url": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/pe.svg",
+  "kind": "logo"
  }
 }
