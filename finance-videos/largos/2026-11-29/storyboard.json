@@ -176,7 +176,8 @@
    "suffix": " meses",
    "cue_value": "tres meses",
    "caption": "de tus gastos",
-   "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día."
+   "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día.",
+   "icono": "paraguas"
   },
   {
    "type": "statement",
@@ -242,13 +243,35 @@
    "say": "Paso tres: si tu dinero es a corto plazo, menos de dos años, dónde ponerlo."
   },
   {
-   "type": "photo",
-   "layout": "logo",
-   "image": "images/logo_cetesdirecto.png",
-   "kicker": "México",
-   "title": "cetesdirecto",
-   "caption": "Le prestas al Gobierno Federal. Desde $100, y sin comisión por abrir, por invertir ni por retirar.",
-   "say": "En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar."
+   "type": "app",
+   "kicker": "México · cetesdirecto",
+   "title": "Le prestas al Gobierno Federal",
+   "caption": "Desde $100, y sin comisión por abrir, por invertir ni por retirar.",
+   "logo": "images/logo_cetesdirecto.png",
+   "app": "cetesdirecto",
+   "cuenta": "CETES a 28 días",
+   "color": "#1B6B4A",
+   "saldo": 10000,
+   "tasa": 6.0,
+   "tasa_dec": 2,
+   "saldo_label": "Tu inversión",
+   "movimientos": [
+    {
+     "texto": "Intereses pagados",
+     "fecha": "28 días",
+     "monto": 46.03
+    },
+    {
+     "texto": "Intereses pagados",
+     "fecha": "28 días antes",
+     "monto": 45.82
+    }
+   ],
+   "nota": "Pantalla ilustrativa · cifras de ejemplo",
+   "say": "En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar.",
+   "phone_w": 392,
+   "phone_y": 108,
+   "phone_x": 1245
   },
   {
    "type": "bignum",
@@ -432,7 +455,8 @@
    "prefix": "$",
    "value_size": 54,
    "source": "IPAB: 400,000 UDIS · Prosofipo: 25,000 UDIS · UDI 8.932476 al 25 nov 2026 (DOF)",
-   "say": "Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito."
+   "say": "Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito.",
+   "icono": "escudo"
   },
   {
    "type": "statement",

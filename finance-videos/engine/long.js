@@ -733,6 +733,83 @@ R.canasta = (s, t) => {
     cueT(s, 'cue_caption', 1), t, { f: F.b, w: 500, s: 40, c: ink, a: .8 });
 };
 
+// Pantalla de app redibujada (JP, 29 nov 2026: "esas pantallas de las apps hay que redibujarlas,
+// pero hay que hacerlo mas dinamico"). NO es una captura: se dibuja entera con cifras inventadas, sin
+// nombre, sin CLABE y sin saldos reales. Y se mueve: el saldo cuenta hacia arriba, la curva se traza
+// y los movimientos entran uno por uno.
+R.app = (s, t) => {
+  const ink = inkOf(s), dk = themeOf(s) === 'blue';
+  kicker(s.kicker, L, 250, s.t0 + .1, t, ink);
+
+  const PW = s.phone_w || 430, PH = Math.round(PW * 2.03), PX = s.phone_x ?? 1210, PY = s.phone_y ?? 130;
+  const k0 = ex(seg(t, s.t0 + .15, s.t0 + .95));
+  const marca = s.color || '#1B6B4A', tinta = '#13202B';
+  C.save(); C.globalAlpha *= Math.min(1, k0 * 1.5); C.translate(0, (1 - k0) * 50);
+
+  C.shadowColor = 'rgba(0,0,0,.35)'; C.shadowBlur = 40; C.shadowOffsetY = 18;
+  rr(PX, PY, PW, PH, 46); C.fillStyle = '#0D1319'; C.fill();                 // carcasa
+  C.shadowColor = 'transparent';
+  rr(PX + 11, PY + 11, PW - 22, PH - 22, 36); C.fillStyle = '#F6F7F4'; C.fill();   // lienzo
+  C.save(); rr(PX + 11, PY + 11, PW - 22, PH - 22, 36); C.clip();
+  const ix = PX + 11, iy = PY + 11, iw = PW - 22;
+
+  rr(ix + iw / 2 - 52, iy + 14, 104, 22, 11); C.fillStyle = '#0D1319'; C.fill();   // muesca
+  txt('9:41', ix + 26, iy + 32, { f: F.b, w: 700, s: 19, c: tinta, a: .85 });
+  C.fillStyle = tinta; C.globalAlpha *= .85;
+  for (let i = 0; i < 4; i++) C.fillRect(ix + iw - 74 + i * 9, iy + 26 - i * 2, 6, 8 + i * 2);
+  rr(ix + iw - 34, iy + 18, 24, 12, 3); C.fill(); C.globalAlpha /= .85;
+
+  C.fillStyle = marca; C.fillRect(ix, iy + 46, iw, 112);                      // cabecera de la app
+  const lg = img(s.logo);
+  if (lg) { C.save(); C.globalAlpha *= .97; contain(lg, ix + 22, iy + 62, 150, 40); C.restore(); }
+  else txt(s.app || '', ix + 22, iy + 92, { f: F.d, w: 800, s: 26, c: '#FFFFFF' });
+  txt(s.cuenta || 'Mi inversión', ix + 22, iy + 136, { f: F.b, w: 600, s: 20, c: '#FFFFFF', a: .80 });
+
+  // el saldo CUENTA hacia arriba: es lo que hace que la pantalla se sienta viva
+  const tv = cueT(s, 'cue_saldo', 1.2), kv = eo(seg(t, tv, tv + 1.6));
+  const saldo = (s.saldo ?? 12480) * kv;
+  txt(s.saldo_label || 'Saldo', ix + 22, iy + 200, { f: F.b, w: 600, s: 20, c: tinta, a: .55 });
+  txt('$' + fmtNum(saldo, 2), ix + 22, iy + 250, { f: F.d, w: 800, s: fit('$' + fmtNum(s.saldo ?? 0, 2), F.d, 800, 46, iw - 44, 26), c: tinta });
+
+  if (s.tasa != null) {                                                        // la ficha de la tasa
+    const kt = seg(t, tv + .5, tv + 1.1);
+    C.save(); C.globalAlpha *= kt;
+    rr(ix + 22, iy + 272, 176, 44, 22); C.fillStyle = 'rgba(27,107,74,.13)'; C.fill();
+    txt(fmtNum(s.tasa, s.tasa_dec ?? 2) + '% anual', ix + 40, iy + 301, { f: F.d, w: 800, s: 22, c: marca });
+    C.restore();
+  }
+
+  const gx = ix + 22, gy = iy + 340, gw = iw - 44, gh = 150;                   // la curva se traza
+  rr(gx, gy, gw, gh, 18); C.fillStyle = 'rgba(19,32,43,.05)'; C.fill();
+  const kg = seg(t, tv + .7, tv + 2.2), N = 44;
+  C.beginPath();
+  for (let i = 0; i <= N * kg; i++) { const u = i / N, yv = gy + gh - 16 - (gh - 34) * Math.pow(u, 1.7);
+    i ? C.lineTo(gx + 16 + (gw - 32) * u, yv) : C.moveTo(gx + 16, yv); }
+  C.strokeStyle = marca; C.lineWidth = 5; C.lineJoin = 'round'; C.stroke();
+  if (kg > 0) { const u = kg, yv = gy + gh - 16 - (gh - 34) * Math.pow(u, 1.7);
+    C.beginPath(); C.arc(gx + 16 + (gw - 32) * u, yv, 8, 0, 7); C.fillStyle = marca; C.fill(); }
+
+  (s.movimientos || []).slice(0, 3).forEach((m, i) => {                        // los movimientos entran uno por uno
+    const km = seg(t, tv + 1.3 + i * .35, tv + 1.8 + i * .35); if (km <= 0) return;
+    const y = iy + 520 + i * 68;
+    C.save(); C.globalAlpha *= km; C.translate((1 - ex(km)) * 26, 0);
+    C.fillStyle = 'rgba(19,32,43,.07)'; C.fillRect(ix + 22, y - 26, iw - 44, 1);
+    C.beginPath(); C.arc(ix + 44, y + 4, 15, 0, 7); C.fillStyle = 'rgba(27,107,74,.16)'; C.fill();
+    txt('↑', ix + 44, y + 12, { f: F.d, w: 800, s: 20, al: 'center', c: marca });
+    txt(m.texto || '', ix + 72, y + 2, { f: F.b, w: 700, s: 21, c: tinta });
+    txt(m.fecha || '', ix + 72, y + 26, { f: F.b, w: 500, s: 17, c: tinta, a: .5 });
+    txt('+$' + fmtNum(m.monto || 0, 2), ix + iw - 22, y + 12, { f: F.d, w: 800, s: 22, al: 'right', c: marca });
+    C.restore();
+  });
+  C.restore(); C.restore();
+
+  const size = s.size || 74, tl = wrap(s.title || '', F.d, 800, size, 880);
+  riseLines(tl, L, 450, size * 1.16, cueT(s, 'cue_title', .3), t, { f: F.d, w: 800, s: size, c: ink });
+  if (s.caption) riseLines(wrap(s.caption, F.b, 500, 38, 850), L, 450 + tl.length * size * 1.16 + 46, 52,
+    cueT(s, 'cue_caption', 1), t, { f: F.b, w: 500, s: 38, c: ink, a: .8 });
+  if (s.nota) txt(s.nota, L, 900, { f: F.b, w: 600, s: 24, c: ink, a: .55 });
+};
+
 R.news = (s, t) => {
   const ink = inkOf(s); let y = header(s, t, { kicker: 'La noticia' }) + 30;
   (s.bullets || []).forEach((b, i) => {
@@ -869,6 +946,10 @@ function drawScene(ctx, s, t) {
   C.save(); scaleAt(W / 2, H * .42, 1 + .014 * seg(t, s.t0, s.t1));
   (R[s.type] || (() => txt('escena desconocida: ' + s.type, L, 500, { s: 50 })))(s, t);
   C.restore();
+  // icono de apoyo: grande y tenue en el lado libre, para que la escena no sea solo texto y numero
+  if (s.icono && ICON[s.icono]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
+    if (k > 0) { C.save(); C.globalAlpha *= k * .22; const ic = ICON[s.icono], w = 420, h = w / ic.ar;
+      ic.draw(1290, 470 - h / 2 + (1 - ex(k)) * 24, w, h, inkOf(s), inkOf(s)); C.restore(); } }
   drawProp(s, t);
   drawHost(s, t);
   chrome(s, t);
