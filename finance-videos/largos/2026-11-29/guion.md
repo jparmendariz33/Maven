@@ -2,7 +2,7 @@
 
 **Así invertiría hoy en México y en Latinoamérica si empezara desde cero**
 
-**Formato:** 16:9 · 26 escenas · **1,621 palabras ≈ 11:30–13:30 min** · voz de JP (CapCut)
+**Formato:** 16:9 · 26 escenas · **1601 palabras ≈ 11:30–13:30 min** · voz de JP (CapCut)
 **Estado:** ✅ Aprobado por JP el 29 nov 2026. **A construir.**
 
 > **Qué cambió en la v6:** las tasas van **con cifra exacta, fecha y condición**, no como rango (JP:
@@ -57,7 +57,7 @@ la 2 enumera los seis pasos, sin decir cuánto duran.
 # EL GUION
 
 ### 1 · `hook` — 0:00
-> «Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar para México, pero también para el resto de Latinoamérica, porque los pasos son los mismos y lo único que cambia es el nombre de la plataforma.»
+> «Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica.»
 
 **VE:** celular con una app · bloque de logos 3+2 · banderas de México, Brasil, Colombia, Chile y Perú
 · **JP en 3D abajo a la IZQUIERDA**
