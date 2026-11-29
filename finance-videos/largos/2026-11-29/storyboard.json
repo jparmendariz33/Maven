@@ -646,8 +646,7 @@
      "icon": "billete"
     }
    ],
-   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan.",
-   "icono": "escudo"
+   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan."
   },
   {
    "type": "statement",
@@ -666,18 +665,26 @@
    "say": "Paso cinco: ya que sabes en qué plataforma vas a invertir, qué comprar."
   },
   {
-   "type": "canasta",
+   "type": "statement",
+   "theme": "sand",
    "kicker": "La forma normal de empezar",
-   "title": "Un ETF es una canasta",
-   "caption": "Compras una sola cosa y adentro vienen cientos de empresas",
-   "logos": [
-    "images/logo_tesla.png",
-    "images/logo_apple.png",
-    "images/logo_google.png",
-    "images/logo_meta.png",
-    "images/logo_nvidia.png",
-    "images/logo_amazon.png"
-   ],
+   "text": "Un ETF es una canasta",
+   "emphasis": "canasta",
+   "sub": "Compras una sola cosa y adentro vienen cientos de empresas",
+   "prop": {
+    "tipo": "canasta",
+    "logos": [
+     "images/logo_tesla.png",
+     "images/logo_apple.png",
+     "images/logo_google.png",
+     "images/logo_meta.png",
+     "images/logo_nvidia.png",
+     "images/logo_amazon.png"
+    ],
+    "size": 600,
+    "x": 1180,
+    "y": 330
+   },
    "say": "Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas."
   },
   {

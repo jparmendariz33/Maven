@@ -179,10 +179,18 @@ const ICON = {
   reloj: { ar: 1, draw(x, y, w, h, c, ink, ph = 0) {
     const r = Math.min(w, h) / 2, cx = x + w / 2, cy = y + h / 2;
     C.beginPath(); C.arc(cx, cy, r, 0, 7); C.fillStyle = c; C.fill();
-    C.strokeStyle = 'rgba(255,255,255,.90)'; C.lineWidth = Math.max(2, r * .11); C.lineCap = 'round';
-    const a1 = -Math.PI / 2 + ph * .9, a2 = -Math.PI / 2 + ph * .075;      // manecillas que avanzan
-    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a1) * r * .55, cy + Math.sin(a1) * r * .55);
-    C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a2) * r * .38, cy + Math.sin(a2) * r * .38); C.stroke();
+    C.beginPath(); C.arc(cx, cy, r * .80, 0, 7);              // aro interior: sin él no se leía como reloj
+    C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1.5, r * .05); C.stroke();
+    C.fillStyle = 'rgba(255,255,255,.85)';                     // marcas de las 12, 3, 6 y 9
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2;
+      C.beginPath(); C.arc(cx + Math.cos(a) * r * .64, cy + Math.sin(a) * r * .64, r * .055, 0, 7); C.fill(); }
+    const a1 = -Math.PI / 2 + ph * .9, a2 = -Math.PI / 2 + ph * .075;
+    C.strokeStyle = '#FFFFFF'; C.lineCap = 'round';
+    C.lineWidth = Math.max(1.6, r * .075);                     // minutero: largo y fino
+    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a1) * r * .58, cy + Math.sin(a1) * r * .58); C.stroke();
+    C.lineWidth = Math.max(2.4, r * .115);                     // horario: corto y grueso
+    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a2) * r * .36, cy + Math.sin(a2) * r * .36); C.stroke();
+    C.beginPath(); C.arc(cx, cy, r * .08, 0, 7); C.fillStyle = '#FFFFFF'; C.fill();
   } },
   escudo: { ar: .84, draw(x, y, w, h, c, ink, ph = 0) {
     C.save(); const p = 1 + Math.sin(ph * 1.6) * .025; C.translate(x + w / 2, y + h / 2); C.scale(p, p); C.translate(-x - w / 2, -y - h / 2);
@@ -203,10 +211,16 @@ const ICON = {
     C.restore();
   } },
   flecha: { ar: .70, draw(x, y, w, h, c, ink, ph = 0) {
-    C.save(); C.translate(0, Math.sin(ph * 1.9) * h * .035);                                            // crecimiento
-    C.strokeStyle = c; C.lineWidth = Math.max(3, w * .17); C.lineCap = 'round'; C.lineJoin = 'round';
-    C.beginPath(); C.moveTo(x + w * .12, y + h * .86); C.lineTo(x + w * .44, y + h * .46); C.lineTo(x + w * .64, y + h * .64); C.lineTo(x + w * .90, y + h * .18); C.stroke();
-    C.beginPath(); C.moveTo(x + w * .90, y + h * .18); C.lineTo(x + w * .58, y + h * .20); C.lineTo(x + w * .88, y + h * .50); C.closePath(); C.fillStyle = c; C.fill();
+    C.save(); C.translate(0, Math.sin(ph * 1.9) * h * .035);
+    const gx = w * .10, gw2 = w * .80, gy = y + h * .86, gh = h * .62;
+    const P = [[0, 0], [.34, .34], [.56, .20], [1, 1]].map(([u, v]) => [x + gx + gw2 * u, gy - gh * v]);
+    C.strokeStyle = c; C.lineWidth = Math.max(3, w * .15); C.lineCap = 'round'; C.lineJoin = 'round';
+    C.beginPath(); C.moveTo(...P[0]); for (let i = 1; i < P.length; i++) C.lineTo(...P[i]); C.stroke();
+    // punta: triángulo isósceles centrado en el último punto y girado hacia la dirección del trazo
+    const [ax, ay] = P[2], [bx, by] = P[3], an = Math.atan2(by - ay, bx - ax), L2 = w * .30;
+    C.save(); C.translate(bx, by); C.rotate(an);
+    C.beginPath(); C.moveTo(L2 * .34, 0); C.lineTo(-L2 * .52, -L2 * .40); C.lineTo(-L2 * .52, L2 * .40);
+    C.closePath(); C.fillStyle = c; C.fill(); C.restore();
     C.restore();
   } },
 };
@@ -380,7 +394,8 @@ R.hook = (s, t) => {
 R.statement = (s, t) => {
   const th = themeOf(s), ink = th === 'blue' ? B.arena : B.negro, em = th === 'blue' ? B.mostaza : B.azul;
   if (s.kicker) kicker(s.kicker, L, 300, s.t0 + .1, t, ink);
-  const size = s.size || 86, lines = wrap(s.text, F.d, 600, size, CW), lh = size * 1.22;
+  const AW = s.prop ? 960 : CW;                       // la canasta 3D se queda con la derecha
+  const size = s.size || 86, lines = wrap(s.text, F.d, 600, size, AW), lh = size * 1.22;
   const y0 = 520 - (lines.length - 1) * lh / 2, emw = (s.emphasis || '').toLowerCase().split(/\s+/).filter(Boolean).map(w => w.replace(/[^\p{L}\p{N}%$]/gu, ''));
   lines.forEach((l, i) => {
     const k = seg(t, s.t0 + .15 + i * .12, s.t0 + .75 + i * .12); if (k <= 0) return;
@@ -393,7 +408,7 @@ R.statement = (s, t) => {
   });
   // El sub de statement se dibujaba en UNA línea con rise() y se salía por la derecha; los subs de
   // bignum, formula y catalyst ya usaban wrap(). Mismo arreglo (regla de la maquetación, 23 nov 2026).
-  if (s.sub) riseLines(wrap(s.sub, F.b, 500, 42, CW), L, y0 + lines.length * lh + 30, 54, s.t0 + .9, t, { f: F.b, w: 500, s: 42, c: ink, a: .85 });
+  if (s.sub) riseLines(wrap(s.sub, F.b, 500, 42, AW), L, y0 + lines.length * lh + 30, 54, s.t0 + .9, t, { f: F.b, w: 500, s: 42, c: ink, a: .85 });
 };
 
 R.chapter = (s, t) => {
@@ -566,8 +581,9 @@ R.bars = (s, t) => {
           ic.draw(cx - bwp / 2, base - Math.max(h1, bwp / ic.ar), bwp, Math.max(h1, bwp / ic.ar), col, ink); C.restore(); }
       } else pila(it.icon, cx, base, uh, h1, col, ink, t - s.t0);
       txt(it.label || '', cx, base + 44, { f: F.b, w: 600, s: 30, al: 'center', c: ink, a: .85 });
-      if (it.value != null && k > .6) txt((s.prefix || '') + fmtNum(it.value, s.decimals ?? 0) + (s.suffix || ''),
-        cx, base - h1 - 26, { f: F.d, w: 800, s: 46, al: 'center', c: ink });
+      if (it.value != null && k > .9) { C.save(); C.globalAlpha *= seg(k, .9, 1);
+        txt((s.prefix || '') + fmtNum(it.value, s.decimals ?? 0) + (s.suffix || ''),
+          cx, base - h1 - 26, { f: F.d, w: 800, s: 46, al: 'center', c: ink }); C.restore(); }
       return;
     }
     const c1 = it.tone ? toneC(it.tone) : B.azul;
@@ -850,7 +866,11 @@ R.app = (s, t) => {
 
   C.fillStyle = marca; C.fillRect(ix, iy + 46, iw, 112);                      // cabecera de la app
   const lg = img(s.logo);
-  if (lg) { C.save(); C.globalAlpha *= .97; contain(lg, ix + 22, iy + 62, 150, 40); C.restore(); }
+  // Ficha clara bajo el logo de la cabecera: el de cetesdirecto lleva "cetes" en azul oscuro y sobre
+  // el verde de la app desaparecía la mitad de la palabra. (29 nov 2026)
+  if (lg) { C.save(); C.globalAlpha *= .97;
+    if (s.logo_card !== false) { rr(ix + 16, iy + 56, 166, 52, 12); C.fillStyle = '#FFFFFF'; C.fill(); }
+    contain(lg, ix + 24, iy + 62, 150, 40); C.restore(); }
   else txt(s.app || '', ix + 22, iy + 92, { f: F.d, w: 800, s: 26, c: '#FFFFFF' });
   txt(s.cuenta || 'Mi inversión', ix + 22, iy + 136, { f: F.b, w: 600, s: 20, c: '#FFFFFF', a: .80 });
 
@@ -885,9 +905,13 @@ R.app = (s, t) => {
     C.fillStyle = 'rgba(19,32,43,.07)'; C.fillRect(ix + 22, y - 26, iw - 44, 1);
     C.beginPath(); C.arc(ix + 44, y + 4, 15, 0, 7); C.fillStyle = 'rgba(27,107,74,.16)'; C.fill();
     txt('↑', ix + 44, y + 12, { f: F.d, w: 800, s: 20, al: 'center', c: marca });
-    txt(m.texto || '', ix + 72, y + 2, { f: F.b, w: 700, s: 21, c: tinta });
+    // El monto se reserva su ancho: antes iba alineado a la derecha sobre el mismo renglón y el
+    // texto del movimiento se le metía debajo (JP, 29 nov 2026).
+    const mstr = '+$' + fmtNum(m.monto || 0, 2), mw = tw(mstr, F.d, 800, 22) + 14;
+    const anchoMov = iw - 94 - mw;
+    txt(m.texto || '', ix + 72, y + 2, { f: F.b, w: 700, s: fit(m.texto || '', F.b, 700, 21, anchoMov, 15), c: tinta });
     txt(m.fecha || '', ix + 72, y + 26, { f: F.b, w: 500, s: 17, c: tinta, a: .5 });
-    txt('+$' + fmtNum(m.monto || 0, 2), ix + iw - 22, y + 12, { f: F.d, w: 800, s: 22, al: 'right', c: marca });
+    txt(mstr, ix + iw - 22, y + 12, { f: F.d, w: 800, s: 22, al: 'right', c: marca });
     C.restore();
   });
   C.restore(); C.restore();
