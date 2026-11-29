@@ -15,7 +15,26 @@
     "mood": "up",
     "pos": "bl"
    },
-   "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica.",
+   "prop": {
+    "tipo": "canasta",
+    "logos": [
+     "images/logo_tesla.png",
+     "images/logo_apple.png",
+     "images/logo_google.png",
+     "images/logo_meta.png",
+     "images/logo_nvidia.png",
+     "images/logo_amazon.png"
+    ],
+    "size": 600,
+    "x": 1160,
+    "y": 360
+   },
+   "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría."
+  },
+  {
+   "type": "hook",
+   "kicker": "MÉXICO Y LATINOAMÉRICA",
+   "title": "Los mismos seis pasos en toda la región",
    "logos": [
     "images/logo_plata.png",
     "images/logo_nubank.png",
@@ -32,7 +51,8 @@
     "images/flag_co.png",
     "images/flag_cl.png",
     "images/flag_pe.png"
-   ]
+   ],
+   "say": "Y lo voy a contar tanto para México como para Latinoamérica."
   },
   {
    "type": "list",

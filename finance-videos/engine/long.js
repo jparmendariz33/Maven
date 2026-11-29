@@ -101,6 +101,18 @@ for (const [k, src] of Object.entries(V.images || {})) { const im = new Image();
 const HOSTF = {};
 for (const [i, h] of Object.entries(V.host || {})) { HOSTF[i] = []; for (let k = 0; k < h.n; k++) { const im = new Image(); imgWait.push(new Promise(r => { im.onload = im.onerror = r; }));
   im.src = h.dir + String(k).padStart(4, '0') + '.png'; HOSTF[i].push(im); } }
+// objetos 3D sueltos (la canasta de ETFs): mismos recortes transparentes que el anfitrión
+const PROPF = {};
+for (const [i, h] of Object.entries(V.prop || {})) { PROPF[i] = []; for (let k = 0; k < h.n; k++) { const im = new Image(); imgWait.push(new Promise(r => { im.onload = im.onerror = r; }));
+  im.src = h.dir + String(k).padStart(4, '0') + '.png'; PROPF[i].push(im); } }
+function drawProp(s, t) {
+  const i = V.scenes.indexOf(s), fr = PROPF[i], h = (V.prop || {})[i]; if (!s.prop || !fr || !fr.length) return;
+  const im = fr[Math.max(0, Math.min(fr.length - 1, Math.floor((t - s.t0) * h.fps + 1e-6)))]; if (!im.complete || !im.naturalWidth) return;
+  const o = s.prop, size = o.size || 620, x = o.x ?? (W - size - 70), y = o.y ?? (H - size - 150);
+  const k = seg(t, s.t0 + .05, s.t0 + .6);
+  C.save(); C.globalAlpha *= Math.min(1, k * 2); C.shadowColor = 'rgba(0,0,0,.34)'; C.shadowBlur = 34; C.shadowOffsetY = 12;
+  C.drawImage(im, x, y + (1 - back(k)) * 70, size, size); C.restore();
+}
 function drawHost(s, t) {
   const i = V.scenes.indexOf(s), fr = HOSTF[i], h = (V.host || {})[i]; if (!s.host || !fr || !fr.length) return;
   const im = fr[Math.max(0, Math.min(fr.length - 1, Math.floor((t - s.t0) * h.fps + 1e-6)))]; if (!im.complete || !im.naturalWidth) return;
@@ -254,7 +266,7 @@ const R = {};
 R.hook = (s, t) => {
   const ink = B.arena;
   kicker(s.kicker, L, 250, s.t0 + .1, t, ink);
-  const tl = wrap(s.title || '', F.d, 800, s.title_size || 88, s.value != null ? 980 : (s.logos ? 880 : CW));
+  const tl = wrap(s.title || '', F.d, 800, s.title_size || 88, s.value != null ? 980 : (s.logos || s.prop ? 880 : CW));
   riseLines(tl, L, 370, (s.title_size || 88) * 1.15, s.t0 + .2, t, { f: F.d, w: 800, s: s.title_size || 88, c: ink });
   if (s.value != null) {
     const tv = cueT(s, 'cue_value', .9), k = eo(seg(t, tv, tv + 1.4)), dec = s.decimals ?? 0;
@@ -857,6 +869,7 @@ function drawScene(ctx, s, t) {
   C.save(); scaleAt(W / 2, H * .42, 1 + .014 * seg(t, s.t0, s.t1));
   (R[s.type] || (() => txt('escena desconocida: ' + s.type, L, 500, { s: 50 })))(s, t);
   C.restore();
+  drawProp(s, t);
   drawHost(s, t);
   chrome(s, t);
 }

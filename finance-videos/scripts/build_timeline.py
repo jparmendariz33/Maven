@@ -119,6 +119,10 @@ def main(vdir):
     video['host'] = {str(i): {'dir': 'file://' + os.path.join(os.path.abspath(vdir), 'build', 'host', str(i)) + '/', 'fps': 12,
                               'n': math.ceil((sc['t1'] - sc['t0'] + .75) * 12)} for i, sc in enumerate(scenes) if sc.get('host')}
     if video['host']: print(f"anfitrión 3D: {len(video['host'])} escenas → corre: node engine3d/render_host.js {vdir}")
+    # objetos 3D sueltos (la canasta de ETFs): escenas con "prop" → build/prop/<n>/ (engine3d/render_prop.js)
+    video['prop'] = {str(i): {'dir': 'file://' + os.path.join(os.path.abspath(vdir), 'build', 'prop', str(i)) + '/', 'fps': 12,
+                              'n': math.ceil((sc['t1'] - sc['t0'] + .75) * 12)} for i, sc in enumerate(scenes) if sc.get('prop')}
+    if video['prop']: print(f"objetos 3D: {len(video['prop'])} escenas → corre: node engine3d/render_prop.js {vdir}")
     # imágenes reales (fetch_images.py): se incrustan como dataURL para que el render no dependa de rutas
     used, missing_img = set(), []
     def grab_imgs(o):
