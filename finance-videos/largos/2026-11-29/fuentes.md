@@ -64,3 +64,26 @@ todos llevan enlaces de afiliado).
 
 **Lo que NO se pudo verificar y por tanto no entra como número:** las tasas de Mercado Pago y de
 Revolut, y la de Finsus.
+
+
+## Verificado el 28–29 de noviembre de 2026
+
+**Nu ya NO es SOFIPO: es banco.** La CNBV autorizó sus operaciones el 10 de julio de 2026 y arrancó
+como institución de banca múltiple el **6 de agosto de 2026**. Sus depósitos pasaron de Prosofipo
+(25,000 UDIS) a **IPAB (400,000 UDIS)**. Fuentes: blog oficial de Nu México · Nu Holdings, 6-K ante
+la SEC de julio de 2026 · El Universal.
+
+**Tarjeta de crédito, la tasa que importa.** Banxico, *Indicadores Básicos de Tarjetas de Crédito*:
+el promedio ponderado para clientes **no totaleros** (los que NO liquidan su saldo cada mes) es de
+**36.7%** en todo el mercado, con un rango de 28% en tarjetas platino a 55% en la tarjeta básica.
+Ésa es la tasa que hay que comparar contra el cete, no la del cliente que paga completo.
+La tasa de referencia de Banxico bajó a **6.25%** el 6 de noviembre de 2026.
+
+**Equivalencias con la UDI a 8.932476 (25 nov 2026, DOF):**
+- IPAB, 400,000 UDIS = **$3,572,990**
+- Prosofipo, 25,000 UDIS = **$223,312**
+
+**ETFs citados** (emisor y qué siguen; la cita va a la página del emisor):
+VTI (Vanguard, toda la bolsa de EE.UU.) · VOO (Vanguard, S&P 500) · VOOG (Vanguard, S&P 500
+Crecimiento) · SMH (VanEck, semiconductores) · ARKK (ARK Invest, innovación, de Cathie Wood) ·
+XBI (State Street SPDR, biotecnología).
