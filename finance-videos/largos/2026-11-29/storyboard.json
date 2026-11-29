@@ -1,322 +1,506 @@
 {
  "format": "long",
- "slug": "empezar-a-invertir-desde-cero-mexico",
- "title": "Cómo empezar a invertir desde cero en México (con poco dinero)",
- "intro_title": "Introducción",
- "thumbnail": {
-  "lines": [
-   "EMPEZAR A",
-   "INVERTIR",
-   "DESDE CERO"
-  ],
-  "emphasis": "cero",
-  "big": "$100",
-  "big_sub": "el mínimo en cetesdirecto",
-  "big_tone": "up"
- },
+ "voz": "natural",
+ "slug": "invertir-desde-cero",
+ "title": "Así invertiría hoy en México y en Latinoamérica si empezara desde cero",
+ "intro_title": "Así invertiría desde cero",
+ "thumbnail": "miniatura.jpg",
  "scenes": [
   {
    "type": "hook",
-   "kicker": "México · noviembre de 2026",
-   "title": "Para empezar a invertir necesitas…",
-   "value": 100,
-   "prefix": "$",
-   "decimals": 0,
-   "unit": "",
-   "tone": "up",
-   "caption": "el mínimo oficial de cetesdirecto",
-   "question": "¿Y luego qué?",
-   "cue_value": "cien",
-   "cue_question": "difícil",
-   "say": "Cien pesos. Eso es lo que necesitas hoy para empezar a invertir en México. Y no es una promoción: es el mínimo oficial de cetesdirecto, el programa del Gobierno Federal. Lo difícil nunca fue el dinero.",
+   "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
+   "title": "Así invertiría hoy si empezara desde cero",
+   "question": "Seis pasos, en orden.",
+   "cue_question": "Latinoamérica",
    "host": {
-    "act": "escritorio",
+    "act": "saluda",
     "mood": "up",
-    "pos": "bl",
-    "size": 290
-   }
-  },
-  {
-   "type": "statement",
-   "text": "Lo difícil es saber por dónde.",
-   "emphasis": "por dónde.",
-   "sub": "Cuatro pasos, en orden.",
-   "say": "Lo difícil es saber por dónde. Así que en los próximos minutos te voy a dar el orden exacto: qué hacer antes de invertir un peso, dónde abrir tu cuenta, qué comprar primero y cuánto meterle cada mes."
-  },
-  {
-   "type": "personal",
-   "kicker": "Quién te habla",
-   "title": "Soy JP Armendáriz.",
-   "sub": "Costa Studio Finance",
-   "say": "Soy JP Armendáriz y esto es Costa Studio Finance. Aquí comparto lo que voy aprendiendo sobre inversiones, en español y sin palabras raras.",
-   "host": {
-    "act": "cafe",
-    "mood": "up",
-    "pos": "br"
-   }
+    "pos": "bl"
+   },
+   "say": "Si yo empezara a invertir hoy desde cero, esto es exactamente lo que haría. Y lo voy a contar tanto para México como para Latinoamérica."
   },
   {
    "type": "list",
-   "theme": "sand",
-   "kicker": "El orden importa",
-   "title": "Cuatro pasos",
+   "theme": "blue",
+   "kicker": "Los seis pasos",
+   "title": "Al final vas a saber:",
    "items": [
     {
-     "text": "Antes de invertir",
-     "sub": "Deudas caras y fondo de emergencia",
-     "cue": "primero",
-     "tone": "down"
+     "text": "Cuánto invertir",
+     "cue": "cuánto"
     },
     {
-     "text": "Dónde",
-     "sub": "cetesdirecto o una casa de bolsa autorizada",
-     "cue": "dónde",
-     "tone": "blue"
+     "text": "Dónde abrir la cuenta",
+     "cue": "dónde"
     },
     {
-     "text": "Qué comprar primero",
-     "sub": "Amplio, no adivinando",
-     "cue": "comprar",
-     "tone": "accent"
+     "text": "Qué comprar",
+     "cue": "comprar"
     },
     {
-     "text": "Cuánto y cada cuándo",
-     "sub": "Poco, pero cada mes",
-     "cue": "cuánto",
-     "tone": "up"
+     "text": "Cada cuándo hacerlo",
+     "cue": "cuándo"
     }
    ],
-   "say": "Son cuatro pasos y van en este orden: antes de invertir, dónde, qué comprar primero, y cuánto y cada cuándo. Si te saltas el primero, los otros tres no te van a servir de mucho."
+   "say": "Son seis pasos, en orden. Y cuando terminen los seis vas a saber cuatro cosas: cuánto invertir, dónde abrir la cuenta, qué comprar y cada cuándo hacerlo. Nada de teoría: con nombres de plataformas y con números."
   },
   {
    "type": "chapter",
    "number": 1,
-   "title": "Antes de invertir",
-   "sub": "Lo que va primero",
-   "chapter_name": "Antes de invertir",
-   "say": "Paso uno: lo que tienes que hacer antes de invertir tu primer peso. Y sí, este paso aburre, pero es el que decide si los otros tres funcionan."
+   "title": "Liquida tus deudas caras",
+   "sub": "y arma tu fondo de emergencia",
+   "chapter_name": "Deudas caras y fondo de emergencia",
+   "say": "Paso uno: liquidar tus deudas caras y armar tu fondo de emergencia. Son las dos cosas que van antes de invertir un solo peso, y te voy a explicar por qué."
   },
   {
-   "type": "list",
-   "kicker": "Dos cosas, en este orden",
-   "title": "Primero tapa los hoyos",
+   "type": "bars",
+   "kicker": "Por qué la deuda cara va primero",
+   "title": "Lo que te cobran contra lo que puedes ganar",
    "items": [
     {
-     "text": "Paga la deuda cara",
-     "sub": "Ninguna inversión normal rinde lo que cobra una tarjeta de crédito",
-     "cue": "tarjeta",
-     "tone": "down"
+     "label": "Tarjeta de crédito",
+     "value": 36.7,
+     "cue": "36.7"
     },
     {
-     "text": "Arma tu fondo de emergencia",
-     "sub": "Tres meses de tus gastos, en algo de donde puedas sacarlo rápido",
-     "cue": "fondo",
-     "tone": "blue"
+     "label": "Inversión de bajo riesgo",
+     "value": 6,
+     "cue": "bajo riesgo"
+    },
+    {
+     "label": "Inversión de más riesgo",
+     "value": 15,
+     "cue": "más riesgo"
     }
    ],
-   "say": "Dos cosas. Si traes una deuda de tarjeta de crédito, págala primero: ninguna inversión normal te va a rendir lo que te cobra esa tarjeta. Y antes de invertir, junta un fondo de emergencia de tres meses de tus gastos."
+   "suffix": "%",
+   "decimals": 1,
+   "source": "Banxico · Indicadores Básicos de Tarjetas de Crédito (promedio de quien no liquida su saldo)",
+   "say": "Una tarjeta de crédito, a quien no liquida su saldo cada mes, le cobra en promedio 36.7% al año. Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%. No hay inversión normal que le gane a una deuda cara. Por eso esa deuda se paga primero: pagarla es la mejor inversión que vas a encontrar."
   },
   {
-   "type": "statement",
-   "theme": "sand",
-   "text": "Invertir con deuda cara es llenar una cubeta agujerada.",
-   "emphasis": "agujerada.",
-   "sub": "Puedes hacerlo. Pero el agua se va más rápido de lo que entra.",
-   "say": "Piénsalo así: invertir mientras debes en la tarjeta es llenar una cubeta agujerada. Puedes hacerlo, pero el agua se va más rápido de lo que entra. Primero tapa el agujero y luego llena la cubeta."
+   "type": "compare",
+   "kicker": "No todas las deudas son iguales",
+   "title": "¿Cuál pagas antes de invertir?",
+   "items": [
+    {
+     "label": "Deuda CARA",
+     "value": "Págala primero",
+     "sub": "Tarjeta de crédito, préstamo personal, crédito de nómina. Todo lo que cobra arriba del 20%.",
+     "cue": "cara",
+     "highlight": true
+    },
+    {
+     "label": "Deuda BARATA",
+     "value": "Puedes invertir en paralelo",
+     "sub": "Una hipoteca o un coche a tasa baja. Tu inversión sí le puede ganar.",
+     "cue": "barata"
+    }
+   ],
+   "say": "Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir. Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar."
+  },
+  {
+   "type": "bignum",
+   "kicker": "La segunda mitad del paso 1",
+   "label": "Fondo de emergencia: guarda en algo de disponibilidad inmediata",
+   "value": 3,
+   "suffix": " meses",
+   "cue_value": "tres meses",
+   "caption": "de tus gastos. No es una inversión: es un seguro.",
+   "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día. Eso no es una inversión, es un seguro. Sirve para que el mes que se te descomponga el coche o te quedes sin trabajo no tengas que vender tus inversiones al peor precio."
   },
   {
    "type": "chapter",
    "number": 2,
-   "title": "Dónde",
-   "sub": "Dos puertas de entrada",
-   "chapter_name": "Dónde invertir",
-   "say": "Paso dos: dónde. En México tienes dos puertas de entrada, las dos legales y las dos vigiladas por una autoridad. No necesitas buscar nada raro ni fuera del país.",
-   "host": {
-    "act": "senala",
-    "mood": "neutral",
-    "pos": "br"
-   }
+   "title": "¿En cuánto tiempo vas a necesitar ese dinero?",
+   "sub": "El dinero que te sobra después de las deudas y el fondo",
+   "chapter_name": "Tu horizonte de tiempo",
+   "say": "Paso dos: decidir en cuánto tiempo vas a necesitar el dinero que vas a invertir. Y hablo del dinero que te sobra después de pagar tus deudas caras y de armar tu fondo: ése es el dinero que se invierte."
   },
   {
-   "type": "list",
-   "theme": "sand",
-   "kicker": "Las dos puertas",
-   "title": "Por dónde se entra",
+   "type": "compare",
+   "kicker": "La pregunta que casi nadie se hace",
+   "title": "Dos años es la línea",
    "items": [
     {
-     "text": "cetesdirecto",
-     "sub": "Programa del Gobierno Federal desde 2010 · desde $100 · sin comisión por abrir, invertir ni retirar",
-     "cue": "gobierno",
-     "tone": "blue"
+     "label": "MENOS de 2 años",
+     "value": "Renta fija",
+     "sub": "Si la bolsa cae 20% el mes que lo ocupas, no tienes la opción de esperar: vendes perdiendo.",
+     "cue": "dos años"
     },
     {
-     "text": "Una casa de bolsa",
-     "sub": "Para comprar acciones y ETFs · tiene que estar en el registro de la CNBV",
-     "cue": "bolsa",
-     "tone": "accent"
+     "label": "MÁS de 2 años",
+     "value": "Bolsa",
+     "sub": "Largo plazo. Aquí sí entran acciones y ETFs.",
+     "cue": "adelante",
+     "highlight": true
     }
    ],
-   "say": "La primera es cetesdirecto: le prestas dinero al gobierno mexicano, inviertes desde cien pesos y no te cobran comisión por abrir la cuenta, por invertir ni por retirar. La segunda es una casa de bolsa, y ahí ya puedes comprar acciones y ETFs."
-  },
-  {
-   "type": "bignum",
-   "label": "CETE a 28 días",
-   "value": 6.16,
-   "suffix": "%",
-   "decimals": 2,
-   "tone": "up",
-   "sub": "Tasa de venta en cetesdirecto el 19 de noviembre de 2026 · Banco de México. Cambia cada semana en subasta.",
-   "cue_value": "6.16%",
-   "cue_sub": "semana",
-   "say": "El 19 de noviembre de 2026, el cete a 28 días se vendió al 6.16% anual. Esa tasa cambia cada semana en una subasta, así que revísala el día que vayas a invertir, no el día que ves este video."
-  },
-  {
-   "type": "statement",
-   "text": "Una sola regla para elegir casa de bolsa.",
-   "emphasis": "una sola regla.",
-   "sub": "Que aparezca en el registro de la CNBV. Si no está, no está autorizada para operar en México.",
-   "say": "Si te vas por una casa de bolsa, una sola regla: que esté en el registro de la Comisión Nacional Bancaria y de Valores. Búscala por nombre antes de darle un peso. Si no aparece ahí, no está autorizada para operar en México."
+   "say": "Si lo vas a necesitar en menos de dos años, ese dinero no va en acciones ni en ETFs. Y la razón es muy concreta: si la bolsa cae veinte por ciento justo el mes en que lo ocupas, ya no tienes la opción de esperar a que se recupere, tienes que vender perdiendo. Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa."
   },
   {
    "type": "chapter",
    "number": 3,
-   "title": "Qué comprar primero",
-   "sub": "Amplio antes que listo",
-   "chapter_name": "Qué comprar primero",
-   "say": "Paso tres: qué comprar primero. Y aquí es donde casi todo el mundo se tropieza, porque el instinto te lleva exactamente al lado contrario.",
-   "host": {
-    "act": "piensa",
-    "mood": "neutral",
-    "pos": "br"
-   }
+   "title": "Dónde, si es a menos de 2 años",
+   "sub": "Corto plazo",
+   "chapter_name": "Dónde invertir a corto plazo",
+   "say": "Paso tres: si tu dinero es a corto plazo, menos de dos años, dónde ponerlo."
   },
   {
-   "type": "statement",
-   "theme": "sand",
-   "text": "Casi todos empezamos queriendo adivinar.",
-   "emphasis": "adivinar.",
-   "sub": "Elegir la acción que va a subir es apostar, no invertir.",
-   "say": "Aquí casi todos cometemos el mismo error: queremos adivinar cuál acción va a subir. Elegir una sola empresa cuando apenas empiezas es apostar, no invertir. Lo aburrido, y lo que suele funcionar, es comprar un pedacito de muchas empresas a la vez."
+   "type": "bignum",
+   "kicker": "México · cetesdirecto",
+   "label": "Le prestas al Gobierno Federal. Desde $100, sin comisión por abrir, invertir ni retirar",
+   "value": 6,
+   "suffix": "%",
+   "decimals": 0,
+   "cue_value": "6%",
+   "caption": "anual a 28 días · noviembre de 2026. La tasa cambia cada semana: revísala el día que entres.",
+   "source": "Banxico · cetesdirecto",
+   "say": "En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar. A noviembre de 2026, el plazo de veintiocho días estaba pagando alrededor del 6% anual. Esta tasa cambia cada semana, así que revísala el día que vayas a entrar, no el día que ves esto."
   },
   {
-   "type": "list",
-   "kicker": "Qué es y dónde está",
-   "title": "Un ETF amplio",
-   "items": [
+   "type": "rows",
+   "kicker": "¿Y si no estás en México?",
+   "title": "El equivalente en cada país",
+   "rows": [
     {
-     "text": "Es una canasta",
-     "sub": "Compras una sola cosa y adentro vienen cientos de empresas",
-     "cue": "canasta",
-     "tone": "blue"
+     "name": "Brasil · Tesouro Direto",
+     "badge": "BR",
+     "sub": "La plataforma del Tesoro brasileño. Existe desde 2002.",
+     "value": "Igual que cetes",
+     "cue": "Brasil"
     },
     {
-     "text": "Desde México, en el SIC",
-     "sub": "El mercado donde la Bolsa Mexicana lista acciones y ETFs de otros países",
-     "cue": "SIC",
-     "tone": "accent"
+     "name": "Colombia · GXTESCOL",
+     "badge": "CO",
+     "sub": "Todavía no hay plataforma directa. Entras a la deuda pública por este fondo.",
+     "value": "Desde $60,000",
+     "cue": "Colombia"
+    },
+    {
+     "name": "Chile y Perú",
+     "badge": "CL",
+     "sub": "Se llega por una casa de bolsa.",
+     "value": "Casa de bolsa",
+     "cue": "Chile"
     }
    ],
-   "say": "Un ETF amplio es una canasta: compras una sola cosa y adentro vienen cientos de empresas. Desde México los compras en el SIC, el mercado donde la Bolsa Mexicana lista acciones y ETFs de otros países."
+   "value_size": 46,
+   "source": "Tesouro Nacional (Brasil) · Ministerio de Hacienda de Colombia",
+   "say": "¿Y si no estás en México? En Brasil es prácticamente lo mismo y se llama Tesouro Direto: la plataforma del Tesoro brasileño, y existe desde 2002. En Colombia todavía no hay una plataforma para comprarle directo al gobierno, está en camino, pero ya puedes entrar a la deuda pública colombiana desde sesenta mil pesos a través de un fondo que se llama GXTESCOL. Y en Chile y en Perú se llega por una casa de bolsa."
+  },
+  {
+   "type": "rows",
+   "kicker": "Tasas de noviembre de 2026",
+   "title": "Las apps que pagan rendimiento diario",
+   "rows": [
+    {
+     "name": "Plata",
+     "logo": "images/logo_plata.png",
+     "value": 15,
+     "sub": "Primeros $25,000 · promoción de 60 días · después 7%",
+     "cue": "Plata"
+    },
+    {
+     "name": "Revolut",
+     "logo": "images/logo_revolut.png",
+     "value": 15,
+     "sub": "Primeros $25,000 · pide 4 compras al mes con la tarjeta",
+     "cue": "Revolut"
+    },
+    {
+     "name": "Mercado Pago",
+     "logo": "images/logo_mercadopago.png",
+     "value": 12,
+     "sub": "Sube a 15% con Meli+",
+     "cue": "Mercado Pago"
+    },
+    {
+     "name": "GBM",
+     "logo": "images/logo_gbm.png",
+     "value": 4,
+     "sub": "Efectivo sin invertir dentro de tu casa de bolsa",
+     "cue": "GBM"
+    }
+   ],
+   "suffix": "%",
+   "source": "Las propias apps · noviembre de 2026",
+   "say": "La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato. Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes. Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%."
+  },
+  {
+   "type": "compare",
+   "kicker": "Lo que se repite en casi todas",
+   "title": "Dos cosas que hay que mirar",
+   "items": [
+    {
+     "label": "Tope de saldo",
+     "value": "$25,000",
+     "sub": "La tasa alta casi siempre aplica solo sobre los primeros veinticinco mil pesos.",
+     "cue": "veinticinco"
+    },
+    {
+     "label": "La tasa cambia",
+     "value": "Revísala",
+     "sub": "Varias te la sostienen solo unos meses. No es trampa: es cómo funcionan.",
+     "cue": "meses"
+    }
+   ],
+   "say": "Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses. No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido."
+  },
+  {
+   "type": "rows",
+   "kicker": "Lo que casi nadie te dice",
+   "title": "No todas protegen tu dinero igual",
+   "rows": [
+    {
+     "name": "Banco",
+     "logo": "images/logo_nubank.png",
+     "sub": "Nu y Revolut. Te cubre el IPAB.",
+     "value": 3572990,
+     "tone": "up",
+     "cue": "banco"
+    },
+    {
+     "name": "SOFIPO",
+     "logo": "images/logo_klar.png",
+     "sub": "Klar y Finsus. Te cubre el fondo de protección Prosofipo.",
+     "value": 223312,
+     "tone": "flat",
+     "cue": "SOFIPO"
+    },
+    {
+     "name": "Fondo de inversión",
+     "logo": "images/logo_mercadopago.png",
+     "sub": "Como en Mercado Pago. No hay seguro de depósito.",
+     "value": "Sin seguro",
+     "tone": "down",
+     "cue": "fondo de inversión"
+    }
+   ],
+   "prefix": "$",
+   "value_size": 54,
+   "source": "IPAB (400,000 UDIS) · Prosofipo (25,000 UDIS) · UDI 8.932476 al 25 nov 2026 (DOF)",
+   "say": "Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual. Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito. No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero."
   },
   {
    "type": "chapter",
    "number": 4,
-   "title": "Cuánto y cada cuándo",
-   "sub": "Poco, pero siempre",
-   "chapter_name": "Cuánto y cada cuándo",
-   "say": "Y paso cuatro: cuánto y cada cuándo. Esta es la parte que la gente menos pregunta y la que más decide el resultado."
+   "title": "Dónde, si es a más de 2 años",
+   "sub": "Largo plazo",
+   "chapter_name": "Dónde invertir a largo plazo",
+   "say": "Paso cuatro: si tu dinero es a largo plazo, más de dos años, dónde abres la cuenta."
+  },
+  {
+   "type": "rows",
+   "kicker": "Camino 1",
+   "title": "Una casa de bolsa de tu país",
+   "rows": [
+    {
+     "name": "GBM",
+     "logo": "images/logo_gbm.png",
+     "sub": "Acceso al SIC y retención de impuestos incluida",
+     "cue": "GBM"
+    },
+    {
+     "name": "Actinver",
+     "logo": "images/logo_actinver.png",
+     "cue": "Actinver"
+    },
+    {
+     "name": "Kuspit",
+     "logo": "images/logo_kuspit.png",
+     "cue": "Kuspit"
+    }
+   ],
+   "say": "Tienes dos caminos. El primero es una casa de bolsa de tu propio país. En México, por ejemplo, GBM, Actinver o Kuspit. Te dan acceso al SIC, que es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países, y la ventaja práctica es que ellos te retienen los impuestos: tú no tienes que hacer nada. En Colombia, en Chile, en Perú y en Brasil existe el equivalente, cada uno con sus casas de bolsa locales."
+  },
+  {
+   "type": "rows",
+   "kicker": "Camino 2",
+   "title": "Una plataforma internacional",
+   "rows": [
+    {
+     "name": "Binance",
+     "logo": "images/logo_binance.png",
+     "sub": "Más opciones para elegir",
+     "cue": "Binance"
+    },
+    {
+     "name": "Bitso",
+     "logo": "images/logo_bitso.png",
+     "cue": "Bitso"
+    },
+    {
+     "name": "Robinhood",
+     "logo": "images/logo_robinhood.png",
+     "sub": "Pero los impuestos los declaras tú. No es un defecto: es trabajo extra.",
+     "cue": "Robinhood"
+    }
+   ],
+   "say": "El segundo camino es una plataforma internacional, como Binance, Bitso o Robinhood. Normalmente tienes más opciones para elegir, pero ahí los impuestos los declaras tú. Eso no es un defecto, pero sí es trabajo extra que tienes que considerar antes de decidirte."
+  },
+  {
+   "type": "rows",
+   "kicker": "En lo personal",
+   "title": "Las tres que uso yo",
+   "rows": [
+    {
+     "name": "GBM",
+     "logo": "images/logo_gbm.png",
+     "value": 0.29,
+     "sub": "Por operación. Cambiando entre semana al mediodía, el costo total de entrada queda cerca de 0.3%.",
+     "cue": "GBM",
+     "highlight": true
+    },
+    {
+     "name": "Plata",
+     "logo": "images/logo_plata.png",
+     "value": 0.23,
+     "sub": "Con Plata Plus",
+     "cue": "Plata"
+    },
+    {
+     "name": "Binance",
+     "logo": "images/logo_binance.png",
+     "value": 4,
+     "sub": "Me deja depositar con tarjeta de crédito. Lo uso a propósito, sabiendo lo que cuesta.",
+     "cue": "Binance"
+    }
+   ],
+   "suffix": "%",
+   "decimals": 2,
+   "source": "Pruebas propias · noviembre de 2026",
+   "say": "En lo personal, yo uso tres. Uso GBM, porque es la más barata que he medido: cobra 0.29% por operación, y si cambias pesos a dólares entre semana al mediodía, el costo total de entrada se te queda cerca del 0.3%. Uso Plata, que con Plata Plus cobra 0.23%. Y uso Binance, que me deja depositar con tarjeta de crédito, aunque eso me cuesta como 4%: lo uso a propósito, sabiendo lo que cuesta."
+  },
+  {
+   "type": "list",
+   "kicker": "Antes de abrir cualquier cuenta",
+   "title": "Revisa estas tres:",
+   "items": [
+    {
+     "text": "Cuánto te cobran cada vez que compras o vendes",
+     "cue": "compras"
+    },
+    {
+     "text": "Si te cobran por dejar el dinero parado sin invertir",
+     "cue": "parado"
+    },
+    {
+     "text": "El tipo de cambio que te dan: te venden los dólares a un precio y te los compran a otro",
+     "cue": "cambio"
+    }
+   ],
+   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan. Si vas a comprar algo en dólares, la plataforma te vende los dólares a un precio y te los compra a otro, y esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero."
+  },
+  {
+   "type": "chapter",
+   "number": 5,
+   "title": "Qué comprar",
+   "sub": "Ya que sabes en qué plataforma",
+   "chapter_name": "Qué comprar",
+   "say": "Paso cinco: ya que sabes en qué plataforma vas a invertir, qué comprar."
+  },
+  {
+   "type": "canasta",
+   "kicker": "La forma normal de empezar",
+   "title": "Un ETF es una canasta",
+   "caption": "Compras una sola cosa y adentro vienen cientos de empresas",
+   "logos": [
+    "images/logo_tesla.png",
+    "images/logo_apple.png",
+    "images/logo_google.png",
+    "images/logo_meta.png",
+    "images/logo_nvidia.png",
+    "images/logo_amazon.png"
+   ],
+   "bullets": [
+    "Te quita el trabajo de investigar empresa por empresa",
+    "Reparte el riesgo entre cientos de empresas"
+   ],
+   "say": "Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas. Y tiene dos ventajas concretas para quien va empezando. La primera es que te quita de encima el trabajo de investigar empresa por empresa, que es un trabajo enorme. Y la segunda es que reparte el riesgo: si una de esas cientos de empresas le va mal, casi no se siente, mientras que si tenías tu dinero en esa sola empresa, sí."
+  },
+  {
+   "type": "rows",
+   "kicker": "Algunos ejemplos",
+   "title": "Entre más específica la canasta, más se mueve",
+   "rows": [
+    {
+     "name": "VTI",
+     "sub": "Casi toda la bolsa de Estados Unidos",
+     "value": "El más amplio",
+     "tone": "up",
+     "cue": "VTI"
+    },
+    {
+     "name": "VOO",
+     "sub": "Sigue al S&P 500",
+     "value": "El más conocido",
+     "tone": "up",
+     "cue": "VOO"
+    },
+    {
+     "name": "SMH",
+     "sub": "Semiconductores",
+     "value": "Un sector",
+     "cue": "SMH"
+    },
+    {
+     "name": "ARKK",
+     "sub": "Innovación · de Cathie Wood",
+     "value": "Se mueve más",
+     "tone": "down",
+     "cue": "ARKK"
+    },
+    {
+     "name": "XBI",
+     "sub": "Biotecnología",
+     "value": "Se mueve más",
+     "tone": "down",
+     "cue": "XBI"
+    }
+   ],
+   "value_size": 40,
+   "name_size": 52,
+   "source": "Vanguard (VTI, VOO) · VanEck (SMH) · ARK Invest (ARKK) · SPDR (XBI)",
+   "say": "¿Y cuáles son? Algunos ejemplos: el más amplio es VTI, que trae casi toda la bolsa de Estados Unidos. El más conocido es VOO, que sigue al S&P 500. Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve."
   },
   {
    "type": "statement",
-   "text": "Poco, pero cada mes, el mismo día.",
-   "emphasis": "cada mes,",
-   "sub": "Nadie sabe cuándo está barato. Automatizarlo te quita la decisión de encima.",
-   "say": "La respuesta corta: poco, pero cada mes, el mismo día, pase lo que pase. Nadie sabe cuándo está barato el mercado. Invertir en automático cada mes te quita esa decisión de encima."
+   "text": "Empieza por algo amplio. Lo concreto llega después.",
+   "emphasis": "amplio",
+   "sub": "Es un orden, no una prohibición.",
+   "say": "Y lo de comprar acciones de una empresa en particular no desaparece: llega después. Lo normal es empezar por algo amplio mientras le vas agarrando la onda, y conforme aprendes y conoces bien un negocio, ir abriendo la puerta a cosas más concretas. Es un orden, no una prohibición."
+  },
+  {
+   "type": "chapter",
+   "number": 6,
+   "title": "La constancia",
+   "sub": "El que más gente deja a medias",
+   "chapter_name": "La constancia",
+   "say": "Y paso seis: la constancia. Éste es el que más gente deja a medias, y es el que más peso tiene de todos."
   },
   {
    "type": "bignum",
-   "theme": "sand",
-   "label": "$1,000 al mes durante 10 años",
-   "value": 183000,
+   "kicker": "Lo hicimos en el video del jueves",
+   "label": "$5 al día · 40 años · 10% anual",
+   "value": 1000000,
    "prefix": "$",
-   "decimals": 0,
-   "tone": "up",
-   "sub": "Aportas $120,000 · supone 8% anual · ilustrativo. No es una proyección de ningún instrumento.",
-   "cue_value": "183,000",
-   "cue_sub": "ejemplo",
-   "say": "Mira lo que hace el tiempo. Mil pesos al mes durante diez años son 120,000 pesos aportados. Suponiendo 8% anual, terminarías con unos 183,000. Es un ejemplo para que veas el efecto, no una promesa."
-  },
-  {
-   "type": "personal",
-   "kicker": "Ahora tú",
-   "title": "¿Cuánto podrías apartar cada mes?",
-   "sub": "No la cifra ideal. La real.",
-   "say": "Ahora piénsalo tú: ¿cuánto podrías apartar cada mes sin que te duela? No la cifra ideal, la cifra real. Déjamela en los comentarios, me sirve mucho para los siguientes videos.",
-   "host": {
-    "act": "senala",
-    "mood": "up",
-    "pos": "br"
-   }
-  },
-  {
-   "type": "list",
-   "theme": "sand",
-   "kicker": "El error más común",
-   "title": "Esperar el momento perfecto",
-   "items": [
-    {
-     "text": "El momento perfecto no se ve venir",
-     "sub": "Solo se reconoce años después",
-     "cue": "perfecto",
-     "tone": "down"
-    },
-    {
-     "text": "Lo que sí controlas",
-     "sub": "Empezar temprano y no dejar de aportar",
-     "cue": "controlar",
-     "tone": "up"
-    }
-   ],
-   "say": "Y el mito más común: que hay que esperar al momento perfecto para entrar. El momento perfecto no se ve venir, solo se reconoce años después. Lo que sí puedes controlar es empezar temprano y no dejar de aportar."
-  },
-  {
-   "type": "list",
-   "kicker": "Resumen",
-   "title": "Llévate esto",
-   "items": [
-    {
-     "text": "Primero deudas caras y fondo",
-     "sub": "Antes de invertir un peso",
-     "cue": "deudas",
-     "tone": "down"
-    },
-    {
-     "text": "Entra por cetesdirecto o una casa de bolsa en la CNBV",
-     "sub": "Las dos puertas legales",
-     "cue": "cetesdirecto",
-     "tone": "blue"
-    },
-    {
-     "text": "Empieza amplio y cada mes",
-     "sub": "Aburrido, y por eso funciona",
-     "cue": "amplio",
-     "tone": "up"
-    }
-   ],
-   "say": "Llévate tres cosas. Primero paga deudas caras y arma tu fondo. Segundo, entra por cetesdirecto o por una casa de bolsa que esté en la CNBV. Y tercero, empieza amplio y cada mes."
+   "suffix": " USD",
+   "cue_value": "millón",
+   "caption": "Y el 92% no lo pusiste tú: lo puso el interés. · supone 10% anual · ilustrativo",
+   "say": "No importa si es mucho o poco, ni si inviertes el día uno o el quince. Lo único que importa es que no lo dejes. Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares. Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés."
   },
   {
    "type": "outro",
-   "question_a": "¿Cuál de los cuatro pasos",
-   "question_b": "te está costando más?",
-   "cue_a": "pasos",
-   "cue_b": "costando",
-   "sources": "cetesdirecto (guía oficial, gob.mx) · Banco de México · CNBV",
-   "say": "Ahora te toca a ti: ¿cuál de los cuatro pasos te está costando más? Déjamelo en los comentarios. El próximo domingo: qué hacer con tu aguinaldo, cinco opciones ordenadas por riesgo. Contenido educativo, no es asesoría financiera.",
+   "question_a": "¿Ya empezaste a invertir?",
+   "question_b": "¿Cuál de los seis se te atora más?",
+   "cue_a": "empezaste",
+   "cue_b": "atorando",
    "host": {
-    "act": "cierre",
-    "pos": "br"
-   }
+    "act": "cierre"
+   },
+   "sources": "Banxico · IPAB · Prosofipo · cetesdirecto · las propias apps (nov 2026)",
+   "say": "Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir. Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja. ¿Tú ya empezaste a invertir? ¿Y cuál de los seis pasos se te está atorando más?"
   }
  ]
 }

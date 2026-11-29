@@ -136,6 +136,16 @@ function logoLight(k, im) {   // ¿el logo es casi del color de la arena? (lumin
     _lt[k] = !n || l / n > .72; }
   return _lt[k];
 }
+// Qué placa necesita un logo para verse (29 nov 2026). `logoLight` solo dice si el logo es claro;
+// durante un año lo que se hacía con esa respuesta era ponerlo sobre una tarjeta BLANCA, así que un
+// logo blanco (Actinver, Klar, GBM) desaparecía del todo. La placa tiene que CONTRASTAR con el logo,
+// no acompañarlo: oscura para un logo claro, blanca para un logo oscuro sobre fondo oscuro, y nada
+// cuando el logo ya se ve solo. Devuelve el color de la placa, o null si no hace falta.
+function logoPlate(k, im, dk) {
+  if (!im) return null;
+  if (logoLight(k, im)) return dk ? null : '#101820';   // logo claro: sobre fondo oscuro ya se ve
+  return dk ? '#FFFFFF' : null;                          // logo oscuro: placa solo si el fondo es oscuro
+}
 function themeOf(s) { return s.theme || (s.type === 'photo' ? (s.layout === 'split' || s.layout === 'logo' ? 'sand' : 'blue') : THEME[s.type]) || 'sand'; }
 function bg(s, t) {
   const th = themeOf(s), lt = t - s.t0;
@@ -453,6 +463,66 @@ R.table = (s, t) => {
     C.restore(); });
 };
 
+
+// Filas con LOGO + cifra + condición (29 nov 2026). Lo que `table` no puede: una marca identificada
+// por su logo, su número grande a la derecha y la letra chica debajo del nombre. Si una fila no trae
+// logo, se dibuja una placa con sus iniciales, para que la columna nunca quede coja.
+R.rows = (s, t) => {
+  const ink = inkOf(s), dk = themeOf(s) === 'blue';
+  const top = header(s, t) + 16;
+  const rows = s.rows || []; if (!rows.length) return;
+  const BOT = s.source ? 856 : 892;
+  const rh = Math.min(s.row_h || 132, (BOT - top) / rows.length);
+  const LOGO = Math.min(84, rh - 30), PAD = 22;
+  const nameX = L + LOGO + 38;
+  rows.forEach((r, i) => {
+    const tc = cueOf(r, cueT(s, 'cue_rows', .9) + i * (s.stagger ?? .55));
+    const k = seg(t, tc, tc + .45); if (k <= 0) return;
+    const y = top + rh * i, cy = y + rh / 2;
+    C.save(); C.globalAlpha *= k;
+    C.save(); C.translate(0, (1 - ex(k)) * 18);
+
+    if (r.highlight) { rr(L - 18, y + 6, CW + 36, rh - 12, 16); C.fillStyle = dk ? 'rgba(235,230,186,.12)' : 'rgba(199,163,23,.20)'; C.fill(); }
+
+    // logo, o placa con iniciales
+    const im = img(r.logo);
+    if (im) {
+      const plate = r.logo_card ? '#FFFFFF' : logoPlate(r.logo, im, dk);
+      if (plate) { rr(L - 6, cy - LOGO / 2 - 8, LOGO + 28, LOGO + 16, 14); C.fillStyle = plate; C.fill(); contain(im, L + 2, cy - LOGO / 2, LOGO + 12, LOGO); }
+      else contain(im, L, cy - LOGO / 2, LOGO + 12, LOGO);
+    } else {
+      rr(L, cy - LOGO / 2, LOGO, LOGO, 18); C.fillStyle = dk ? 'rgba(235,230,186,.16)' : 'rgba(10,10,10,.08)'; C.fill();
+      const ini = (r.badge || r.name || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase();
+      txt(ini, L + LOGO / 2, cy + 13, { f: F.d, w: 800, s: 36, al: 'center', c: ink, a: .75 });
+    }
+
+    // el valor manda el ancho que le queda al nombre
+    let vw = 0, vs = 0, str = '';
+    if (r.value != null) {
+      const num = typeof r.value === 'number';
+      str = num ? (s.prefix || '') + (r.value < 0 ? '(' : '') + fmtNum(Math.abs(r.value), s.decimals ?? (Math.abs(r.value) < 10 && !Number.isInteger(r.value) ? 2 : 0)) + (r.value < 0 ? ')' : '') + (s.suffix || '') : String(r.value);
+      vs = fit(str, F.d, 800, s.value_size || 62, 560, 32);
+      vw = tw(str, F.d, 800, vs) + 40;
+    }
+    const maxName = CW - LOGO - 38 - vw - PAD;
+    const ns = fit(r.name || '', F.d, 700, s.name_size || 46, maxName, 26);
+    const haySub = !!(r.sub || '').trim();
+    txt(r.name || '', nameX, haySub ? cy - 6 : cy + ns * .34, { f: F.d, w: 700, s: ns, c: ink });
+    if (haySub) {
+      const ss = fit(r.sub, F.b, 500, 30, maxName, 20);
+      txt(r.sub, nameX, cy + 36, { f: F.b, w: 500, s: ss, c: ink, a: .72 });
+    }
+    if (str) {
+      const col = r.tone === 'down' ? B.terracota : r.tone === 'up' ? (dk ? '#DDE8B8' : B.musgo) : r.tone === 'flat' ? (dk ? B.azulClaro : B.azul) : ink;
+      txt(str, RX, cy + vs * .34, { f: F.d, w: 800, s: vs, al: 'right', c: col });
+    }
+    C.restore();
+    // regla separadora, menos en la última
+    if (i < rows.length - 1) { C.globalAlpha *= .18; C.fillStyle = ink; C.fillRect(L, y + rh - 1, CW, 1); }
+    C.restore();
+  });
+};
+
 R.news = (s, t) => {
   const ink = inkOf(s); let y = header(s, t, { kicker: 'La noticia' }) + 30;
   (s.bullets || []).forEach((b, i) => {
@@ -530,7 +600,8 @@ R.photo = (s, t) => {
     const k = seg(t, s.t0 + .15, s.t0 + .8);
     if (im && k > 0) { C.save(); C.globalAlpha *= k; scaleAt(1390, 500, .88 + .12 * back(k));
       // logos PNG transparentes directo sobre el fondo (JP, 8 nov 2026); ficha blanca solo si el logo se perdería en la arena
-      if (s.logo_card || logoLight(s.image, im)) { rr(1040, 230, 700, 540, 44); C.fillStyle = '#FFFFFF'; C.fill(); contain(im, 1110, 300, 560, 400); }
+      const plate = s.logo_card ? '#FFFFFF' : logoPlate(s.image, im, false);   // el layout 'logo' va sobre arena
+      if (plate) { rr(1040, 230, 700, 540, 44); C.fillStyle = plate; C.fill(); contain(im, 1110, 300, 560, 400); }
       else contain(im, 1060, 250, 660, 500);
       C.restore(); }
     kicker(s.kicker, L, 330, s.t0 + .1, t, B.negro);
