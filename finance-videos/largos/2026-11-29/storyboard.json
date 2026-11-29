@@ -455,8 +455,7 @@
    "prefix": "$",
    "value_size": 54,
    "source": "IPAB: 400,000 UDIS · Prosofipo: 25,000 UDIS · UDI 8.932476 al 25 nov 2026 (DOF)",
-   "say": "Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito.",
-   "icono": "escudo"
+   "say": "Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito."
   },
   {
    "type": "statement",
@@ -628,7 +627,8 @@
      "cue": "cambio"
     }
    ],
-   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan."
+   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan.",
+   "icono": "escudo"
   },
   {
    "type": "statement",

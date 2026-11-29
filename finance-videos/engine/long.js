@@ -948,7 +948,7 @@ function drawScene(ctx, s, t) {
   C.restore();
   // icono de apoyo: grande y tenue en el lado libre, para que la escena no sea solo texto y numero
   if (s.icono && ICON[s.icono]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
-    if (k > 0) { C.save(); C.globalAlpha *= k * .22; const ic = ICON[s.icono], w = 420, h = w / ic.ar;
+    if (k > 0) { C.save(); C.globalAlpha *= k * .15; const ic = ICON[s.icono], w = 420, h = w / ic.ar;
       ic.draw(1290, 470 - h / 2 + (1 - ex(k)) * 24, w, h, inkOf(s), inkOf(s)); C.restore(); } }
   drawProp(s, t);
   drawHost(s, t);
