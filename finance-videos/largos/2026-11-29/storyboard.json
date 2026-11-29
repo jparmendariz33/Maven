@@ -52,7 +52,10 @@
     "images/flag_cl.png",
     "images/flag_pe.png"
    ],
-   "say": "Y lo voy a contar tanto para México como para Latinoamérica."
+   "say": "Y lo voy a contar tanto para México como para Latinoamérica.",
+   "flags_x": 140,
+   "flags_y": 620,
+   "flags_w": 118
   },
   {
    "type": "list",
@@ -62,19 +65,23 @@
    "items": [
     {
      "text": "Cuánto invertir",
-     "cue": "cuánto"
+     "cue": "invertir",
+     "icon": "moneda"
     },
     {
      "text": "Dónde abrir la cuenta",
-     "cue": "dónde"
+     "cue": "abrir",
+     "icon": "escudo"
     },
     {
      "text": "Qué comprar",
-     "cue": "comprar"
+     "cue": "comprar",
+     "icon": "tarjeta"
     },
     {
      "text": "Cada cuándo hacerlo",
-     "cue": "cuándo"
+     "cue": "hacerlo",
+     "icon": "reloj"
     }
    ],
    "say": "Son seis pasos, en orden. Y cuando terminen los seis vas a saber cuatro cosas: cuánto invertir, dónde abrir la cuenta, qué comprar y cada cuándo hacerlo. Nada de teoría: con nombres de plataformas y con números."
@@ -148,7 +155,8 @@
      "value": "Págala primero",
      "sub": "Tarjeta de crédito, préstamo personal, crédito de nómina: todo lo que cobra arriba del 20%.",
      "cue": "cara",
-     "highlight": true
+     "highlight": true,
+     "icon": "tarjeta"
     }
    ],
    "say": "Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir."
@@ -163,7 +171,8 @@
      "value": "No la corras",
      "sub": "Una hipoteca o un coche a tasa baja. Tu inversión sí le puede ganar.",
      "cue": "barata",
-     "highlight": true
+     "highlight": true,
+     "icon": "escudo"
     }
    ],
    "say": "Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar."
@@ -177,7 +186,10 @@
    "cue_value": "tres meses",
    "caption": "de tus gastos",
    "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día.",
-   "icono": "paraguas"
+   "vineta": "tormenta",
+   "vineta_x": 1420,
+   "vineta_y": 560,
+   "vineta_w": 440
   },
   {
    "type": "statement",
@@ -222,14 +234,16 @@
      "label": "MENOS de 2 años",
      "value": "Renta fija",
      "sub": "Conoces el rendimiento desde el día uno.",
-     "cue": "renta fija"
+     "cue": "renta fija",
+     "icon": "reloj"
     },
     {
      "label": "MÁS de 2 años",
      "value": "Bolsa",
      "sub": "Largo plazo. Aquí sí entran acciones y ETFs.",
      "cue": "adelante",
-     "highlight": true
+     "highlight": true,
+     "icon": "flecha"
     }
    ],
    "say": "Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa."
@@ -396,13 +410,15 @@
      "label": "Tope de saldo",
      "value": "$25,000",
      "sub": "La tasa alta casi siempre aplica solo sobre los primeros veinticinco mil pesos.",
-     "cue": "veinticinco"
+     "cue": "veinticinco",
+     "icon": "moneda"
     },
     {
      "label": "Duración",
      "value": "Unos meses",
      "sub": "Varias te sostienen la tasa alta solo un tiempo.",
-     "cue": "sostienen"
+     "cue": "sostienen",
+     "icon": "reloj"
     }
    ],
    "say": "Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses."
@@ -616,15 +632,18 @@
    "items": [
     {
      "text": "Cuánto te cobran cada vez que compras o vendes",
-     "cue": "vendes"
+     "cue": "vendes",
+     "icon": "moneda"
     },
     {
      "text": "Si te cobran por dejar el dinero parado sin invertir",
-     "cue": "parado"
+     "cue": "parado",
+     "icon": "reloj"
     },
     {
      "text": "El tipo de cambio que te dan",
-     "cue": "cambio"
+     "cue": "cambio",
+     "icon": "billete"
     }
    ],
    "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan.",
@@ -768,7 +787,11 @@
    "suffix": " USD",
    "cue_value": "millón",
    "caption": "$1,000 al mes sostenidos le ganan a $10,000 una sola vez · supone 10% anual · ilustrativo",
-   "say": "Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares."
+   "say": "Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares.",
+   "vineta": "curva",
+   "vineta_x": 1420,
+   "vineta_y": 560,
+   "vineta_w": 440
   },
   {
    "type": "bignum",
@@ -778,7 +801,11 @@
    "suffix": "%",
    "cue_value": "92%",
    "caption": "lo puso el interés · supone 10% anual · ilustrativo",
-   "say": "Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés."
+   "say": "Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés.",
+   "vineta": "curva",
+   "vineta_x": 1420,
+   "vineta_y": 560,
+   "vineta_w": 440
   },
   {
    "type": "list",
@@ -788,15 +815,18 @@
    "items": [
     {
      "text": "Paga tus deudas caras",
-     "cue": "deudas"
+     "cue": "deudas",
+     "icon": "tarjeta"
     },
     {
      "text": "Arma tu fondo de emergencia",
-     "cue": "fondo"
+     "cue": "fondo",
+     "icon": "paraguas"
     },
     {
      "text": "En ese orden, antes de invertir",
-     "cue": "orden"
+     "cue": "orden",
+     "icon": "flecha"
     }
    ],
    "say": "Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir."
@@ -810,14 +840,16 @@
      "label": "MENOS de 2 años",
      "value": "Cetes o cuenta con rendimiento",
      "sub": "Fijándote en quién la protege.",
-     "cue": "menos"
+     "cue": "menos",
+     "icon": "reloj"
     },
     {
      "label": "MÁS de 2 años",
      "value": "Casa de bolsa y un ETF amplio",
      "sub": "Y sé constante: es lo que de verdad mueve la aguja.",
      "cue": "más de dos",
-     "highlight": true
+     "highlight": true,
+     "icon": "flecha"
     }
    ],
    "say": "Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja."

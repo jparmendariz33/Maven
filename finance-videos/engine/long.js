@@ -144,65 +144,129 @@ function credit(s, key, x, y, col, al = 'left', a = .75) {
 // Cada icono se dibuja dentro de una caja (x, y, w, h) y declara su proporción, para que una pila
 // de iconos tenga unidades del mismo alto sin importar el dato.
 const ICON = {
-  tarjeta: { ar: 1.58, draw(x, y, w, h, c, ink) {
+  tarjeta: { ar: 1.58, draw(x, y, w, h, c, ink, ph = 0) {
+    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.4) * .035); C.translate(-x - w / 2, -y - h / 2);
     rr(x, y, w, h, h * .12); C.fillStyle = c; C.fill();
     C.fillStyle = 'rgba(0,0,0,.30)'; C.fillRect(x, y + h * .20, w, h * .17);              // banda magnética
     rr(x + w * .09, y + h * .52, w * .19, h * .20, h * .05); C.fillStyle = 'rgba(255,255,255,.80)'; C.fill();  // chip
     C.fillStyle = 'rgba(255,255,255,.55)';
     for (let i = 0; i < 3; i++) C.fillRect(x + w * .36 + i * w * .13, y + h * .62, w * .09, h * .07);
+    C.restore();
   } },
-  billete: { ar: 2.05, draw(x, y, w, h, c, ink) {
+  billete: { ar: 2.05, draw(x, y, w, h, c, ink, ph = 0) {
+    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.1 + .6) * .045); C.scale(1, 1 + Math.sin(ph * 2.2) * .03); C.translate(-x - w / 2, -y - h / 2);
     rr(x, y, w, h, h * .10); C.fillStyle = c; C.fill();
     C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1, h * .045);
     rr(x + w * .05, y + h * .11, w * .90, h * .78, h * .07); C.stroke();
     C.beginPath(); C.arc(x + w / 2, y + h / 2, h * .26, 0, 7); C.fillStyle = 'rgba(255,255,255,.22)'; C.fill();
     txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.95)' });
+    C.restore();
   } },
   vela: { ar: .62, draw(x, y, w, h, c, ink) {                                             // vela japonesa
     C.strokeStyle = c; C.lineWidth = Math.max(2, w * .12);
     C.beginPath(); C.moveTo(x + w / 2, y); C.lineTo(x + w / 2, y + h); C.stroke();        // mecha
     rr(x + w * .12, y + h * .22, w * .76, h * .56, w * .10); C.fillStyle = c; C.fill();
   } },
-  moneda: { ar: 1, draw(x, y, w, h, c, ink) {
+  moneda: { ar: 1, draw(x, y, w, h, c, ink, ph = 0) {
+    const gir = Math.abs(Math.cos(ph * 1.3));                     // la moneda gira sobre su eje
+    C.save(); C.translate(x + w / 2, y + h / 2); C.scale(Math.max(.42, gir), 1); C.translate(-x - w / 2, -y - h / 2);
     C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 7); C.fillStyle = c; C.fill();
     C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) * .38, 0, 7);
     C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1, w * .05); C.stroke();
-    txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.92)' });
+    if (gir > .62) txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.92)' });
+    C.restore();
   } },
-  reloj: { ar: 1, draw(x, y, w, h, c, ink) {
+  reloj: { ar: 1, draw(x, y, w, h, c, ink, ph = 0) {
     const r = Math.min(w, h) / 2, cx = x + w / 2, cy = y + h / 2;
     C.beginPath(); C.arc(cx, cy, r, 0, 7); C.fillStyle = c; C.fill();
     C.strokeStyle = 'rgba(255,255,255,.90)'; C.lineWidth = Math.max(2, r * .11); C.lineCap = 'round';
-    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx, cy - r * .55); C.moveTo(cx, cy); C.lineTo(cx + r * .40, cy); C.stroke();
+    const a1 = -Math.PI / 2 + ph * .9, a2 = -Math.PI / 2 + ph * .075;      // manecillas que avanzan
+    C.beginPath(); C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a1) * r * .55, cy + Math.sin(a1) * r * .55);
+    C.moveTo(cx, cy); C.lineTo(cx + Math.cos(a2) * r * .38, cy + Math.sin(a2) * r * .38); C.stroke();
   } },
-  escudo: { ar: .84, draw(x, y, w, h, c, ink) {
+  escudo: { ar: .84, draw(x, y, w, h, c, ink, ph = 0) {
+    C.save(); const p = 1 + Math.sin(ph * 1.6) * .025; C.translate(x + w / 2, y + h / 2); C.scale(p, p); C.translate(-x - w / 2, -y - h / 2);
     C.beginPath(); C.moveTo(x + w / 2, y); C.lineTo(x + w, y + h * .20); C.lineTo(x + w, y + h * .55);
     C.quadraticCurveTo(x + w, y + h * .88, x + w / 2, y + h); C.quadraticCurveTo(x, y + h * .88, x, y + h * .55);
     C.lineTo(x, y + h * .20); C.closePath(); C.fillStyle = c; C.fill();
     C.strokeStyle = 'rgba(255,255,255,.90)'; C.lineWidth = Math.max(2, w * .09); C.lineCap = 'round'; C.lineJoin = 'round';
     C.beginPath(); C.moveTo(x + w * .30, y + h * .50); C.lineTo(x + w * .45, y + h * .65); C.lineTo(x + w * .72, y + h * .34); C.stroke();
+    C.restore();
   } },
-  paraguas: { ar: 1.05, draw(x, y, w, h, c, ink) {
+  paraguas: { ar: 1.05, draw(x, y, w, h, c, ink, ph = 0) {
+    C.save(); C.translate(x + w / 2, y + h * .5); C.rotate(Math.sin(ph * 1.7) * .05); C.translate(-x - w / 2, -y - h * .5);
     C.beginPath(); C.moveTo(x, y + h * .52); C.quadraticCurveTo(x + w / 2, y - h * .14, x + w, y + h * .52); C.closePath();
     C.fillStyle = c; C.fill();
     C.strokeStyle = c; C.lineWidth = Math.max(2, w * .07); C.lineCap = 'round';
     C.beginPath(); C.moveTo(x + w / 2, y + h * .52); C.lineTo(x + w / 2, y + h * .86);
     C.quadraticCurveTo(x + w / 2, y + h, x + w * .33, y + h); C.stroke();
+    C.restore();
   } },
-  flecha: { ar: .70, draw(x, y, w, h, c, ink) {                                            // crecimiento
+  flecha: { ar: .70, draw(x, y, w, h, c, ink, ph = 0) {
+    C.save(); C.translate(0, Math.sin(ph * 1.9) * h * .035);                                            // crecimiento
     C.strokeStyle = c; C.lineWidth = Math.max(3, w * .17); C.lineCap = 'round'; C.lineJoin = 'round';
     C.beginPath(); C.moveTo(x + w * .12, y + h * .86); C.lineTo(x + w * .44, y + h * .46); C.lineTo(x + w * .64, y + h * .64); C.lineTo(x + w * .90, y + h * .18); C.stroke();
     C.beginPath(); C.moveTo(x + w * .90, y + h * .18); C.lineTo(x + w * .58, y + h * .20); C.lineTo(x + w * .88, y + h * .50); C.closePath(); C.fillStyle = c; C.fill();
+    C.restore();
   } },
+};
+
+// Viñetas VIVAS (JP, 29 nov 2026: "que esos objetos estuvieran vivos: que hubiera una tormenta y que
+// un rayo pegara y ahí está el paraguas"). Es la regla del dinamismo de las historias 3D bajada a los
+// largos: un objeto cambia de estado POR UNA CAUSA, no solo se dibuja.
+const VINETA = {
+  // tormenta: llueve de verdad, el rayo cae cada pocos segundos y el paraguas aguanta el golpe
+  tormenta(cx, cy, w, t, ink, acento) {
+    const h = w * .95, x0 = cx - w / 2, y0 = cy - h / 2;
+    const ciclo = 3.6, fase = t % ciclo, rayo = fase < .22 ? Math.pow(1 - fase / .22, 2) : 0;
+    C.save();
+    rr(x0 + w * .10, y0, w * .80, h * .26, h * .13);              // nube
+    C.fillStyle = 'rgba(40,52,66,.55)'; C.fill();
+    rr(x0 + w * .26, y0 - h * .07, w * .46, h * .22, h * .11); C.fill();
+    if (rayo > 0) {                                                // el rayo
+      C.save(); C.globalAlpha *= .35 + .65 * rayo; C.strokeStyle = '#FFD24A'; C.lineWidth = w * .035;
+      C.lineJoin = 'round'; C.lineCap = 'round'; C.beginPath();
+      C.moveTo(cx + w * .30, y0 + h * .22); C.lineTo(cx + w * .20, y0 + h * .40);
+      C.lineTo(cx + w * .30, y0 + h * .40); C.lineTo(cx + w * .16, y0 + h * .62); C.stroke(); C.restore();
+    }
+    for (let i = 0; i < 22; i++) {                                 // lluvia
+      const sx = x0 + ((i * 97) % 100) / 100 * w;
+      const sy = y0 + h * .28 + ((t * 230 + i * 61) % (h * .72));
+      const dentro = Math.abs(sx - cx) < w * .34 && sy > cy - h * .06;
+      if (dentro) continue;                                        // el paraguas la detiene
+      C.strokeStyle = 'rgba(120,150,180,.55)'; C.lineWidth = Math.max(1.5, w * .006);
+      C.beginPath(); C.moveTo(sx, sy); C.lineTo(sx - w * .012, sy + h * .055); C.stroke();
+    }
+    const pw = w * .66, ph2 = pw / ICON.paraguas.ar;               // el paraguas, aguantando
+    C.save(); C.translate(cx, cy + h * .10); C.rotate(Math.sin(t * 1.9) * .045 + rayo * .07);
+    ICON.paraguas.draw(-pw / 2, -ph2 * .34, pw, ph2, acento || B.musgo, ink, t); C.restore();
+    C.restore();
+  },
+  // una curva que no para de subir, con su punto brillante al frente
+  curva(cx, cy, w, t, ink, acento) {
+    const h = w * .62, x0 = cx - w / 2, y0 = cy - h / 2, N = 46;
+    const av = Math.min(1, (t % 5.5) / 3.4);
+    C.save(); C.strokeStyle = 'rgba(10,10,10,.10)'; C.lineWidth = 2;
+    for (let g = 0; g <= 3; g++) { const yv = y0 + h * g / 3; C.beginPath(); C.moveTo(x0, yv); C.lineTo(x0 + w, yv); C.stroke(); }
+    C.strokeStyle = acento || B.musgo; C.lineWidth = Math.max(4, w * .016); C.lineJoin = 'round';
+    C.beginPath();
+    for (let i = 0; i <= N * av; i++) { const u = i / N, yv = y0 + h - h * Math.pow(u, 1.8);
+      i ? C.lineTo(x0 + w * u, yv) : C.moveTo(x0, yv); }
+    C.stroke();
+    const u = av, yv = y0 + h - h * Math.pow(u, 1.8), pr = Math.max(5, w * .022) * (1 + Math.sin(t * 5) * .18);
+    C.beginPath(); C.arc(x0 + w * u, yv, pr, 0, 7); C.fillStyle = acento || B.musgo; C.fill();
+    C.restore();
+  },
 };
 
 // Una columna hecha de la cosa: se apilan unidades del MISMO alto desde la base, recortadas a la
 // altura del dato. Como todas las pilas usan la misma unidad, las alturas se siguen comparando.
-function pila(nombre, cx, base, uh, alto, col, ink) {
+function pila(nombre, cx, base, uh, alto, col, ink, ph) {
   const ic = ICON[nombre]; if (!ic || alto <= 0) return;
   const w = uh * ic.ar, x = cx - w / 2, hueco = uh * .16;
   C.save(); C.beginPath(); C.rect(x - 3, base - alto, w + 6, alto + 3); C.clip();
-  for (let y = base - uh; y > base - alto - uh; y -= uh + hueco) ic.draw(x, y, w, uh, col, ink);
+  let nu = 0;
+  for (let y = base - uh; y > base - alto - uh; y -= uh + hueco) ic.draw(x, y, w, uh, col, ink, (ph || 0) + nu++ * .45);
   C.restore();
 }
 
@@ -305,7 +369,7 @@ R.hook = (s, t) => {
   bs.forEach((fg, i) => {
     const im = img(fg); if (!im) return;
     const t1 = s.t0 + 1.9 + i * .16, k = seg(t, t1, t1 + .5); if (k <= 0) return;
-    const w = 92, x = 1130 + i * 104, y = 790;            // bajo la nube y por encima de la píldora del subtítulo
+    const w = s.flags_w || 104, x = (s.flags_x ?? L) + i * (w + 16), y = s.flags_y ?? 700;
     C.save(); C.globalAlpha *= k; C.translate(0, (1 - ex(k)) * 14);
     rr(x, y, w, w * .66, 8); C.save(); C.clip(); cover(im, x, y, w, w * .66, 1, .5, .5); C.restore();
     C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = 2; rr(x, y, w, w * .66, 8); C.stroke();
@@ -345,13 +409,15 @@ R.chapter = (s, t) => {
 R.bignum = (s, t) => {
   const ink = inkOf(s);
   kicker(s.kicker, L, 230, s.t0 + .1, t, ink);
-  if (s.label) riseLines(wrap(s.label, F.b, 500, 50, CW), L, 330, 62, s.t0 + .2, t, { f: F.b, w: 500, s: 50, c: ink });
+  const AW = s.vineta ? 980 : CW;                     // ancho útil: la viñeta se queda con la derecha
+  if (s.label) riseLines(wrap(s.label, F.b, 500, 50, AW), L, 330, 62, s.t0 + .2, t, { f: F.b, w: 500, s: 50, c: ink });
   const tv = cueT(s, 'cue_value', .7), k = eo(seg(t, tv, tv + 1.2));
   const str = typeof s.value === 'number' ? (s.prefix || '') + (s.signed && s.value > 0 ? '+' : '') + fmtNum(s.value * k, s.decimals ?? 0) + (s.suffix || '') : String(s.value);
   const col = s.tone ? (themeOf(s) === 'blue' && s.tone !== 'accent' ? ink : toneC(s.tone)) : (themeOf(s) === 'blue' ? B.mostaza : B.azul);
   C.save(); C.globalAlpha *= seg(t, tv - .1, tv + .3); scaleAt(L, 600, .95 + .05 * ex(seg(t, tv, tv + .5)));
-  txt(str, L, 670, { f: F.d, w: 800, s: fit(str, F.d, 800, 270, CW, 100), c: col }); C.restore();
-  if (s.sub) { const ts = Math.max(cueT(s, 'cue_sub', 1.6), tv + .9); riseLines(wrap(s.sub, F.b, 500, 44, CW), L, 770, 56, ts, t, { f: F.b, w: 500, s: 44, c: sub2(s) }); }
+  txt(str, L, 670, { f: F.d, w: 800, s: fit(str, F.d, 800, 270, AW, 92), c: col }); C.restore();
+  if (s.sub) { const ts = Math.max(cueT(s, 'cue_sub', 1.6), tv + .9); riseLines(wrap(s.sub, F.b, 500, 44, AW), L, 770, 56, ts, t, { f: F.b, w: 500, s: 44, c: sub2(s) }); }
+  if (s.caption) { const tc = Math.max(cueT(s, 'cue_caption', 1.8), tv + 1); riseLines(wrap(s.caption, F.b, 500, 40, AW), L, 780, 52, tc, t, { f: F.b, w: 500, s: 40, c: sub2(s) }); }
 };
 
 R.list = (s, t) => {
@@ -362,10 +428,17 @@ R.list = (s, t) => {
     const o = typeof it === 'string' ? { text: it } : it, tc = cueOf(o, s.t0 + 1 + i * 1.1), k = seg(t, tc, tc + .5); if (k <= 0) return;
     const cx = L + Math.floor(i / rows) * cw, cy = y + (i % rows) * rh;
     C.save(); C.globalAlpha *= k; C.translate((1 - ex(k)) * 40, 0);
-    C.fillStyle = o.tone ? toneC(o.tone) : B.azul; C.beginPath(); C.arc(cx + 30, cy + 20, 30, 0, 7); C.fill();
-    txt(String(o.n ?? i + 1), cx + 30, cy + 32, { f: F.d, w: 800, s: 30, al: 'center', c: B.arena });
-    txt(o.text, cx + 84, cy + 36, { f: F.b, w: 700, s: fit(o.text, F.b, 700, 54, cw - 110, 30), c: ink });
-    if (o.sub) txt(o.sub, cx + 84, cy + 82, { f: F.b, w: 400, s: fit(o.sub, F.b, 400, 34, cw - 110, 22), c: sub2(s), a: seg(t, tc + .3, tc + .8) });
+    // El círculo era azul de marca y sobre el tema azul desaparecía. Ahora contrasta con el fondo.
+    const dkL = themeOf(s) === 'blue';
+    C.fillStyle = o.tone ? toneC(o.tone) : (dkL ? B.mostaza : B.azul);
+    C.beginPath(); C.arc(cx + 30, cy + 20, 30, 0, 7); C.fill();
+    txt(String(o.n ?? i + 1), cx + 30, cy + 32, { f: F.d, w: 800, s: 30, al: 'center', c: dkL ? B.negro : B.arena });
+    // icono vivo en el bullet (JP, 29 nov 2026): el número solo no cuenta nada
+    const hayIc = o.icon && ICON[o.icon], tx = cx + 84 + (hayIc ? 104 : 0);
+    if (hayIc) { const ic = ICON[o.icon], iw2 = 86, ih = iw2 / ic.ar;
+      ic.draw(cx + 78, cy + 20 - ih / 2, iw2, ih, o.tone ? toneC(o.tone) : (dkL ? B.azulClaro : B.azul), ink, t - s.t0); }
+    txt(o.text, tx, cy + 36, { f: F.b, w: 700, s: fit(o.text, F.b, 700, 54, cw - 110 - (hayIc ? 104 : 0), 30), c: ink });
+    if (o.sub) txt(o.sub, tx, cy + 82, { f: F.b, w: 400, s: fit(o.sub, F.b, 400, 34, cw - 110 - (hayIc ? 104 : 0), 22), c: sub2(s), a: seg(t, tc + .3, tc + .8) });
     C.restore();
   });
 };
@@ -379,30 +452,32 @@ R.compare = (s, t) => {
     C.save(); C.globalAlpha *= k; C.translate(0, (1 - ex(k)) * 40);
     rr(x, y, w, h, 26); C.fillStyle = c.highlight ? B.azul : 'rgba(255,255,255,.42)'; C.fill();
     if (!c.highlight) { C.strokeStyle = B.negro; C.lineWidth = 2; C.stroke(); }
-    const fg = c.highlight ? B.arena : B.negro;
-    txt(String(c.label || '').toUpperCase(), x + 40, y + 70, { f: F.b, w: 500, s: 26, ls: 3, c: fg, a: .8 });
+    const fg = c.highlight ? B.arena : B.negro, PAD = 40, IW = w - PAD * 2;
+    txt(String(c.label || '').toUpperCase(), x + PAD, y + 62, { f: F.b, w: 500, s: 26, ls: 3, c: fg, a: .8 });
+
+    // El valor se PARTE en líneas, no se encoge hasta ser ilegible ni se sale de la tarjeta: antes
+    // iba en una sola línea y "Cetes o cuenta con rendimiento" se salía por la derecha. Y el
+    // subtítulo cuelga de donde terminó el valor, nunca de una Y fija. (JP, 29 nov 2026)
     const vs = String(c.value ?? '');
-    txt(vs, x + 40, y + 200, { f: F.d, w: 800, s: fit(vs, F.d, 800, 96, w - 80, 40), c: c.highlight ? B.arena : toneC(c.tone) });
-    const cs = fitLines(c.sub || '', F.b, 500, 34, w - 80, 4, 22);
-    cs.lines.forEach((l, j) => txt(l, x + 40, y + 280 + j * Math.round(cs.size * 1.29), { f: F.b, w: 500, s: cs.size, c: fg, a: .85 }));
+    const vf = fitLines(vs, F.d, 800, 88, IW, 2, 38), vlh = Math.round(vf.size * 1.14);
+    let yy = y + 108;
+    vf.lines.forEach((l, j) => txt(l, x + PAD, yy + vf.size * .78 + j * vlh, { f: F.d, w: 800, s: vf.size, c: c.highlight ? B.arena : toneC(c.tone) }));
+    yy += vf.size * .78 + (vf.lines.length - 1) * vlh + 34;
+
+    if (c.sub) {
+      const libre = (y + h - 30) - yy;                                   // lo que queda hasta el borde
+      const maxL = Math.max(1, Math.floor(libre / 44));
+      const cs = fitLines(c.sub, F.b, 500, 34, IW, maxL, 20), slh = Math.round(cs.size * 1.29);
+      cs.lines.forEach((l, j) => txt(l, x + PAD, yy + cs.size * .8 + j * slh, { f: F.b, w: 500, s: cs.size, c: fg, a: .85 }));
+    }
+    // icono vivo de la tarjeta, abajo a la derecha y dentro del borde
+    if (c.icon && ICON[c.icon]) { const ic = ICON[c.icon], iw2 = Math.min(150, w * .32), ih = iw2 / ic.ar;
+      C.save(); C.globalAlpha *= .9; ic.draw(x + w - PAD - iw2, y + h - 26 - ih, iw2, ih,
+        c.highlight ? 'rgba(235,230,186,.55)' : 'rgba(10,10,10,.30)', fg, t - s.t0); C.restore(); }
     C.restore();
   });
 };
 
-// ---- gráfica de línea genérica (también precio de una acción con use_price) ----
-function niceStep(r) { const e = Math.pow(10, Math.floor(Math.log10(r || 1))), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
-function pin(t, x, y, m, dir, col, box) {
-  const k = seg(t, m.t, m.t + .45); if (k <= 0) return;
-  let Ln = m.len || 90; if (dir < 0 && y - Ln - 70 < box.y0 - 60) dir = 1; if (dir > 0 && y + Ln + 60 > 900) Ln = Math.max(30, 900 - y - 60);
-  const len = (dir < 0 ? -1 : 1) * Ln;
-  C.save(); C.globalAlpha *= k;
-  C.strokeStyle = col; C.lineWidth = 2; C.setLineDash([6, 7]); C.beginPath(); C.moveTo(x, y); C.lineTo(x, y + len * ex(k)); C.stroke(); C.setLineDash([]);
-  C.fillStyle = B.arena; C.strokeStyle = col; C.lineWidth = 4; C.beginPath(); C.arc(x, y, 10, 0, 7); C.fill(); C.stroke();
-  const al = x < L + 180 ? 'left' : x > RX - 180 ? 'right' : 'center', ty = y + len + (dir < 0 ? -40 : 46);
-  rise(m.label, x, ty, k, { f: F.d, w: 600, s: 34, al, c: col });
-  if (m.sub) rise(m.sub, x, ty + (dir < 0 ? -42 : 38), seg(t, m.t + .15, m.t + .6), { f: F.b, w: 500, s: 24, al, c: '#4a4a4a' });
-  C.restore();
-}
 R.line = (s, t) => {
   const top = header(s, t);
   let series = s.series;
@@ -482,7 +557,7 @@ R.bars = (s, t) => {
         const ic = ICON[it.icon], bwp = Math.min(150, gw * .62);
         if (ic) { C.save(); C.beginPath(); C.rect(cx - bwp / 2 - 2, base - h1, bwp + 4, h1 + 2); C.clip();
           ic.draw(cx - bwp / 2, base - Math.max(h1, bwp / ic.ar), bwp, Math.max(h1, bwp / ic.ar), col, ink); C.restore(); }
-      } else pila(it.icon, cx, base, uh, h1, col, ink);
+      } else pila(it.icon, cx, base, uh, h1, col, ink, t - s.t0);
       txt(it.label || '', cx, base + 44, { f: F.b, w: 600, s: 30, al: 'center', c: ink, a: .85 });
       if (it.value != null && k > .6) txt((s.prefix || '') + fmtNum(it.value, s.decimals ?? 0) + (s.suffix || ''),
         cx, base - h1 - 26, { f: F.d, w: 800, s: 46, al: 'center', c: ink });
@@ -947,9 +1022,12 @@ function drawScene(ctx, s, t) {
   (R[s.type] || (() => txt('escena desconocida: ' + s.type, L, 500, { s: 50 })))(s, t);
   C.restore();
   // icono de apoyo: grande y tenue en el lado libre, para que la escena no sea solo texto y numero
-  if (s.icono && ICON[s.icono]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
+  if (s.vineta && VINETA[s.vineta]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
+    if (k > 0) { C.save(); C.globalAlpha *= k; C.translate(0, (1 - ex(k)) * 24);
+      VINETA[s.vineta](s.vineta_x ?? 1360, s.vineta_y ?? 500, s.vineta_w ?? 420, t - s.t0, inkOf(s), s.vineta_color); C.restore(); } }
+  else if (s.icono && ICON[s.icono]) { const k = seg(t, s.t0 + .4, s.t0 + 1.2);
     if (k > 0) { C.save(); C.globalAlpha *= k * .15; const ic = ICON[s.icono], w = 420, h = w / ic.ar;
-      ic.draw(1290, 470 - h / 2 + (1 - ex(k)) * 24, w, h, inkOf(s), inkOf(s)); C.restore(); } }
+      ic.draw(1290, 470 - h / 2 + (1 - ex(k)) * 24, w, h, inkOf(s), inkOf(s), t - s.t0); C.restore(); } }
   drawProp(s, t);
   drawHost(s, t);
   chrome(s, t);
