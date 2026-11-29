@@ -4,48 +4,98 @@ Son seis pasos, en orden. Y cuando terminen los seis vas a saber cuatro cosas: c
 
 Paso uno: liquidar tus deudas caras y armar tu fondo de emergencia. Son las dos cosas que van antes de invertir un solo peso, y te voy a explicar por qué.
 
-Una tarjeta de crédito, a quien no liquida su saldo cada mes, le cobra en promedio 36.7% al año. Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%. No hay inversión normal que le gane a una deuda cara. Por eso esa deuda se paga primero: pagarla es la mejor inversión que vas a encontrar.
+Una tarjeta de crédito, a quien no liquida su saldo cada mes, le cobra en promedio 36.7% al año.
 
-Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir. Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar.
+Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%.
 
-Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día. Eso no es una inversión, es un seguro. Sirve para que el mes que se te descomponga el coche o te quedes sin trabajo no tengas que vender tus inversiones al peor precio.
+No hay inversión normal que le gane a una deuda cara. Por eso esa deuda se paga primero: pagarla es la mejor inversión que vas a encontrar.
+
+Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir.
+
+Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar.
+
+Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día.
+
+Eso no es una inversión, es un seguro. Sirve para que el mes que se te descomponga el coche o te quedes sin trabajo no tengas que vender tus inversiones al peor precio.
 
 Paso dos: decidir en cuánto tiempo vas a necesitar el dinero que vas a invertir. Y hablo del dinero que te sobra después de pagar tus deudas caras y de armar tu fondo: ése es el dinero que se invierte.
 
-Si lo vas a necesitar en menos de dos años, ese dinero no va en acciones ni en ETFs. Y la razón es muy concreta: si la bolsa cae veinte por ciento justo el mes en que lo ocupas, ya no tienes la opción de esperar a que se recupere, tienes que vender perdiendo. Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa.
+Si lo vas a necesitar en menos de dos años, ese dinero no va en acciones ni en ETFs.
+
+Y la razón es muy concreta: si la bolsa cae veinte por ciento justo el mes en que lo ocupas, ya no tienes la opción de esperar a que se recupere, tienes que vender perdiendo.
+
+Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa.
 
 Paso tres: si tu dinero es a corto plazo, menos de dos años, dónde ponerlo.
 
-En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar. A noviembre de 2026, el plazo de veintiocho días estaba pagando alrededor del 6% anual. Esta tasa cambia cada semana, así que revísala el día que vayas a entrar, no el día que ves esto.
+En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar.
 
-¿Y si no estás en México? En Brasil es prácticamente lo mismo y se llama Tesouro Direto: la plataforma del Tesoro brasileño, y existe desde 2002. En Colombia todavía no hay una plataforma para comprarle directo al gobierno, está en camino, pero ya puedes entrar a la deuda pública colombiana desde sesenta mil pesos a través de un fondo que se llama GXTESCOL. Y en Chile y en Perú se llega por una casa de bolsa.
+A noviembre de 2026, el plazo de veintiocho días estaba pagando alrededor del 6% anual.
 
-La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato. Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes. Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%.
+Esta tasa cambia cada semana, así que revísala el día que vayas a entrar, no el día que ves esto.
 
-Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses. No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido.
+¿Y si no estás en México? En Brasil es prácticamente lo mismo y se llama Tesouro Direto: la plataforma del Tesoro brasileño, y existe desde 2002.
 
-Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual. Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito. No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero.
+En Colombia todavía no hay una plataforma para comprarle directo al gobierno, está en camino, pero ya puedes entrar a la deuda pública colombiana desde sesenta mil pesos a través de un fondo que se llama GXTESCOL. Y en Chile y en Perú se llega por una casa de bolsa.
+
+La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato.
+
+Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes.
+
+Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%.
+
+Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses.
+
+No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido.
+
+Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual.
+
+Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito.
+
+No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero.
 
 Paso cuatro: si tu dinero es a largo plazo, más de dos años, dónde abres la cuenta.
 
-Tienes dos caminos. El primero es una casa de bolsa de tu propio país. En México, por ejemplo, GBM, Actinver o Kuspit. Te dan acceso al SIC, que es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países, y la ventaja práctica es que ellos te retienen los impuestos: tú no tienes que hacer nada. En Colombia, en Chile, en Perú y en Brasil existe el equivalente, cada uno con sus casas de bolsa locales.
+Tienes dos caminos. El primero es una casa de bolsa de tu propio país. En México, por ejemplo, GBM, Actinver o Kuspit.
+
+Te dan acceso al SIC, que es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países, y la ventaja práctica es que ellos te retienen los impuestos: tú no tienes que hacer nada.
+
+En Colombia, en Chile, en Perú y en Brasil existe el equivalente, cada uno con sus casas de bolsa locales.
 
 El segundo camino es una plataforma internacional, como Binance, Bitso o Robinhood. Normalmente tienes más opciones para elegir, pero ahí los impuestos los declaras tú. Eso no es un defecto, pero sí es trabajo extra que tienes que considerar antes de decidirte.
 
-En lo personal, yo uso tres. Uso GBM, porque es la más barata que he medido: cobra 0.29% por operación, y si cambias pesos a dólares entre semana al mediodía, el costo total de entrada se te queda cerca del 0.3%. Uso Plata, que con Plata Plus cobra 0.23%. Y uso Binance, que me deja depositar con tarjeta de crédito, aunque eso me cuesta como 4%: lo uso a propósito, sabiendo lo que cuesta.
+En lo personal, yo uso tres. Uso GBM, porque es la más barata que he medido: cobra 0.29% por operación, y si cambias pesos a dólares entre semana al mediodía, el costo total de entrada se te queda cerca del 0.3%.
 
-Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan. Si vas a comprar algo en dólares, la plataforma te vende los dólares a un precio y te los compra a otro, y esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero.
+Uso Plata, que con Plata Plus cobra 0.23%. Y uso Binance, que me deja depositar con tarjeta de crédito, aunque eso me cuesta como 4%: lo uso a propósito, sabiendo lo que cuesta.
+
+Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan.
+
+Si vas a comprar algo en dólares, la plataforma te vende los dólares a un precio y te los compra a otro, y esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero.
 
 Paso cinco: ya que sabes en qué plataforma vas a invertir, qué comprar.
 
-Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas. Y tiene dos ventajas concretas para quien va empezando. La primera es que te quita de encima el trabajo de investigar empresa por empresa, que es un trabajo enorme. Y la segunda es que reparte el riesgo: si una de esas cientos de empresas le va mal, casi no se siente, mientras que si tenías tu dinero en esa sola empresa, sí.
+Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas.
 
-¿Y cuáles son? Algunos ejemplos: el más amplio es VTI, que trae casi toda la bolsa de Estados Unidos. El más conocido es VOO, que sigue al S&P 500. Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve.
+Y tiene dos ventajas concretas para quien va empezando. La primera es que te quita de encima el trabajo de investigar empresa por empresa, que es un trabajo enorme.
+
+Y la segunda es que reparte el riesgo: si una de esas cientos de empresas le va mal, casi no se siente, mientras que si tenías tu dinero en esa sola empresa, sí.
+
+¿Y cuáles son? Algunos ejemplos: el más amplio es VTI, que trae casi toda la bolsa de Estados Unidos. El más conocido es VOO, que sigue al S&P 500.
+
+Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve.
 
 Y lo de comprar acciones de una empresa en particular no desaparece: llega después. Lo normal es empezar por algo amplio mientras le vas agarrando la onda, y conforme aprendes y conoces bien un negocio, ir abriendo la puerta a cosas más concretas. Es un orden, no una prohibición.
 
 Y paso seis: la constancia. Éste es el que más gente deja a medias, y es el que más peso tiene de todos.
 
-No importa si es mucho o poco, ni si inviertes el día uno o el quince. Lo único que importa es que no lo dejes. Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares. Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés.
+No importa si es mucho o poco, ni si inviertes el día uno o el quince. Lo único que importa es que no lo dejes.
 
-Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir. Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja. ¿Tú ya empezaste a invertir? ¿Y cuál de los seis pasos se te está atorando más?
+Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares.
+
+Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés.
+
+Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir.
+
+Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja.
+
+¿Tú ya empezaste a invertir? ¿Y cuál de los seis pasos se te está atorando más?

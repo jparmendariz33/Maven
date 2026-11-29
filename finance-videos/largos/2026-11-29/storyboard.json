@@ -53,30 +53,48 @@
    "say": "Paso uno: liquidar tus deudas caras y armar tu fondo de emergencia. Son las dos cosas que van antes de invertir un solo peso, y te voy a explicar por qué."
   },
   {
+   "type": "bignum",
+   "kicker": "Lo que te cobra una tarjeta",
+   "label": "Promedio anual a quien NO liquida su saldo cada mes",
+   "value": 36.7,
+   "suffix": "%",
+   "decimals": 1,
+   "cue_value": "36.7",
+   "tone": "down",
+   "source": "Banxico · Indicadores Básicos de Tarjetas de Crédito",
+   "say": "Una tarjeta de crédito, a quien no liquida su saldo cada mes, le cobra en promedio 36.7% al año."
+  },
+  {
    "type": "bars",
-   "kicker": "Por qué la deuda cara va primero",
-   "title": "Lo que te cobran contra lo que puedes ganar",
+   "kicker": "Lo que te cobran contra lo que puedes ganar",
+   "title": "En el mejor de los casos ganas 15%",
    "items": [
     {
      "label": "Tarjeta de crédito",
      "value": 36.7,
-     "cue": "36.7"
+     "cue": "Compáralo"
     },
     {
-     "label": "Inversión de bajo riesgo",
+     "label": "Bajo riesgo",
      "value": 6,
      "cue": "bajo riesgo"
     },
     {
-     "label": "Inversión de más riesgo",
+     "label": "Más riesgo",
      "value": 15,
      "cue": "más riesgo"
     }
    ],
    "suffix": "%",
    "decimals": 1,
-   "source": "Banxico · Indicadores Básicos de Tarjetas de Crédito (promedio de quien no liquida su saldo)",
-   "say": "Una tarjeta de crédito, a quien no liquida su saldo cada mes, le cobra en promedio 36.7% al año. Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%. No hay inversión normal que le gane a una deuda cara. Por eso esa deuda se paga primero: pagarla es la mejor inversión que vas a encontrar."
+   "source": "Banxico · cete a 28 días, nov 2026",
+   "say": "Una inversión de bajo riesgo hoy te da alrededor del 6%, y si te vas a algo de más riesgo, puedes aspirar a entre 6% y 15%. Compáralo: en el mejor de los casos ganas 15% y la tarjeta te está cobrando 36.7%."
+  },
+  {
+   "type": "statement",
+   "text": "Pagar tu deuda cara es la mejor inversión que vas a encontrar.",
+   "emphasis": "mejor inversión",
+   "say": "No hay inversión normal que le gane a una deuda cara. Por eso esa deuda se paga primero: pagarla es la mejor inversión que vas a encontrar."
   },
   {
    "type": "compare",
@@ -86,47 +104,77 @@
     {
      "label": "Deuda CARA",
      "value": "Págala primero",
-     "sub": "Tarjeta de crédito, préstamo personal, crédito de nómina. Todo lo que cobra arriba del 20%.",
+     "sub": "Tarjeta de crédito, préstamo personal, crédito de nómina: todo lo que cobra arriba del 20%.",
      "cue": "cara",
      "highlight": true
-    },
-    {
-     "label": "Deuda BARATA",
-     "value": "Puedes invertir en paralelo",
-     "sub": "Una hipoteca o un coche a tasa baja. Tu inversión sí le puede ganar.",
-     "cue": "barata"
     }
    ],
-   "say": "Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir. Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar."
+   "say": "Pero ojo, porque no todas las deudas son iguales. Deuda cara es la tarjeta de crédito, el préstamo personal, el crédito de nómina, todo lo que cobra arriba del veinte por ciento: esa se liquida antes de invertir."
+  },
+  {
+   "type": "compare",
+   "kicker": "El otro lado",
+   "title": "Con ésta sí puedes invertir en paralelo",
+   "items": [
+    {
+     "label": "Deuda BARATA",
+     "value": "No la corras",
+     "sub": "Una hipoteca o un coche a tasa baja. Tu inversión sí le puede ganar.",
+     "cue": "barata",
+     "highlight": true
+    }
+   ],
+   "say": "Deuda barata es una hipoteca o un coche a tasa baja: esa la puedes ir pagando mientras inviertes en paralelo, porque tu inversión sí le puede ganar."
   },
   {
    "type": "bignum",
    "kicker": "La segunda mitad del paso 1",
-   "label": "Fondo de emergencia: guarda en algo de disponibilidad inmediata",
+   "label": "Fondo de emergencia, en algo de donde puedas sacarlo el mismo día",
    "value": 3,
    "suffix": " meses",
    "cue_value": "tres meses",
-   "caption": "de tus gastos. No es una inversión: es un seguro.",
-   "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día. Eso no es una inversión, es un seguro. Sirve para que el mes que se te descomponga el coche o te quedes sin trabajo no tengas que vender tus inversiones al peor precio."
+   "caption": "de tus gastos",
+   "say": "Y la segunda mitad del paso uno es el fondo de emergencia: tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día."
+  },
+  {
+   "type": "statement",
+   "text": "No es una inversión: es un seguro.",
+   "emphasis": "seguro",
+   "sub": "Para no tener que vender tus inversiones al peor precio.",
+   "say": "Eso no es una inversión, es un seguro. Sirve para que el mes que se te descomponga el coche o te quedes sin trabajo no tengas que vender tus inversiones al peor precio."
   },
   {
    "type": "chapter",
    "number": 2,
    "title": "¿En cuánto tiempo vas a necesitar ese dinero?",
-   "sub": "El dinero que te sobra después de las deudas y el fondo",
+   "sub": "El que te sobra después de las deudas y el fondo",
    "chapter_name": "Tu horizonte de tiempo",
    "say": "Paso dos: decidir en cuánto tiempo vas a necesitar el dinero que vas a invertir. Y hablo del dinero que te sobra después de pagar tus deudas caras y de armar tu fondo: ése es el dinero que se invierte."
   },
   {
+   "type": "statement",
+   "text": "A menos de dos años, ese dinero no va en acciones ni en ETFs.",
+   "emphasis": "dos años",
+   "say": "Si lo vas a necesitar en menos de dos años, ese dinero no va en acciones ni en ETFs."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "text": "Si la bolsa cae 20% justo el mes en que lo ocupas, vendes perdiendo.",
+   "emphasis": "vendes perdiendo",
+   "sub": "Ya no tienes la opción de esperar a que se recupere.",
+   "say": "Y la razón es muy concreta: si la bolsa cae veinte por ciento justo el mes en que lo ocupas, ya no tienes la opción de esperar a que se recupere, tienes que vender perdiendo."
+  },
+  {
    "type": "compare",
-   "kicker": "La pregunta que casi nadie se hace",
-   "title": "Dos años es la línea",
+   "kicker": "Dos años es la línea",
+   "title": "Dónde va cada uno",
    "items": [
     {
      "label": "MENOS de 2 años",
      "value": "Renta fija",
-     "sub": "Si la bolsa cae 20% el mes que lo ocupas, no tienes la opción de esperar: vendes perdiendo.",
-     "cue": "dos años"
+     "sub": "Conoces el rendimiento desde el día uno.",
+     "cue": "renta fija"
     },
     {
      "label": "MÁS de 2 años",
@@ -136,7 +184,7 @@
      "highlight": true
     }
    ],
-   "say": "Si lo vas a necesitar en menos de dos años, ese dinero no va en acciones ni en ETFs. Y la razón es muy concreta: si la bolsa cae veinte por ciento justo el mes en que lo ocupas, ya no tienes la opción de esperar a que se recupere, tienes que vender perdiendo. Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa."
+   "say": "Así que menos de dos años va en renta fija, que es donde conoces el rendimiento desde el día uno. Y de dos años en adelante, ahí sí: largo plazo, y va en bolsa."
   },
   {
    "type": "chapter",
@@ -147,33 +195,58 @@
    "say": "Paso tres: si tu dinero es a corto plazo, menos de dos años, dónde ponerlo."
   },
   {
+   "type": "photo",
+   "layout": "logo",
+   "image": "images/logo_cetesdirecto.png",
+   "kicker": "México",
+   "title": "cetesdirecto",
+   "caption": "Le prestas al Gobierno Federal. Desde $100, y sin comisión por abrir, por invertir ni por retirar.",
+   "say": "En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar."
+  },
+  {
    "type": "bignum",
-   "kicker": "México · cetesdirecto",
-   "label": "Le prestas al Gobierno Federal. Desde $100, sin comisión por abrir, invertir ni retirar",
+   "kicker": "cetesdirecto · noviembre de 2026",
+   "label": "Plazo de 28 días",
    "value": 6,
    "suffix": "%",
-   "decimals": 0,
    "cue_value": "6%",
-   "caption": "anual a 28 días · noviembre de 2026. La tasa cambia cada semana: revísala el día que entres.",
+   "caption": "anual",
    "source": "Banxico · cetesdirecto",
-   "say": "En México la primera opción es cetesdirecto. Le prestas dinero al Gobierno Federal, entras desde cien pesos y no te cobran por abrir la cuenta, ni por invertir, ni por retirar. A noviembre de 2026, el plazo de veintiocho días estaba pagando alrededor del 6% anual. Esta tasa cambia cada semana, así que revísala el día que vayas a entrar, no el día que ves esto."
+   "say": "A noviembre de 2026, el plazo de veintiocho días estaba pagando alrededor del 6% anual."
+  },
+  {
+   "type": "statement",
+   "text": "Esta tasa cambia cada semana.",
+   "emphasis": "cada semana",
+   "sub": "Revísala el día que vayas a entrar, no el día que ves esto.",
+   "say": "Esta tasa cambia cada semana, así que revísala el día que vayas a entrar, no el día que ves esto."
   },
   {
    "type": "rows",
    "kicker": "¿Y si no estás en México?",
-   "title": "El equivalente en cada país",
+   "title": "Brasil tiene el mismo modelo",
    "rows": [
     {
-     "name": "Brasil · Tesouro Direto",
+     "name": "Tesouro Direto",
      "badge": "BR",
      "sub": "La plataforma del Tesoro brasileño. Existe desde 2002.",
-     "value": "Igual que cetes",
+     "value": "Brasil",
      "cue": "Brasil"
-    },
+    }
+   ],
+   "value_size": 46,
+   "source": "Tesouro Nacional (Brasil)",
+   "say": "¿Y si no estás en México? En Brasil es prácticamente lo mismo y se llama Tesouro Direto: la plataforma del Tesoro brasileño, y existe desde 2002."
+  },
+  {
+   "type": "rows",
+   "kicker": "El resto de la región",
+   "title": "Dónde se llega en cada país",
+   "rows": [
     {
      "name": "Colombia · GXTESCOL",
      "badge": "CO",
-     "sub": "Todavía no hay plataforma directa. Entras a la deuda pública por este fondo.",
+     "sub": "La plataforma directa está en camino. Hoy entras por este fondo.",
      "value": "Desde $60,000",
      "cue": "Colombia"
     },
@@ -186,19 +259,26 @@
     }
    ],
    "value_size": 46,
-   "source": "Tesouro Nacional (Brasil) · Ministerio de Hacienda de Colombia",
-   "say": "¿Y si no estás en México? En Brasil es prácticamente lo mismo y se llama Tesouro Direto: la plataforma del Tesoro brasileño, y existe desde 2002. En Colombia todavía no hay una plataforma para comprarle directo al gobierno, está en camino, pero ya puedes entrar a la deuda pública colombiana desde sesenta mil pesos a través de un fondo que se llama GXTESCOL. Y en Chile y en Perú se llega por una casa de bolsa."
+   "source": "Ministerio de Hacienda de Colombia · BVC",
+   "say": "En Colombia todavía no hay una plataforma para comprarle directo al gobierno, está en camino, pero ya puedes entrar a la deuda pública colombiana desde sesenta mil pesos a través de un fondo que se llama GXTESCOL. Y en Chile y en Perú se llega por una casa de bolsa."
+  },
+  {
+   "type": "statement",
+   "text": "La otra opción: las apps que te pagan rendimiento todos los días.",
+   "emphasis": "todos los días",
+   "sub": "Van los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato.",
+   "say": "La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato."
   },
   {
    "type": "rows",
    "kicker": "Tasas de noviembre de 2026",
-   "title": "Las apps que pagan rendimiento diario",
+   "title": "Las dos que anuncian 15%",
    "rows": [
     {
      "name": "Plata",
      "logo": "images/logo_plata.png",
      "value": 15,
-     "sub": "Primeros $25,000 · promoción de 60 días · después 7%",
+     "sub": "Primeros $25,000 · promoción de 60 días · después baja a 7%",
      "cue": "Plata"
     },
     {
@@ -207,7 +287,17 @@
      "value": 15,
      "sub": "Primeros $25,000 · pide 4 compras al mes con la tarjeta",
      "cue": "Revolut"
-    },
+    }
+   ],
+   "suffix": "%",
+   "source": "Las propias apps · noviembre de 2026",
+   "say": "Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes."
+  },
+  {
+   "type": "rows",
+   "kicker": "Tasas de noviembre de 2026",
+   "title": "Las otras dos",
+   "rows": [
     {
      "name": "Mercado Pago",
      "logo": "images/logo_mercadopago.png",
@@ -219,13 +309,13 @@
      "name": "GBM",
      "logo": "images/logo_gbm.png",
      "value": 4,
-     "sub": "Efectivo sin invertir dentro de tu casa de bolsa",
+     "sub": "Efectivo sin invertir, dentro de tu casa de bolsa",
      "cue": "GBM"
     }
    ],
    "suffix": "%",
    "source": "Las propias apps · noviembre de 2026",
-   "say": "La otra opción a corto plazo son las apps que te pagan rendimiento todos los días. Te voy a dar los números de noviembre de 2026 con su letra chica, porque la letra chica es la mitad del dato. Plata paga 15% anual sobre tus primeros veinticinco mil pesos, pero es una promoción de sesenta días: cuando se acaba, baja a 7%. Revolut también paga 15% sobre los primeros veinticinco mil, y a cambio te pide usar la tarjeta cuatro veces al mes. Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%."
+   "say": "Mercado Pago paga 12%, y si tienes Meli Plus te sube a 15%. Y si lo que quieres es dejar el dinero quieto dentro de tu casa de bolsa, GBM te paga 4%."
   },
   {
    "type": "compare",
@@ -239,18 +329,33 @@
      "cue": "veinticinco"
     },
     {
-     "label": "La tasa cambia",
-     "value": "Revísala",
-     "sub": "Varias te la sostienen solo unos meses. No es trampa: es cómo funcionan.",
-     "cue": "meses"
+     "label": "Duración",
+     "value": "Unos meses",
+     "sub": "Varias te sostienen la tasa alta solo un tiempo.",
+     "cue": "sostienen"
     }
    ],
-   "say": "Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses. No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido."
+   "say": "Y fíjate en las dos cosas que se repiten en casi todas: la tasa alta casi siempre aplica nada más sobre los primeros veinticinco mil pesos, y varias te la sostienen solo unos meses."
+  },
+  {
+   "type": "statement",
+   "text": "No es trampa: es cómo funcionan.",
+   "emphasis": "cómo funcionan",
+   "sub": "Revísalas el día que vayas a abrir la cuenta.",
+   "say": "No es trampa, es cómo funcionan. Solo revísalas el día que vayas a abrir la cuenta, porque cambian seguido."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "text": "No todas protegen tu dinero igual.",
+   "emphasis": "protegen",
+   "sub": "Y esto importa más que la tasa.",
+   "say": "Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual."
   },
   {
    "type": "rows",
-   "kicker": "Lo que casi nadie te dice",
-   "title": "No todas protegen tu dinero igual",
+   "kicker": "Quién responde por tu dinero",
+   "title": "Tres niveles de protección",
    "rows": [
     {
      "name": "Banco",
@@ -263,7 +368,7 @@
     {
      "name": "SOFIPO",
      "logo": "images/logo_klar.png",
-     "sub": "Klar y Finsus. Te cubre el fondo de protección Prosofipo.",
+     "sub": "Klar y Finsus. Te cubre Prosofipo.",
      "value": 223312,
      "tone": "flat",
      "cue": "SOFIPO"
@@ -279,8 +384,15 @@
    ],
    "prefix": "$",
    "value_size": 54,
-   "source": "IPAB (400,000 UDIS) · Prosofipo (25,000 UDIS) · UDI 8.932476 al 25 nov 2026 (DOF)",
-   "say": "Y ahora sí, aquí va algo que casi nadie te dice y que importa más que la tasa: no todas protegen tu dinero igual. Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito. No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero."
+   "source": "IPAB: 400,000 UDIS · Prosofipo: 25,000 UDIS · UDI 8.932476 al 25 nov 2026 (DOF)",
+   "say": "Si es un banco, como Nu o Revolut, el IPAB te cubre hasta tres millones y medio de pesos. Si es una SOFIPO, como Klar o Finsus, el fondo de protección te cubre hasta doscientos veintitrés mil. Y si el rendimiento sale de un fondo de inversión, como en Mercado Pago, ahí no hay seguro de depósito."
+  },
+  {
+   "type": "statement",
+   "text": "No es que esté mal. Es un punto a tomar en cuenta.",
+   "emphasis": "tomar en cuenta",
+   "sub": "Antes de decidir dónde pones tu dinero.",
+   "say": "No es que esté mal, pero es un punto que vale la pena tomar en cuenta antes de decidir dónde pones tu dinero."
   },
   {
    "type": "chapter",
@@ -298,7 +410,6 @@
     {
      "name": "GBM",
      "logo": "images/logo_gbm.png",
-     "sub": "Acceso al SIC y retención de impuestos incluida",
      "cue": "GBM"
     },
     {
@@ -312,7 +423,48 @@
      "cue": "Kuspit"
     }
    ],
-   "say": "Tienes dos caminos. El primero es una casa de bolsa de tu propio país. En México, por ejemplo, GBM, Actinver o Kuspit. Te dan acceso al SIC, que es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países, y la ventaja práctica es que ellos te retienen los impuestos: tú no tienes que hacer nada. En Colombia, en Chile, en Perú y en Brasil existe el equivalente, cada uno con sus casas de bolsa locales."
+   "say": "Tienes dos caminos. El primero es una casa de bolsa de tu propio país. En México, por ejemplo, GBM, Actinver o Kuspit."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "text": "Te dan acceso al SIC, y ellos te retienen los impuestos.",
+   "emphasis": "retienen los impuestos",
+   "sub": "El SIC es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países. Tú no tienes que hacer nada.",
+   "say": "Te dan acceso al SIC, que es la parte de la Bolsa Mexicana donde están listadas acciones y ETFs de otros países, y la ventaja práctica es que ellos te retienen los impuestos: tú no tienes que hacer nada."
+  },
+  {
+   "type": "rows",
+   "kicker": "En el resto de la región",
+   "title": "El equivalente existe en cada país",
+   "rows": [
+    {
+     "name": "Colombia",
+     "badge": "CO",
+     "sub": "Casas de bolsa locales",
+     "cue": "Colombia"
+    },
+    {
+     "name": "Chile",
+     "badge": "CL",
+     "sub": "Casas de bolsa locales",
+     "cue": "Chile"
+    },
+    {
+     "name": "Perú",
+     "badge": "PE",
+     "sub": "Casas de bolsa locales",
+     "cue": "Perú"
+    },
+    {
+     "name": "Brasil",
+     "badge": "BR",
+     "sub": "Casas de bolsa locales",
+     "cue": "Brasil"
+    }
+   ],
+   "value_size": 40,
+   "say": "En Colombia, en Chile, en Perú y en Brasil existe el equivalente, cada uno con sus casas de bolsa locales."
   },
   {
    "type": "rows",
@@ -322,7 +474,6 @@
     {
      "name": "Binance",
      "logo": "images/logo_binance.png",
-     "sub": "Más opciones para elegir",
      "cue": "Binance"
     },
     {
@@ -333,7 +484,7 @@
     {
      "name": "Robinhood",
      "logo": "images/logo_robinhood.png",
-     "sub": "Pero los impuestos los declaras tú. No es un defecto: es trabajo extra.",
+     "sub": "Más opciones, pero los impuestos los declaras tú. No es un defecto: es trabajo extra.",
      "cue": "Robinhood"
     }
    ],
@@ -342,16 +493,27 @@
   {
    "type": "rows",
    "kicker": "En lo personal",
-   "title": "Las tres que uso yo",
+   "title": "La más barata que he medido",
    "rows": [
     {
      "name": "GBM",
      "logo": "images/logo_gbm.png",
      "value": 0.29,
-     "sub": "Por operación. Cambiando entre semana al mediodía, el costo total de entrada queda cerca de 0.3%.",
+     "sub": "Por operación. Cambiando pesos a dólares entre semana al mediodía, el costo total de entrada queda cerca de 0.3%.",
      "cue": "GBM",
      "highlight": true
-    },
+    }
+   ],
+   "suffix": "%",
+   "decimals": 2,
+   "source": "Pruebas propias · noviembre de 2026",
+   "say": "En lo personal, yo uso tres. Uso GBM, porque es la más barata que he medido: cobra 0.29% por operación, y si cambias pesos a dólares entre semana al mediodía, el costo total de entrada se te queda cerca del 0.3%."
+  },
+  {
+   "type": "rows",
+   "kicker": "En lo personal",
+   "title": "Las otras dos que uso",
+   "rows": [
     {
      "name": "Plata",
      "logo": "images/logo_plata.png",
@@ -370,7 +532,7 @@
    "suffix": "%",
    "decimals": 2,
    "source": "Pruebas propias · noviembre de 2026",
-   "say": "En lo personal, yo uso tres. Uso GBM, porque es la más barata que he medido: cobra 0.29% por operación, y si cambias pesos a dólares entre semana al mediodía, el costo total de entrada se te queda cerca del 0.3%. Uso Plata, que con Plata Plus cobra 0.23%. Y uso Binance, que me deja depositar con tarjeta de crédito, aunque eso me cuesta como 4%: lo uso a propósito, sabiendo lo que cuesta."
+   "say": "Uso Plata, que con Plata Plus cobra 0.23%. Y uso Binance, que me deja depositar con tarjeta de crédito, aunque eso me cuesta como 4%: lo uso a propósito, sabiendo lo que cuesta."
   },
   {
    "type": "list",
@@ -379,18 +541,26 @@
    "items": [
     {
      "text": "Cuánto te cobran cada vez que compras o vendes",
-     "cue": "compras"
+     "cue": "vendes"
     },
     {
      "text": "Si te cobran por dejar el dinero parado sin invertir",
      "cue": "parado"
     },
     {
-     "text": "El tipo de cambio que te dan: te venden los dólares a un precio y te los compran a otro",
+     "text": "El tipo de cambio que te dan",
      "cue": "cambio"
     }
    ],
-   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan. Si vas a comprar algo en dólares, la plataforma te vende los dólares a un precio y te los compra a otro, y esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero."
+   "say": "Y antes de abrir cualquier cuenta, revisa tres cosas. Uno: cuánto te cobran cada vez que compras o vendes. Dos: si te cobran algo por dejar el dinero ahí parado sin invertir. Y tres, que es la que casi nadie mira: el tipo de cambio que te dan."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "text": "Te venden los dólares a un precio y te los compran a otro.",
+   "emphasis": "a otro",
+   "sub": "Esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero.",
+   "say": "Si vas a comprar algo en dólares, la plataforma te vende los dólares a un precio y te los compra a otro, y esa diferencia puede costarte más que la comisión. Compara los tres números, no solo el primero."
   },
   {
    "type": "chapter",
@@ -413,19 +583,31 @@
     "images/logo_nvidia.png",
     "images/logo_amazon.png"
    ],
-   "bullets": [
-    "Te quita el trabajo de investigar empresa por empresa",
-    "Reparte el riesgo entre cientos de empresas"
-   ],
-   "say": "Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas. Y tiene dos ventajas concretas para quien va empezando. La primera es que te quita de encima el trabajo de investigar empresa por empresa, que es un trabajo enorme. Y la segunda es que reparte el riesgo: si una de esas cientos de empresas le va mal, casi no se siente, mientras que si tenías tu dinero en esa sola empresa, sí."
+   "say": "Lo más normal, y lo que casi todos hacemos al empezar, es entrar por un ETF. Un ETF es una canasta: compras una sola cosa y adentro vienen cientos de empresas."
+  },
+  {
+   "type": "statement",
+   "text": "Te quita el trabajo de investigar empresa por empresa.",
+   "emphasis": "empresa por empresa",
+   "sub": "Ventaja 1 de 2. Y ese trabajo es enorme.",
+   "say": "Y tiene dos ventajas concretas para quien va empezando. La primera es que te quita de encima el trabajo de investigar empresa por empresa, que es un trabajo enorme."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "text": "Si a una de cientos le va mal, casi no se siente.",
+   "emphasis": "casi no se siente",
+   "sub": "Ventaja 2 de 2: reparte el riesgo. Si tenías tu dinero en esa sola empresa, sí se siente.",
+   "say": "Y la segunda es que reparte el riesgo: si una de esas cientos de empresas le va mal, casi no se siente, mientras que si tenías tu dinero en esa sola empresa, sí."
   },
   {
    "type": "rows",
    "kicker": "Algunos ejemplos",
-   "title": "Entre más específica la canasta, más se mueve",
+   "title": "Los dos más amplios",
    "rows": [
     {
      "name": "VTI",
+     "logo": "images/logo_vanguard.png",
      "sub": "Casi toda la bolsa de Estados Unidos",
      "value": "El más amplio",
      "tone": "up",
@@ -433,11 +615,22 @@
     },
     {
      "name": "VOO",
+     "logo": "images/logo_vanguard.png",
      "sub": "Sigue al S&P 500",
      "value": "El más conocido",
      "tone": "up",
      "cue": "VOO"
-    },
+    }
+   ],
+   "value_size": 40,
+   "source": "Vanguard",
+   "say": "¿Y cuáles son? Algunos ejemplos: el más amplio es VTI, que trae casi toda la bolsa de Estados Unidos. El más conocido es VOO, que sigue al S&P 500."
+  },
+  {
+   "type": "rows",
+   "kicker": "Si quieres algo más específico",
+   "title": "Entre más específica la canasta, más se mueve",
+   "rows": [
     {
      "name": "SMH",
      "sub": "Semiconductores",
@@ -460,9 +653,8 @@
     }
    ],
    "value_size": 40,
-   "name_size": 52,
-   "source": "Vanguard (VTI, VOO) · VanEck (SMH) · ARK Invest (ARKK) · SPDR (XBI)",
-   "say": "¿Y cuáles son? Algunos ejemplos: el más amplio es VTI, que trae casi toda la bolsa de Estados Unidos. El más conocido es VOO, que sigue al S&P 500. Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve."
+   "source": "VanEck (SMH) · ARK Invest (ARKK) · SPDR (XBI)",
+   "say": "Si quieres un sector en particular, hay de semiconductores, el SMH. Y si aguantas sustos, están los de innovación, como el ARKK de Cathie Wood, o los de biotecnología, el XBI. La regla simple: entre más específica es la canasta, más se mueve."
   },
   {
    "type": "statement",
@@ -480,15 +672,74 @@
    "say": "Y paso seis: la constancia. Éste es el que más gente deja a medias, y es el que más peso tiene de todos."
   },
   {
+   "type": "statement",
+   "text": "Lo único que importa es que no lo dejes.",
+   "emphasis": "no lo dejes",
+   "sub": "No importa si es mucho o poco, ni si inviertes el día uno o el quince.",
+   "say": "No importa si es mucho o poco, ni si inviertes el día uno o el quince. Lo único que importa es que no lo dejes."
+  },
+  {
    "type": "bignum",
-   "kicker": "Lo hicimos en el video del jueves",
+   "kicker": "Lo calculamos en el video del jueves",
    "label": "$5 al día · 40 años · 10% anual",
    "value": 1000000,
    "prefix": "$",
    "suffix": " USD",
    "cue_value": "millón",
-   "caption": "Y el 92% no lo pusiste tú: lo puso el interés. · supone 10% anual · ilustrativo",
-   "say": "No importa si es mucho o poco, ni si inviertes el día uno o el quince. Lo único que importa es que no lo dejes. Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares. Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés."
+   "caption": "$1,000 al mes sostenidos le ganan a $10,000 una sola vez · supone 10% anual · ilustrativo",
+   "say": "Mil pesos al mes sostenidos le ganan a diez mil pesos una sola vez. Y nosotros ya hicimos esa cuenta en el video del jueves: cinco dólares al día, cuarenta años, al diez por ciento anual, son un millón de dólares."
+  },
+  {
+   "type": "bignum",
+   "kicker": "Y lo más importante",
+   "label": "De ese millón, lo que pusiste tú fue el 8%",
+   "value": 92,
+   "suffix": "%",
+   "cue_value": "92%",
+   "caption": "lo puso el interés · supone 10% anual · ilustrativo",
+   "say": "Y lo más importante de ese ejercicio: el 92% de ese millón no lo pusiste tú, lo puso el interés."
+  },
+  {
+   "type": "list",
+   "theme": "blue",
+   "kicker": "Llévate tres cosas",
+   "title": "Uno:",
+   "items": [
+    {
+     "text": "Paga tus deudas caras",
+     "cue": "deudas"
+    },
+    {
+     "text": "Arma tu fondo de emergencia",
+     "cue": "fondo"
+    },
+    {
+     "text": "En ese orden, antes de invertir",
+     "cue": "orden"
+    }
+   ],
+   "say": "Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir."
+  },
+  {
+   "type": "compare",
+   "kicker": "Dos y tres",
+   "title": "Decide tu plazo, y sé constante",
+   "items": [
+    {
+     "label": "MENOS de 2 años",
+     "value": "Cetes o cuenta con rendimiento",
+     "sub": "Fijándote en quién la protege.",
+     "cue": "menos"
+    },
+    {
+     "label": "MÁS de 2 años",
+     "value": "Casa de bolsa y un ETF amplio",
+     "sub": "Y sé constante: es lo que de verdad mueve la aguja.",
+     "cue": "más de dos",
+     "highlight": true
+    }
+   ],
+   "say": "Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja."
   },
   {
    "type": "outro",
@@ -500,7 +751,7 @@
     "act": "cierre"
    },
    "sources": "Banxico · IPAB · Prosofipo · cetesdirecto · las propias apps (nov 2026)",
-   "say": "Llévate tres cosas. Uno: paga tus deudas caras y arma tu fondo de emergencia, en ese orden, antes de invertir. Dos: decide en cuánto tiempo vas a necesitar el dinero; si es a menos de dos años, cetes o una cuenta con rendimiento, fijándote en quién la protege, y si es a más de dos años, abre tu cuenta en una casa de bolsa y empieza por un ETF amplio. Y tres: sé constante, que es lo que de verdad mueve la aguja. ¿Tú ya empezaste a invertir? ¿Y cuál de los seis pasos se te está atorando más?"
+   "say": "¿Tú ya empezaste a invertir? ¿Y cuál de los seis pasos se te está atorando más?"
   }
  ]
 }
