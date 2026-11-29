@@ -1,0 +1,122 @@
+{
+ "images/logo_nubank.png": {
+  "title": "nubank",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=nubank",
+  "kind": "logo"
+ },
+ "images/logo_mercadopago.png": {
+  "title": "mercadopago",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=mercadopago",
+  "kind": "logo"
+ },
+ "images/logo_revolut.png": {
+  "title": "revolut",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=revolut",
+  "kind": "logo"
+ },
+ "images/logo_binance.png": {
+  "title": "binance",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=binance",
+  "kind": "logo"
+ },
+ "images/logo_robinhood.png": {
+  "title": "robinhood",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=robinhood",
+  "kind": "logo"
+ },
+ "images/logo_tesla.png": {
+  "title": "tesla",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=tesla",
+  "kind": "logo"
+ },
+ "images/logo_apple.png": {
+  "title": "apple",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=apple",
+  "kind": "logo"
+ },
+ "images/logo_googlechrome.png": {
+  "title": "googlechrome",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=googlechrome",
+  "kind": "logo"
+ },
+ "images/logo_meta.png": {
+  "title": "meta",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=meta",
+  "kind": "logo"
+ },
+ "images/logo_nvidia.png": {
+  "title": "nvidia",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=nvidia",
+  "kind": "logo"
+ },
+ "images/logo_google.png": {
+  "title": "google",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=google",
+  "kind": "logo"
+ },
+ "images/logo_amazon.png": {
+  "title": "amazon",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=amazon",
+  "kind": "logo"
+ },
+ "images/logo_kuspit.png": {
+  "title": "logo_kuspit",
+  "credit": "Logo: Kuspit (sitio oficial)",
+  "source_url": "https://www.kuspit.com/images/kuspit-logo.svg",
+  "kind": "logo"
+ },
+ "images/logo_bitso.png": {
+  "title": "logo_bitso",
+  "credit": "Logo: Bitso (sitio oficial)",
+  "source_url": "https://assets-prod.bitso.com/public-pages-next/b573cc04c/_next/static/media/bitso.2tlbpm3thc5xf.svg",
+  "kind": "logo"
+ },
+ "images/logo_klar.png": {
+  "title": "logo_klar",
+  "credit": "Logo: Klar (sitio oficial)",
+  "source_url": "https://cdn.prod.website-files.com/62f28d86df04385706ee23d7/6567394e1ac9ea9db19b702b_Klar-white.svg",
+  "kind": "logo"
+ },
+ "images/logo_gbm.png": {
+  "title": "logo_gbm",
+  "credit": "Logo: GBM (sitio oficial)",
+  "source_url": "https://global.gbm.com/wp-content/uploads/2026/10/22161656/logo_terminal-gbm-4.png",
+  "kind": "logo"
+ },
+ "images/logo_actinver.png": {
+  "title": "logo_actinver",
+  "credit": "Logo: Actinver (sitio oficial)",
+  "source_url": "https://actinver.com/documents/d/actinver/logo_actinver",
+  "kind": "logo"
+ },
+ "images/logo_vanguard.png": {
+  "title": "logo_vanguard",
+  "credit": "Logo: Vanguard (sitio oficial)",
+  "source_url": "https://corp-pmj.web.vanguard.com/files/us_b2c/cc/prod/onetrust/consent/767da967-88bb-4648-bd02-c7a263423698/0197e560-3794-7b02-8a8d-69a9ce80cbbb/logos/e23663a9-a49c-4250-9892-0022f609291d/c3d93706-3ccf-4e23-aec5-3af38fdcc954/d2097a83-ab1d-4d11-84ea-83fc12092ed1/Vanguard.png",
+  "kind": "logo"
+ },
+ "images/_try_logo_actinver-3.png": {
+  "title": "_try_logo_actinver-3",
+  "credit": "Logo: Actinver (sitio oficial)",
+  "source_url": "https://actinver.com/documents/d/actinver/logo_actinver-3",
+  "kind": "logo"
+ },
+ "images/_try_actinver-bancae.png": {
+  "title": "_try_actinver-bancae",
+  "credit": "Logo: Actinver (sitio oficial)",
+  "source_url": "https://actinver.com/documents/d/actinver/actinver-bancae",
+  "kind": "logo"
+ }
+}

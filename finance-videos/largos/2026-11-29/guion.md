@@ -211,7 +211,14 @@ la historia del jueves
   Nu, Revolut, Klar, Finsus, Mercado Pago, Vanguard, VanEck, ARK, SPDR, y los de la canasta.
 - **Gráficas:** 36.7% vs 6–15% (4), cara vs barata (5), 2 años (8), las cuatro tasas con su condición (12), tabla de
   protección (13), las tres plataformas (17), los tres costos (18), los cinco ETFs (21), la curva (24).
-- **Miniatura:** `DESDE CERO` grande + las banderas + el bloque de logos.
+- **Miniatura: la hace JP a mano** (no sale de `render.js --thumb`). Versión del 29 nov: *"¡ASÍ
+  INVERTIRÍA DESDE CERO!"*, foto de JP, la canasta con los logos de empresas, el bloque de plataformas
+  y las banderas.
+  **Corrección acordada (JP, 29 nov):** la primera versión traía 8 banderas y el guion solo nombra 5
+  países. Salen **Venezuela, Argentina y Ecuador**; se queda con **México, Brasil, Colombia, Chile y
+  Perú**. Argentina sale también porque, al no tocar el guion, las LECAPs no entran.
+  *(Para una futura versión del video: Argentina SÍ tiene análogo nombrable — las LECAPs, letras de
+  corto plazo del Tesoro, que se compran por un broker. Queda anotado en `plan/`.)*
 
 ## Pendiente
 
