@@ -39,3 +39,28 @@ No es una proyección de ningún instrumento ni una promesa de rendimiento.
   recomendación y los mínimos cambian sin aviso. El video manda al registro de la CNBV.
 - **Rendimientos históricos de ETFs concretos.** Habría que citar un ETF por nombre y eso roza la recomendación.
 - Cualquier precio objetivo o sugerencia de compra o venta: prohibidos en el canal.
+
+---
+
+## Tasas verificadas en las apps · 28 de noviembre de 2026
+
+Capturadas por JP en sus propias cuentas el 28 nov 2026 ~18:45 CDMX. **Fuente primaria: la app de
+cada institución.** Mejor que cualquier blog (los que se consultaron se contradicen entre sí y casi
+todos llevan enlaces de afiliado).
+
+> ⚠️ **Las capturas originales NO se usan ni se guardan:** contienen el nombre de JP, su CLABE, sus
+> saldos reales y su fotografía. Las pantallas del video se **redibujan** en el motor, sin ningún dato
+> personal. Solo se conserva el dato de tasa y la estructura de la pantalla.
+
+| Plataforma | Dato verificado | Matiz |
+|---|---|---|
+| **Plata** | **12% anual** sobre el saldo | La app dice "hasta 12% anual **hasta fin de diciembre**": es promocional, hay que decirlo |
+| **Binance Earn** | **USDT 4.77% APR · USDC 4.85% APR** | Son rendimientos en cripto estable, no en pesos |
+| **GBM** | **Smart Cash 4.00% anual** | Es la cuenta donde se queda el efectivo sin invertir |
+| **Bitso** | Vende **cripto y acciones** | Confirma que ya no es solo cripto |
+| **cetesdirecto** | Ofrece **BONDDIA** además de cetes | Fondo a la vista, liquidez diaria |
+| **Revolut** | Tiene pestañas de Invertir y Crédito | Opera ya como banco (licencia CNBV) |
+| **Finsus** | Es SOFIPO | Sin tasa visible en la captura |
+
+**Lo que NO se pudo verificar y por tanto no entra como número:** las tasas de Mercado Pago y de
+Revolut, y la de Finsus.
