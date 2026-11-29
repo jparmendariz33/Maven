@@ -469,14 +469,16 @@ R.compare = (s, t) => {
     vf.lines.forEach((l, j) => txt(l, x + PAD, yy + vf.size * .78 + j * vlh, { f: F.d, w: 800, s: vf.size, c: c.highlight ? B.arena : toneC(c.tone) }));
     yy += vf.size * .78 + (vf.lines.length - 1) * vlh + 34;
 
+    // El icono se reserva su columna: si no, la última línea del subtítulo se le mete debajo.
+    const icw = c.icon && ICON[c.icon] ? Math.min(150, w * .32) + 24 : 0;
     if (c.sub) {
       const libre = (y + h - 30) - yy;                                   // lo que queda hasta el borde
       const maxL = Math.max(1, Math.floor(libre / 44));
-      const cs = fitLines(c.sub, F.b, 500, 34, IW, maxL, 20), slh = Math.round(cs.size * 1.29);
+      const cs = fitLines(c.sub, F.b, 500, 34, IW - icw, maxL, 20), slh = Math.round(cs.size * 1.29);
       cs.lines.forEach((l, j) => txt(l, x + PAD, yy + cs.size * .8 + j * slh, { f: F.b, w: 500, s: cs.size, c: fg, a: .85 }));
     }
     // icono vivo de la tarjeta, abajo a la derecha y dentro del borde
-    if (c.icon && ICON[c.icon]) { const ic = ICON[c.icon], iw2 = Math.min(150, w * .32), ih = iw2 / ic.ar;
+    if (icw) { const ic = ICON[c.icon], iw2 = icw - 24, ih = iw2 / ic.ar;
       C.save(); C.globalAlpha *= .9; ic.draw(x + w - PAD - iw2, y + h - 26 - ih, iw2, ih,
         c.highlight ? 'rgba(235,230,186,.55)' : 'rgba(10,10,10,.30)', fg, t - s.t0); C.restore(); }
     C.restore();
