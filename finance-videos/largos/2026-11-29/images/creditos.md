@@ -1,0 +1,35 @@
+Imágenes:
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=nubank)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=mercadopago)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=revolut)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=binance)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=robinhood)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=tesla)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=apple)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=googlechrome)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=meta)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=nvidia)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=google)
+- Logo: marca registrada de su titular · ícono de Simple Icons (CC0) (https://simpleicons.org/?q=amazon)
+- Logo: Kuspit (sitio oficial) (https://www.kuspit.com/images/kuspit-logo.svg)
+- Logo: Bitso (sitio oficial) (https://assets-prod.bitso.com/public-pages-next/b573cc04c/_next/static/media/bitso.2tlbpm3thc5xf.svg)
+- Logo: Klar (sitio oficial) (https://cdn.prod.website-files.com/62f28d86df04385706ee23d7/6567394e1ac9ea9db19b702b_Klar-white.svg)
+- Logo: GBM (sitio oficial) (https://global.gbm.com/wp-content/uploads/2026/10/22161656/logo_terminal-gbm-4.png)
+- Logo: Actinver (sitio oficial) (https://actinver.com/documents/d/actinver/logo_actinver)
+- Logo: Vanguard (sitio oficial) (https://corp-pmj.web.vanguard.com/files/us_b2c/cc/prod/onetrust/consent/767da967-88bb-4648-bd02-c7a263423698/0197e560-3794-7b02-8a8d-69a9ce80cbbb/logos/e23663a9-a49c-4250-9892-0022f609291d/c3d93706-3ccf-4e23-aec5-3af38fdcc954/d2097a83-ab1d-4d11-84ea-83fc12092ed1/Vanguard.png)
+- Logo: Actinver (sitio oficial) (https://actinver.com/documents/d/actinver/logo_actinver-3)
+- Logo: Actinver (sitio oficial) (https://actinver.com/documents/d/actinver/actinver-bancae)
+- logo_cetesdirecto.png: Logo: cetesdirecto (marca registrada de su titular) — None
+- logo_plata.png: Logo: plata (marca registrada de su titular) — None
+- logo_finsus.png: Logo: finsus (marca registrada de su titular) — None
+- logo_nubank.png: Logo: nubank (marca registrada de su titular) — None
+- logo_mercadopago.png: Logo: mercadopago (marca registrada de su titular) — None
+- logo_gbm.png: Logo: gbm (marca registrada de su titular) — None
+- logo_binance.png: Logo: binance (marca registrada de su titular) — None
+- logo_revolut.png: Logo: revolut (marca registrada de su titular) — None
+- Bandera: flag-icons (MIT) (https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/mx.svg)
+- Bandera: flag-icons (MIT) (https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/br.svg)
+- Bandera: flag-icons (MIT) (https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/co.svg)
+- Bandera: flag-icons (MIT) (https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cl.svg)
+- Bandera: flag-icons (MIT) (https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/pe.svg)
+- cathie_wood: Foto: Caroline Wood · CC BY-SA 4.0 · Wikimedia Commons — https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Cathie_Wood_ARK_Invest_Photo.jpg/1280px-Cathie_Wood_ARK_Invest_Photo.jpg

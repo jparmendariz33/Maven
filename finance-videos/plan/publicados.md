@@ -40,3 +40,9 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 | mar 17 nov 2026 · 19:00 | Short de contexto · Nvidia vendió el doble y su acción sigue 35% abajo (primer video con voz de IA) | `videos/2026-11-17-NVDA/` |
 | mié 18 nov 2026 | Nvidia reportó récord y la acción cayó: el Nasdaq subió ese mismo día | `videos/2026-11-18-POST-NVDA/` |
 | mié 11 nov 2026 (entregada el 12) | CoreWeave subió 25% y levantó a los chips: Micron, Arm y Dell ≈ +12% (CRWV) | `videos/2026-11-11-POST-CRWV/` |
+
+## Largos
+
+| Fecha | Título | Duración | Notas |
+|---|---|---|---|
+| 2026-11-29 | Así invertiría hoy en México y en Latinoamérica si empezara desde cero | 11:44 | 52 escenas · canasta 3D · gráficas pictóricas · modo sin voz |
