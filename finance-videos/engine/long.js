@@ -168,12 +168,12 @@ const ICON = {
     rr(x + w * .12, y + h * .22, w * .76, h * .56, w * .10); C.fillStyle = c; C.fill();
   } },
   moneda: { ar: 1, draw(x, y, w, h, c, ink, ph = 0) {
-    const gir = Math.abs(Math.cos(ph * 1.3));                     // la moneda gira sobre su eje
-    C.save(); C.translate(x + w / 2, y + h / 2); C.scale(Math.max(.42, gir), 1); C.translate(-x - w / 2, -y - h / 2);
+    const gir = .55 + .45 * Math.abs(Math.cos(ph * .85));         // gira sobre su eje sin quedarse nunca de canto
+    C.save(); C.translate(x + w / 2, y + h / 2); C.scale(gir, 1); C.translate(-x - w / 2, -y - h / 2);
     C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 7); C.fillStyle = c; C.fill();
     C.beginPath(); C.arc(x + w / 2, y + h / 2, Math.min(w, h) * .38, 0, 7);
     C.strokeStyle = 'rgba(255,255,255,.55)'; C.lineWidth = Math.max(1, w * .05); C.stroke();
-    if (gir > .62) txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.92)' });
+    if (gir > .78) txt('$', x + w / 2, y + h * .68, { f: F.d, w: 800, s: h * .52, al: 'center', c: 'rgba(255,255,255,.92)' });
     C.restore();
   } },
   reloj: { ar: 1, draw(x, y, w, h, c, ink, ph = 0) {
@@ -433,12 +433,17 @@ R.list = (s, t) => {
     C.fillStyle = o.tone ? toneC(o.tone) : (dkL ? B.mostaza : B.azul);
     C.beginPath(); C.arc(cx + 30, cy + 20, 30, 0, 7); C.fill();
     txt(String(o.n ?? i + 1), cx + 30, cy + 32, { f: F.d, w: 800, s: 30, al: 'center', c: dkL ? B.negro : B.arena });
-    // icono vivo en el bullet (JP, 29 nov 2026): el número solo no cuenta nada
-    const hayIc = o.icon && ICON[o.icon], tx = cx + 84 + (hayIc ? 104 : 0);
-    if (hayIc) { const ic = ICON[o.icon], iw2 = 86, ih = iw2 / ic.ar;
-      ic.draw(cx + 78, cy + 20 - ih / 2, iw2, ih, o.tone ? toneC(o.tone) : (dkL ? B.azulClaro : B.azul), ink, t - s.t0); }
-    txt(o.text, tx, cy + 36, { f: F.b, w: 700, s: fit(o.text, F.b, 700, 54, cw - 110 - (hayIc ? 104 : 0), 30), c: ink });
-    if (o.sub) txt(o.sub, tx, cy + 82, { f: F.b, w: 400, s: fit(o.sub, F.b, 400, 34, cw - 110 - (hayIc ? 104 : 0), 22), c: sub2(s), a: seg(t, tc + .3, tc + .8) });
+    // Icono vivo del bullet (JP, 29 nov 2026): a la DERECHA y todos alineados en columna. Pegado al
+    // texto, cada icono arrancaba en una x distinta segun el largo de la frase y se veia desordenado.
+    // Se fija la ALTURA, no el ancho, y se centran en la misma x: asi quedan a plomo aunque sus
+    // proporciones sean distintas.
+    const hayIc = o.icon && ICON[o.icon];
+    const icx = s.icon_x ?? (cx + cw - 330), ICH = s.icon_h || 92;   // columna derecha, sin irse al borde
+    if (hayIc) { const ic = ICON[o.icon], ih = ICH, iw2 = ih * ic.ar;
+      ic.draw(icx - iw2 / 2, cy + 20 - ih / 2, iw2, ih, o.tone ? toneC(o.tone) : (dkL ? B.azulClaro : B.azul), ink, t - s.t0); }
+    const anchoTx = (hayIc ? icx - 120 - (cx + 84) : cw - 110);
+    txt(o.text, cx + 84, cy + 36, { f: F.b, w: 700, s: fit(o.text, F.b, 700, 54, anchoTx, 30), c: ink });
+    if (o.sub) txt(o.sub, cx + 84, cy + 82, { f: F.b, w: 400, s: fit(o.sub, F.b, 400, 34, anchoTx, 22), c: sub2(s), a: seg(t, tc + .3, tc + .8) });
     C.restore();
   });
 };
