@@ -348,6 +348,73 @@ puse `scale.y = ALTO(n)` creyendo que 1 unidad = $1,000, y al año 0 ya medía 1
 pantalla. El factor es `ALTO(n) / altura_construida`. **Antes de escalar un grupo, calcula cuánto mide
 armado**, que casi nunca es 1.
 
+## Los objetos están VIVOS, también en 2D (JP, 29 nov 2026)
+
+*"Lo que estaría buenísimo es que esos objetos estuvieran vivos. Por ejemplo, que hubiera una tormenta
+y que un rayo pegara y pues justo está ahí el paraguas."*
+
+Es **la regla del dinamismo de las historias 3D**, que llevaba meses escrita y que nunca habíamos
+bajado a los largos: *un objeto cambia de estado POR UNA CAUSA, no solo se dibuja.* Un icono quieto al
+lado de un número es decoración; el mismo icono moviéndose es la escena.
+- Todo icono de `engine/long.js` recibe el **tiempo** y se mueve: la tarjeta se balancea, la moneda
+  gira sobre su eje, el billete ondea, el reloj avanza sus manecillas, el escudo late, la flecha flota.
+- Para algo más que un icono está `VINETA`: **escenas pequeñas que pasan**. `tormenta` llueve, el rayo
+  cae cada 3.6 s y el paraguas aguanta el golpe deteniendo la lluvia bajo su copa. `curva` traza una
+  línea que no para de subir.
+- **Un icono que gira no puede quedarse de canto.** La moneda llegaba a ancho cero y en un cuadro
+  suelto se leía como una rayita; ahora oscila entre el 55% y el 100%.
+- **Un icono tiene que reconocerse al tamaño en que se usa.** La vela japonesa a 90 px parecía una
+  pala y se cambió por monedas; el reloj sin esfera ni marcas parecía una palomita y necesitó aro,
+  marcas de las 12-3-6-9 y dos manecillas de grosor distinto.
+- **Cuando la escena lleva viñeta u objeto 3D, el texto se queda en su columna** (≈960 px). A ancho
+  completo la tormenta cayó sobre "3 meses" y la canasta sobre el subtítulo del ETF. Pasó en
+  `bignum` y en `statement`: los dos lo corrigen con un `AW` propio.
+
+## Las columnas están hechas de la cosa (JP, 29 nov 2026)
+
+*"En vez de que la columna sea solamente azul, puedes literal poner una tarjeta de crédito."*
+`ICON` + `pila()` en `engine/long.js` dibujan una barra como una **pila del objeto repetido**: siete
+tarjetas de crédito para el 36.7% contra una moneda para el 6% y tres billetes para el 15%. La
+comparación entra por los ojos antes que el número.
+- **La unidad sale del ALTO del cuadro, no del ancho de la barra** (`s.unidades`, 7 por defecto).
+  Derivada del ancho, en la barra más alta solo cabían cuatro piezas.
+- **Los ejes no son opcionales:** sin eje X una columna pictórica flota en el aire. `R.bars` dibuja
+  eje Y tenue con marcas y valores y eje X grueso con una marca por categoría.
+- **El valor no se escribe hasta que la pila está completa** (`k > .9`). Antes salía a `k > .6` y
+  había cuadros con un "6.0%" flotando sobre nada.
+
+## Una placa detrás de un logo tiene que CONTRASTAR, no acompañar (29 nov 2026)
+
+`logoLight()` detecta si un logo es claro, y durante un año lo que se hacía con esa respuesta era
+ponerlo sobre una tarjeta **blanca**: un logo blanco sobre fondo blanco desaparecía del todo
+(Actinver, Klar y GBM son blancos). Ahora `logoPlate()` devuelve el color que de verdad contrasta:
+oscura para un logo claro, blanca para uno oscuro sobre fondo oscuro, **ninguna** cuando el logo ya
+se ve solo.
+**Y una ficha no es gratis:** JP la cazó dos veces (*"se tiene que ver el fondo del video, literal"*).
+Ocho logos cada uno en su cajita blanca se leen como un collage mal recortado. Si un logo no contrasta
+con el fondo de la escena, **se cura la lista** —se usan los que sí leen— antes que meterle una caja.
+
+## Una regla solo existe donde está cableada (29 nov 2026)
+
+Tres defectos del mismo día, los tres por creer que una regla escrita estaba aplicada en todas partes:
+- **El pie de fuente vivía DENTRO de `R.news`.** Todas las escenas de filas —IPAB, Prosofipo, Banxico,
+  las tasas de las apps— salían **sin fuente en pantalla**, justo las que más la necesitan. Ahora es
+  global en `drawScene`.
+- **El recolector de imágenes de `build_timeline.py` solo conocía `image`, `bg_image`, `logo` y
+  `logos`.** La clave `flags` no estaba, así que la bandera de México —la única que solo vivía en el
+  gancho— nunca se incrustaba. Las otras cuatro entraban de rebote por las filas de países.
+- **`R.compare` escribía el valor en UNA línea sin partirlo y colgaba el subtítulo de una Y fija.**
+  Dos violaciones de la regla de la maquetación dentro de la misma función.
+**Antes de dar por buena una regla, búscala en el código y comprueba que corre en todos los tipos de
+escena**, no solo en el que la estrenó.
+
+## Un ancla tiene que ser una palabra que SOLO salga en su sitio (29 nov 2026)
+
+La cuarta viñeta de una lista se adelantaba a la tercera porque su ancla era `cuándo` y la frase
+empezaba con *"y **cuando** terminen los seis"*. Es el mismo fallo que ordenó mal los titulares del
+Black Friday. **Elige el ancla leyendo la frase completa**, no la palabra que primero viene a la
+cabeza, y comprueba el orden en la hoja de QA.
+
 ## Las gráficas llevan personaje, siempre (JP, 20 nov 2026 — regla permanente)
 JP, viendo la gráfica de precios del short de Anthropic: *"no me gusta. La gráfica que más me ha gustado que hemos
 hecho es la de SpaceX y Steve Jobs, en la que se ve a Jobs escalando las ventas y a Musk en un carrito. Te propongo
@@ -831,6 +898,55 @@ sustituye la pista con `ffmpeg -i video.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a
 ---
 
 # 5. Producción: calendario, aprobaciones y créditos
+
+## La retención se arregla CORTANDO, no decorando (JP, 29 nov 2026)
+
+JP, mirando los analytics: *"el problema que estamos teniendo es la retención de los videos largos y
+cortos. Hay que hacer esos primeros 15 segundos sumamente entretenidos."*
+Medido en el largo del 29: **el gancho era UNA lámina fija de 23 segundos.** Por muchos elementos que
+le metiéramos, 23 segundos sin corte es donde la gente se va. Eso no se arregla con más adornos.
+- **Los primeros 15 segundos llevan al menos tres planos distintos**, con corte cada ~6 s. El del 29
+  quedó: canasta 3D con las acciones → corte a las plataformas y las banderas → corte a los seis pasos.
+- **Partir una escena no toca el guion.** Las mismas palabras en más pantallas. En este largo se pasó
+  de 26 a 52 escenas sin cambiar una coma, y el script compara la concatenación de los `say` contra el
+  guion aprobado y **truena si difiere en un solo carácter**. Esa verificación es obligatoria al
+  repartir escenas.
+- **Una escena larga no es mala por larga** (JP, 29 nov): *"hay veces que una escena larga puede ser
+  mejor."* Lo que la mata es que no pase nada dentro. 16–24 s con un objeto vivo retiene mejor que
+  tres cortes a láminas fijas.
+
+## Objetos 3D en cualquier formato: la tubería de `prop` (29 nov 2026)
+
+Hasta hoy lo único 3D que entraba en un largo era JP. Ahora hay una tubería gemela para **objetos**:
+`engine3d/canasta.js` + `prop_player.js` + `prop.html` + `render_prop.js` sacan recortes PNG
+transparentes a 12 c/s en `build/prop/<n>/`, `build_timeline.py` escribe el bloque `prop` y
+`engine/long.js` los compone con `drawProp()`. En el storyboard:
+`"prop": {"tipo": "canasta", "logos": [...], "size": 600, "x": 1180, "y": 330}`.
+Cuesta tiempo de máquina y **cero créditos**. Sirve para cualquier objeto nuevo, no solo la canasta.
+**Y dentro del 3D siguen mandando las reglas del diorama:** una placa de la canasta asomaba por el
+mimbre hasta que el radio se acotó contra el ancho del cono **a su altura** (nadie atraviesa nada).
+
+## Nunca publiques una foto de agencia (29 nov 2026)
+
+JP mandó una foto de Cathie Wood llamada `1x-1.webp` — el patrón del CDN de Bloomberg. No tiene
+licencia libre y en un video monetizado es un reclamo de derechos esperando a pasar. **Se le dijo
+antes de meterla y la decisión fue suya.**
+Lo que sí funcionó para encontrar la buena, y es la receta: **la API de Wikimedia Commons con
+`generator=search&gsrnamespace=6`**, que devuelve tamaño y licencia de cada archivo de una vez.
+Apareció `Cathie Wood ARK Invest Photo.jpg`, 1445×1790, CC BY-SA 4.0 de Caroline Wood. Flickr y
+Openverse no la tenían; Wikimedia sí. **Y se baja por la URL de miniatura** (`/thumb/.../1280px-...`),
+que es lo que esquiva el 429.
+
+## No te saltes `make_audio.py` (29 nov 2026)
+
+El primer render del largo del 29 dibujó los 21,000 cuadros y **murió al final**, cuando ffmpeg fue a
+buscar `audio/mix.wav` y no existía. Cuarenta minutos de máquina tirados por un paso del flujo que no
+corrí. El orden no se improvisa:
+`build_timeline.py` → `render_host.js` → `render_prop.js` → **`make_audio.py`** → `render.js`.
+Y antes de todo eso: **si hay un `build/whisper.json` viejo, bórralo.** El del 29 era de otro borrador
+de seis días antes y el timeline se alineó contra esa voz: salió un video de 5.4 min con escenas de
+0.0 s. Lo delata la línea `alineación: N% de las palabras del guion coinciden con la voz`; por debajo
+del 80% algo está mal.
 
 ## Regla del borrador anticipado (JP, 19 nov 2026)
 **Todo lo atemporal se trabaja en borrador días antes, no el día de publicarlo.** Los largos, las historias 3D y los
