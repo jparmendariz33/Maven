@@ -66,3 +66,25 @@ poquísimos. El resto de los shorts orgánicos va entre 35% y 50%.
 ## Revisión del 28 de noviembre
 La hipótesis registrada el 14 de nov comparaba contra el 27.84% de Jobs, calculado con datos malos.
 **Se compara contra el 49% del canal y el 86.5% de SpaceX, solo con tráfico orgánico.**
+
+## Corrección del 30 de noviembre de 2026 — la publicidad no estaba detenida
+
+Arriba está anotado que *"JP la detuvo el 20 nov; la de Kahneman fue la última. A partir de ahí los
+números son comparables entre sí."* **Los datos del 21 al 30 de noviembre dicen que no.**
+
+`insightTrafficSourceType` de la API de YouTube Analytics, 21–30 nov 2026:
+**ADVERTISING = 15,988 vistas de 16,466 (97.1%)**, con 19 s de duración media y 20.64% del video
+visto, repartidas en cinco shorts a la vez (Kahneman 6,503 · SpaceX 3,847 · interés compuesto 3,544 ·
+Jobs 1,057 · Apple $28 891). En el mismo periodo el **feed orgánico de Shorts** dio 234 vistas, pero
+con **61 s de duración media y 106.37% del video visto**.
+
+**Pendiente de confirmar con JP si la campaña sigue activa.** Mientras no se confirme:
+- **Ninguna cifra de retención del canal posterior al 20 de nov es utilizable como diagnóstico.** El
+  49% del canal y el 86.5% de SpaceX son del 20 de nov y ya venían con publicidad dentro.
+- **La referencia buena para medir un gancho es el tráfico orgánico de Shorts: 61 s y 106.37%.**
+- Cualquier comparación antes/después se hace **solo con `engagedViews`** y, si se puede, filtrando
+  la fuente.
+
+La lección, que vale más allá de esto: **una campaña pagada no solo gasta dinero, inutiliza el
+tablero.** Mientras corre, la retención media del canal mide la calidad del anuncio, no la del video,
+y las decisiones editoriales que se tomen con ese número van a estar mal.

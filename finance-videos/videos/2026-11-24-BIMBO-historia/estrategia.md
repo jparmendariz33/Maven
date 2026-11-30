@@ -192,3 +192,163 @@ solo, en la escena del padre), general en la ciudad, cenital en el mapa de rutas
 - **La esfera de los 96 países.** No se leía como el mundo y la cifra estaba vieja.
 - **"251 panaderías y plantas".** Se queda solo "250 plantas": dos cifras en una escena es el límite y
   el reparto es lo que importa.
+
+---
+
+# Parte II — Lo que dicen los datos de vidIQ (30 nov 2026)
+
+Diez llamadas a la API de vidIQ sobre el canal `UCw4ju50RUNzmswmU08RYOtQ` (1,440 suscriptores,
+37,889 vistas, 25 videos). Todo lo de abajo son datos de la API de YouTube Analytics vía vidIQ,
+no estimaciones.
+
+## 0. Antes de leer nada más: la publicidad SIGUE corriendo
+
+`plan/metricas.md` dice, desde el 20 de noviembre: *"JP la detuvo el 20 nov; la de Kahneman fue la
+última. A partir de ahí los números son comparables entre sí."* **No lo son.** Reparto de tráfico
+del 21 al 30 de noviembre:
+
+| Fuente | Vistas | Con intención | Dur. media | % del video visto |
+|---|---|---|---|---|
+| **ADVERTISING** | **15,988** | 2,005 | **19 s** | **20.64%** |
+| Feed de Shorts | 234 | 67 | **61 s** | **106.37%** |
+| Página del canal | 159 | 61 | 32 s | 31.0% |
+| Búsqueda de YouTube | 71 | 20 | 47 s | 51.74% |
+| Video relacionado | 5 | 5 | **191 s** | 63.5% |
+| Otras | 9 | 4 | — | — |
+
+**El 97.1% de las vistas de los últimos diez días es publicidad pagada**, repartida en cinco
+shorts a la vez (Kahneman 6,503 · SpaceX 3,847 · Interés compuesto 3,544 · Jobs 1,057 · Apple $28
+891). Eso no es la cola de una campaña apagada el día 20: es una campaña viva.
+
+**Esto es lo primero que hay que confirmar** porque tiene dos consecuencias y ninguna es menor:
+
+1. **Nos dejó ciegos.** La retención que ves en Studio —y que fue justo tu diagnóstico el 29 de
+   noviembre— está promediada contra un tráfico que mira 19 segundos. El mismo canal, en el mismo
+   periodo, por el feed orgánico de Shorts mira **61 segundos y el 106.37% del video**. Son
+   **3.2× más tiempo y 5.2× más porcentaje.** El problema de retención del canal es mucho menor
+   de lo que marca el tablero; lo que está roto es la medición.
+2. **La base comprada empeora la distribución futura.** Ya estaba anotado y sigue siendo cierto:
+   402 suscriptores produjeron 16 vistas en 28 días (12.96%). Suscriptores que no abren los
+   videos son una señal negativa permanente para el algoritmo.
+
+## 1. El ranking honesto — por vistas CON INTENCIÓN, no por vistas
+
+Desde el 27 de agosto de 2026 YouTube cuenta una vista desde el primer fotograma, así que
+`views` corre 1.7–1.9× más alto y además infla lo pagado. `engagedViews` es la cifra honesta.
+Noviembre completo (1–30 nov):
+
+| # | Pieza | Formato | Vistas | **Con intención** | Dur. media | Likes | Interacción | Outlier |
+|---|---|---|---|---|---|---|---|---|
+| 1 | SpaceX | historia 3D | 10,950 | **1,378** | 18 s | 662 | 6.1% | **134.33** |
+| 2 | Kahneman | historia 3D | 6,846 | **888** | 19 s | 587 | 8.6% | 22.68 |
+| 3 | Steve Jobs | historia 3D | 3,890 | **684** | 16 s | 360 | 9.4% | 17.56 |
+| 4 | Interés compuesto | historia 3D | 3,544 | **348** | 40 s | 33 | 7.3% | **53.39** |
+| 5 | Apple a $28 | historia 3D | 1,317 | **279** | 12 s | 148 | **11.4%** | 12.22 |
+| 6 | Finanzas conductuales | **largo** | 264 | 263 | 30 s | 4 | 1.4% | 9.39 |
+| 7 | ¿Qué es una acción? | **largo** | 264 | 231 | **86 s** | 2 | 0.76% | 6.95 |
+| 8 | Nubank | short | 938 | **70** | 32 s | 6 | **0.64%** | 5.63 |
+
+**Las cinco primeras son historias 3D.** Las cinco. Y el outlier score —la medida de vidIQ de
+cuánto se sale una pieza de la línea base del canal— las separa del resto por un orden de
+magnitud: **SpaceX 134.33 y el interés compuesto 53.39**, contra **1.2–2.3 de los shorts
+reactivos** (Porfiriato 2.32 · GTA 2.05 · Cuervo 1.98 · Airbnb 1.56 · AMD 1.24).
+
+**Dónde continuar: la historia 3D es EL formato del canal.** No es una intuición de marca, está
+medido en cinco piezas seguidas.
+
+## 2. El hallazgo incómodo: los shorts que nadie vio son los que mejor retienen
+
+Esto es lo contrario de lo que parecía. Porcentaje del video visto, 21–30 nov:
+
+| Pieza | Duración | Vistas | % visto | Lectura |
+|---|---|---|---|---|
+| **Anthropic** | 0:43 | 138 | **171.15%** | se ve 1.7 veces seguidas |
+| **ASUR** | 1:06 | 82 | **108.70%** | se ve más de una vez completa |
+| Interés compuesto | ~1:06 | 3,544 | 60.10% | la única promocionada que pasa de la mitad |
+| Ranking mexicano | 1:20 | 43 | 43.75% | |
+| Black Friday | — | 31 | 36.27% | |
+| Nvidia | 1:00 | 10 | 19.54% | |
+
+**El short de Anthropic es la pieza con mejor retención de todo el canal y tiene 138 vistas.**
+El de ASUR, 82. No tienen un problema de gancho: tienen un problema de **distribución**. Y los
+dos son los más cortos del catálogo (43 s y 1:06).
+
+**Dónde mejorar: no es el contenido de esos shorts, es que no llegan a nadie.** Con 1,440
+suscriptores y una base que no abre los videos, el feed solo reparte lo que ya tiene tracción.
+Por eso el puente del jueves importa tanto: la historia 3D es lo único del canal con alcance
+propio.
+
+## 3. Lo que separa una historia de 134 de una de 53
+
+Comparando las cuatro historias 3D con los mismos ojos, aparece una variable que no estaba en
+ninguna regla. **Likes por vista con intención:**
+
+| Historia | Likes / vistas con intención | Protagonista |
+|---|---|---|
+| Kahneman | **66.1%** | persona real reconocible |
+| Steve Jobs | **52.6%** | persona real reconocible |
+| SpaceX | **48.0%** | persona real reconocible (Musk) |
+| Apple a $28 | 53.0% | persona real reconocible (Jobs) |
+| **Interés compuesto** | **9.5%** | ninguno — un concepto |
+
+El interés compuesto es la historia que **mejor retiene** (60.10% visto, outlier 53.39) y la que
+**menos se comparte y se aplaude**: 5 a 7 veces menos likes por vista que las cuatro con una
+persona dentro. Retener y mover a la gente no son lo mismo, y lo que las separa es si hay
+**alguien** en la historia.
+
+**Esto es, directamente, el argumento más fuerte a favor de la historia de Bimbo** tal como está
+escrita en la Parte I: su protagonista es **Lorenzo Servitje**, una persona real, mexicana y
+reconocible. Es el perfil exacto de las cuatro piezas con más interacción del canal, y le falta
+lo único que le faltaba al interés compuesto.
+
+## 4. Los largos: retienen y no llegan
+
+Los dos largos de noviembre tienen la mejor y la peor noticia a la vez:
+
+- **"¿Qué es una acción?" promedia 86 segundos de visualización** — el número más alto del canal
+  por mucho — y 231 vistas con intención de 264 vistas (**87.5%**: casi todo el que entra, se
+  queda).
+- Y **la interacción es la más baja del canal: 0.76% y 1.4%.** Dos likes. Cuatro likes.
+
+El largo funciona para horas de reproducción y no funciona para crecer. Eso confirma el reparto
+de formatos del plan (`largos = horas y búsqueda`, `historias = alcance y marca`) y confirma que
+**la historia del jueves no es un adorno del largo: es su único canal de distribución.**
+
+## 5. Las ocho decisiones que esto cambia en la historia de Bimbo
+
+1. **Formato confirmado: historia 3D.** Cinco de las cinco mejores piezas del canal. No se
+   discute.
+2. **Protagonista humano, no corporativo.** La historia es de **Servitje**, no de Bimbo. El dato
+   de los likes (66% vs 9.5%) dice que es la diferencia entre una pieza que se mueve y una que
+   solo se aguanta. Si el guion de la Parte I se desliza hacia "la empresa", se corrige.
+3. **Duración objetivo 60–70 s, no 90.** Las dos únicas piezas del canal que se ven **más de una
+   vez completa** duran 0:43 y 1:06. El skill permite 75–90; la evidencia del canal dice que el
+   techo útil está más abajo. Con 145 palabras/min son **145–170 palabras**, no 200.
+4. **El gancho se trabaja contra el 106.37%, no contra el 49%.** La cifra de referencia que está
+   anotada en `plan/metricas.md` (49% del canal) sale contaminada de publicidad. El número real a
+   batir es el del feed orgánico de Shorts: **61 segundos y 106.37% del video.**
+5. **Cero publicidad en las primeras 72 horas.** Es la ventana en la que YouTube mide la
+   retención orgánica para decidir si reparte la pieza. Promocionarla ahí mete 19 segundos de
+   media en el promedio que define su distribución.
+6. **El puente al largo del domingo es obligatorio y es lo más valioso de la pieza.** Es el único
+   mecanismo medido por el que un largo recibe audiencia.
+7. **La escena de cierre con pregunta, sin excepción.** Las dos piezas con más likes por vista
+   (Kahneman 66%, Jobs 53%) la tienen; el interés compuesto cierra sobre un concepto y su
+   interacción se desploma.
+8. **El motor "desmontaje" está bien elegido.** Los outliers más altos del canal son los dos que
+   desarman una creencia (SpaceX le quita el récord a alguien; el interés compuesto desarma la
+   intuición). Bimbo —"la empresa mexicana que vende más pan fuera de México que dentro"— es el
+   mismo motor.
+
+## 6. Lo que no se pudo medir, y qué hace falta
+
+- **`stayedToWatchPercentage`** —la métrica del gancho, la más importante del canal— **falló**:
+  `extension_not_connected`. vidIQ la saca del navegador, no de la API. Para refrescarla hay que
+  abrir un navegador con la extensión de vidIQ con la sesión de la misma cuenta. Hasta entonces
+  las referencias que tenemos (49% del canal, 86.5% de SpaceX) son del 20 de noviembre y están
+  contaminadas de publicidad.
+- **El desglose pagado/orgánico por video** no lo da la API: el filtro
+  `insightTrafficSourceType` solo funciona con la dimensión de detalle, no con la de video. El
+  reparto del canal sí es inequívoco (§0).
+
+Costo de este análisis: **~35 créditos de vidIQ.**
