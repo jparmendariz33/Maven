@@ -394,6 +394,21 @@ se ve solo.
 Ocho logos cada uno en su cajita blanca se leen como un collage mal recortado. Si un logo no contrasta
 con el fondo de la escena, **se cura la lista** —se usan los que sí leen— antes que meterle una caja.
 
+## Una barra con signo necesita LÍNEA DE CERO (30 nov 2026)
+
+La lámina que comparaba el rendimiento de noviembre dibujó el **+3.09% de la BMV y el (3.10%) del
+S&P 500 como la misma barra**: `rondas` escalaba por `Math.abs(value)` y todas crecían hacia la
+derecha desde el mismo borde. Resultado: la barra más larga era la de la **mayor pérdida**, que se
+lee como el número más grande, y el contraste que era el tema de la lámina —uno subió, el otro bajó
+lo mismo— no se veía. El color (terracota para negativos) no lo salva: la longitud habla más fuerte.
+- Si los valores tienen **los dos signos**, las barras salen de una **línea de cero**: a la derecha
+  las que ganan, a la izquierda las que pierden, escaladas sobre el rango completo (`vmax - vmin`),
+  no sobre el máximo absoluto. La línea lleva su `0%` rotulado.
+- Se activa **sola** cuando hay signos mezclados, y `signed: false` la apaga: el torneo del domingo
+  puntúa cantidades positivas y ahí la barra desde el borde está bien.
+- De paso: **un nombre de fila se mide contra el MÁS LARGO de la lámina, no contra el suyo.** Cada
+  fila calculaba su propio tamaño de fuente y salían cinco tamaños distintos en la misma gráfica.
+
 ## Una regla solo existe donde está cableada (29 nov 2026)
 
 Tres defectos del mismo día, los tres por creer que una regla escrita estaba aplicada en todas partes:

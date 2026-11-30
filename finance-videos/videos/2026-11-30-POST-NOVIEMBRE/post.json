@@ -1,0 +1,78 @@
+{
+  "title": "Noviembre de 2026 cerró: la BMV fue el único de los grandes que terminó arriba",
+  "host": {
+    "outfit": "hoodie",
+    "accessory": "ninguno",
+    "prop": "ninguno"
+  },
+  "sources": "Yahoo Finance · cierres del 30 de noviembre de 2026",
+  "slides": [
+    {
+      "type": "portada",
+      "kicker": "Lunes 30 de noviembre de 2026 · cierre de mes",
+      "title": "Noviembre cerró y México fue el único que ganó",
+      "size": 62,
+      "sub": "La Bolsa Mexicana subió 3.09% en el mes. El S&P 500 perdió 3.10%.",
+      "host": {
+        "act": "senala",
+        "mood": "up"
+      },
+      "host_size": 250
+    },
+    {
+      "type": "rondas",
+      "kicker": "Rendimiento de noviembre de 2026",
+      "title": "Cómo cerró el mes, índice por índice",
+      "sub": "Del cierre del 31 de octubre al del 30 de noviembre de 2026.",
+      "show_names": true,
+      "rows": [
+        {
+          "name": "BMV IPC",
+          "value": 3.09,
+          "text": "3.09%"
+        },
+        {
+          "name": "Dow Jones",
+          "value": -1.83,
+          "text": "(1.83%)"
+        },
+        {
+          "name": "S&P 500",
+          "value": -3.1,
+          "text": "(3.10%)"
+        },
+        {
+          "name": "Nasdaq",
+          "value": -3.77,
+          "text": "(3.77%)"
+        },
+        {
+          "name": "Nasdaq 100",
+          "value": -4.65,
+          "text": "(4.65%)"
+        }
+      ]
+    },
+    {
+      "type": "dato",
+      "kicker": "Pero hay un detalle",
+      "title": "Medido en dólares, la BMV también perdió",
+      "bullets": [
+        "La BMV subió 3.09% en noviembre, contada en pesos",
+        "El dólar subió 4.41% en el mes: de 18.85 a 19.68 pesos",
+        "En dólares, la BMV cerró noviembre 1.3% abajo"
+      ]
+    },
+    {
+      "type": "pregunta",
+      "kicker": "Tu turno",
+      "question": "¿En qué moneda mides lo que ganas?",
+      "cta": "Te leo en los comentarios 👇",
+      "host": {
+        "act": "cierre"
+      },
+      "host_size": 250
+    }
+  ],
+  "text": "El lunes 30 de noviembre de 2026 cerró el mes, y de los índices grandes solo uno terminó arriba: la Bolsa Mexicana de Valores, +3.09%. El Dow Jones perdió 1.83%, el S&P 500 un 3.10%, el Nasdaq 3.77% y el Nasdaq 100 un 4.65%.\n\nY aquí va el detalle que casi no se cuenta: ese 3.09% está contado en pesos. En el mismo mes el dólar pasó de 18.85 a 19.68 pesos, es decir subió 4.41%. Si mides la BMV en dólares, noviembre cerró 1.3% abajo. La moneda con la que mides cambia el resultado.\n\n¿En qué moneda mides lo que ganas?\n\nFuente: Yahoo Finance, cierres del 30 de noviembre de 2026. El rendimiento del mes se calcula contra el cierre del 31 de octubre de 2026.\nContenido educativo. No es asesoría financiera ni una recomendación de compra o venta.\nCosta Studio Finance, by JP Armendáriz.\n\n#BMV #peso #inversiones"
+}

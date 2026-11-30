@@ -53,15 +53,28 @@ window.drawSlide = async ({ s, i, n, brand, image, logo, logos, series, sources 
     const rows = (s.rows || []).slice(0, 5), inv = !!s.invert;
     const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
     const H = Math.min(92, (986 - y) / Math.max(1, rows.length));
+    // Cuando hay valores de los DOS signos, las barras salen de una línea de cero: a la derecha las que
+    // ganan, a la izquierda las que pierden (30 nov 2026). Sin esto, +3.09% y (3.10%) dibujaban la misma
+    // barra y la más larga era la de la mayor PÉRDIDA, que se lee como el número más grande.
+    const vmin = Math.min(0, ...rows.map(r => r.value)), vmax = Math.max(0, ...rows.map(r => r.value));
+    const signed = s.signed !== false && vmin < 0 && vmax > 0, span = Math.max(1e-9, vmax - vmin);
+    // Un solo tamaño de nombre para todas las filas: medido contra el más largo (si no, cada fila
+    // sale de un tamaño distinto y se lee descuidado).
+    const anyNm = s.show_names && rows.some(r => r.name);
+    let ns = 32; if (anyNm) while (rows.some(r => r.name && tw(r.name, { f: F.d, w: 800, s: ns }) > 150) && ns > 18) ns -= 2;
+    const bx2 = anyNm ? 360 : 276, bmax = anyNm ? 310 : 395, zx = bx2 + bmax * (-vmin / span);
+    if (signed) { C.save(); C.strokeStyle = 'rgba(10,10,10,.3)'; C.lineWidth = 2;
+      C.beginPath(); C.moveTo(zx, y + 6); C.lineTo(zx, y + 8 + rows.length * H); C.stroke(); C.restore();
+      T('0%', zx, y + 8 + rows.length * H + 30, { f: F.b, w: 700, s: 24, al: 'center', c: ink, a: .55 }); }
     rows.forEach((r, k) => {
       const ry = y + 14 + k * H, win = r.points === 5, a = LG[r.logo_i];
       const nm = s.show_names && r.name;
       if (a) fitIn(a, 74, ry + 2, nm ? 104 : 168, 58);   // sin nombre: el logo identifica (JP, 15 nov 2026)
-      if (nm) { let ns = 32; while (tw(r.name, { f: F.d, w: 800, s: ns }) > 150 && ns > 20) ns -= 2;
-        T(r.name, 192, ry + 44, { f: F.d, w: 800, s: ns, c: ink }); }
-      const bx2 = nm ? 360 : 276, bmax = nm ? 310 : 395;
-      const bw = Math.max(8, bmax * (Math.abs(r.value) / mx));
-      C.beginPath(); C.roundRect(bx2, ry + 14, bw, 34, 10); C.fillStyle = win ? B.musgo : (r.value < 0 ? B.terracota : B.azul); C.fill();   // negativo en rojo, no en azul
+      if (nm) T(r.name, 192, ry + 44, { f: F.d, w: 800, s: ns, c: ink });
+      const neg = r.value < 0;
+      const bw = Math.max(signed ? 6 : 8, bmax * (Math.abs(r.value) / (signed ? span : mx)));
+      const bxx = signed ? (neg ? zx - bw : zx) : bx2;
+      C.beginPath(); C.roundRect(bxx, ry + 14, bw, 34, 10); C.fillStyle = win ? B.musgo : (neg ? B.terracota : B.azul); C.fill();   // negativo en rojo, no en azul
       T(r.text || (r.value + (s.suffix || '')), 884, ry + 44, { f: F.d, w: 800, s: 38, al: 'right', c: ink });
       if (r.points != null) {   // sin puntos cuando la lámina no es un torneo
         C.beginPath(); C.arc(952, ry + 32, 28, 0, 7); C.fillStyle = win ? B.musgo : 'rgba(10,10,10,.12)'; C.fill();
