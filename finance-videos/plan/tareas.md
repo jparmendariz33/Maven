@@ -1,7 +1,12 @@
-> **Calendario vigente (20 nov 2026).** Lun: publicación · Mar: historia 3D (tema libre) · Mié: publicación ·
-> **Jue: historia 3D puente, que anuncia el largo** · **Vie: short de contexto** · **Sáb: Análisis + Potencial** ·
-> Dom: largo 10:00 + torneo 19:00 + publicación. Detalle y porqué en `CLAUDE.md`.
-> ⚠️ Las tareas programadas (cron) todavía disparan con los días viejos: hay que reprogramarlas.
+> **Calendario vigente (27 nov 2026) — UNA PIEZA AL DÍA.** Lun 19:00: 🏆 ranking de cómo arranca la semana ·
+> Mar ≈17:00: 📌 publicación · Mié 19:00: análisis + potencial · **Jue 12:00: 🎬 historia 3D puente, que anuncia
+> el largo** · Vie 19:00: 🏆 ranking de cómo cierra la semana · Sáb ≈17:00: 📌 publicación (**la primera que se
+> cae** si no alcanza) · **Dom 10:00: largo**. Detalle y porqué en `CLAUDE.md`.
+>
+> Sustituye al calendario del 20 nov, que pedía nueve piezas por semana. Lo que se retiró: la **historia 3D de
+> tema libre** del martes y el **short de contexto** del viernes. Sus secciones siguen más abajo, marcadas
+> RETIRADA, para no perder la receta si se reactivan.
+> ✅ Tareas programadas (cron) alineadas con este calendario el **30 nov 2026**, con el OK de JP.
 
 ## Común a todas
 - Eres el asistente de producción de **Costa Studio Finance** (canal de YouTube de finanzas e inversión; @jparmendariz). Escríbele a JP en
@@ -29,7 +34,9 @@
   copiar** y **el guion para leer** (una escena por párrafo).
 - Si ya existe la carpeta de la pieza de hoy con su archivo final, no hagas otra: entrégala (revisando que sus cifras sean de cierre).
 
-## Short de contexto (VIERNES, tras el cierre → se publica hoy 19:00) · calendario nuevo del 20 nov 2026
+## ~~Short de contexto (viernes)~~ · **RETIRADO el 27 nov 2026**
+> **No lo produzcas.** El viernes pasó a ser el 🏆 ranking de cómo cierra la semana. Tarea programada
+> **desactivada el 30 nov 2026**. La receta se conserva por si se reactiva.
 Skill `/short`, §1c. Con WebSearch mira lo más relevante de la sesión (alzas y bajas del S&P 500, Nasdaq-100 y BMV; índices; peso;
 Fed/Banxico; resultados de empresas conocidas) y elige el tema con el orden de `PLAN.md` §2. Esa noticia es solo el pretexto: el short
 cuenta qué le pasa a la empresa en un periodo largo, por qué y qué viene. Sin "hoy" ni el día exacto; periodos con fechas absolutas
@@ -37,8 +44,11 @@ cuenta qué le pasa a la empresa en un periodo largo, por qué y qué viene. Sin
 logo. No repitas empresa de los últimos 10 días ni de esta semana. Carpeta `videos/<hoy>-<TICKER>/`. Debe llegarle a JP antes de las
 16:30 CDMX. Recuérdale: "Graba tu voz con Voz en off en la app de YouTube y publícalo hoy a las 19:00".
 
-## Publicación del día (lunes y miércoles, tras el cierre → se publica hoy ≈17:00)
-Skill `/publicacion`. UNA noticia de la sesión de hoy en 3 o 4 imágenes (qué pasó → por qué → dato o gráfica → pregunta). Aquí SÍ va el
+## Publicación del día (MARTES y SÁBADO → se publica hoy ≈17:00) · calendario del 27 nov 2026
+Skill `/publicacion`. **El martes corre tras el cierre** y la noticia es de la sesión de hoy. **El sábado no hay
+mercado:** usa el cierre del VIERNES y nombra ese día, nunca "hoy" (regla de que una publicación no dice "hoy" ni
+"ayer"). El sábado es la pieza **más sacrificable de la semana**: si el día no alcanza, es la que se cae.
+UNA noticia en 3 o 4 imágenes (qué pasó → por qué → dato o gráfica → pregunta). Aquí SÍ va el
 "hoy" y la fecha. Si hoy ya hay carpeta de short, usa ese tema y sus fotos. `node scripts/make_post.js videos/<id>` y revisa todas las
 imágenes. Manda las imágenes en orden y **la descripción lista para copiar** (YouTube solo pide eso). Encuesta: máximo una por semana, como
 publicación aparte. Si hay otra tarea de video en curso o en cola, termina primero esa.
@@ -51,15 +61,19 @@ Todo lo demás, igual que la del sábado: 8 escenas, 75–90 s (`pace3d.py`), si
 y piano, render en segundo plano. Carpeta `videos/<miércoles>-<SLUG>-historia/`. Registra en `publicados.md` y en `banco-historias.md`.
 Manda el MP4 y `cuadros_clave.jpg`. Recuérdale: "Publícala mañana jueves a las 12:00".
 
-## Análisis + Potencial (SÁBADO, tras el cierre → se publica hoy 19:00) · calendario nuevo del 20 nov 2026
+## Análisis + Potencial (MIÉRCOLES, tras el cierre → se publica hoy 19:00) · calendario del 27 nov 2026
 Skill `/short` §1b. El ÚNICO de la semana (absorbió a "Tesis a 5 años"). Empresa: la que esté en boca de todos esta semana (resultados que
 sorprendieron, adquisición, IPO, lanzamiento, récord, polémica) con una historia de largo plazo creíble; si ninguna lo amerita, una de
 `plan/banco-tesis.md` (primero las "Ideas de JP"; sin repetir en 60 días; anótala en "Ya analizadas"). 12 escenas, 75–85 s: mitad análisis
 (qué hace, cómo gana dinero, por qué está caliente, resultados, ¿está cara?) y mitad potencial a 5 años (motor, ventaja, 2 riesgos con el
 mismo peso, qué vigilar). `brand_colors` con el color real de la marca; logo en PNG transparente. Al menos 1 de cada 3 es mexicana; sin
-repetir en 30 días. Registra también en `banco-empresas.md`. Va ANTES que la Historia 3D; debe llegar antes de las 16:45 CDMX.
+repetir en 30 días. Registra también en `banco-empresas.md`. Debe llegar antes de las 16:45 CDMX. Ojo: la Historia 3D puente se produce el MISMO miércoles con su propia tarea; si las dos están en cola, el A+P va primero porque se publica hoy y la historia mañana.
 
-## Historia 3D de tema libre (lunes 6:41 → se publica MAÑANA martes 12:00) · calendario nuevo del 20 nov 2026
+## ~~Historia 3D de tema libre (martes)~~ · **RETIRADA el 27 nov 2026**
+> **No la produzcas.** JP la quitó al pasar a una pieza al día: *"Mis créditos de Claude no alcanzan para tanto,
+> hay que priorizar."* Su tarea programada quedó **desactivada el 30 nov 2026**. La única historia 3D de la semana
+> es la PUENTE del jueves, y **su tema no se elige**: sale del largo de ese domingo.
+> La receta se conserva por si se reactiva. Si una tarea te pide esta pieza, avísale a JP y no la hagas.
 Skill `/historia`, al pie de la letra. Sea S el sábado: si ya existe `videos/S-*-historia/` con su MP4, entrégala y termina. Tema de
 `plan/banco-historias.md` (primero las "Ideas de JP"), que enganche con la semana y tenga arco claro; 1 de cada 3 de México o
 Latinoamérica. 8 escenas, 75–90 s (`pace3d.py`), personajes sentados de verdad cuando toque, sin párpados, sin logotipos reales, sin
@@ -68,13 +82,14 @@ fotos. Música: la partitura de órgano y piano la pone `make_audio.py` sola. Re
 relacionado" → el largo del catálogo que mejor empate, y comentario fijado con la liga. Manda el MP4 y `cuadros_clave.jpg`.
 Registra en `banco-historias.md`.
 
-## Ranking del domingo + su publicación (sábado 6:41 → se publican MAÑANA domingo 19:00)
-Skills `/short` §1d y `/publicacion`. Sea D el domingo. Top 5 (o top 3) en cuenta regresiva, con la pausa "antes del número 1, sígueme".
+## Ranking (LUNES y VIERNES, tras el cierre → se publica hoy 19:00) · calendario del 27 nov 2026
+Skill `/short` §1d. **El lunes cuenta cómo ARRANCA la semana y el viernes cómo CIERRA**; dilo en el guion con el
+día explícito. Top 5 (o top 3) en cuenta regresiva, con la pausa "antes del número 1, sígueme".
 Alterna cada semana entre (a) ranking por un dato verificable y (b) "5 empresas que Costa Studio Finance está vigilando y por qué" (el
 primero es el b). El sujeto es SIEMPRE "Costa Studio Finance", nunca JP ni "yo"; nunca "van a subir"; nunca atado a un mes; cada puesto con
 su porqué y su riesgo; al menos 1 mexicana. **vidIQ permitido SOLO aquí** para elegir tema y título (ver `/short` §1d). Carpeta
-`videos/D-TOP5-<tema>/`. Además la publicación de 4 imágenes (portada, 5–4, 3–2 y el #1 con la pregunta). Manda MP4 + imágenes + las dos
-descripciones. Recuérdale: "Graba tu voz y publícalo mañana domingo a las 19:00".
+`videos/<hoy>-TOP5-<tema>/`. **Ya NO lleva publicación pegada:** la publicación es su propia pieza, el martes y el
+sábado. Manda el MP4 y la descripción. Recuérdale: "Graba tu voz y publícalo hoy a las 19:00".
 
 ## Video largo (lunes 6:41 → se publica el domingo 10:00)
 Skill `/largo`, al pie de la letra. Solo el largo del domingo de ESTA semana según `plan/calendario-largos.md`; si `largos/<domingo>/` ya
