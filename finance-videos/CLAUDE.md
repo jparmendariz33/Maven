@@ -994,8 +994,8 @@ corrección detectada en una captura cuesta cero; la misma corrección detectada
 - Hasta que JP diga que sí, no se genera voz ni se renderiza.
 
 ## Regla de la eficiencia en créditos (JP, 19 nov 2026)
-vidIQ cobra **28 créditos por cada bloque de 1,000 caracteres, redondeando hacia arriba**. Un guion de 1,010 caracteres
-cuesta el doble que uno de 990. Antes de mandar la voz, **mide el texto ya convertido a palabras habladas** y di en
+vidIQ cobra **14 créditos por cada bloque de 1,000 caracteres, redondeando hacia arriba** (comprobado contra los
+cargos reales el 30 nov 2026; antes aquí decía 28). Un guion de 1,010 caracteres cuesta el doble que uno de 990. Antes de mandar la voz, **mide el texto ya convertido a palabras habladas** y di en
 cuántos bloques cae y cuánto margen queda; si está apenas encima de un múltiplo de 1,000, recorta ahí. La historia de
 Kahneman quedó en 791 caracteres: un bloque, 28 créditos, el mínimo posible para una toma única.
 Lo demás que ahorra créditos: la toma única ya es lo más barato (no partir en piezas), **`voice_raw.mp3` no se borra
@@ -1025,8 +1025,10 @@ vigilando" no dice nada. Plan de acción completo en `plan/torneo.md`; reglas en
 ## Reglas
 - **Voz de JP:** todo guion se escribe con el tono de `plan/voz-jp.md` (conversado, suyo, sin frases que suenen a IA). Léelo antes de redactar.
 - No generar voz sin aprobación del guion. **Plan Boost desde el 16 nov 2026: 2,000 créditos al mes, se renuevan el 17.**
-  La voz cuesta **28 créditos por cada 1,000 caracteres** (eran 14; la tarifa subió). Un largo de 7 min ≈ 5,000
-  caracteres ≈ 141 créditos. **Antes de gastar en el guion completo, genera siempre una muestra de 10–15 s** y que JP
+  La voz cuesta **14 créditos por cada 1,000 caracteres, redondeando hacia arriba**. Un largo de 9 min ≈ 8,800
+  caracteres ≈ 126 créditos. *(Aquí decía 28 desde el 19 nov 2026 y era el doble de lo real: medido el 30 nov
+  2026 contra los cargos de vidIQ —muestra de 267 caracteres = 14; toma de 4,755 = 70; toma de 4,009 = 70—.
+  Esa cifra equivocada nos hizo descartar la voz de IA en largos durante semanas por un costo que no existía.)* **Antes de gastar en el guion completo, genera siempre una muestra de 10–15 s** y que JP
   la apruebe (JP, 16 nov 2026).
 - **Voces en español del catálogo:** no hay ninguna mexicana. Francisco (`EK54is7sa3aPFLD9BwCC`) es la única masculina
   latinoamericana y es la más cercana a la voz de JP; Andrea es colombiana, Antonio y Carolina son de España.
