@@ -1,0 +1,58 @@
+{
+  "title": "El que ganó noviembre perdió el primer día de diciembre",
+  "host": {
+    "outfit": "blazer",
+    "accessory": "ninguno",
+    "prop": "ninguno"
+  },
+  "sources": "Yahoo Finance · cierres del 1 de diciembre de 2026",
+  "slides": [
+    {
+      "type": "portada",
+      "kicker": "Martes 1 de diciembre de 2026 · cierre",
+      "title": "El que ganó noviembre perdió el primer día",
+      "size": 62,
+      "sub": "La BMV fue el único índice grande que subió en noviembre. El martes fue el único que bajó.",
+      "host": {
+        "act": "senala",
+        "mood": "down"
+      },
+      "host_size": 250
+    },
+    {
+      "type": "rondas",
+      "kicker": "Martes 1 de diciembre de 2026",
+      "title": "Cómo cerró el primer día del mes",
+      "sub": "Variación contra el cierre del lunes 30 de noviembre de 2026.",
+      "show_names": true,
+      "rows": [
+        {"name": "Nasdaq 100", "value": 1.69, "text": "1.69%"},
+        {"name": "Nasdaq", "value": 1.31, "text": "1.31%"},
+        {"name": "S&P 500", "value": 0.81, "text": "0.81%"},
+        {"name": "Dow Jones", "value": 0.22, "text": "0.22%"},
+        {"name": "BMV IPC", "value": -0.41, "text": "(0.41%)"}
+      ]
+    },
+    {
+      "type": "dato",
+      "kicker": "El espejo, en un solo día",
+      "title": "Exactamente al revés que en noviembre",
+      "bullets": [
+        "En noviembre: la BMV subió 3.11% y el S&P 500 bajó 3.10%",
+        "El martes 1 de diciembre: la BMV bajó 0.41% y el S&P 500 subió 0.81%",
+        "Un mes ganador no dice nada de lo que pasa al día siguiente"
+      ]
+    },
+    {
+      "type": "pregunta",
+      "kicker": "Tu turno",
+      "question": "¿Cada cuánto revisas tus inversiones?",
+      "cta": "Te leo en los comentarios 👇",
+      "host": {
+        "act": "cierre"
+      },
+      "host_size": 250
+    }
+  ],
+  "text": "El martes 1 de diciembre de 2026 arrancó el mes justo al revés de como terminó noviembre. Wall Street subió —el Nasdaq 100 un 1.69%, el Nasdaq 1.31%, el S&P 500 un 0.81% y el Dow Jones 0.22%— y la Bolsa Mexicana fue la única que cerró abajo, con una caída de 0.41%.\n\nEn noviembre había pasado lo contrario: la BMV fue el único índice grande que ganó (+3.11%) mientras el S&P 500 perdía 3.10%. En un solo día se dio la vuelta.\n\nNo es una rareza, es cómo funciona: el que va ganando un mes no es el que va a ganar el siguiente, y un día no es una tendencia. Por eso mirar la cartera todos los días suele costar más de lo que ayuda.\n\n¿Cada cuánto revisas tus inversiones?\n\nFuente: Yahoo Finance, cierres del 1 de diciembre de 2026.\nContenido educativo. No es asesoría financiera ni una recomendación de compra o venta.\nCosta Studio Finance, by JP Armendáriz.\n\n#BMV #inversiones #bolsa"
+}

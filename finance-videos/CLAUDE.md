@@ -244,6 +244,26 @@ se confirma con **al menos dos fuentes independientes del mismo día**. En la pu
 **Y antes de escribir: comprueba la fecha en hora de México, no la del contenedor**, que corre en UTC. Por eso dije
 "ayer" de algo que había pasado ese mismo día.
 
+## Un cierre bajado a los 30 minutos TODAVÍA se revisa (1 dic 2026)
+
+La publicación del 30 de noviembre salió con datos bajados 28 minutos después del cierre. Al día
+siguiente, los mismos campos de Yahoo habían cambiado:
+
+| Dato | Lo que publicamos | Lo revisado | Efecto |
+|---|---|---|---|
+| IPC, cierre del 30 nov | 71,934.77 | **71,948.00** | noviembre pasó de 3.09% a **3.11%** |
+| USD/MXN, cierre del 30 nov | 19.68 | **19.64** | noviembre pasó de 4.41% a ~4.19% |
+
+El 3.11% lo confirmó después, por su cuenta, la cobertura de cierre de elceo. O sea: **publicamos
+3.09% y el número bueno era 3.11%.** La conclusión del video no cambiaba, pero la cifra del titular sí.
+- **La ventana de 16:25 de Nueva York sirve para producir, no para dar por definitivo un cierre.**
+  Si la cifra va en el titular, vuelve a bajarla justo antes de entregar y compárala.
+- **El tipo de cambio es el peor de todos:** el mercado de divisas no tiene un cierre único, así que
+  la barra diaria de Yahoo depende de a qué hora se muestreó. Para el peso, la fuente es el **FIX de
+  Banxico**, que es la referencia oficial y no se mueve después. Yahoo solo para índices y acciones.
+- Y cuando una cobertura independiente dé una cifra distinta de la nuestra, **gana la cobertura hasta
+  que la fuente primaria diga otra cosa**: es la señal de que bajamos el dato demasiado pronto.
+
 ## Un número que ilustra se marca "ilustrativo" en pantalla (20 nov 2026)
 Del short de @DesarmadoYoutube que trajo JP: el velocímetro que sube a 150 lleva pegado, chiquito, **`km/h ·
 ilustrativo`**. No es el dato de un coche real y lo dicen ellos mismos, sin que nadie se los pida.

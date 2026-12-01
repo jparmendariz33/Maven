@@ -35,6 +35,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 ## Publicaciones (pestaña Publicaciones de YouTube; skill `/publicacion`)
 | Fecha | Tema | Carpeta |
 |---|---|---|
+| mar 1 dic 2026 ≈17:00 | Diciembre arrancó al revés: Wall Street subió y la BMV fue la única que cerró abajo (0.41%) | `videos/2026-12-01-POST-DICIEMBRE/` |
 | lun 30 nov 2026 ≈17:00 | Noviembre cerró y la BMV fue el único índice grande que ganó (+3.09%); en dólares cerró 1.3% abajo | `videos/2026-11-30-POST-NOVIEMBRE/` |
 | sáb 28 nov 2026 ≈17:00 | El dato de la semana: el dólar cerró en 19.70 pesos, su nivel más alto en un año (+3.2% en la semana, +9.6% en 2026) | `videos/2026-11-28-POST-PESO/` |
 | lun 16 nov 2026 | La IA cayó un día antes de que Nvidia reporte (Nasdaq −2.49%, chips −5.28%) | `videos/2026-11-16-POST-IA/` |
