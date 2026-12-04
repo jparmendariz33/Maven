@@ -1,0 +1,114 @@
+{
+  "ticker": "SEMANA",
+  "mode": "ranking",
+  "title": "Cómo cerró la bolsa esta semana",
+  "brand_colors": { "primary": "#2B1C14", "accent": "#D99A28" },
+  "host": { "wardrobe": "saco-arena" },
+  "_nota_datos": "CIFRAS PROVISIONALES: son del cierre del JUEVES 3 (lunes a jueves). El viernes 4, después de las 15:00 CDMX, se vuelven a bajar, SE REORDENA EL RANKING SI HACE FALTA y se rellenan. Fuente: Yahoo para índices y acciones; el peso, si entrara, saldría del FIX de Banxico y no de Yahoo.",
+  "_nota_cierre": "La frase de cierre es un principio general: sigue siendo cierta el viernes que viene con otras empresas y no dice de ninguna que suba, baje, se compre o se venda.",
+  "scenes": [
+    {
+      "type": "hook",
+      "host": { "act": "senala", "mood": "up" },
+      "kicker": "LA SEMANA · VIERNES 4 DE DICIEMBRE",
+      "title": "AMD subió 15% y Nvidia no se movió",
+      "logos": ["images/logo_amd.png", "images/logo_nvda.png"],
+      "logo_layout": "bloque",
+      "value": 15.52,
+      "prefix": "+",
+      "decimals": 1,
+      "unit": "%",
+      "tone": "up",
+      "caption": "Las dos venden lo mismo.",
+      "cue_value": "15%",
+      "signed": true,
+      "say": "Esta semana AMD subió 15% y Nvidia no se movió. Las dos venden lo mismo. Las cinco cosas que de verdad pasaron."
+    },
+    {
+      "type": "ranking",
+      "kicker": "5 · LA BOLSA MEXICANA",
+      "title": "La BMV se quedó parada",
+      "sub": "Semana del 27 de noviembre al 4 de diciembre de 2026",
+      "suffix": "%",
+      "bar": "azul",
+      "rows": [
+        { "name": "Nasdaq", "value": 2.67, "cue": 1.2 },
+        { "name": "IPC de la Bolsa Mexicana", "value": 0.1, "cue": 2.0 }
+      ],
+      "note": "Fuente: Yahoo Finance · cierre de la semana",
+      "say": "Número cinco: la bolsa mexicana se quedó parada. 0.1% en la semana, mientras el Nasdaq subía 2.7%."
+    },
+    {
+      "type": "ranking",
+      "kicker": "4 · BITCOIN SE SOLTÓ",
+      "title": "Bitcoin cayó y las bolsas subieron",
+      "sub": "Años moviéndose juntos; esta semana, no",
+      "suffix": "%",
+      "rows": [
+        { "name": "S&P 500", "value": 1.49, "cue": 1.4 },
+        { "name": "Bitcoin", "value": -13.95, "cue": 0.9 }
+      ],
+      "note": "Fuente: Yahoo Finance · cierre de la semana",
+      "say": "Número cuatro: bitcoin cayó 14%. Y las bolsas subieron. Ya no se mueven juntos."
+    },
+    {
+      "type": "metric",
+      "kicker": "3 · EL ÍNDICE DEL MIEDO",
+      "label": "VIX",
+      "fullname": "El índice del miedo de Wall Street",
+      "value": -22.5,
+      "decimals": 1,
+      "suffix": "%",
+      "cue_value": "22%",
+      "explain": "Mide cuánto movimiento esperan los inversionistas en los próximos 30 días. Cuando baja, es que están tranquilos.",
+      "cue_explain": "Mide",
+      "say": "Número tres: el índice del miedo se desinfló 22%. Mide qué tan nerviosos están los inversionistas."
+    },
+    {
+      "type": "ranking",
+      "kicker": "2 · LAS GRANDES SE SEPARARON",
+      "title": "No todas van juntas",
+      "sub": "El Nasdaq subió; dos de las más grandes, no",
+      "suffix": "%",
+      "signed": true,
+      "rows": [
+        { "name": "Nasdaq", "value": 2.67, "ref": true, "cue": 1.1 },
+        { "name": "Apple", "logo": "images/logo_aapl.png", "value": -3.26, "cue": 1.9 },
+        { "name": "Microsoft", "logo": "images/logo_msft.png", "value": -5.22, "cue": 1.5 }
+      ],
+      "note": "Fuente: Yahoo Finance · cierre de la semana",
+      "say": "Número dos: Microsoft bajó 5% y Apple 3%, en una semana en que el Nasdaq subió. No todas van juntas."
+    },
+    {
+      "type": "statement",
+      "kicker": "ANTES DEL NÚMERO 1",
+      "text": "Aquí no te digo qué comprar.",
+      "emphasis": "qué comprar.",
+      "sub": "Te digo qué pasó. Sígueme y te lo cuento cada viernes.",
+      "say": "Antes del número uno, sígueme: aquí no te digo qué comprar, te digo qué pasó."
+    },
+    {
+      "type": "ranking",
+      "kicker": "1 · EL DINERO DE LA IA CAMBIÓ DE SILLA",
+      "title": "AMD y Broadcom corrieron; Nvidia se quedó",
+      "sub": "Las tres venden chips para inteligencia artificial",
+      "suffix": "%",
+      "bar": "verde",
+      "rows": [
+        { "name": "AMD", "logo": "images/logo_amd.png", "value": 15.52, "cue": 1.3 },
+        { "name": "Broadcom", "logo": "images/logo_avgo.png", "value": 10.16, "cue": 2.0 },
+        { "name": "Nvidia", "logo": "images/logo_nvda.png", "value": 0.05, "cue": 2.7 }
+      ],
+      "note": "Fuente: Yahoo Finance · cierre de la semana",
+      "say": "Número uno: el dinero de la inteligencia artificial cambió de silla. AMD subió 15%, Broadcom 10%, y Nvidia se quedó en cero."
+    },
+    {
+      "type": "outro",
+      "host": { "act": "saluda", "mood": "calm" },
+      "title": "Una semana no es una tendencia",
+      "sub": "Pero cuando el líder se queda quieto y el segundo corre, vale la pena mirar.",
+      "cta": "ESTE DOMINGO 10:00 · Qué hacer con tu aguinaldo o tu prima",
+      "say": "Una semana no es una tendencia. Pero cuando el líder se queda quieto y el segundo corre, vale la pena mirar."
+    }
+  ]
+}
