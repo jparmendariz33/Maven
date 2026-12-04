@@ -1,4 +1,4 @@
-# Historia 3D · MERCADO LIBRE · **v2, con los mundos realistas** (3 dic 2026, 20:40 CDMX)
+# Historia 3D · MERCADO LIBRE · **v3, con los logotipos reales** (3 dic 2026, 21:10 CDMX)
 
 **Formato:** `/historia` · historia 3D PUENTE · **10 escenas** · **183 palabras**
 **Duración estimada:** **~78 s** (183 palabras ÷ 145 palabras/min con `voz3d.py --aire 0.7`, más `tail: 2.0`).
@@ -9,6 +9,11 @@ a medir, porque pasar de 1,000 duplica el costo.
 **Puente a:** el largo del **domingo 6 dic, 10:00** — *"Qué hacer con tu aguinaldo o tu prima de diciembre:
 5 opciones por riesgo"*.
 **Estado:** 🚦 **PRIMERA PUERTA — esperando OK. No se ha construido nada.**
+
+**Qué cambió de la v2 a la v3** (JP, 3 dic, 21:00): **entran los logotipos reales** —§3b dice en qué objeto va cada
+uno, de qué archivo sale y con qué licencia— y **la primera imagen lleva el logo grande en la pared de la nave
+mientras la voz nunca dice el nombre**, para que el espectador reconozca la empresa por sí mismo. La narración no se
+tocó: sigue en 972 caracteres.
 
 **Qué cambió de la v1 a la v2** (todo pedido por JP el 3 dic):
 1. **Los mundos se vuelven realistas y detallados** — el Obelisco y la 9 de Julio con coches y gente, el centro
@@ -30,14 +35,19 @@ a medir, porque pasar de 1,000 duplica el costo.
 3. **Su posición NO se menciona.** Instrucción textual: *"simplemente estamos haciendo algo descriptivo"*.
 4. **El largo del domingo 6 no se pivotea**; pasa a llamarse *"…tu aguinaldo o tu prima de diciembre…"*.
    **Mercado Libre completo se va al domingo 10 de enero** (ya anotado en `plan/calendario-largos.md`).
-5. ⏳ **PENDIENTE — los logotipos reales.** JP pide el logo en los camiones, en los uniformes y detrás en la
-   bolsa. **`CLAUDE.md` lo prohíbe** en las historias 3D: *"sin logotipos reales: los nombres van como texto"*.
-   Lo leo como que JP levanta esa regla para esta pieza, **pero no lo construyo hasta que lo diga explícito.**
-   Si sí: el logo se baja con `scripts/fetch_images.py` del material de marca de la propia empresa, se anota su
-   licencia en `images/credits.json`, y se usa **como textura**, nunca redibujado ni generado con IA. Si no: los
-   camiones y las batas van en el amarillo de la marca **sin** logo, y el nombre va como texto en los letreros.
-   **Todo lo demás del guion funciona igual en los dos casos.**
-6. ⏳ **PENDIENTE — el hueco de publicación** (§6).
+5. ✅ **RESUELTO — los logotipos reales VAN.** Instrucción textual de JP: *"sí pon los logos, o sea,
+   explícitamente… como siempre lo hemos hecho con Apple, también lo hicimos, pusimos el logo con Nubank, o sea,
+   siempre los ponemos."* La convención de *"sin logotipos reales"* de las historias 3D **queda levantada**, y la regla
+   nueva ya está escrita en `CLAUDE.md`. El plan de logos, archivo por archivo y plano por plano, está en §3b.
+   *(Nota de rastro, para no repetir la confusión: los logos de Apple y Nubank que JP recuerda son de los **shorts**,
+   que usan fotos reales. Las historias 3D sí iban sin ellos —la de SpaceX y la de Steve Jobs lo dicen por escrito—
+   pero por convención del formato, no porque el motor no pudiera. Desde hoy van en los dos formatos.)*
+6. ✅ **RESUELTO — el logo en la primera imagen, sin decir el nombre.** Pedido de JP: *"no mencionaría en la primera
+   frase de Mercado Libre, pero en la primera imagen del primer mundo pondría el fondo de Mercado Libre… para que así
+   quede explícito de forma indirecta que estamos hablando de esa empresa."* La narración **no cambia ni un
+   carácter**: el gancho ya decía *"esta empresa"* y nunca la nombra. Lo que cambia es la escena 1, donde el logo entra
+   grande en la pared de la nave. El espectador la reconoce solo. Ver §3b y la escena 1.
+7. ⏳ **PENDIENTE — el hueco de publicación** (§6).
 
 ---
 
@@ -233,6 +243,68 @@ como carteles apagados: es el error que ya cometí una vez.
 **Qué pasa durante la escena:** la mano **golpea la campana**, la pantalla de atrás **cambia** al nombre de la
 empresa, y cae **confeti chico** —calibrado para el plano más cerrado del video y extinguido antes de la 7.
 
+## 3b · Los logotipos: en qué objeto, de qué archivo, con qué licencia
+
+**El motor ya lo soporta y no hay que construir nada.** Los logos se declaran en **`story.images`** —`player.js` los
+carga con `L.loadImgs` y el código los llama, literal, *"logos oficiales declarados por el story"*— y se montan con
+**`L.imgPlane(clave, ancho, alto, {emissive})`**, que es un plano con fondo transparente. Con `emissive` cuando van
+sobre una pantalla; sin él cuando van sobre una pared, un camión o una gorra, para que la luz de la escena los toque
+igual que a la plastilina y no se vean pegoteados.
+
+**Los archivos, ya bajados y anotados en `images/credits.json`:**
+
+| Clave | Qué es | Fuente | Licencia |
+|---|---|---|---|
+| `logo` | **el logotipo de hoy**: *mercado libre* en dos líneas, azul marino | *Mercado Libre wordmark (Spanish version).svg*, Commons · autor declarado: **Mercado Libre** | **dominio público** · la marca sigue registrada |
+| `retro` | **el logotipo ANTIGUO**, *MercadoLibre.com* en azul y amarillo, el que usó desde los primeros años hasta 2016 | *MercadoLibre logo.PNG*, Commons · autor declarado: **MercadoLibre** | **dominio público** · la marca sigue registrada |
+| `ebay` | el logotipo de eBay para la placa de la escena 5 | pendiente de bajar | se verifica al bajarlo; si no sale limpio, la placa dice **`EBAY`** en texto, como en la v2 |
+
+**El hallazgo que vale más que los dos logos: el archivo antiguo es de época.** No lo bajé buscando eso —salió al
+buscar el símbolo— pero resuelve un problema que la v2 tenía abierto. Poner el logotipo de **hoy** en las escenas de
+**2001 y 2007** es el mismo anacronismo que poner pantallas LED en el Buenos Aires de 1999, y se nota igual. Con los
+dos archivos, el video hace lo correcto: **`retro` en las escenas 5 y 6**, **`logo` en la 1, la 7 y la 8**. El
+espectador que lo note siente que el video sabe de lo que habla; el que no, ve algo que simplemente encaja.
+
+**Lo que NO conseguí, y por eso no va:** el **símbolo suelto** —la insignia blanca con el apretón de manos amarillo—
+**no existe como archivo libre** en Commons; solo está dentro del logotipo completo. Y no se redibuja (la regla nueva
+de `CLAUDE.md` lo prohíbe, y con razón: un logo redibujado deja de ser el logo). Así que **donde la v2 pedía el
+símbolo chico va el logotipo completo**, más chico. En la gorra, donde no cabría legible, no va nada: va el
+**amarillo de la marca**, que a ese tamaño es lo que de verdad se lee.
+
+**Y la librea de las camionetas ya no la estoy inventando.** Bajé una **foto real** de una camioneta de reparto suya
+—`referencia/van_chile.jpg`, de Commons, CC BY-SA 4.0 de Igallards7— **como referencia de modelado, no para
+publicarla**: en las historias 3D no entran fotos, y esa no entra. Lo que se ve en ella y por tanto es lo que se
+construye: la camioneta es **amarilla entera, de un amarillo fuerte**; el logotipo va **arriba, en el panel lateral
+trasero**, en dos líneas y con la insignia del apretón de manos a su izquierda; el texto es **azul marino sobre el
+amarillo**; y es una **furgoneta de reparto compacta**, no un camión grande. *(La decoración verde de hojas y planeta
+de esa foto es de las eléctricas y **no se copia**: sería decir algo sobre su flota que el video no sostiene.)*
+
+**Lo que "dominio público" sí y no quiere decir, porque no es lo mismo:** los dos archivos están en Commons como
+dominio público —la forma es demasiado simple para tener derecho de autor— y al mismo tiempo marcados
+**`trademarked`**. Para lo nuestro, que es **contar la historia de la empresa**, el uso editorial de una marca está
+bien. Lo que no se puede, y no se hace en ninguna escena, es sugerir que la empresa patrocina, respalda o es socia del
+canal. Por eso el logo va **sobre sus propias cosas** —la pared de su nave, su camión, su gorra, su pantalla en la
+bolsa— y nunca al lado del nombre del canal ni en el cierre.
+
+**Dónde aparece cada uno, plano por plano:**
+
+| Escena | Dónde va | Clave | Cómo |
+|---|---|---|---|
+| **1** | **la pared del fondo de la nave**, grande, entre la estantería y el techo | `logo` | `imgPlane('logo', 8, 3.3)`, sin `emissive`, sobre el muro |
+| **1** | **el panel lateral trasero de las dos camionetas**, arriba, como en la foto | `logo` | `imgPlane` chico, por delante de la carrocería |
+| **1** | la caja que se abre en la puerta de la casa | `logo` | minúsculo, en la cara de la caja |
+| **1, 8, 9, 10** | el **chaleco** de la gente de la nave (la gorra va solo en amarillo) | `logo` | plano minúsculo, cosido al grupo del actor, en coordenadas **locales** |
+| **3 y 7** | el costado del **carrito de reparto** | `logo` | chico |
+| **5 · 2001** | la pantalla del monitor de tubo, encendida | **`retro`** | con `emissive` bajo (es un CRT) |
+| **5** | la placa que baja sobre el escritorio | `ebay` | o **texto `EBAY`** si el archivo no sale limpio |
+| **6 · 2007** | **la pantalla curva gigante** detrás del podio | **`retro`** | `imgPlane('retro', 7.5, 2.9, {emissive: .9})`, brilla sola |
+| **7 · hoy** | el letrero del edificio que aparece al final de la cuesta | `logo` | chico, con `emissive` suave |
+| **8** | la terminal de pago y la franja de la tarjeta | `logo` | con `emissive` solo en la terminal |
+
+**Lo que NO lleva logo, a propósito:** la escena 2 (es **1999**, la empresa acaba de nacer y aún no hay nada que
+marcar: el cuarto está vacío a propósito), la escena 4 (es la calle de un banco cualquiera, y el banco **no se
+nombra ni se marca**), y el cierre de la escena 10, donde solo va la firma del canal.
+
 ### Y el costo de todo esto, dicho de frente
 Este guion pide **cuatro veces más geometría** que la historia del interés compuesto: coches, multitudes,
 fachadas con ventanas, una nave con estantería. El render va por CPU, así que: los coches y la gente de fondo
@@ -276,10 +348,16 @@ en Buenos Aires.»
    el cuadro, cuatro personas con **chaleco y gorra amarillos** trabajando —una escanea y el lector destella,
    una empuja un carro, una apila, una cierra una caja—, la **estantería al fondo con totes azules y
    amarillos**, las lámparas colgantes. En primer plano, desenfocada, la esquina de una caja.
+   **Y lo primero que se ve, grande, en la pared del fondo: el logotipo de Mercado Libre** (`imgPlane('logo', 8, 3.3)`),
+   entre la estantería y el techo, iluminado por las lámparas de la nave. **La voz no dice el nombre** —dice *"esta
+   empresa"*— y no hay rótulo que lo diga: el espectador reconoce la empresa por el logo, solo, en el primer segundo.
+   Eso es lo que JP pidió, y es más fuerte que anunciarlo.
 2. **(3.5 – 6.5 s · la cámara sigue a la camioneta y baja a entero)** Una **camioneta de reparto amarilla**
-   sale por el portón y la cámara la acompaña a la calle: coches, dos peatones, fachadas con ventanas.
+   sale por el portón —**con el logotipo arriba en el panel lateral trasero, como en la foto de referencia**— y la cámara la acompaña a la calle: coches, dos
+   peatones, fachadas con ventanas.
 3. **(6.5 – 9.5 s · plano entero)** La camioneta se detiene y, en **la puerta de una casa**, una persona
-   **recibe la caja y la abre**. Ahí termina el gancho: el negocio completo, de la banda a la puerta.
+   **recibe la caja y la abre**. La caja también **lleva el logotipo**. Ahí termina el gancho: el negocio completo, de la
+   banda a la puerta, y la empresa ya identificada sin haberla nombrado.
 **RÓTULO, dos tiempos:** entra `Todo 2006: 52 millones de dólares` y ~0.3 s después, debajo y en mostaza,
 `hoy: eso cada 16 horas`. **Letra chica:** `prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días`.
 **SFX:** `[.06, 'ticks', .8, .5]`.
@@ -338,8 +416,9 @@ sienta en el escalón, otro se encoge de hombros.
 
 **SE VE:** **El mismo cuarto de la escena 2**, ahora con **más luz, dos escritorios más y tres personas
 trabajando al fondo**: el cuarto creció. **Plano americano** de los dos personajes —el muchacho y un visitante
-de traje— **dándose la mano**. Sobre el escritorio baja y se queda **una placa de texto: `EBAY`** (texto,
-nunca el logo). En el mapa de la pared **ya hay muchos alfileres**.
+de traje— **dándose la mano**. Sobre el escritorio baja y se queda **una placa con el logotipo de eBay**
+(`imgPlane("ebay", ...)`; si el archivo no sale limpio, la placa dice **`EBAY`** como texto y funciona igual). En el mapa de la pared **ya hay muchos alfileres**, y en
+el monitor de tubo, encendido, **el logotipo de entonces** (`retro`).
 **RÓTULO, dos tiempos (el segundo y último del video):** entra `Se volvió su socio` y ~0.3 s después, debajo y
 en mostaza, `y aceptó no competirle`. **Letra chica:** `septiembre de 2001 · prospecto de MercadoLibre, SEC`.
 **SFX:** `[.62, 'vote']`.
@@ -350,7 +429,7 @@ en mostaza, `y aceptó no competirle`. **Letra chica:** `septiembre de 2001 · p
 **NARRA:** «En 2007 llegó a la bolsa de Nueva York, ocho años después de aquel cuarto.»
 
 **SE VE:** Cámara **abajo mirando hacia arriba** (y≈1.0). El personaje, ahora de traje, **golpea la campana**
-del podio. Detrás, la **pantalla curva gigante** cambia al nombre de la empresa. Alrededor, **una docena de
+del podio. Detrás, la **pantalla curva gigante** cambia **al logotipo de entonces**. Alrededor, **una docena de
 personas aplaudiendo con los brazos arriba** (ocho actores reales, el resto siluetas). Por el ventanal,
 **Times Square**: fachadas hechas de pantallas, letreros apilados, las escaleras rojas del TKTS.
 **Las pantallas brillan solas** (`emissive` + `emissiveMap`). **Confeti chico**, calibrado para este plano, que
@@ -424,7 +503,8 @@ se ve con claridad.»** y el aviso legal (`Contenido educativo. No es asesoría 
 
 ## 4 · Factibilidad
 
-**Existe y se usa tal cual:** `cineWorld` · `actor` + `pose` · `rbox` + `clay2` · `label3d` · `plaque` ·
+**Existe y se usa tal cual:** `story.images` + `L.loadImgs` + **`L.imgPlane`** (los logos: el motor ya los soporta) ·
+`cineWorld` · `actor` + `pose` · `rbox` + `clay2` · `label3d` · `plaque` ·
 `merged` / `blobs` (los coches y la multitud) · `burst` (el confeti) · `tide` · `pop` · la etiqueta que apunta ·
 el contador del overlay 2D · **el carrito sobre la curva, que es el de SpaceX y ya está construido**.
 
@@ -455,8 +535,8 @@ el contador del overlay 2D · **el carrito sobre la curva, que es el de SpaceX y
   del rótulo por lejos que estén: en W2 y W4 **el fondo crece con la escena** y la cámara va alta.
 - **`ao: true` no se usa** en este servidor.
 
-**Lo que NO lleva:** contador de fichas fijas, recuadro esquema, el recorte 3D de JP, fotos, gráficas de línea
-sueltas, ni —salvo que JP lo autorice— logotipos reales.
+**Lo que NO lleva:** contador de fichas fijas, recuadro esquema, el recorte 3D de JP, fotos de fondo ni gráficas de
+línea sueltas. **Logotipos reales sí lleva**, según §3b.
 
 ---
 

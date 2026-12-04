@@ -12,7 +12,7 @@ sea cliente de la agencia sin declararlo.
 Flujo CON voz de IA (el de ahora): `story.js` → `render3d.js --qa` + cuadros `--at` → **capturas a JP y su OK** → voz en UNA toma →
 `process_voice.py` → `scripts/voz3d.py --aire 0.7` → `make_audio.py` (partitura al 60% de la voz) → `render3d.js`.
 Sin voz de IA (JP graba encima): igual pero con `scripts/pace3d.py` en lugar de la voz y `voz3d.py`.
-Ideas en `plan/banco-historias.md`. Aquí NO van fotos: todo es maqueta 3D propia, sin logotipos reales.
+Ideas en `plan/banco-historias.md`. Aquí NO van fotos: todo es maqueta 3D propia. **Los logotipos reales SÍ van** (JP, 4 dic 2026): se declaran en `story.images`, se bajan con `fetch_images.py` y se montan con `L.imgPlane(clave, ancho, alto)` sobre los objetos de la empresa; nunca redibujados ni generados con IA. Ver la regla del Bloque 1.
 
 **JP en 3D (anfitrión del canal; aprobado el 11 nov 2026, obligatorio):** el personaje 3D de JP sale como recorte con fondo transparente,
 chico (≈1/8 de la pantalla), encima de la escena y reaccionando a ella; el protagonista es el tema (foto a toda la pantalla con
@@ -195,6 +195,36 @@ puente en una frase.
 **Y si el largo es educativo y no tiene empresa, el puente se busca por dónde pasa ese dinero, no por el dato
 más llamativo del guion.** (La regla de `/historia` §1 decía "la empresa que ese largo usa de ejemplo"; cuando
 no hay ninguna, esto es lo que la sustituye.)
+
+## Los logotipos reales SÍ van en las historias 3D (JP, 4 dic 2026)
+
+Hasta hoy las historias 3D ponían el nombre de la empresa **como texto**: en la de SpaceX dice *"no se usan logotipos
+reales (SpaceX y xAI aparecen solo como texto)"* y en la de Steve Jobs, *"Apple Computer y Apple 1 aparecen solo como
+texto"*. **Esa convención queda levantada.** Instrucción de JP: *"sí pon los logos, o sea, explícitamente… como siempre
+lo hemos hecho con Apple, también lo hicimos, pusimos el logo con Nubank, o sea, siempre los ponemos."*
+
+Para que quede claro de dónde venía la confusión, porque importa para no repetirla: los logos de Apple y Nubank que JP
+recuerda son de los **shorts**, que usan fotos reales y `images/logo.png`. Las **historias 3D** iban sin ellos por
+convención del formato, no por una restricción del motor. De hoy en adelante van en los dos formatos.
+
+**Cómo se ponen, que el motor ya lo soporta y no hay que construir nada:**
+- Se declaran en `story.images` (`player.js` los carga con `L.loadImgs`, y el propio código los llama *"logos oficiales
+  declarados por el story"*).
+- Se montan con **`L.imgPlane(clave, ancho, alto, {emissive})`**, que es un plano con fondo transparente. Con `emissive`
+  si va sobre una pantalla, sin él si va sobre una pared, un camión o una gorra.
+- Se bajan **siempre** con `scripts/fetch_images.py` de una fuente verificable —el material de marca de la propia
+  empresa o Wikimedia Commons— y la licencia queda anotada en `images/credits.json`.
+- **Nunca redibujados a mano ni generados con IA**, aunque el resto del mundo sea de plastilina. Un logo redibujado se
+  ve mal y además deja de ser el logo.
+- **Van sobre los objetos de la empresa** —camiones, uniformes, cajas, una pantalla, la pared de una nave— no flotando
+  en el aire ni como fondo de pantalla completa.
+- Dominio público **no es** permiso de marca: casi todos estos archivos están en Commons como "dominio público" por
+  falta de originalidad, y a la vez marcados **`trademarked`**. Para uso editorial —contar la historia de la empresa—
+  está bien; lo que no se puede es sugerir patrocinio, respaldo o sociedad con el canal.
+
+**El truco de realismo que JP pidió y conviene volver a usar:** en la primera imagen del video, el logo **no se
+anuncia**; se pone en el fondo del mundo —la pared de la nave, el costado del camión— y la voz **no dice el nombre**.
+El espectador reconoce la empresa solo, y eso engancha más que decírselo.
 
 ## El canal es para todo el que habla español, no solo para México (JP, 4 dic 2026)
 

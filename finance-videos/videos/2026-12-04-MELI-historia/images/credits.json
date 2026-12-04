@@ -1,0 +1,32 @@
+{
+ "images/logo.png": {
+  "title": "Mercado Libre wordmark (Spanish version).svg",
+  "credit": "Logo: marca registrada de MercadoLibre, Inc. · archivo en dominio público vía Wikimedia Commons",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mercado_Libre_wordmark_(Spanish_version).svg",
+  "provider": "Wikimedia Commons",
+  "creator": "Mercado Libre/Mercado Livre",
+  "license": "Dominio público (por falta de originalidad) · la marca sigue registrada",
+  "kind": "logo",
+  "nota": "Logotipo ACTUAL, en dos líneas. Para la pared de la nave (escena 1) y la pantalla del Nasdaq (escena 6)."
+ },
+ "referencia/van_chile.jpg": {
+  "title": "Furgón de reparto eléctrico de MercadoLibre Chile.jpg",
+  "credit": "Foto: Igallards7 · CC BY-SA 4.0 · Wikimedia Commons",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Furg%C3%B3n_de_reparto_el%C3%A9ctrico_de_MercadoLibre_Chile.jpg",
+  "provider": "Wikimedia Commons",
+  "creator": "Igallards7",
+  "license": "CC BY-SA 4.0",
+  "kind": "referencia",
+  "nota": "NO SE PUBLICA. Es referencia de modelado: así es la librea real de una camioneta de reparto. En las historias 3D no entran fotos."
+ },
+ "images/retro.png": {
+  "title": "MercadoLibre logo.PNG",
+  "credit": "Logo: marca registrada de MercadoLibre, Inc. · archivo en dominio público vía Wikimedia Commons",
+  "source_url": "https://commons.wikimedia.org/wiki/File:MercadoLibre_logo.PNG",
+  "provider": "Wikimedia Commons",
+  "creator": "MercadoLibre",
+  "license": "Dominio público (por falta de originalidad) · la marca sigue registrada",
+  "kind": "logo",
+  "nota": "Logotipo ANTIGUO (MercadoLibre.com, azul y amarillo), el que la empresa usó desde los primeros años hasta 2016. Es el que toca de época en las escenas 5 (2001) y 6 (2007); NO se usa para el hoy."
+ }
+}
