@@ -19,6 +19,13 @@ const { chromium } = require('playwright');
 const vdir = path.resolve(process.argv[2] || '.');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? +process.argv[i + 1] : d; };
 const MUESTRAS = arg('--muestras', 7), MIN = arg('--min', .22), TOP = arg('--top', 40);
+// --dentro <a,b,c>: además de los objetos de primer nivel, compara entre sí los HIJOS de esos
+// grupos. Hace falta para una mesa de utilería (el mostrador de la escena de Mercado Pago lleva
+// la terminal, la tarjeta y el teléfono colgando del MISMO grupo, así que al primer nivel son
+// invisibles). No se hace con todos los grupos porque un vehículo, un edificio o un mapa son UNA
+// pieza montada a propósito: sus partes se solapan y salen 800 falsos positivos.
+const iD = process.argv.indexOf('--dentro');
+const DENTRO = iD > 0 ? (process.argv[iD + 1] || '').split(',').map(x => x.trim()).filter(Boolean) : [];
 
 // Pares que SE TOCAN A PROPÓSITO y no son un defecto. La clave es "escena · a  ×  b", con los
 // dos nombres en orden alfabético, igual que se imprimen.
@@ -37,7 +44,7 @@ const PERMITIDOS = new Set([
     + '?render=1&rs=.25&v=' + encodeURIComponent(storyURL));
   await pg.waitForFunction('window.ENGINE_READY', null, { timeout: 120000 });
 
-  const hallazgos = await pg.evaluate(async ({ MUESTRAS, MIN, storyURL }) => {
+  const hallazgos = await pg.evaluate(async ({ MUESTRAS, MIN, storyURL, DENTRO }) => {
     const T = window.L.THREE, W = window.WORLDS;
     const story = (await import(storyURL)).default;
     const SC = story.scenes, LINEA = window.TIMELINE;
@@ -50,6 +57,7 @@ const PERMITIDOS = new Set([
         if (Array.isArray(v)) v.forEach((x, i) => { if (x && x.isObject3D && !x.userData.nom) x.userData.nom = `${k}[${i}]`; });
       }
       w.scene.children.forEach((c, i) => { if (!c.userData.nom) c.userData.nom = c.type + ' #' + i; });
+      w.scene.traverse(o => o.children.forEach((c, i) => { if (!c.userData.nom) c.userData.nom = c.type.replace('Mesh', 'm') + i; }));
     }
     const nom = o => o.userData.nom || (o.type + '#' + o.id);
     const vol = c => Math.max(0, c.max.x - c.min.x) * Math.max(0, c.max.y - c.min.y) * Math.max(0, c.max.z - c.min.z);
@@ -60,16 +68,27 @@ const PERMITIDOS = new Set([
       for (let m = 0; m < MUESTRAS; m++) {
         const t = L.t0 + (L.t1 - L.t0) * ((m + .5) / MUESTRAS);
         window.renderAt(t);
-        const piezas = [];
-        for (const o of w.scene.children) {
-          if (!o.visible) continue;
+        // Nivel 1: los objetos de primer nivel del mundo. Nivel 2: los hijos de cada uno de
+        // ellos, entre sí — JP cazó la terminal y el teléfono metidos en la mesa, y los tres
+        // cuelgan del MISMO grupo (el mostrador), así que al nivel 1 eran invisibles.
+        const piezas = [], grupos = [];
+        const admite = o => {
+          if (!o.visible || o.isLight) return null;
           const e = new T.Vector3(); o.getWorldScale(e);
-          if (Math.max(e.x, e.y, e.z) < .02) continue;           // escondido con scale ~0
-          if (o.isLight) continue;
+          if (Math.max(e.x, e.y, e.z) < .02) return null;        // escondido con scale ~0
           const c = new T.Box3().setFromObject(o);
-          if (!isFinite(vol(c)) || vol(c) === 0) continue;
-          if (vol(c) > VOL_GRANDE) continue;                      // suelo, cielo, la nave
-          piezas.push({ o, c });
+          if (!isFinite(vol(c)) || vol(c) === 0) return null;
+          if (vol(c) > VOL_GRANDE) return null;                   // suelo, cielo, la nave
+          return { o, c };
+        };
+        for (const o of w.scene.children) {
+          const p2 = admite(o); if (!p2) continue;
+          piezas.push(p2);
+          if (DENTRO.includes(nom(o)) && o.children.length > 1) {
+            const hijos = [];
+            for (const h of o.children) { const q2 = admite(h); if (q2) hijos.push(q2); }
+            if (hijos.length > 1) grupos.push({ pad: o, hijos });
+          }
         }
         // Segunda pasada: la caja de un GRUPO miente. La tarima mide hasta arriba del mostrador
         // que lleva encima, así que cualquiera que esté de pie sobre ella "choca" con ella. Un
@@ -91,23 +110,27 @@ const PERMITIDOS = new Set([
           const oz = Math.min(A.max.z, B.max.z) - Math.max(A.min.z, B.min.z);
           return [Math.min(ox, oy, oz), ox, oy, oz];
         };
-        for (let a = 0; a < piezas.length; a++) for (let z = a + 1; z < piezas.length; z++) {
-          if (solape(piezas[a].c, piezas[z].c)[0] <= MIN) continue;
+        const mide = (pa, pz, pref) => {
+          if (solape(pa.c, pz.c)[0] <= MIN) return;
           let dentro = 0, ox = 0, oy = 0, oz = 0;
-          for (const A2 of mallas(piezas[a])) for (const B2 of mallas(piezas[z])) {
+          for (const A2 of mallas(pa)) for (const B2 of mallas(pz)) {
             const [d2, x2, y2, z2] = solape(A2, B2);
             if (d2 > dentro) { dentro = d2; ox = x2; oy = y2; oz = z2; }
           }
-          if (dentro <= MIN) continue;
-          const na = nom(piezas[a].o), nb = nom(piezas[z].o);
-          const clave = s.id + ' · ' + [na, nb].sort().join('  ×  ');
+          if (dentro <= MIN) return;
+          const na = nom(pa.o), nb = nom(pz.o);
+          const clave = s.id + ' · ' + pref + [na, nb].sort().join('  ×  ');
           const prev = acc.get(clave);
           if (!prev || dentro > prev.dentro) acc.set(clave, { clave, escena: s.id, t: +t.toFixed(2), dentro: +dentro.toFixed(2), ejes: [+ox.toFixed(2), +oy.toFixed(2), +oz.toFixed(2)] });
-        }
+        };
+        for (let a = 0; a < piezas.length; a++) for (let z = a + 1; z < piezas.length; z++)
+          mide(piezas[a], piezas[z], '');
+        for (const gr of grupos) for (let a = 0; a < gr.hijos.length; a++)
+          for (let z = a + 1; z < gr.hijos.length; z++) mide(gr.hijos[a], gr.hijos[z], nom(gr.pad) + ' ‹ ');
       }
     }
     return [...acc.values()].sort((x, y) => y.dentro - x.dentro);
-  }, { MUESTRAS, MIN, storyURL });
+  }, { MUESTRAS, MIN, storyURL, DENTRO });
 
   const vistos = hallazgos.filter(h => !PERMITIDOS.has(h.clave));
   const ok = hallazgos.length - vistos.length;

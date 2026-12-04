@@ -304,7 +304,7 @@ reparto(L) {
   const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: SUELO, fog: [120, 460],
     hemi: .78, key: 3.3, keyPos: [-14, 22, 16], keyCol: '#FFF6E2',
     rim: 2.1, rimPos: [13, 12, -10], rimCol: '#CFE4F6', fill: .55 });
-  cielo(L, w, { sol: [34, 44, -96], nubes: 9, seed: 4 });
+  cielo(L, w, { sol: [34, 50, -96], nubes: 9, seed: 4 });
 
   // ---------- la nave: piso, columnas blancas, vigas y lucernarios
   const nave = new THREE.Group(); w.scene.add(nave); w.nave = nave;
@@ -475,7 +475,9 @@ reparto(L) {
   // LA TERMINAL: la Point Mini de verdad (JP mandó la foto del producto el 4 dic 2026).
   // Amarilla, con la banda de arriba (logo + icono sin contacto), la pantalla clara con el logo
   // y el teclado de dieciséis botones redondos negros, con el rojo y el verde abajo a la derecha.
-  const term = new THREE.Group(); term.position.set(-.1, 1.61, -.16); term.rotation.set(-.30, -.22, 0);
+  // Inclinada −.30 rad, la esquina baja del cuerpo cae .107 por debajo del origen del grupo,
+  // así que a y 1.61 (la tapa) la terminal se METÍA en la mesa. Se apoya a 1.72.
+  const term = new THREE.Group(); term.position.set(-.1, 1.72, -.16); term.rotation.set(-.30, -.22, 0);
   most.add(term); w.term = term;
   const cuerpoT = rbox(.86, 1.42, .14, .09, clay2('#F2D81A'));
   cuerpoT.position.y = .62; term.add(cuerpoT);
@@ -511,7 +513,7 @@ reparto(L) {
   // LA TARJETA: la débito real es NEGRA, con "MERCADO PAGO" grabado en grande, chip, el icono
   // sin contacto, la palabra debit y los dos círculos de Mastercard. No es la crema con franja
   // amarilla que yo había inventado.
-  w.tarjeta = new THREE.Group(); w.tarjeta.position.set(-1.25, 1.96, -.12); most.add(w.tarjeta);
+  w.tarjeta = new THREE.Group(); w.tarjeta.position.set(-1.25, 2.03, -.12); most.add(w.tarjeta);
   const cara = plaque(1.02, .64, (g, cw, ch) => {
     g.fillStyle = '#1B2430'; g.fillRect(0, 0, cw, ch);
     g.fillStyle = '#28333F';                                        // el grabado, apenas más claro
@@ -533,7 +535,7 @@ reparto(L) {
   const cantoT = rbox(1.02, .64, .035, .05, clay2('#1B2430')); cantoT.position.z = -.02; w.tarjeta.add(cantoT);
   const isoTj = imgPlane('iso', .17, .118); isoTj.position.set(-.37, -.2, .012); w.tarjeta.add(isoTj);
   w.tarjeta.rotation.set(-.14, .20, -.02);
-  const atril = rbox(.52, .1, .3, .04, clay2('#6E5A40')); atril.position.set(-1.25, 1.64, -.08); most.add(atril);
+  const atril = rbox(.52, .1, .3, .04, clay2('#6E5A40')); atril.position.set(-1.25, 1.66, -.08); most.add(atril);   // .05/2 por encima de la tapa (1.61)
 
   // EL TELÉFONO con la app: la pantalla de inicio real de Mercado Pago (captura de JP) —
   // cabecera amarilla con el saludo, el saldo grande, el botón azul de ingresar dinero, las dos
@@ -601,7 +603,8 @@ reparto(L) {
   w.scene.add(w.cliente);
   // el teléfono viaja con la mano del cliente: se coloca a mano en la escena, no cuelga del hueso
   w.telePos = k => {
-    w.tele.position.set(mix(2.0, .42, k), mix(2.05, 1.92, k), mix(1.5, .24, k));
+    // inclinado −.75 rad su esquina baja cae .357: a y 1.92 el teléfono se metía en la tapa (1.61)
+    w.tele.position.set(mix(2.0, .50, k), mix(2.22, 2.04, k), mix(1.5, .42, k));
     w.tele.rotation.set(mix(-.35, -.75, k), mix(-.5, -.25, k), 0);
   };
   w.telePos(0);
@@ -672,7 +675,7 @@ baires(L) {
   const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: VERDE_OSC, fog: [200, 900],
     hemi: .80, key: 3.0, keyPos: [-18, 24, 16], keyCol: '#FFF7E6',
     rim: 2.0, rimPos: [16, 11, -12], rimCol: '#CFE6F8', fill: .55 });
-  cielo(L, w, { sol: [-26, 46, -104], nubes: 11, alto: 30, ancho: 200, seed: 12, esc: 1.25 });
+  cielo(L, w, { sol: [-46, 44, -104], nubes: 11, alto: 30, ancho: 200, seed: 12, esc: 1.25 });
 
   // ---------- el obelisco
   const ob = new THREE.Group(); ob.position.set(0, 0, -22); w.scene.add(ob); w.ob = ob;
@@ -799,6 +802,9 @@ baires(L) {
   // EL MAPA: ahora es ARGENTINA, rotulada, con el logo y chinchetas en las ciudades.
   // (JP, punto 5: "no se entiende qué es el mapa que está atrás… si es Argentina, especificar
   //  que es Argentina y hacer mejor ese mapa. Yo pondría también el logo ahí.")
+  // JP, 4 dic 2026: "hay unos pines rojos que están en el mar". Eran posiciones a ojo sobre la
+  // placa. El dibujo publica aquí su transformación y los alfileres salen de lon/lat de verdad.
+  const AR = {};
   const mapa = plaque(2.8, 4.0, (g, cw, ch) => {
     g.fillStyle = '#F6F0DE'; g.fillRect(0, 0, cw, ch);
     g.fillStyle = '#DCEAF2'; g.fillRect(0, 0, cw, ch);                          // el mar
@@ -832,14 +838,20 @@ baires(L) {
       g.fillText(nom, a2 + (der ? cw * .028 : -cw * .028), b2 + cw * .018);
     });
     g.textAlign = 'left';
+    AR.px = px; AR.uv = uv; AR.cw = cw; AR.ch = ch;
   }, 640);
   mapa.position.set(-3.2, 4.4, -4.72); cuarto.add(mapa); w.mapa = mapa;
   const cartelML = rbox(3.2, 1.5, .12, .08, clay2('#FBF8F0')); cartelML.position.set(.3, 5.6, -4.74); cuarto.add(cartelML);
   w.mapaLogo = imgPlane('tira', 2.9, .93); w.mapaLogo.position.set(.3, 5.6, -4.66); cuarto.add(w.mapaLogo);
+  // siete ciudades argentinas de verdad (las tres rotuladas ya llevan su punto dibujado):
+  // Rosario, Tucumán, Salta, Corrientes, Mar del Plata, Neuquén y Comodoro Rivadavia.
   w.alfileres = [];
-  [[-.25, -.55], [-.55, .25], [.15, .55], [-.05, -.05], [.45, .05], [-.65, -.15], [.25, -.35]].forEach(([x, y]) => {
+  [[-60.6, -32.9], [-65.2, -26.8], [-65.4, -24.8], [-58.8, -27.5],
+   [-57.5, -38.0], [-68.1, -38.9], [-67.5, -45.9]].forEach(([lon, lat]) => {
+    const [cx2, cy2] = AR.px(...AR.uv(lon, lat));
     const a = L.mesh(new THREE.SphereGeometry(.09, 10, 8), clay2('#C2362E'));
-    a.position.set(-3.2 + x * 2.4, 4.4 + y * 3.2, -4.58); cuarto.add(a); w.alfileres.push(a);
+    a.position.set(-3.2 + (cx2 / AR.cw - .5) * 2.8, 4.4 + (.5 - cy2 / AR.ch) * 4.0, -4.58);
+    cuarto.add(a); w.alfileres.push(a);
   });
 
   w.fund = actor(FUNDADOR); w.fund.position.set(-2.6, 0, -.4); w.fund.rotation.y = .55; cuarto.add(w.fund);
@@ -883,7 +895,7 @@ carretera(L) {
   const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: false, fog: [130, 520],
     hemi: .72, key: 2.9, keyPos: [-12, 22, 16], keyCol: '#FFF6E6',
     rim: 2.0, rimPos: [14, 10, -10], rimCol: '#CFE6F8', fill: .50 });
-  cielo(L, w, { sol: [30, 42, -92], nubes: 10, alto: 28, ancho: 180, seed: 23 });
+  cielo(L, w, { sol: [44, 47, -92], nubes: 10, alto: 28, ancho: 180, seed: 23 });
 
   // ---------- la carretera por tramos
   const N = 34, LARGO = 2.2, ANCHO = 3.6;
@@ -920,7 +932,10 @@ carretera(L) {
     [-1, 1].forEach(s => { const poste = rbox(.14, 3.0, .14, .03, clay2('#9AA3AC')); poste.position.set(0, 1.5, s * .55); g.add(poste); });
     const cartel = label3d(txt, 2.8, 1.2, { bg: '#2F6B4A', ink: '#F4F2E6', font: '800 150px Unbounded', pw: 512, ls: 3 });
     cartel.position.set(0, 3.5, .1); g.add(cartel);
-    g.position.set(w.xDe(i), PERFIL(i) + .25, -2.3); via.add(g); w.senales[txt] = g;
+    // JP, 4 dic 2026: "ese letrero está flotando". A z −2.3 la calzada (±1.8) ya se acabó, así
+    // que los postes quedaban en el aire. Va una banqueta que empalma con el arcén.
+    const base = rbox(2.6, .54, 1.8, .05, clay2('#6E7A62')); base.position.set(0, -.27, 0); g.add(base);
+    g.position.set(w.xDe(i), PERFIL(i) + .25, -2.25); via.add(g); w.senales[txt] = g;
   });
 
   // ---------- CARTELES DE INGRESOS en la cuesta final (JP, 4 dic 2026: "si los edificios los estás
@@ -1083,7 +1098,7 @@ calle(L) {
   const w = L.cineWorld({ bg: CIELO_GRIS, bg2: CIELO_PLOMO, floor: '#6E6A62', fog: [140, 480],
     hemi: .50, key: 1.9, keyPos: [-10, 18, 12], keyCol: '#E6E8EA',
     rim: 1.4, rimPos: [12, 8, -8], rimCol: '#9FB0BE', fill: .38 });
-  cielo(L, w, { sol: [-30, 36, -80], nubes: 12, alto: 22, ancho: 120, prof: -74, seed: 31, esc: 1.5 });
+  cielo(L, w, { sol: [-30, 43, -80], nubes: 12, alto: 22, ancho: 120, prof: -74, seed: 31, esc: 1.5 });
   w.sol.material.emissiveIntensity = .45; w.halo.material.emissiveIntensity = .08;   // sol tapado
 
   // ---------- EL BANCO, de frente: escalones, seis columnas, frontón y letrero dorado
@@ -1143,8 +1158,12 @@ calle(L) {
     c.position.set(0, s * .5, 0); c.rotation.z = rot; w.cintas.add(c);
   });
   // El cartel iba en el centro y se comía el cruce de las cintas; baja al pie de la persiana.
-  const chapa = label3d('CERRADO', 2.1, .82, { bg: '#F2EEDC', ink: '#A8241C', font: '800 150px Unbounded', pw: 512, ls: 4 });
-  chapa.position.set(0, -2.05, .06); chapa.rotation.z = .08; w.cintas.add(chapa);
+  // JP, 4 dic 2026: al pie de la persiana la escalinata se comía media palabra. Sube por encima
+  // del cruce de las cintas, donde no lo tapa nada y se lee entero.
+  // 7 caracteres × .62 × 150 + 4 × 7 = 679 px y el lienzo medía 512: la palabra salía RECORTADA.
+  // Eso era lo que JP veía, no una oclusión. pw 1024.
+  const chapa = label3d('CERRADO', 2.3, .9, { bg: '#F2EEDC', ink: '#A8241C', font: '800 150px Unbounded', pw: 1024, ls: 4 });
+  chapa.position.set(0, 1.72, .06); chapa.rotation.z = .08; w.cintas.add(chapa);
   const candado = rbox(.44, .56, .18, .14, clay2('#6E7A84')); candado.position.set(0, -.02, .12); w.cintas.add(candado);
 
   // ---------- LLUVIA Y RAYOS (JP: "yo pondría rayos, yo pondría de que lluvia, si se puede")
@@ -1272,7 +1291,7 @@ marketsite(L) {
   const w = L.cineWorld({ bg: '#2E4866', bg2: '#15243A', floor: '#2A3340', fog: [70, 320],
     hemi: .46, key: 2.0, keyPos: [-9, 15, 12], keyCol: '#DCE8F6',
     rim: 2.8, rimPos: [10, 9, -7], rimCol: '#FFC98A', fill: .38 });
-  cielo(L, w, { sol: [-34, 40, -86], nubes: 7, alto: 30, ancho: 120, prof: -84, seed: 41 });
+  cielo(L, w, { sol: [-34, 46, -86], nubes: 7, alto: 30, ancho: 120, prof: -84, seed: 41 });
   w.sol.material.emissiveIntensity = .7;
 
   // ---------- LA TORRE DE PANTALLAS: el rasgo que hace reconocible el Nasdaq
@@ -1340,7 +1359,7 @@ marketsite(L) {
   for (let i = 0; i < 8; i++) {
     const a = actor({ ...TRAJE, seed: 30 + i, shirt: ['#23262F', '#2E2A33', '#1F2630', '#2A2630'][i % 4] });
     const lado = i < 4 ? -1 : 1, n = i % 4;                // cuatro a cada lado, nunca en el eje
-    a.position.set(lado * (3.7 + n * 1.75), 1.0, -1.0 + n * .95);   // 1.35 los dejaba solapados
+    a.position.set(lado * (3.7 + n * 2.1), 1.0, -1.0 + n * 1.15);   // 1.75/.95 aún se rozaban al aplaudir
     a.rotation.y = -lado * .42; w.scene.add(a); w.publico.push(a);
   }
   // LOS FOTOGRAFOS, abajo de la tarima y de espaldas: de ahi salen los flashes
@@ -1462,7 +1481,7 @@ const scenes = [
 // La toma sale de la nave, sigue a una camioneta por la calle y termina en la puerta de una casa.
 // La PANCARTA del techo con el logotipo está en el cuadro 1 y la voz NUNCA dice el nombre.
 { id: 'gancho', world: 'reparto', d: 9.5, sfx: [[.06, 'ticks', .8, .5]], year: null,
-  cap: 'Lo que esta empresa vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto en Buenos Aires.',
+  cap: 'Lo que Mercado Libre vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto en Buenos Aires.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t);
@@ -1491,7 +1510,8 @@ const scenes = [
     // JP, 4 dic 2026: "lo haría una sola frase… los 52 millones que ganó en 2006, ahora los gana
     // cada 16 horas". Las dos líneas ya no son dos datos sueltos: son una frase partida en dos.
     head(L, 'Vende 52 millones de dólares', [], null, lt);
-    dos(L, 'cada 16 horas. Antes, en un año', lt, .85);
+    // el segundo renglón dice QUÉ es el 'antes': JP pidió que no quedara nada implícito
+    dos(L, 'Antes, eso vendía en todo un año', lt, .85);
     pie(L, 'dólares · prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
   } },
 
@@ -1729,7 +1749,7 @@ const scenes = [
     w.termLuz.material.emissiveIntensity = mix(.2, 1.4, ok);
     w.telePant.material.emissiveIntensity = mix(.1, .5, L.ex(L.seg(p, .06, .3)));
     w.teleLogo.material.emissiveIntensity = mix(.1, 1.2, L.ex(L.seg(p, .06, .3)));
-    w.tarjeta.position.y = 1.92 + L.ex(L.seg(p, .62, .78)) * .1;
+    w.tarjeta.position.y = 2.03 + L.ex(L.seg(p, .62, .78)) * .1;   // 2.03 = atril (1.71) + media tarjeta inclinada
     w.tarjeta.rotation.y = .18 + Math.sin(t * .9) * .10;
     // la vendedora atiende; el cliente extiende el brazo del teléfono
     L.pose(w.vende, { armR: [.85, .3, .5], armL: [.5, -.25, .3],
