@@ -84,13 +84,23 @@ window.drawSlide = async ({ s, i, n, brand, image, logo, logos, series, sources 
   } else if (s.type === 'grafica') {
     if (s.title) y = para(s.title, 70, y, { f: F.d, w: 800, s: 62, c: ink }, 940, 72);
     if (s.sub) { y = para(s.sub, 70, y + 16, { s: 38, c: ink, a: .8 }, 940, 48) + 6; }   // para(), no T(): se cortaba
+    // El eje NO siempre son dólares (1 dic 2026): un índice va en puntos y "$71655" es falso.
+    // s.prefix ('' para un índice), s.dec (decimales del último valor) y s.sep (separador de miles).
+    const PFX = s.prefix === undefined ? '$' : s.prefix, DEC = s.dec === undefined ? 2 : s.dec;
+    const fmt = (q, d) => PFX + q.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, s.sep === undefined ? ',' : s.sep);
     const pts = (series || []).slice(-(s.days || 250)), x0 = 90, x1 = 990, y0 = y + 60, y1 = 860;
     if (pts.length > 2) { const v = pts.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), px = k => x0 + (x1 - x0) * k / (pts.length - 1), py = q => y1 - (y1 - y0) * (q - lo) / (hi - lo || 1);
-      C.strokeStyle = dark ? 'rgba(235,230,186,.2)' : 'rgba(10,10,10,.12)'; C.lineWidth = 2; for (let k = 0; k <= 3; k++) { const yy = y0 + (y1 - y0) * k / 3; C.beginPath(); C.moveTo(x0, yy); C.lineTo(x1, yy); C.stroke(); T('$' + (hi - (hi - lo) * k / 3).toFixed(0), x0 - 8, yy - 8, { s: 22, c: ink, a: .6 }); }
+      C.strokeStyle = dark ? 'rgba(235,230,186,.2)' : 'rgba(10,10,10,.12)'; C.lineWidth = 2; for (let k = 0; k <= 3; k++) { const yy = y0 + (y1 - y0) * k / 3; C.beginPath(); C.moveTo(x0, yy); C.lineTo(x1, yy); C.stroke(); T(fmt(hi - (hi - lo) * k / 3, 0), x0 - 8, yy - 8, { s: 22, c: ink, a: .6 }); }
       C.beginPath(); pts.forEach((p, k) => k ? C.lineTo(px(k), py(p[1])) : C.moveTo(px(k), py(p[1]))); C.strokeStyle = ink; C.lineWidth = 5; C.lineJoin = 'round'; C.stroke();
       C.lineTo(x1, y1); C.lineTo(x0, y1); C.closePath(); C.fillStyle = dark ? 'rgba(235,230,186,.12)' : 'rgba(65,115,209,.14)'; C.fill();
       const lx = px(pts.length - 1), ly = py(v[v.length - 1]); C.fillStyle = B.azul; C.beginPath(); C.arc(lx, ly, 12, 0, 7); C.fill(); C.strokeStyle = B.arena; C.lineWidth = 4; C.stroke();
-      T('$' + v[v.length - 1].toFixed(2), lx - 10, ly - 26, { f: F.d, w: 600, s: 34, al: 'right', c: ink }); }
+      // El último valor va con PLACA detrás: cerca del punto se encima con la línea, y empujarlo
+      // arriba lo mete en los datos. La placa lo deja legible caiga donde caiga (1 dic 2026).
+      { const et = fmt(v[v.length - 1], DEC), ef = { f: F.d, w: 600, s: 34 }, ew = tw(et, ef) + 22;
+        const ey = Math.max(y0 + 34, ly - 26), ex = Math.min(lx - 18, x1 - 4);
+        C.fillStyle = dark ? 'rgba(10,10,10,.72)' : 'rgba(235,230,186,.86)';
+        C.beginPath(); C.roundRect(ex - ew, ey - 34, ew, 44, 10); C.fill();
+        T(et, ex - 11, ey, { ...ef, al: 'right', c: ink }); } }
     if (s.note) T(s.note, 70, 930, { s: 34, c: ink, a: .85 });
   } else if (s.type === 'pregunta') {
     y = para(s.question, 70, y + 40, { f: F.s, it: true, w: 400, s: s.size || 96, c: ink }, 940, (s.size || 96) * 1.08) + 30;
