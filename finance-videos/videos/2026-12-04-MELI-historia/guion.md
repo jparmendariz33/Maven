@@ -1,370 +1,484 @@
-# Historia 3D · MERCADO LIBRE · jueves 4 de diciembre de 2026
+# Historia 3D · MERCADO LIBRE · **v2, con los mundos realistas** (3 dic 2026, 20:40 CDMX)
 
-**Formato:** `/historia` · historia 3D PUENTE del jueves · **10 escenas** · **177 palabras**
-**Duración estimada:** **~75 s** (177 palabras ÷ 145 palabras/min con `voz3d.py --aire 0.7`, más `tail: 2.0`
-para que la pregunta de cierre se lea). Entra en el formato de 75–90 s.
-**Voz:** IA (Francisco, vidIQ), **UNA toma**. Medido con `spoken()` del proyecto, ya convertidos los números a
-palabras —que es lo que se le manda a la voz—: **969 caracteres = UN bloque = 14 créditos**. Margen: 31
-caracteres. Si se añade o alarga una frase, se vuelve a medir: pasar de 1,000 duplica el costo a 28.
-**Se publica:** **hoy jueves 4 dic 2026, 12:00** · la voz ya va puesta, JP no graba nada.
+**Formato:** `/historia` · historia 3D PUENTE · **10 escenas** · **183 palabras**
+**Duración estimada:** **~78 s** (183 palabras ÷ 145 palabras/min con `voz3d.py --aire 0.7`, más `tail: 2.0`).
+**Voz:** IA (Francisco, vidIQ), **UNA toma**. Medido con `spoken()`, ya convertidos los números a palabras:
+**972 caracteres = UN bloque = 14 créditos**. Margen: 28 caracteres; cualquier frase que se alargue se vuelve
+a medir, porque pasar de 1,000 duplica el costo.
+**Se publica:** ⏳ **pendiente de que JP elija el hueco** (ver §6). La carpeta se renombra a la fecha que elija.
 **Puente a:** el largo del **domingo 6 dic, 10:00** — *"Qué hacer con tu aguinaldo o tu prima de diciembre:
-5 opciones por riesgo"* (`largos/2026-12-06/`).
-**Estado:** 🚦 **PRIMERA PUERTA — esperando OK de JP. No se ha construido nada** (sin `story.js`, sin voz,
-sin render).
+5 opciones por riesgo"*.
+**Estado:** 🚦 **PRIMERA PUERTA — esperando OK. No se ha construido nada.**
+
+**Qué cambió de la v1 a la v2** (todo pedido por JP el 3 dic):
+1. **Los mundos se vuelven realistas y detallados** — el Obelisco y la 9 de Julio con coches y gente, el centro
+   de reparto con camiones y uniformes, el banco con locales y transeúntes, el MarketSite con pantallas. §3 trae
+   una ficha de "cómo se ve de verdad" por mundo, con fuente.
+2. **La gráfica de las puntocom se vuelve una CARRETERA** con el personaje en un carrito de reparto, al estilo
+   del short de SpaceX, y **llega hasta la actualidad** (escenas 3 y 7, el mismo mundo).
+3. **Gancho nuevo**, con promesa y spoiler. Las otras tres opciones están en §2b.
+4. **El gancho y el cierre ganan un segundo recorrido**: cada uno es una toma continua de tres tiempos
+   (centro de reparto → el camión en la calle → la puerta de una casa), que es lo que JP pidió para que se vea
+   el negocio completo.
 
 ---
 
-## 0 · Las decisiones que tomó JP, para que quede rastro (4 dic 2026)
+## 0 · Decisiones de JP, para que quede rastro
 
-1. **El tema es Mercado Libre.** JP descartó tres tandas anteriores. La primera (la tarjeta de crédito / Visa)
-   porque *"no se entiende absolutamente nada"* y porque la tarjeta es un escalón del largo, no su tema. La
-   segunda (GameStop, Cemex, Toys "R" Us) porque se fue del aguinaldo. La tercera (PlayStation, Walmart,
-   Disney) la resolvió él eligiendo Mercado Libre.
-2. **Regla de los 30 días: levantada a propósito.** MELI salió en el torneo del 15 de noviembre, hace 19 días.
-   Ahí era 1 de 5 y no el sujeto; aquí es la protagonista. **JP decidió levantarla.** Queda anotado.
-3. **La posición de JP NO se menciona.** Instrucción textual: *"no pongas que está en mi posición, o sea,
-   simplemente estamos haciendo algo descriptivo"*. No va en pantalla ni en la descripción. Es su canal y su
-   decisión; el video no lleva ninguna recomendación de compra o venta, así que no hay nada que la pieza esté
-   recomendando. (Aparte: le pregunté si borro las dos filas de `plan/posiciones-jp.md` que anoté yo —GAP y
-   MELI— porque esa tabla solo la llena él.)
-4. **El largo del domingo 6 NO se pivotea.** Se queda con el dinero extra de diciembre: su guion de 34 escenas
-   ya está escrito y verificado, y la ventana estacional es esta semana y no vuelve. Mercado Libre se lleva
-   **su propio largo completo el domingo 10 de enero** (Mercado Pago, las tarjetas, el tú por tú con Amazon,
-   cómo gana dinero), moviendo el de CETES que ocupa ese hueco. **Falta actualizar `plan/calendario-largos.md`.**
-5. **El título del largo cambia** a *"Qué hacer con tu aguinaldo o tu prima de diciembre: 5 opciones por
-   riesgo"*, para que no hable solo a México. **Falta actualizarlo en el calendario y en `largos/2026-12-06/`.**
+1. **Tema: Mercado Libre.** Descartó tres tandas previas; esta la eligió él.
+2. **Regla de los 30 días: levantada por JP** (MELI salió en el torneo del 15 nov, hace 18 días).
+3. **Su posición NO se menciona.** Instrucción textual: *"simplemente estamos haciendo algo descriptivo"*.
+4. **El largo del domingo 6 no se pivotea**; pasa a llamarse *"…tu aguinaldo o tu prima de diciembre…"*.
+   **Mercado Libre completo se va al domingo 10 de enero** (ya anotado en `plan/calendario-largos.md`).
+5. ⏳ **PENDIENTE — los logotipos reales.** JP pide el logo en los camiones, en los uniformes y detrás en la
+   bolsa. **`CLAUDE.md` lo prohíbe** en las historias 3D: *"sin logotipos reales: los nombres van como texto"*.
+   Lo leo como que JP levanta esa regla para esta pieza, **pero no lo construyo hasta que lo diga explícito.**
+   Si sí: el logo se baja con `scripts/fetch_images.py` del material de marca de la propia empresa, se anota su
+   licencia en `images/credits.json`, y se usa **como textura**, nunca redibujado ni generado con IA. Si no: los
+   camiones y las batas van en el amarillo de la marca **sin** logo, y el nombre va como texto en los letreros.
+   **Todo lo demás del guion funciona igual en los dos casos.**
+6. ⏳ **PENDIENTE — el hueco de publicación** (§6).
 
 ---
 
-## 1 · El ángulo
+## 1 · El ángulo y el motor
 
-- **Lo que ya sabe todo el mundo:** Mercado Libre. La conoce un mexicano, un argentino, un colombiano y un
+- **Lo que ya reconoce cualquiera:** Mercado Libre. La conoce un mexicano, un argentino, un colombiano y un
   peruano, y en diciembre todos van a abrir la app.
-- **Lo que casi nadie sabe:** que nació **justo antes de que internet se cayera**, que su país entró en crisis
-  dos años después, y que el gigante de Estados Unidos, en vez de aplastarla, **firmó no competirle en la
-  región**. Eso último está en el prospecto que escribió la propia empresa.
-- **El puente al domingo:** ese sueldo extra de diciembre va a pasar por ahí en las próximas tres semanas. El
-  domingo se cuenta qué hacer con él **antes** de que pase.
+- **Lo que casi nadie sabe:** que nació justo antes de que internet se cayera, que su país entró en crisis dos
+  años después, y que el gigante de Estados Unidos, en vez de aplastarla, **firmó no competirle en la región**.
+- **El puente:** ese sueldo extra de diciembre va a pasar por ahí en las próximas tres semanas. El domingo se
+  cuenta qué hacer con él **antes** de que pase.
 
-**Por qué dura meses:** no hay una sola cifra del día ni un "hoy". En junio sigue siendo cierto todo lo que
-dice, salvo la frase del sueldo extra, que es la única estacional y es justo la que hace el puente.
+**Motor: el arco clásico de la casa, el de Steve Jobs.** Origen, conflicto, caída, apuesta, hoy. **Cada escena
+es una imagen que se entiende sola** —un muchacho frente a un mapa, una fila en un banco, un apretón de manos,
+una campana— porque el guion anterior se cayó por lo contrario: usé *"construido desde cero"*, que encadena
+frases con "pero" y "así que", y JP dijo *"no se entiende absolutamente nada"*. La regla nueva ya está en
+`CLAUDE.md`. **Prueba obligatoria antes de construir:** leer las diez frases en orden y comprobar que cada una
+se entienda sin la de arriba.
 
-### Motor narrativo: el arco clásico de la casa, el de Steve Jobs
-**Y es una decisión, no un descuido.** Los cinco motores del skill incluyen *"construido desde cero"*, que es
-el que usé en el guion que JP tumbó esta mañana, y falló por una razón concreta: **ese motor encadena frases
-con "pero" y "así que", así que cada frase depende de la anterior.** Si el espectador no vio los 8 segundos
-previos, "pero nadie quería ser el primero" no significa nada. JP: *"no se entiende absolutamente nada"*.
+**Los dos recursos extra (el máximo que permite la regla):** la **carretera con el carrito** (escenas 3 y 7,
+la convención de la casa para una curva con movimiento) y el **rótulo en dos tiempos**, dos veces: gancho y
+remate de eBay. Sin contador de fichas fijas y sin recuadro esquema.
 
-Aquí cada escena es **una imagen que se entiende sola**, sin necesitar la anterior: un muchacho en una oficina
-chica · una línea que se desploma · una fila en un banco · un apretón de manos · una campana · un mapa que se
-enciende · un paquete que sale. Es la estructura de la historia de Steve Jobs, que es la que a JP le gustó y la
-que mejor retuvo. **Prueba antes de construir:** leer las diez frases en voz alta, en orden, y preguntarse si
-cada una se entiende sin la de arriba. Si una no, se reescribe.
-
-**Los dos recursos extra** (el máximo que permite la regla):
-1. **El carrito sobre la curva** (escena 3), que es la convención de la casa para una curva con movimiento y la
-   gráfica que JP dijo que más le gusta.
-2. **El rótulo en dos tiempos**, dos veces: en el gancho y en el remate de eBay.
-**Nada de contador de fichas fijas** (el tema no es un número que crece) y **nada de recuadro esquema** (no hay
-un mecanismo que explicar: hay una historia que contar).
-
-**El arco de luz:** arranca claro (la bodega de hoy), se oscurece en el centro (la burbuja y la crisis, lo más
-oscuro del video) y vuelve a la luz (la campana, el mapa, el hoy). Oscuro = el problema, claro = la salida.
+**El arco de luz:** amanece claro en el centro de reparto, se oscurece en la carretera que se derrumba y en la
+calle del banco —lo más oscuro del video— y vuelve a la luz en la campana, la carretera que sube y el hoy.
 
 ---
 
 ## 2 · La tabla de verdad de los datos
 
-### Fuente primaria A — Prospecto de salida a bolsa, formulario 424B1, **10 de agosto de 2007**
-Lo escribió la propia empresa. `sec.gov/Archives/edgar/data/1099590/000119312507178904/d424b1.htm`
+### Fuente primaria A — prospecto de salida a bolsa, **424B1 del 10 de agosto de 2007**, escrito por la empresa
+`sec.gov/Archives/edgar/data/1099590/000119312507178904/d424b1.htm`
 
-| Dato | Cifra / hecho | Frase literal del prospecto |
+| Dato | Cifra / hecho | Frase literal |
 |---|---|---|
 | Constitución | **15 de octubre de 1999** | *"We are a Delaware corporation incorporated on October 15, 1999"* |
-| Oficinas en Buenos Aires | **sí**, Tronador 4890, 8º piso | *"Our principal executive offices are located at Tronador 4890, 8th floor, Buenos Aires, Argentina"* |
+| Oficinas en Buenos Aires | Tronador 4890, 8º piso | *"Our principal executive offices are located at Tronador 4890, 8th floor, Buenos Aires, Argentina"* |
 | Arranque de operaciones | **1999** | *"Since we commenced operations in 1999…"* |
-| La alianza con eBay | **septiembre de 2001**; eBay se volvió accionista, MELI se quedó con iBazar (la filial brasileña de eBay) y **eBay aceptó no competir en la región** | *"In September of 2001, we entered into a strategic alliance with eBay, which became one of our stockholders… we acquired eBay's Brazilian subsidiary at the time, iBazar, and **eBay agreed not to compete with us in the region** during the term of the agreement"* |
-| Inversores de los primeros años | **JPMorgan Partners** y **Hicks, Muse, Tate & Furst** | citados por nombre en el prospecto |
+| **La alianza con eBay** | **septiembre de 2001**: eBay se vuelve accionista, MELI se queda con iBazar (la filial brasileña de eBay) y **eBay acepta no competir en la región** | *"In September of 2001, we entered into a strategic alliance with eBay, which became one of our stockholders… we acquired eBay's Brazilian subsidiary at the time, iBazar, and **eBay agreed not to compete with us in the region** during the term of the agreement"* |
 | La crisis argentina | **2001 y 2002**, con *"civil unrest, riots, looting, protests, strikes and street demonstrations"* | lo describe la propia empresa en sus factores de riesgo |
-| Salida a bolsa | **$18.00 por acción**, Nasdaq, símbolo **MELI** | *"The initial public offering price is $18.00 per share… approved for listing… under the symbol 'MELI'"* |
-| Tamaño en 2006 | ingresos netos de **$52.1 millones** | estado de resultados del prospecto |
+| Salida a bolsa | **$18.00 por acción**, Nasdaq, símbolo **MELI** | *"The initial public offering price is $18.00 per share… under the symbol 'MELI'"* |
+| **Ingresos de 2006** | **$52.1 millones** | estado de resultados del prospecto |
 
 ### Fuente primaria B — 10-K del ejercicio 2025 (25 feb 2026) y 10-Q del 3T 2026 (5 nov 2026)
-`.../000109959026000006/meli-20251231.htm` · `.../000109959026000029/meli-20260930.htm`
 
-| Dato | Cifra | De dónde |
-|---|---|---|
-| Países del comercio | **18** (Argentina, Brasil, México, Chile, Colombia, Perú, Uruguay, Venezuela —desconsolidada desde 2017—, Bolivia, Costa Rica, Rep. Dominicana, Ecuador, Guatemala, Honduras, Nicaragua, Panamá, Paraguay y El Salvador) | 10-K y 10-Q, los nombra uno por uno |
-| Países de Mercado Pago | **8** | idem |
-| Productos vendidos en el 3T 2026 | **867 millones** en el trimestre | 10-Q, tabla de indicadores |
-| **Productos por segundo** | **109** → en pantalla **"más de 100 por segundo"** | **aritmética nuestra**: 867,000,000 ÷ (92 días × 86,400 s) = 109.1 |
-| Compradores únicos, 3T 2026 | **94 millones** en el trimestre · 128 millones en nueve meses | 10-Q |
-| Usuarios activos de Mercado Pago | **93 millones** al mes | 10-Q |
-| Crédito y tarjetas | sí: la empresa reporta originación de crédito y pagos en cuotas como líneas propias | 10-K, sección de fintech |
-| Amazon como contraparte | en México, la autoridad de competencia **analizó juntos a Amazon México y a Mercado Libre** por el *Buy Box* y la logística, y cerró el expediente **sin imponer medidas** | 10-K 2025, factores de riesgo |
+| Dato | Cifra |
+|---|---|
+| **Ingresos 2025** | **$28,893 millones** (2024: $20,777 M · 2023: $15,107 M) |
+| Países del comercio | **18**, nombrados uno por uno · Mercado Pago, en **8** |
+| Reparto por país | Brasil 52.6% de los ingresos · México 22.4% · Argentina 20.6% · otros 4.4% |
+| Productos vendidos, 3T 2026 | **867 millones** en el trimestre |
+| Compradores únicos, 3T 2026 | **94 millones** en el trimestre |
+| Usuarios de Mercado Pago | **93 millones** al mes |
+| Mercancía vendida (GMV) 2025 | **$65,037 millones** |
+| Amazon | en México la autoridad de competencia **analizó juntos a Amazon México y a Mercado Libre** por el *Buy Box* y la logística, y **cerró el expediente sin imponer medidas** |
+| Logística propia | *"our logistics network currently ships almost all items sold"* |
 
-> **Por qué el "le pelea el continente a Amazon" es defendible:** no sale de una nota, sale de que la autoridad
-> mexicana de competencia los trató como los dos jugadores del mismo mercado. En el rótulo va así, y **se dice
-> que el expediente se cerró sin sanción**, porque dejarlo a medias insinuaría una culpa que no existe.
+### La aritmética del gancho (nuestra, sobre las dos fuentes primarias)
+- 2025: $28,893 M ÷ 365 = **$79.2 millones al día**.
+- Todo 2006: **$52.1 millones**.
+- 52.1 ÷ 79.2 = **0.66 días = 15.8 horas** → en pantalla, **"16 horas"**, redondeando **en contra** nuestra.
+- Comprobación de la otra cifra: 867,000,000 productos ÷ (92 días × 86,400 s) = **109 por segundo** → se dice
+  "cien", redondeando también en contra.
+**Las dos cifras del gancho se comparan con el mismo concepto** (ingresos contra ingresos). Mezclar los $65,037 M
+de mercancía con los $52.1 M de ingresos sería comparar peras con manzanas; por eso el GMV no entra al gancho.
 
 ### Lo que entra con matiz y lo que se cae
 
 | Dato | Qué hago | Por qué |
 |---|---|---|
-| "El mundo dejó de creer en internet" (el estallido de las puntocom, 2000–2002) | ✅ **entra como contexto**, sin cifra | es historia documentada y la pieza no le cuelga ningún número |
-| Que MELI **casi muere** en la crisis | ❌ **NO se dice** | no tengo una sola fuente que lo afirme. Se cuenta lo que pasó **alrededor** —la burbuja, la crisis— y que la empresa siguió. Inventarle drama interno sería inventar |
-| El **19.5%** de eBay | ❌ **se omite** | lo dan notas secundarias y **no aparece en el prospecto**. No hace falta: "se hizo su socio y aceptó no competirle" es más fuerte y sí es primario |
-| Cuánto levantó en la salida a bolsa | ❌ **se omite** | las fuentes dan $333 millones y $289 millones. Alerta roja: cifra que no coincide, no se publica. El precio de $18 por acción sí es primario y ése es el que va |
-| La primera oficina en un estacionamiento / garaje | ❌ **se cae** | no lo pude verificar en ninguna fuente. La maqueta muestra **una oficina chica**, que es lo que el prospecto respalda |
-| "La empresa más valiosa de América Latina" | ❌ **no se dice** | es valor de mercado: cambia todos los días y exigiría datos de cierre. Un dato así no va en una pieza atemporal |
-| Nombre del fundador | ⚠️ **no se dice en la voz**, solo "un argentino" | el prospecto no lo nombra en lo que leí, y la frase funciona igual. Si JP lo quiere en pantalla, se rotula después de verificarlo en el propio prospecto |
+| El estallido de las puntocom (2000–2002) | ✅ **contexto, sin cifra** | historia documentada; la pieza no le cuelga ningún número |
+| Que MELI **casi quiebra** | ❌ **NO se dice**, aunque JP lo propuso para el gancho | **no hay una sola fuente.** Ni el prospecto ni el 10-K lo insinúan. Se cuenta lo que pasó alrededor; inventarle drama interno sería inventar |
+| "La empresa más valiosa de América Latina" | ❌ **no se dice** | es valor de mercado: cambia cada día, exige datos de cierre y además MELI está constituida en Delaware, así que hasta la etiqueta "latinoamericana" es discutible en esos rankings. Lo que sí se puede decir, atribuido, es que **la propia empresa se declara líder del comercio en línea de la región por mercancía vendida** |
+| El 19.5% de eBay | ❌ **se omite** | lo dan notas secundarias y **no está en el prospecto**. "Aceptó no competirle" es más fuerte y sí es primario |
+| Cuánto levantó en la salida a bolsa | ❌ **se omite** | las fuentes dan $333 M y $289 M: cifra que no coincide, no se publica. El precio de $18.00 sí es primario |
+| La primera oficina en un estacionamiento | ❌ **se cae** | no lo verifiqué en ninguna fuente. La maqueta muestra **un cuarto chico**, que es lo que el prospecto respalda |
+| El nombre del fundador | ⚠️ **no se dice** | la voz dice "la idea era…". Si JP lo quiere, se rotula después de verificarlo en fuente primaria |
+| Camiones y uniformes de la marca | ⚠️ **ver §0.5 y §3** | la **flota propia de camionetas** está documentada (`thelogisticsworld.com`, 2026: flota propia más 22 vans eléctricas en CDMX, 90% de los envíos). **El aspecto exacto del uniforme no lo pude verificar por texto**: la maqueta usa chaleco y gorra en el amarillo de la marca, y eso se declara como caricatura, no como réplica |
 
-**Nada lleva la marca `ilustrativo`:** no hay un número simulado ni proyectado. El único derivado —los 100
-productos por segundo— es aritmética sobre un dato primario y se rotula con su fuente.
+**Nada lleva la marca `ilustrativo`:** no hay número simulado ni proyectado. Los dos derivados —16 horas y 100
+productos por segundo— son aritmética sobre datos primarios y se rotulan con su fuente.
 
 **Conflictos:** Mercado Libre no está en `plan/clientes-agencia.md`. La posición de JP no se menciona, por su
-instrucción (punto 3 de arriba).
+instrucción.
+
+## 2b · Las otras tres opciones de gancho (cambiar una frase, nada más)
+
+| | Narración | Estado |
+|---|---|---|
+| **A · la que va en el guion** | «Lo que esta empresa vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto en Buenos Aires.» | todo de fuente primaria |
+| **B · el giro de eBay** | «El gigante de internet firmó un papel para no competirle. Esta es la empresa latina que lo consiguió.» | primaria (prospecto) |
+| **C · la de JP, corregida** | «La empresa de comercio en línea más grande de América Latina nació el año en que internet se cayó. Y su país se cayó dos años después.» | el "más grande" va **atribuido a la propia empresa** en el rótulo |
+| **D · la escala humana** | «Cada segundo se venden cien productos en una sola página. Hace veintisiete años era un cuarto con un mapa en la pared.» | aritmética sobre el 10-Q |
 
 ---
 
-## 3 · Estilo, en una línea cada uno
+## 3 · Los mundos: cómo se ven DE VERDAD
 
-- **Paleta (UNA familia, cálida):** `arena` (la bodega de hoy, el mapa, el cierre) → `terracota medio` (la
-  oficina del 99) → `terracota profundo` (la burbuja y la crisis: lo más oscuro) → vuelta a `arena` (la campana
-  en adelante). **Mostaza** es el único acento. **El amarillo de la marca aparece solo en SUS objetos** —las
-  cajas, la app— nunca como fondo. Nunca se salta de familia.
-- **El color de la palabra es el color de la cosa:** la palabra resaltada del rótulo va en mostaza, y en mostaza
-  va lo que se anota en la escena. Siempre el mismo par.
-- **Sin logotipos reales.** "MERCADO LIBRE", "EBAY", "NASDAQ" van como **texto** en `label3d`. Las cajas son
-  cajas de plastilina con una franja amarilla, sin logo. Sin fotos y sin imágenes de IA.
-- **Nadie es retratado.** El fundador es un muñeco genérico sin nombre en pantalla: un muchacho de los noventa.
-  No se caricaturiza a una persona identificable.
-- **Sin párpados.** Las historias 3D no llevan el recorte de JP: todo es maqueta propia.
+Regla de la casa (JP, 20 nov): *antes de maquetar un lugar reconocible, busca cómo es y quédate con los tres o
+cuatro rasgos que lo hacen identificable.* **Si la maqueta no se reconoce sin rótulo, no es ese lugar.**
+Y la regla de las tres profundidades: algo pegado a cámara, el sujeto, y algo al fondo. Todos los mundos la
+cumplen y **todos hacen algo durante la escena**.
 
-### Mundos (5, el máximo que aguanta el render)
-| # | Mundo | Luz | Escenas |
-|---|---|---|---|
-| W1 | `bodega` — centro de reparto de hoy: una banda con cajas, estantes al fondo, un portón abierto a la calle | día neutro, arena, luz alta | 1, 8, 9, 10 |
-| W2 | `oficina` — un cuarto chico en Buenos Aires: un escritorio, un monitor de tubo, un mapa de América en la pared, una ventana | interior cálido; en la escena 5 la misma oficina **más llena y mejor iluminada** | 2, 5 |
-| W3 | `curva` — la gráfica de las puntocom como terreno: una loma que sube y se desploma, y el personaje **en un carrito** sobre la línea | terracota profundo, cielo cargado | 3 |
-| W4 | `calle` — una avenida con las persianas abajo y una fila de gente frente a un banco | lo más oscuro del video; un farol | 4 |
-| W5 | `bolsa` — el piso de la bolsa: una campana grande, pantallas, gente; detrás, una pared donde **se despliega el mapa** | arena brillante, pantallas que emiten | 6, 7 |
+**Paleta (UNA familia, cálida):** `arena` → `terracota medio` → `terracota profundo` (la caída) → vuelta a
+`arena`. **Mostaza** es el único acento. **El amarillo de la marca aparece solo en SUS objetos** —cajas,
+camiones, chalecos, el carrito— nunca como fondo ni como luz.
 
-Cada mundo tiene **tres profundidades** y **hace algo durante la escena**: en W1 las cajas corren por la banda,
-en W2 el mapa de la pared se va llenando de alfileres, en W3 el suelo se derrumba por delante del carrito, en
-W4 las persianas bajan una tras otra, en W5 las pantallas se encienden y el mapa se desenrolla.
-**La franja de arriba (49%) la despeja `encuadra()`**, no la cámara a ojo. `ALTO_PERSONA = 2.35`.
-**El fondo crece con la historia** para que nunca entre en la franja del rótulo.
+### W1 · `reparto` — centro de reparto y la calle de la entrega (escenas 1, 8, 9, 10)
+**Lo verificado:** la empresa opera **flota propia de camionetas** de última milla (más 22 vans eléctricas en
+CDMX) y **mueve casi todos los envíos por su propia red logística** (10-K). En el empaque usan **totes azules y
+amarillos**: azules cuando cada pieza va a un cliente distinto, amarillos cuando todo el tote va a un solo
+comprador. Ese detalle es oro para el realismo y casi nadie lo sabe.
+**Qué se construye:** nave de techo alto con **vigas y lámparas colgantes**; una **banda transportadora** que
+cruza el cuadro con cajas corriendo; **estantería de tres niveles** al fondo, llena, con **totes azules y
+amarillos** alternados; **cuatro personas trabajando de verdad** —una escanea, una empuja un carro, una apila,
+una cierra una caja—, con **chaleco y gorra amarillos**; **portón abierto** por el que entra luz y se ve la
+calle; y en la calle, **dos camionetas de reparto amarillas** con las puertas traseras abiertas.
+**Y la tercera profundidad del hook:** la toma sale del portón, sigue a una camioneta por una calle con coches y
+peatones, y termina en **la puerta de una casa**, donde alguien recibe la caja y la abre. Es el negocio
+completo en ocho segundos.
+**Qué pasa durante la escena:** las cajas corren, el escáner destella, una persona cruza el cuadro, el portón
+deja pasar el camión.
+
+### W2 · `baires` — el Obelisco, la 9 de Julio y el cuarto (escena 2)
+**Lo verificado** (Gobierno de la Ciudad de Buenos Aires y Gobierno nacional): el Obelisco está en la **Plaza de
+la República**, en el cruce de **Corrientes y 9 de Julio**, barrio de San Nicolás; mide **67.5 m** (el gobierno
+nacional dice 67; la Wikipedia inglesa 71.5, así que **se usan las cifras oficiales**); es de **hormigón armado
+hueco**, cada lado mide **~3.5 m en la base** y se **estrecha hacia arriba**, con **punta piramidal** y
+**cuatro ventanas, una por lado**, en el ápice. En la plaza hay **escudos de las provincias** y un **relieve en
+bronce del mapa de Argentina**. Las fuentes oficiales dicen que las luces y pantallas de alrededor hacen que
+**se lo compare con Times Square**.
+**Los cuatro rasgos con los que se reconoce, y son los que se construyen:** (1) el **obelisco blanco, delgado,
+que se adelgaza y remata en pirámide**; (2) una **avenida absolutísimamente ancha**, de muchos carriles por
+sentido, con camellones y árboles; (3) **taxis negros con techo amarillo**, que son los de Buenos Aires;
+(4) **colectivos** (autobuses urbanos) y coches de finales de los noventa.
+**Ojo con la época:** la escena es **1999**. Las grandes pantallas LED de hoy **no van**: en su lugar,
+**letreros luminosos y de neón** sobre las cornisas. Edificios de siete u ocho pisos **con ventanas de verdad**
+(rejilla de ventanas como `map` **y** `emissiveMap`, el truco que ya usamos, para que las divisiones se vean
+aunque estén apagadas) y **locales en planta baja con vitrinas iluminadas**.
+**El cuarto:** la cámara sube por la fachada y entra por una ventana. Dentro, un cuarto chico: **escritorio,
+monitor de tubo, CPU beige, teclado gris, una silla sola**, cables, una taza. En la pared, **un mapa de América
+de papel** clavado con alfileres. Por la ventana, de fondo y desenfocada, **la avenida con el obelisco**: así
+el espectador no pierde dónde está.
+
+### W3 · `carretera` — la gráfica como carretera, con el carrito (escenas 3 y 7)
+Esto es lo que JP pidió: *"como el video de SpaceX… con el personaje en un carrito de Mercado Libre… que la
+gráfica sea más bien como una carretera… y que se vea hasta la actualidad."*
+**Qué se construye:** una **carretera de dos carriles con línea discontinua pintada**, suspendida en el aire
+sobre el terreno, que **sube, se derrumba en un tramo y vuelve a subir** hasta salir por arriba del cuadro.
+El personaje va **en un carrito de reparto amarillo** (de los de la nave, con una caja dentro), de perfil,
+pedaleando. A los lados, **señales de carretera** con los años.
+**Dos momentos del mismo mundo, y entre ellos NO hay ola** (es el mismo sitio):
+- **Escena 3, la caída:** el carrito llega al borde y **los bloques de la carretera se desprenden por delante
+  de él** y caen al vacío. Él frena. Al fondo, en silueta, **edificios de oficinas cuyas ventanas se apagan**
+  una por una.
+- **Escena 7, la subida:** los bloques **se vuelven a colocar** desde abajo y la carretera trepa; el carrito
+  sube con ella, pasando las señales, hasta que arriba aparece **la ciudad de hoy** y, a lo lejos, el mapa con
+  los países encendidos.
+**Lo que dice la carretera, y es importante que sea honesto:** es una **línea de tiempo con hitos verificados**,
+**no una gráfica de datos**. Las señales dicen `1999`, `2001`, `2007`, `2025`, y el rótulo lo aclara:
+`línea de tiempo, no cotización`. **No es el precio de la acción**, y no lo va a ser salvo que JP lo pida: una
+curva de precio subiendo hasta hoy se lee como "mira cuánto habrías ganado", y eso no es lo que hace el canal.
+Si JP la quiere con datos de verdad, lo que sí se puede graficar son **los ingresos por año** del 10-K
+(2023, 2024, 2025) y el de 2006 del prospecto; de los años de en medio no tengo cifras sin abrir diez informes
+más, y una carretera con hoyos de datos es peor que una línea de tiempo honesta.
+
+### W4 · `banco` — la calle del banco en la crisis (escena 4)
+**Qué se construye, y aquí el detalle es todo:** una **esquina de ciudad**, no un fondo. **El banco**: fachada
+de piedra, **tres escalones**, dos **columnas**, puerta de doble hoja **cerrada con persiana metálica**, un
+**letrero de bronce sin nombre** y un **cajero automático apagado** en el muro. **A los lados, otros locales
+con vitrina** —una farmacia, una panadería, un kiosco de revistas— **con sus ventanas**, dos de ellos ya con la
+persiana abajo. **Una fila de ocho personas** sobre la banqueta, pegada a la pared, con bolsas y carpetas.
+**Y vida alrededor:** **coches pasando** por la calle (fusionados con `L.merged` para que no cuesten),
+**dos peatones cruzando** por delante de la cámara, en primer plano y desenfocados, y un **farol** que es la
+única luz cálida. Es el mundo **más oscuro** del video.
+**Qué pasa durante la escena:** **las persianas de los locales van bajando una tras otra**, la fila **no
+avanza**, uno de los de atrás se sienta en el escalón, otro se encoge de hombros.
+**Lo que NO va:** ni banderas, ni consignas, ni carteles, ni cacerolas, ni policía. Es una fila y una persiana.
+El canal no hace política.
+
+### W5 · `marketsite` — la campana, que NO es un piso de remate (escena 6)
+**La corrección de realismo más importante del guion:** Mercado Libre cotiza en **Nasdaq**, y **Nasdaq no tiene
+piso de remate**. No hay operadores gritando con papelitos. La campana de apertura se toca en el **MarketSite
+de Times Square**: un podio con una **pantalla gigante curva detrás**, en la planta baja de una torre cuya
+fachada es **una torre cilíndrica de pantallas de siete pisos**.
+**Qué se construye:** el **podio con el botón y la campana** en primer plano; detrás, **la pantalla curva
+gigante** con el nombre de la empresa (y el logo, si JP levanta la regla); alrededor, **una docena de personas
+de traje aplaudiendo con los brazos arriba**; y por el ventanal, **Times Square**, que ya tenemos investigado
+en `CLAUDE.md`: **fachadas enteras hechas de pantallas**, letreros apilados sin pared visible entre ellos, el
+edificio en cuña y las **escaleras rojas translúcidas del TKTS**.
+**Las pantallas tienen que brillar solas** (`material.emissive` + `emissiveMap` con la misma textura) o se leen
+como carteles apagados: es el error que ya cometí una vez.
+**Qué pasa durante la escena:** la mano **golpea la campana**, la pantalla de atrás **cambia** al nombre de la
+empresa, y cae **confeti chico** —calibrado para el plano más cerrado del video y extinguido antes de la 7.
+
+### Y el costo de todo esto, dicho de frente
+Este guion pide **cuatro veces más geometría** que la historia del interés compuesto: coches, multitudes,
+fachadas con ventanas, una nave con estantería. El render va por CPU, así que: los coches y la gente de fondo
+van **fusionados** (`L.merged` / `L.blobs`) y en silueta cuando están lejos; las fachadas son **una caja con
+textura de ventanas**, no ventanas modeladas; la multitud del MarketSite son **ocho actores reales y el resto
+siluetas**; `ao: true` **no se usa** (deja manchas negras en este servidor). Aun así, calculo **50–70 minutos de
+render**, no 35. Si al armarlo veo que se pasa, lo digo antes de lanzarlo, no después.
 
 ### Gramática de plano — las cinco familias, y dos seguidas nunca iguales
 | Escena | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Plano | general | entero | **gran general** | medio (**picado**) | **americano** | entero (**contrapicado**) | gran general | **detalle** | general | **primer plano** |
-| Distancia | 21 | 10 | 30 | 4.4 | 5.2 | 10 | 28 | 1.6 | 21 | 3.7 |
-| Altura de cámara | 5 | 2.8 | 9 | 7 (mira abajo) | 2.5 | 1.0 (mira arriba) | 8 | la del objeto | 4 | 2.1 |
+| Plano | general→**entero** | **gran general**→entero | gran general | medio (**picado**) | **americano** | entero (**contrapicado**) | gran general | **detalle** | general | **primer plano** |
+| Distancia | 21→10 | 34→9 | 30 | 4.4 | 5.2 | 10 | 28 | 1.6 | 21 | 3.7 |
+| Altura de cámara | 5→2.5 | 9→4 | 9 | 7 (mira abajo) | 2.5 | 1.0 (mira arriba) | 8 | la del objeto | 4 | 2.1 |
 
-El **picado** de la 4 empequeñece a la gente en la crisis; el **contrapicado** de la 6 agranda el momento de la
-campana; el **primer plano** —uno solo en todo el video— se gasta en el cierre interactivo, que es donde
-queremos la cara. El pizarrón de la escena 9 mide 6.4 de ancho, así que pide **d ≈ 21**, no 14.
+El **picado** de la 4 empequeñece a la gente en la crisis; el **contrapicado** de la 6 agranda la campana; el
+**único primer plano** se gasta en el cierre interactivo. El pizarrón de la 9 mide 6.4 de ancho: **d ≈ 21**.
+Recordatorios: la franja del 49% de arriba la despeja **`encuadra()`**, no la cámara a ojo; `ALTO_PERSONA =
+2.35`; `ancho_de_cuadro = 0.3015 × distancia`; para BAJAR algo en el cuadro, el `lookAt` va ARRIBA.
 
 ### Efectos: 8, el máximo. Ninguno repetido seguido
-`ticks` (el contador de productos, E1, con duración) · `pop` (el alfiler en el mapa, E2) · `fall` (la curva que
-se desploma, E3) · `door` (la persiana que baja, E4) · `vote` (el apretón de manos, E5) · `applause` (la
-campana, E6) · `rise` (los países que se encienden, E7) · `shine` (el pizarrón del domingo, E9).
-**Las escenas 8 y 10 van sin efecto, a propósito:** el silencio antes de la pregunta.
-**Los tiempos van en FRACCIÓN de escena (0..1), nunca en segundos**, y se comprueban en `build/sfx.json` antes
-de mezclar (el error que mandó nueve efectos a la escena equivocada en el interés compuesto).
-**La ola (`L.tide`) solo entre mundos distintos:** 1→2, 2→3, 3→4, 4→5, 5→6 y 7→8. Entre 6→7 y entre 8→9→10 va
-`trans: 'cont'` con las cámaras encadenadas, y aun así **cambia el tamaño del plano**, que es lo que hace que
-se lea como corte.
+`ticks` (la banda y el contador, E1, con duración) · `pop` (el alfiler en el mapa, E2) · `fall` (la carretera
+que se derrumba, E3) · `door` (la persiana del banco, E4) · `vote` (el apretón de manos, E5) · `applause` (la
+campana, E6) · `rise` (la carretera que se rearma y los países, E7) · `shine` (el pizarrón, E9).
+**Las escenas 8 y 10 van sin efecto, a propósito.** Los tiempos van en **FRACCIÓN de escena (0..1)**, nunca en
+segundos, y se comprueban en `build/sfx.json` antes de mezclar.
+**La ola (`L.tide`) solo entre mundos distintos:** 1→2, 2→3, 3→4, 4→5, 5→6, 7→8. Entre **6→7 no** (son mundos
+distintos… sí va ola) — la lista exacta: ola en 1→2, 2→3, 3→4, 4→5, 5→6, 6→7 y 7→8; **`trans: 'cont'` en 9 y
+10**, que comparten mundo con la 8 y cambian de tamaño de plano.
 
 ---
 
 # Las 10 escenas
 
-### 1 · GANCHO (0:00 – 0:09 · 8.7 s) · plano general · W1 `bodega`
-**NARRA:** «Cien productos por segundo. Eso vende hoy una empresa que empezó en Buenos Aires, justo antes de
-que internet se cayera.»
+### 1 · GANCHO · toma continua de tres tiempos (0:00 – 0:10 · 9.5 s) · W1 `reparto`
+**NARRA:** «Lo que esta empresa vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto
+en Buenos Aires.»
 
-**SE VE:** Arranca **en el cuadro 1**, sin rampa: una **banda transportadora llena de cajas** cruzando el
-cuadro de izquierda a derecha, rápido, y un operario que las va empujando al ritmo. Al fondo, estantes hasta
-arriba y un portón por donde entra la luz. En primer plano, desenfocada, la esquina de una caja.
-Sobre la banda corre el **contador** (`Math.round(n * L.ex(k))`) de 0 a 100 mientras habla la voz.
-**RÓTULO, dos tiempos:** entra `100 productos por segundo` y ~0.3 s después, debajo y en mostaza, `cada
-segundo del día`. **Letra chica:** `cálculo propio: 867 millones de productos en el 3T 2026 · 10-Q (SEC)`.
-**SFX:** `[.08, 'ticks', .8, .5]`.
-
----
-
-### 2 · 1999, UNA OFICINA CHICA (0:09 – 0:17 · 8.3 s) · plano entero · W2 `oficina`
-**NARRA:** «Era 1999. Un argentino quería que cualquiera pudiera vender cualquier cosa, a cualquiera, por
-internet.»
-
-**SE VE:** Un cuarto chico. Un muchacho de los noventa (camisa, pelo revuelto) **de pie frente a un mapa de
-América clavado en la pared**, con un puñado de alfileres en la mano. Clava uno en Argentina. Sobre el
-escritorio, un monitor de tubo encendido y una silla sola. Por la ventana, tarde cálida.
-Mientras habla la voz, **clava tres alfileres más** y se queda mirando el mapa.
-**RÓTULO:** `Buenos Aires, 1999` · acento en mostaza: `vender cualquier cosa, a cualquiera`.
-**Ficha del año:** `1999`.
-**SFX:** `[.55, 'pop']`.
+**SE VE:** Arranca **en el cuadro 1**, sin rampa, con la nave en movimiento:
+1. **(0 – 3.5 s · plano general, cámara a 5 de altura)** La nave entera: la **banda con cajas corriendo** cruza
+   el cuadro, cuatro personas con **chaleco y gorra amarillos** trabajando —una escanea y el lector destella,
+   una empuja un carro, una apila, una cierra una caja—, la **estantería al fondo con totes azules y
+   amarillos**, las lámparas colgantes. En primer plano, desenfocada, la esquina de una caja.
+2. **(3.5 – 6.5 s · la cámara sigue a la camioneta y baja a entero)** Una **camioneta de reparto amarilla**
+   sale por el portón y la cámara la acompaña a la calle: coches, dos peatones, fachadas con ventanas.
+3. **(6.5 – 9.5 s · plano entero)** La camioneta se detiene y, en **la puerta de una casa**, una persona
+   **recibe la caja y la abre**. Ahí termina el gancho: el negocio completo, de la banda a la puerta.
+**RÓTULO, dos tiempos:** entra `Todo 2006: 52 millones de dólares` y ~0.3 s después, debajo y en mostaza,
+`hoy: eso cada 16 horas`. **Letra chica:** `prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días`.
+**SFX:** `[.06, 'ticks', .8, .5]`.
 
 ---
 
-### 3 · EL MUNDO DEJA DE CREER (0:17 – 0:24 · 7.0 s) · gran general · W3 `curva`
+### 2 · 1999, BUENOS AIRES · toma continua (0:10 – 0:18 · 8.3 s) · W2 `baires`
+**NARRA:** «Era 1999, y la idea era que cualquiera pudiera vender cualquier cosa, a cualquiera, por internet.»
+
+**SE VE:** Tres tiempos en una sola toma, que es lo que JP pidió:
+1. **(0 – 3 s · gran general, cámara a 9)** La **Plaza de la República**: el **obelisco blanco** en el centro,
+   la **avenida enorme** con muchos carriles, **taxis negros con techo amarillo** y **colectivos** pasando,
+   gente cruzando, **letreros de neón** sobre las cornisas (no pantallas LED: es 1999).
+2. **(3 – 5 s · la cámara sube por una fachada)** Un edificio de ocho pisos **con ventanas de verdad**, algunas
+   encendidas. La cámara sube y se acerca a **una ventana iluminada del cuarto piso**.
+3. **(5 – 8.3 s · entero, dentro)** El cuarto: **escritorio, monitor de tubo encendido, CPU beige, una silla
+   sola**. Un muchacho de los noventa, de pie, **clava alfileres en un mapa de América de papel** —uno en
+   Argentina, luego tres más— y se queda mirándolo. Por la ventana, desenfocada, **la avenida con el obelisco**.
+**RÓTULO:** `Buenos Aires, 1999` · acento en mostaza: `vender cualquier cosa, a cualquiera`. **Ficha:** `1999`.
+**SFX:** `[.72, 'pop']` (el alfiler).
+
+---
+
+### 3 · EL MUNDO DEJA DE CREER (0:18 – 0:25 · 7.0 s) · gran general · W3 `carretera`
 **NARRA:** «Meses después el mundo dejó de creer en internet. Las empresas se quedaron sin dinero y cerraron.»
 
-**SE VE:** La **gráfica de las puntocom convertida en terreno**: una loma que sube hasta un pico y después se
-cae a pico. El personaje va **en un carrito** sobre la línea (la convención de la casa para una curva con
-movimiento), llega al pico y **el suelo se derrumba por delante de él**: los tramos de la línea se desprenden
-como bloques y caen. Al fondo, en silueta, **edificios de oficinas cuyas ventanas se van apagando** una por
-una. Nadie se estrella en cuadro: el carrito queda al borde.
-**RÓTULO:** `El dinero para internet se acabó`. **Letra chica:** `estallido de las puntocom, 2000–2002`.
+**SE VE:** La **carretera suspendida** sube desde abajo a la izquierda. El personaje va **en el carrito de
+reparto amarillo**, de perfil, con una caja dentro. Pasa la señal de `1999`, llega a lo alto y **los bloques de
+la carretera se desprenden por delante de él y caen al vacío**: él **frena en seco** y se queda al borde.
+Al fondo, en silueta, **edificios de oficinas cuyas ventanas se van apagando** una por una.
+Nadie se cae: el carrito queda arriba, detenido.
+**RÓTULO:** `El dinero para internet se acabó` · **letra chica:** `estallido de las puntocom, 2000–2002` y
+`línea de tiempo, no cotización`.
 **SFX:** `[.45, 'fall']`.
 
 ---
 
-### 4 · Y EN SU PAÍS, LA CRISIS (0:24 – 0:32 · 7.9 s) · plano medio, en PICADO · W4 `calle`
+### 4 · Y EN SU PAÍS, LA CRISIS (0:25 – 0:33 · 7.9 s) · plano medio en PICADO · W4 `banco`
 **NARRA:** «Y en diciembre de 2001 su país entró en crisis. La gente hacía fila en los bancos.»
 
-**SE VE:** La cámara **mira desde arriba** (y≈7): una banqueta con una **fila de ocho personas** frente a una
-puerta cerrada con **persiana metálica**. Mientras habla la voz, **las persianas de los locales de al lado van
-bajando** una tras otra, y la fila **no avanza**: los de adelante se encogen de hombros, uno se sienta en el
-suelo. Un farol es la única luz. Es el mundo más oscuro del video.
-**RÓTULO:** `Argentina, diciembre de 2001`. **Letra chica:** `la propia empresa lo describe en su prospecto de
-2007`. **Ficha del año:** `2001`.
-**Nada de política:** ni banderas, ni consignas, ni carteles. Es una fila y una persiana.
+**SE VE:** La cámara **mira desde arriba** (y≈7, picado). La **esquina completa**: el banco de piedra con sus
+tres escalones, sus dos columnas, su **persiana metálica abajo** y su **cajero apagado**; a los lados, la
+farmacia, la panadería y el kiosco **con sus vitrinas**, dos ya cerrados. Pegada a la pared, **una fila de ocho
+personas** con bolsas y carpetas. **Coches pasan** por la calle y **dos peatones cruzan en primer plano**,
+desenfocados. Un farol, única luz cálida.
+**Durante la escena:** **las persianas de los locales bajan una tras otra**, la fila **no avanza**, uno se
+sienta en el escalón, otro se encoge de hombros.
+**RÓTULO:** `Argentina, diciembre de 2001` · **letra chica:** `la propia empresa lo describe en su prospecto de
+2007`. **Ficha:** `2001`.
 **SFX:** `[.30, 'door']`.
 
 ---
 
-### 5 · EL GIGANTE SE HACE SOCIO (0:32 – 0:39 · 7.4 s) · plano americano · W2 `oficina`
+### 5 · EL GIGANTE SE HACE SOCIO (0:33 – 0:40 · 7.4 s) · plano americano · W2 `baires` (el cuarto)
 **NARRA:** «Entonces eBay, el gigante de las subastas, se hizo su socio… y aceptó no competirle en la región.»
 
-**SE VE:** La **misma oficina de la escena 2**, ahora con más luz, dos escritorios más y gente trabajando al
-fondo. **Plano americano de los dos personajes** —el muchacho y un visitante de traje— dándose la mano. Sobre
-el escritorio, **una placa de texto que baja y se queda: `EBAY`** (texto, nunca el logo). En el mapa de la
-pared, los alfileres ya son muchos.
+**SE VE:** **El mismo cuarto de la escena 2**, ahora con **más luz, dos escritorios más y tres personas
+trabajando al fondo**: el cuarto creció. **Plano americano** de los dos personajes —el muchacho y un visitante
+de traje— **dándose la mano**. Sobre el escritorio baja y se queda **una placa de texto: `EBAY`** (texto,
+nunca el logo). En el mapa de la pared **ya hay muchos alfileres**.
 **RÓTULO, dos tiempos (el segundo y último del video):** entra `Se volvió su socio` y ~0.3 s después, debajo y
-en mostaza, `y aceptó no competirle`. **Letra chica:** `septiembre de 2001 · prospecto de MercadoLibre, SEC
-(2007)`.
+en mostaza, `y aceptó no competirle`. **Letra chica:** `septiembre de 2001 · prospecto de MercadoLibre, SEC`.
 **SFX:** `[.62, 'vote']`.
 
 ---
 
-### 6 · LA CAMPANA (0:39 – 0:46 · 7.0 s) · plano entero, CONTRAPICADO · W5 `bolsa`
-**NARRA:** «En 2007 llegó a la bolsa de Nueva York, ocho años después de aquella oficina.»
+### 6 · LA CAMPANA (0:40 – 0:47 · 7.0 s) · plano entero, CONTRAPICADO · W5 `marketsite`
+**NARRA:** «En 2007 llegó a la bolsa de Nueva York, ocho años después de aquel cuarto.»
 
-**SE VE:** Cámara **abajo, mirando hacia arriba** (y≈1.0): el personaje, ahora de traje, **toca una campana
-grande** en un balcón, y abajo la gente aplaude con los brazos arriba. Pantallas que **brillan solas**
-(`emissive` + `emissiveMap`, o se leen como carteles apagados). Confeti **chico y calibrado para el plano más
-cerrado del video**, y se extingue antes de la escena 7.
+**SE VE:** Cámara **abajo mirando hacia arriba** (y≈1.0). El personaje, ahora de traje, **golpea la campana**
+del podio. Detrás, la **pantalla curva gigante** cambia al nombre de la empresa. Alrededor, **una docena de
+personas aplaudiendo con los brazos arriba** (ocho actores reales, el resto siluetas). Por el ventanal,
+**Times Square**: fachadas hechas de pantallas, letreros apilados, las escaleras rojas del TKTS.
+**Las pantallas brillan solas** (`emissive` + `emissiveMap`). **Confeti chico**, calibrado para este plano, que
+se extingue antes de la escena 7.
 **RÓTULO:** `Nasdaq, 2007` · **letra chica:** `salió a $18.00 por acción · símbolo MELI`. **Ficha:** `2007`.
-**SFX:** `[.25, 'applause']`.
+**SFX:** `[.22, 'applause']`.
 
 ---
 
-### 7 · DIECIOCHO PAÍSES (0:46 – 0:51 · 5.0 s) · gran general · W5 `bolsa`
-**NARRA:** «Hoy vende en dieciocho países y le pelea el continente a Amazon.»
+### 7 · DE AHÍ PARA ARRIBA (0:47 – 0:54 · 7.0 s) · gran general · W3 `carretera`
+**NARRA:** «Y de ahí para arriba: hoy vende en dieciocho países y le pelea el continente a Amazon.»
 
-**SE VE:** Toma continua desde la 6: la cámara **se va hacia atrás y arriba** y el plano pasa a gran general,
-mientras en la pared del fondo **se desenrolla un mapa de América** y **se encienden dieciocho puntos** en
-mostaza, de sur a norte, escalonados. El personaje queda chiquito abajo, mirando el mapa.
-**RÓTULO:** `18 países` · **letra chica, en dos líneas:** `10-K 2025 (SEC)` / `en México, la autoridad de
+**SE VE:** Volvemos a la carretera, en el punto donde se derrumbó. Ahora **los bloques se vuelven a colocar
+desde abajo**, uno tras otro, y la carretera **trepa**. El carrito amarillo **sube con ella**, pasando las
+señales de `2007` y `2025`. Arriba, al final de la cuesta, **aparece la ciudad de hoy** y, al fondo, el **mapa
+de América con dieciocho puntos que se encienden** de sur a norte, en mostaza. El personaje mira al frente
+mientras sube (de perfil, `yaw ≈ -0.40`, nunca a 60 grados: la cara se rompe).
+**RÓTULO:** `18 países` · **letra chica en dos líneas:** `10-K 2025 (SEC)` / `en México, la autoridad de
 competencia analizó juntos a Amazon y a Mercado Libre, y cerró el caso sin sanción`.
-**SFX:** `[.40, 'rise']`.
+**SFX:** `[.35, 'rise']`.
 
 ---
 
-### 8 · NO SOLO VENDE (0:51 – 1:00 · 8.7 s) · plano DETALLE · W1 `bodega`
-**NARRA:** «Y no solo vende: también cobra, presta y da tarjetas. Una buena parte de tu dinero va a pasar por
+### 8 · NO SOLO VENDE (0:54 – 1:02 · 8.3 s) · plano DETALLE · W1 `reparto`
+**NARRA:** «No solo vende: también cobra, presta y da tarjetas. Una buena parte de tu dinero va a pasar por
 ahí.»
 
-**SE VE:** **Detalle** (d≈1.6) de un mostrador: una mano acerca **una tarjeta de plastilina con franja
-amarilla** a una terminal chica, y la terminal se enciende. Al lado, un teléfono con la pantalla prendida. A
-media distancia y desenfocado, el portón de la bodega, para que el fondo no se lea vacío.
-**Etiquetas que APUNTAN**, con línea punteada a la cosa que nombran: `cobra` → la terminal · `presta` → el
-teléfono · `tarjetas` → la tarjeta. Entran una por una, al ritmo de la voz.
-**RÓTULO:** `Mercado Pago, en 8 países` · **letra chica:** `10-K 2025 (SEC)`.
+**SE VE:** **Detalle** (d≈1.6) del mostrador de un local chico: una mano acerca **una tarjeta de plastilina con
+franja amarilla** a una **terminal de pago**, y la terminal se enciende. Al lado, un **teléfono con la pantalla
+prendida**. A media distancia y desenfocado, el **portón de la nave** y una camioneta, para que el fondo no se
+lea vacío.
+**Etiquetas que APUNTAN**, con línea punteada a la cosa exacta: `cobra` → la terminal · `presta` → el teléfono ·
+`tarjetas` → la tarjeta. Entran una por una, al ritmo de la voz.
+**RÓTULO:** `Mercado Pago, en 8 países` · **letra chica:** `10-K 2025 (SEC) · 93 millones de usuarios al mes`.
 **SFX:** ninguno, a propósito.
 
 ---
 
-### 9 · EL AVISO DEL DOMINGO (1:00 – 1:08 · 8.3 s) · plano general · W1 `bodega`
+### 9 · EL AVISO DEL DOMINGO (1:02 – 1:11 · 8.3 s) · plano general · W1 `reparto`
 **NARRA:** «En diciembre te cae un sueldo extra. Aguinaldo, prima, gratificación, décimo tercero. El domingo te
 digo qué hacer con él.»
 
-**SE VE:** Toma continua, la cámara abre a general. Baja un **pizarrón** (6.4 de ancho, `d ≈ 21`, `pw: 2048`,
-texto con `ink` y `font`, nunca `fg`/`size`) con dos líneas: **`ESTE DOMINGO 10:00`** y **`QUÉ HACER CON TU
-AGUINALDO O TU PRIMA`**. Un personaje entra caminando y **lo señala** con el brazo.
-Mientras la voz enumera los nombres, **aparecen en el aire, uno por palabra**, en mostaza, y se quedan los
-cuatro: `AGUINALDO · PRIMA · GRATIFICACIÓN · DÉCIMO TERCERO`.
-**Ésta es la escena que hace el video internacional:** cuatro palabras y cualquier hispanohablante se siente
-nombrado. **Antes de rotularlas hay que verificar el término de cada país** contra su propia ley; si alguno no
-se verifica, se cae esa palabra y se quedan las demás.
-**SFX:** `[.35, 'shine']`.
+**SE VE:** Toma continua: la cámara abre a general dentro de la nave. Baja un **pizarrón** (6.4 de ancho,
+`d ≈ 21`, `pw: 2048`, texto con `ink` y `font`, **nunca** `fg`/`size`, en **dos líneas**) con **`ESTE DOMINGO
+10:00`** y **`QUÉ HACER CON TU AGUINALDO O TU PRIMA`**. Un personaje con chaleco entra caminando y **lo
+señala**. Mientras la voz enumera, **las cuatro palabras aparecen en el aire**, una por una, en mostaza, y se
+quedan: `AGUINALDO · PRIMA · GRATIFICACIÓN · DÉCIMO TERCERO`.
+**Ésta es la escena que vuelve internacional el video.** **Antes de rotular, cada término se verifica contra la
+ley de su país**; el que no se verifique, se cae y se quedan los demás.
+**SFX:** `[.32, 'shine']`.
 
 ---
 
-### 10 · CIERRE INTERACTIVO (1:08 – 1:13 · 5.0 s) · PRIMER PLANO · W1 `bodega`
+### 10 · CIERRE INTERACTIVO (1:11 – 1:16 · 5.0 s) · PRIMER PLANO · W1 `reparto`
 **NARRA:** «Y antes de que se te vaya… ¿en qué se te va?»
 
 **SE VE:** Toma continua: la cámara **cierra a primer plano** (d≈3.7) sobre la cara del personaje, que mira a
-cámara. Es el único primer plano del video. Detrás, desenfocado, el pizarrón del domingo sigue ahí.
-Sobre la imagen entran **tres opciones numeradas**, una por una, en mostaza: `1 · pagar deudas` ·
-`2 · regalos` · `3 · lo guardo`. Se quedan las tres en pantalla hasta el final.
+cámara. Único primer plano del video. Detrás, desenfocado, el pizarrón sigue ahí.
+Entran **tres opciones numeradas**, una por una, en mostaza: `1 · pagar deudas` · `2 · regalos` · `3 · lo
+guardo`, y se quedan las tres.
 **RÓTULO:** la pregunta **centrada en serif itálica**, *¿En qué se te va a ti?*, debajo **«Desde la costa, todo
 se ve con claridad.»** y el aviso legal (`Contenido educativo. No es asesoría financiera.`).
-**SFX:** ninguno. Cierra la partitura, que `music3d.py` ancla al final (`max(S(N-1), DUR - 5.5)`).
+**SFX:** ninguno. Cierra la partitura, que `music3d.py` ancla al final.
 
-> **El cierre interactivo lo pidió JP hoy.** Las tres opciones en pantalla **y la encuesta en el comentario
-> fijado**, con las mismas tres palabras. Es **la única encuesta de la semana**, así que la publicación del
-> sábado va sin encuesta. Las tres opciones son de **conducta**, nunca de asignación: "pagar deudas",
-> "regalos" y "lo guardo" describen lo que hace la gente; ninguna dice qué comprar.
+> **Cierre interactivo, pedido por JP.** Las tres opciones en pantalla **y la encuesta en el comentario
+> fijado**, con las mismas tres palabras. Es **la única encuesta de la semana**: la publicación del sábado va
+> sin encuesta. Las tres opciones son de **conducta**, no de asignación: describen lo que hace la gente,
+> ninguna dice qué comprar.
 
 ---
 
-## 4 · Revisión de factibilidad
+## 4 · Factibilidad
 
-**Ya existe y se usa tal cual:** `cineWorld` (las cinco recetas de luz) · `actor` + `pose` (el muchacho, el
-visitante, el operario, los ocho de la fila, el público de la bolsa: por debajo del máximo de ocho por mundo) ·
-`rbox` + `clay2` (cajas, escritorios, persianas, la campana) · `label3d` · `plaque` (el mapa de la pared) ·
-`burst` (el confeti) · `tide` · `pop` · la etiqueta que apunta (se estrenó en el interés compuesto) · el
-contador del overlay 2D · el carrito sobre la curva (es el de SpaceX, ya construido).
+**Existe y se usa tal cual:** `cineWorld` · `actor` + `pose` · `rbox` + `clay2` · `label3d` · `plaque` ·
+`merged` / `blobs` (los coches y la multitud) · `burst` (el confeti) · `tide` · `pop` · la etiqueta que apunta ·
+el contador del overlay 2D · **el carrito sobre la curva, que es el de SpaceX y ya está construido**.
 
-**Hay que construirlo, y es barato:**
-1. **La banda transportadora** con cajas que corren: una fila de `rbox` desplazándose en bucle. ~15 líneas.
-2. **La persiana metálica** que baja: un `rbox` con `scale.y` animado y una textura de rayas.
-3. **El mapa que se desenrolla** con los dieciocho puntos: un `plaque` con `scale.y` de 0 a 1 y los puntos como
-   discos emisivos que se encienden escalonados.
-4. **La campana** y el balcón: primitivas.
+**Hay que construirlo, y aquí está el trabajo de verdad:**
+1. **La nave:** banda transportadora en bucle, estantería con totes de dos colores, lámparas colgantes, portón.
+2. **La camioneta de reparto** y **la fachada de la casa** con su puerta.
+3. **El Obelisco y la avenida:** el obelisco es un tronco de pirámide muy simple; la avenida son dos planos y
+   coches fusionados; las fachadas, cajas con textura de ventanas (`map` + `emissiveMap`).
+4. **La carretera por tramos**, que se desprende y se vuelve a armar: una fila de bloques con su propia
+   animación de caída y de regreso. Es la pieza más delicada del guion.
+5. **La esquina del banco** con persianas que bajan y los tres locales.
+6. **El podio, la campana y la pantalla curva** del MarketSite.
 
-**Las trampas que ya me costaron renders, y cómo las evito aquí:**
-- **`label3d` usa `ink` y `font`** (cadena CSS completa), nunca `fg`/`size` —si no, escribe en NEGRO en
-  silencio— y el texto que no cabe **se recorta**: `caracteres × 0.62 × tamaño + ls × caracteres ≤ pw`.
-  `QUÉ HACER CON TU AGUINALDO O TU PRIMA` es largo: va en **dos líneas** y con **`pw: 2048`**.
-- **Un hijo se posiciona en coordenadas LOCALES:** los puntos del mapa cuelgan del `plaque`, así que su
-  `position` es relativa a él.
+**Las trampas que ya me costaron renders, una por una:**
+- **`label3d` usa `ink` y `font`** (cadena CSS), nunca `fg`/`size` —si no, escribe en NEGRO en silencio— y el
+  texto que no cabe **se recorta**: `caracteres × 0.62 × tamaño + ls × caracteres ≤ pw`. El pizarrón va en dos
+  líneas con `pw: 2048`.
+- **Un hijo se posiciona en coordenadas LOCALES:** los puntos del mapa y las señales de la carretera cuelgan de
+  su grupo.
 - **Un grupo que se escala no mide 1:** el factor es `valor / altura_construida`.
-- **El mundo es UNO y persiste:** cada escena de W1 fija el estado completo de las piezas opcionales (banda,
-  contador, pizarrón, las tres opciones, la terminal), aunque sea para apagarlas. Y W2 se usa en la 2 y en la
-  5: cada `update` fija TODO lo visible, porque la 5 añade escritorios y gente.
-- **La etiqueta de un objeto va a SU misma z**, y se separa solo en altura.
-- **`burst` ata el tamaño de la partícula al del estallido:** el confeti de la 6 se calibra para el plano más
-  cerrado y se extingue antes de la 7.
+- **El mundo es UNO y persiste:** W1 sale en cuatro escenas y W2 y W3 en dos cada uno, así que **cada `update`
+  fija TODO lo visible** —banda, contador, pizarrón, las tres opciones, los escritorios extra del cuarto, los
+  bloques de la carretera—, aunque sea para apagarlo. Es donde más fácil se rompe esto.
+- **Nadie atraviesa nada:** `z_objeto + fondo_objeto/2 < z_personaje`. Vale para el carrito sobre la carretera y
+  para la fila del banco.
+- **`burst` ata el tamaño de la partícula al del estallido:** el confeti se calibra para el contrapicado de la 6.
+- **Con la cámara a nivel el horizonte cae en el 50% del cuadro**, así que los edificios se meten en la franja
+  del rótulo por lejos que estén: en W2 y W4 **el fondo crece con la escena** y la cámara va alta.
+- **`ao: true` no se usa** en este servidor.
 
-**Lo que NO lleva, y por qué:** ni contador de fichas fijas, ni recuadro esquema, ni el recorte 3D de JP, ni
-fotos, ni logotipos, ni gráficas de línea sueltas (la única gráfica es el terreno del carrito).
+**Lo que NO lleva:** contador de fichas fijas, recuadro esquema, el recorte 3D de JP, fotos, gráficas de línea
+sueltas, ni —salvo que JP lo autorice— logotipos reales.
 
 ---
 
 ## 5 · Las dos puertas
 
-1. **Esta hoja → OK de JP.** Hasta entonces no se escribe una línea de `story.js`. ← **aquí estamos**
-2. **Hoja de QA (`render3d.js … --qa`) + cuadros sueltos (`--at`) → OK de JP.** Hasta entonces no se genera la
-   voz (14 créditos) ni se renderiza (36–68 min de máquina).
+1. **Esta hoja → OK de JP** (y las dos pendientes: logos y hueco). ← **aquí estamos**
+2. **Hoja de QA (`--qa`) + cuadros sueltos (`--at`) → OK de JP.** Hasta entonces, ni voz ni render.
 
-**Después del OK, en orden:** `story.js` → `render3d.js --qa` + cuadros → OK de JP → voz en UNA toma (969
-caracteres, un bloque) → `process_voice.py` (borra `NO_VOICE`) → `voz3d.py --aire 0.7` → comprobar
-`build/sfx.json` → `make_audio.py --musica 2.50` (y que imprima la línea `balance hablando`, o el video sale
-mudo de voz) → `render3d.js` → `youtube.md` con el comentario fijado y la encuesta → `publicados.md`,
-`banco-historias.md` y `calendario-largos.md`.
+**Después del OK:** `story.js` → `render3d.js --qa` + cuadros de los seis momentos con acción → OK de JP → voz
+en UNA toma (972 caracteres) → `process_voice.py` (borra `NO_VOICE`) → `voz3d.py --aire 0.7` → comprobar
+`build/sfx.json` → `make_audio.py --musica 2.50` (que imprima `balance hablando`, o el video sale sin voz) →
+`render3d.js` (50–70 min) → `youtube.md` con el comentario fijado y la encuesta → `publicados.md` y
+`banco-historias.md`.
+
+## 6 · El hueco de publicación (pendiente de JP)
+
+En México son las **20:40 del jueves 3 de diciembre**. El espacio de las 12:00 del jueves ya pasó.
+- **Opción 1 — sábado 5, 12:00.** La historia conserva su hora del mediodía y sigue avisando del largo del
+  domingo. Se cae la publicación del sábado, que es **la pieza que el propio plan designa como la primera que
+  se cae**. Es la que recomiendo.
+- **Opción 2 — viernes 4, 12:00.** Un día de retraso nada más, pero el viernes ya tiene el ranking de las
+  19:00: serían dos piezas el mismo día, contra la regla de una pieza al día.
+- **Opción 3 — jueves 10, 12:00**, en su hueco natural, con el borrador ya hecho. Pero entonces **el puente
+  apunta al largo del domingo 13**, no al del 6, y hay que reescribir la escena 9.
+La carpeta se llama por la fecha de publicación, así que se renombra en cuanto JP elija.
