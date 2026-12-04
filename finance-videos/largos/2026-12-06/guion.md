@@ -1,9 +1,13 @@
 # Guion de rodaje · largo del domingo 6 de diciembre de 2026
 
-**Título:** Qué hacer con tu aguinaldo: 5 opciones ordenadas por riesgo
+**Título:** Qué hacer con tu aguinaldo o tu prima de diciembre: 5 opciones por riesgo
 **Búsqueda objetivo:** "en que invertir mi aguinaldo"
 **Formato:** 16:9 · 1920×1080 · 34 escenas · ~750 palabras · 6:15–6:40 estimado · modo sin voz (JP graba)
-**Eje del calendario:** 🛡️ Patrimonio en México (Defensa) · 📅 aguinaldo
+**Eje del calendario:** 🛡️ Patrimonio en México (Defensa) · 📅 el sueldo extra de diciembre
+**Título cambiado el 4 dic 2026 por JP:** antes decía solo "aguinaldo". El video arranca nombrando cómo se
+llama en cada país —aguinaldo, prima, gratificación, décimo tercer mes— para que no hable solo a México.
+**Cada término se verifica contra la ley de su país antes de rotularlo.** La palabra "aguinaldo" se queda en el
+título, en la descripción y en las etiquetas, porque es la búsqueda más fuerte.
 
 ---
 

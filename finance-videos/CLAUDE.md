@@ -162,6 +162,57 @@ Y el remate: **la imagen tiene que decir lo mismo que la frase, al mismo tiempo.
 espejo (el reflejo se leía como otra persona detrás); se entiende con un teléfono que muestra el portafolio y una
 cámara que se mueve de la pantalla a su cara. Si hace falta explicar la escena, la escena está mal.
 
+## Un motor que encadena frases no se entiende suelto (JP, 4 dic 2026)
+
+JP tumbó un guion entero con esto: *"no se entiende absolutamente nada de lo que estás hablando"*. Era la
+historia de cómo nació la tarjeta de crédito, escrita con el motor **"construido desde cero"**, que avanza
+encadenando problemas con "pero" y "así que".
+
+**La causa no era el tema: era el motor.** Ese motor hace que **cada frase dependa de la anterior**. Leída
+sola, *"pero nadie quería ser el primero"* no significa nada, y el espectador que entra en el segundo 15 —o el
+que se distrae uno— ya no vuelve. Encima lo apreté a seis pasos para que la voz cupiera en un bloque de
+créditos, y al apretarlo cada paso quedó en resumen de sí mismo.
+- **La prueba, antes de construir nada:** lee las frases en orden **y pregúntate si cada una se entiende sin la
+  de arriba**. Si una necesita a la anterior, se reescribe. Es la misma regla de que se entienda sin saber
+  nada, aplicada a la estructura y no solo al vocabulario.
+- **Una historia de una empresa va con el arco clásico** (el de Steve Jobs, que es el que más retuvo): origen,
+  conflicto, caída, apuesta, hoy. Cada escena es **una imagen que se sostiene sola** — un muchacho frente a un
+  mapa, una fila en un banco, un apretón de manos. "Construido desde cero" es para **mecanismos** (qué es un
+  ETF, por qué existe un banco), donde el encadenamiento ES el contenido.
+- **Y el motor se elige por la historia, no por tener uno:** si hay que apretar la cadena para que quepa en el
+  reloj o en el presupuesto de voz, la cadena no era el motor.
+
+## El puente del jueves es del mismo DINERO, no del mismo escalón (JP, 4 dic 2026)
+
+Para el largo del aguinaldo propuse una historia sobre la tarjeta de crédito, porque el 51.34% de Banxico es el
+número central de ese largo. JP: *"no tiene nada que ver el aguinaldo con la tarjeta de crédito"*. Tenía razón:
+la tarjeta es **uno de los cinco escalones**, no el tema, y una historia sobre un escalón se siente como otro
+video.
+**La historia y el largo no tienen que ser de la misma cosa: tienen que ser del mismo dinero.** El puente que sí
+funcionó fue Mercado Libre — *te acaba de caer un sueldo extra y una buena parte va a pasar por aquí; el domingo
+te digo qué hacer con él antes de que pase*. El espectador reconoce la empresa en tres segundos y entiende el
+puente en una frase.
+**Y si el largo es educativo y no tiene empresa, el puente se busca por dónde pasa ese dinero, no por el dato
+más llamativo del guion.** (La regla de `/historia` §1 decía "la empresa que ese largo usa de ejemplo"; cuando
+no hay ninguna, esto es lo que la sustituye.)
+
+## El canal es para todo el que habla español, no solo para México (JP, 4 dic 2026)
+
+*"El contenido que hacemos lo realizamos no solamente para mexicanos, sino para gente hispanohablante."* Lo dijo
+tumbando dos propuestas —Liverpool y Walmex— por lo mismo: *"tiene que ser una empresa que no tenga nada más
+presencia nacional, sino presencia internacional"*. Liverpool no le dice nada a un peruano.
+- **Las empresas de las historias y de los rankings se eligen también por alcance**: que la reconozca un
+  argentino, un colombiano y un mexicano. La cuota de "1 de cada 3 mexicana" sigue viva, pero mexicana no es lo
+  mismo que **solo** mexicana.
+- **Las palabras locales se traducen o se enumeran.** El aguinaldo mexicano es **prima** en Colombia,
+  **gratificación** en Perú, **décimo tercer mes** en Panamá, Honduras y Ecuador, **regalía pascual** en
+  República Dominicana y **paga extra** en España. En el título va el término general —"el sueldo extra de
+  diciembre"— o los dos, y el video **nombra la lista en los primeros segundos**: así cualquiera se siente
+  nombrado y además quedan dichas las palabras clave de cada país, que es lo que YouTube lee.
+  **Cada término se verifica contra la ley de su país antes de rotularlo en pantalla.**
+- Lo mismo con el dinero: una cifra en pesos mexicanos no significa nada en Lima. Si la pieza es para todos, la
+  cifra va en dólares o con su equivalente, y el tipo de cambio con su fuente.
+
 ## Las historias cierran con una PREGUNTA (convención de la casa, 19 nov 2026)
 Lo tenía la historia de Steve Jobs ("¿Genio irrepetible… o una empresa capaz de reinventarse?") y a la de Kahneman se
 me olvidó: terminaba con una afirmación y se acababa. La escena de cierre es propia y lleva **la pregunta centrada en

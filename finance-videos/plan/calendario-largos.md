@@ -14,7 +14,7 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 | 2 | 15 nov 26 | ⚔️ Leer empresas | Cómo leer un estado de resultados en 10 minutos (con Apple) |
 | 3 | 22 nov 26 | 🧠 Psicología del dinero | Finanzas conductuales: por qué tu cerebro te hace perder dinero |
 | 3b | 29 nov 26 | 🛡️ Empezar desde cero | Cómo empezar a invertir desde cero en México (con poco dinero) · *nuevo: llena el hueco que dejó publicar el #1 antes* |
-| 4 | 6 dic 26 | 🛡️ Patrimonio en México | Qué hacer con tu aguinaldo: 5 opciones ordenadas por riesgo · 📅 aguinaldo |
+| 4 | 6 dic 26 | 🛡️ Patrimonio en México | Qué hacer con tu aguinaldo o tu prima de diciembre: 5 opciones por riesgo · 📅 aguinaldo |
 | 5 | 13 dic 26 | 🎯 Historia y criterio | La burbuja puntocom: ¿se parece a la inteligencia artificial de hoy? |
 | 6 | 20 dic 26 | 🛡️ Empezar desde cero | Interés compuesto: la regla del 72 y empezar a los 25 vs. a los 35 |
 | 7 | 27 dic 26 | ⚔️ Leer empresas | Las acciones que más subieron y bajaron en 2026 (y qué nos enseñan) · 📅 cierre de año |
@@ -130,7 +130,12 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 *Producción automática: lunes 23 nov 2026 · Short derivado: miércoles 25 nov 2026 · Publica: domingo 29 nov 2026 10:00 · Carpeta: `largos/2026-11-29/`*
 
 ### Semana 4 · domingo 6 dic 2026 · 🛡️ Patrimonio en México (Defensa) · 📅 aguinaldo
-**Título:** Qué hacer con tu aguinaldo: 5 opciones ordenadas por riesgo  
+> **Título cambiado el 4 dic 2026, por JP.** Antes decía solo "aguinaldo" y eso deja fuera a medio continente:
+> en Colombia es *prima*, en Perú *gratificación*, en Panamá y Ecuador *décimo tercer mes*, en Rep. Dominicana
+> *regalía pascual*. JP: *"el contenido lo hacemos no solamente para mexicanos, sino para gente
+> hispanohablante"*. El video nombra los cuatro términos en sus primeros segundos (hay que verificar cada uno
+> contra la ley de su país antes de rotularlo) y "aguinaldo" se queda además en la descripción y las etiquetas.
+**Título:** Qué hacer con tu aguinaldo o tu prima de diciembre: 5 opciones por riesgo  
 **Búsqueda objetivo (autocompletado de YouTube):** "en que invertir mi aguinaldo"  
 **Gancho (0:00–0:30):** El aguinaldo es el único dinero extra que muchos reciben en el año. Y casi siempre desaparece antes del Día de Reyes.  
 **Capítulos:**
@@ -205,8 +210,19 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 **Datos a verificar al escribir:** estudio Save More Tomorrow (Thaler y Benartzi, 2004); estadística seria sobre propósitos  
 *Producción automática: lunes 28 dic 2026 · Publica: domingo 3 ene 2027 10:00 · Carpeta: `largos/2027-01-03/`*
 
-### Semana 9 · domingo 10 ene 2027 · 🛡️ Patrimonio en México (Defensa)
-**Título:** CETES vs. bolsa vs. inflación: ¿dónde crece de verdad tu dinero?  
+### Semana 9 · domingo 10 ene 2027 · ⚔️ Leer empresas (Ataque) · **reasignada el 4 dic 2026 por JP**
+**Título:** Mercado Libre: cómo gana dinero la empresa más grande del comercio en línea de América Latina  
+> **Por qué cambió.** La historia 3D del jueves 4 de diciembre es de Mercado Libre y JP la quiso completa:
+> *"creo que Mercado Libre da para mucho más"* — Mercado Pago, que ofrezcan tarjetas de crédito, el tú por tú
+> con Amazon. No se metió en el largo del 6 de diciembre porque la ventana del sueldo extra de diciembre es
+> estacional y no vuelve, y porque un largo así pide una semana de trabajo, no dos días. Aquí cae a cinco
+> semanas de la historia, o sea fuera de la regla de los 30 días, y sin canibalizarla.
+> **Lo que pide al escribirlo:** cascada de resultados (obligatoria cuando se explica cómo gana dinero una
+> empresa), las cifras del 10-K y del último 10-Q, los 18 países, y el expediente de competencia de México que
+> analizó juntos a Amazon y a Mercado Libre y se cerró sin sanción. Fuente primaria: SEC, CIK 0001099590.
+> **El de CETES vs. bolsa vs. inflación no se cancela:** se corre al primer domingo libre de Patrimonio en
+> México; JP decide a cuál.
+**Título desplazado:** CETES vs. bolsa vs. inflación: ¿dónde crece de verdad tu dinero?  
 **Búsqueda objetivo (autocompletado de YouTube):** "cuanto rendimiento dan los cetes"  
 **Gancho (0:00–0:30):** Si tu dinero gana 7% y la inflación es 4%, en realidad ganas 3%. Hoy vemos cuánto ganas de verdad en cada opción.  
 **Capítulos:**
