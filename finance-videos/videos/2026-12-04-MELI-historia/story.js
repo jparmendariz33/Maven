@@ -1490,8 +1490,8 @@ const scenes = [
     L.scrim(L.C, 0, 920, .60, '14,28,42');
     // JP, 4 dic 2026: "lo haría una sola frase… los 52 millones que ganó en 2006, ahora los gana
     // cada 16 horas". Las dos líneas ya no son dos datos sueltos: son una frase partida en dos.
-    head(L, '52 millones en 16 horas', [], null, lt);
-    dos(L, 'lo que antes vendía en un año', lt, .85);
+    head(L, 'Vende 52 millones de dólares', [], null, lt);
+    dos(L, 'cada 16 horas. Antes, en un año', lt, .85);
     pie(L, 'dólares · prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
   } },
 
