@@ -28,8 +28,16 @@ def revisa_story(vdir):
     s = open(p, encoding='utf-8').read()
 
     # ── 1. la capa 2D va en overlay(): en update() el lienzo todavía es null (crashea)
-    for m in re.finditer(r'update\s*\(w, lt, t, L\)\s*\{(.*?)\n    \},?\n', s, re.S):
-        cuerpo = m.group(1)
+    # El cuerpo se recorta CONTANDO LLAVES, no con un regex hasta la primera "    }," :
+    # esa versión se comía la escena entera en cuanto el update no terminaba con esa sangría
+    # exacta, y entonces señalaba el head() del overlay siguiente (falso positivo, 4 dic 2026).
+    for m in re.finditer(r'update\s*\(w, lt, t, L\)\s*\{', s):
+        i, prof = m.end(), 1
+        while i < len(s) and prof:
+            if s[i] == '{': prof += 1
+            elif s[i] == '}': prof -= 1
+            i += 1
+        cuerpo = s[m.end():i - 1]
         for mal in ('L.scrim(', 'head(L,', 'L.rise(', 'L.kicker(', 'cascada2D('):
             if mal in cuerpo:
                 err('MOTOR', f'{mal} está dentro de update(); la capa 2D va en overlay() o L.C es null')

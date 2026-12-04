@@ -449,70 +449,142 @@ reparto(L) {
   const zocaloM = rbox(4.6, .2, 1.7, .04, clay2("#6E5A40")); zocaloM.position.y = .1; most.add(zocaloM);
   const rotMost = imgPlane('tira', 2.2, .70); rotMost.position.set(-1.0, .92, .87); most.add(rotMost);
 
-  // LA TERMINAL: de pie, con la pantalla hacia la cámara y legible
-  const term = new THREE.Group(); term.position.set(-.1, 1.61, -.08); term.rotation.y = -.26; most.add(term);
-  w.term = term;
-  term.add(rbox(.62, .14, .9, .05, clay2('#2E2A26')));                    // la base
-  const cuerpoT = rbox(.6, .86, .22, .07, clay2('#33302B'));
-  cuerpoT.position.set(0, .5, -.26); cuerpoT.rotation.x = -.26; term.add(cuerpoT);
-  w.termPant = plaque(.5, .54, (g, cw, ch) => {
-    g.fillStyle = '#0E1A22'; g.fillRect(0, 0, cw, ch);
-    g.fillStyle = '#3BD47A'; g.beginPath();                               // la palomita
-    g.arc(cw * .5, ch * .3, cw * .15, 0, 7); g.fill();
-    g.strokeStyle = '#0E1A22'; g.lineWidth = cw * .035; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(cw * .43, ch * .3); g.lineTo(cw * .49, ch * .36); g.lineTo(cw * .58, ch * .24); g.stroke();
-    g.fillStyle = '#3BD47A'; g.font = `800 ${ch * .115}px sans-serif`; g.textAlign = 'center';
-    g.fillText('APROBADO', cw * .5, ch * .59);
-    g.fillStyle = '#F2F4F0'; g.font = `800 ${ch * .17}px sans-serif`;
-    g.fillText('$ 1,250', cw * .5, ch * .82);
-  }, 320);
-  w.termPant.position.set(0, .54, -.13); w.termPant.rotation.x = -.26; term.add(w.termPant);
-  w.termLuz = imgPlane('iso', .3, .208, { emissive: 1.2 });
-  w.termLuz.position.set(0, .92, -.1); w.termLuz.rotation.x = -.26; term.add(w.termLuz);
+  // LA TERMINAL: la Point Mini de verdad (JP mandó la foto del producto el 4 dic 2026).
+  // Amarilla, con la banda de arriba (logo + icono sin contacto), la pantalla clara con el logo
+  // y el teclado de dieciséis botones redondos negros, con el rojo y el verde abajo a la derecha.
+  const term = new THREE.Group(); term.position.set(-.1, 1.61, -.16); term.rotation.set(-.30, -.22, 0);
+  most.add(term); w.term = term;
+  const cuerpoT = rbox(.86, 1.42, .14, .09, clay2('#F2D81A'));
+  cuerpoT.position.y = .62; term.add(cuerpoT);
+  const bandaT = imgPlane('tira', .5, .16); bandaT.position.set(-.08, 1.12, .08); term.add(bandaT);
+  const nfc = L.mesh(new THREE.TorusGeometry(.055, .012, 8, 20, Math.PI), clay2('#1F2328'));
+  nfc.position.set(.3, 1.12, .08); nfc.rotation.z = -Math.PI / 2; term.add(nfc);
+  w.termPant = plaque(.62, .36, (g, cw, ch) => {
+    g.fillStyle = '#DCEDF2'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#1F2328'; g.textAlign = 'center';
+    g.font = `800 ${ch * .22}px sans-serif`; g.fillText('APROBADO', cw * .5, ch * .40);
+    g.font = `800 ${ch * .30}px sans-serif`; g.fillText('$ 1,250', cw * .5, ch * .80);
+    g.textAlign = 'left';
+  }, 512);
+  w.termPant.position.set(0, .86, .08); term.add(w.termPant);
+  // el teclado: cuatro filas de cuatro
+  const TEC = [['1', '2', '3', 'OFF'], ['4', '5', '6', 'BORRA'], ['7', '8', '9', 'ROJO'], ['*', '0', '#', 'VERDE']];
+  TEC.forEach((fila, r) => fila.forEach((t2, c2) => {
+    const col = t2 === 'ROJO' ? '#E0463C' : t2 === 'VERDE' ? '#2FA84F' : t2 === 'BORRA' ? '#F2D81A' : '#1F2328';
+    const b2 = L.mesh(new THREE.CylinderGeometry(.075, .075, .03, 16), clay2(col));
+    b2.rotation.x = Math.PI / 2;
+    b2.position.set(-.27 + c2 * .18, .56 - r * .17, .08); term.add(b2);
+    if (t2.length === 1) {
+      const et = plaque(.1, .1, (g, cw, ch) => {
+        g.clearRect(0, 0, cw, ch); g.fillStyle = '#F4F2E6'; g.textAlign = 'center';
+        g.font = `800 ${ch * .8}px sans-serif`; g.fillText(t2, cw * .5, ch * .78);
+      }, 64);
+      et.position.set(-.27 + c2 * .18, .56 - r * .17, .098); term.add(et);
+    }
+  }));
+  w.termLuz = imgPlane('iso', .2, .139, { emissive: 1.2 });
+  w.termLuz.position.set(-.08, 1.12, .085); term.add(w.termLuz);
 
-  // LA TARJETA, de pie en su atril, al lado de la terminal
-  w.tarjeta = new THREE.Group(); w.tarjeta.position.set(1.32, 1.92, -.1); most.add(w.tarjeta);
-  const tj = rbox(.98, .62, .04, .07, clay2(CREMA)); w.tarjeta.add(tj);
-  const franja = rbox(.98, .16, .045, .02, clay2(MARCA)); franja.position.set(0, .19, .006); w.tarjeta.add(franja);
-  const chip = rbox(.19, .16, .05, .03, clay2('#C9A23E')); chip.position.set(-.33, -.03, .025); w.tarjeta.add(chip);
-  const tjl = imgPlane('tira', .52, .166); tjl.position.set(.17, -.18, .03); w.tarjeta.add(tjl);
-  w.tarjeta.rotation.set(-.14, .18, -.02);
-  const atril = rbox(.5, .1, .3, .04, clay2('#6E5A40')); atril.position.set(1.32, 1.62, -.06); most.add(atril);
+  // LA TARJETA: la débito real es NEGRA, con "MERCADO PAGO" grabado en grande, chip, el icono
+  // sin contacto, la palabra debit y los dos círculos de Mastercard. No es la crema con franja
+  // amarilla que yo había inventado.
+  w.tarjeta = new THREE.Group(); w.tarjeta.position.set(-1.25, 1.96, -.12); most.add(w.tarjeta);
+  const cara = plaque(1.02, .64, (g, cw, ch) => {
+    g.fillStyle = '#1B2430'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#28333F';                                        // el grabado, apenas más claro
+    g.font = `800 ${ch * .20}px sans-serif`;
+    g.fillText('MER', cw * .06, ch * .32); g.fillText('CADO', cw * .06, ch * .54);
+    g.fillText('PAGO', cw * .06, ch * .76);
+    g.fillStyle = '#E8E4D8'; g.fillRect(cw * .20, ch * .13, cw * .13, ch * .18);   // el chip
+    g.strokeStyle = '#B8B2A4'; g.lineWidth = cw * .004;
+    g.beginPath(); g.moveTo(cw * .20, ch * .22); g.lineTo(cw * .33, ch * .22); g.stroke();
+    g.strokeStyle = '#F2F0E8'; g.lineWidth = cw * .012;              // el icono sin contacto
+    [.03, .055, .08].forEach(r2 => { g.beginPath();
+      g.arc(cw * .40, ch * .22, cw * r2, -0.9, 0.9); g.stroke(); });
+    g.fillStyle = '#F2F0E8'; g.font = `700 ${ch * .085}px sans-serif`;
+    g.fillText('debit', cw * .60, ch * .80);
+    g.fillStyle = '#E8392B'; g.beginPath(); g.arc(cw * .80, ch * .76, cw * .055, 0, 7); g.fill();
+    g.fillStyle = '#F2A024'; g.beginPath(); g.arc(cw * .87, ch * .76, cw * .055, 0, 7); g.fill();
+  }, 640);
+  w.tarjeta.add(cara);
+  const cantoT = rbox(1.02, .64, .035, .05, clay2('#1B2430')); cantoT.position.z = -.02; w.tarjeta.add(cantoT);
+  const isoTj = imgPlane('iso', .17, .118); isoTj.position.set(-.37, -.2, .012); w.tarjeta.add(isoTj);
+  w.tarjeta.rotation.set(-.14, .20, -.02);
+  const atril = rbox(.52, .1, .3, .04, clay2('#6E5A40')); atril.position.set(-1.25, 1.64, -.08); most.add(atril);
 
-  // EL TELÉFONO, en la mano del cliente, con la app de pagos
+  // EL TELÉFONO con la app: la pantalla de inicio real de Mercado Pago (captura de JP) —
+  // cabecera amarilla con el saludo, el saldo grande, el botón azul de ingresar dinero, las dos
+  // tarjetas y la barra de abajo.
   w.tele = new THREE.Group(); most.add(w.tele);
-  const carcasa = rbox(.44, .84, .06, .07, clay2('#22262B')); w.tele.add(carcasa);
-  w.telePant = plaque(.38, .76, (g, cw, ch) => {
+  const carcasa = rbox(.46, .92, .06, .07, clay2('#22262B')); w.tele.add(carcasa);
+  w.telePant = plaque(.40, .84, (g, cw, ch) => {
     g.textAlign = 'left';
     g.fillStyle = '#F7F7F4'; g.fillRect(0, 0, cw, ch);
-    g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .26);                       // cabecera amarilla
-    g.fillStyle = MARCA_AZUL; g.font = `800 ${ch * .052}px sans-serif`;
-    g.fillText('DINERO DISPONIBLE', cw * .08, ch * .12);
-    g.fillStyle = '#132430'; g.font = `800 ${ch * .085}px sans-serif`; g.fillText('$ 4,820', cw * .08, ch * .225);
-    const fila = (y, t) => { g.fillStyle = '#ECECE6'; g.fillRect(cw * .06, ch * y, cw * .88, ch * .095);
-      g.fillStyle = MARCA; g.fillRect(cw * .09, ch * (y + .018), cw * .11, ch * .06);
-      g.fillStyle = '#394450'; g.font = `700 ${ch * .05}px sans-serif`; g.fillText(t, cw * .24, ch * (y + .065)); };
-    fila(.34, 'Pagar'); fila(.46, 'Cobrar'); fila(.58, 'Crédito'); fila(.70, 'Tarjeta');
-    g.fillStyle = '#B9BFC6'; g.fillRect(cw * .36, ch * .94, cw * .28, ch * .012);
-  }, 512);
+    g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .17);                       // cabecera amarilla
+    g.fillStyle = '#1F2328'; g.font = `700 ${ch * .028}px sans-serif`;
+    g.fillText('9:41', cw * .08, ch * .035);
+    g.fillStyle = '#2D3277'; g.beginPath(); g.arc(cw * .13, ch * .085, cw * .045, 0, 7); g.fill();
+    g.fillStyle = '#1F2328'; g.font = `800 ${ch * .042}px sans-serif`;
+    g.fillText('Hola, Andrés', cw * .22, ch * .095);
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, ch * .17, cw, ch * .83);
+    g.fillStyle = '#6A7480'; g.font = `700 ${ch * .030}px sans-serif`;
+    ['Saldo', 'Apartados', 'Cripto'].forEach((t2, i) => g.fillText(t2, cw * (.08 + i * .30), ch * .215));
+    g.fillStyle = '#1F2328'; g.font = `800 ${ch * .075}px sans-serif`;
+    g.fillText('$ 2,000', cw * .08, ch * .305);
+    g.fillStyle = '#2FA84F'; g.font = `700 ${ch * .028}px sans-serif`;
+    g.fillText('Generando ganancias', cw * .08, ch * .345);
+    g.fillStyle = '#3049C7'; g.beginPath();                                    // el botón azul
+    g.roundRect(cw * .07, ch * .375, cw * .48, ch * .065, ch * .033); g.fill();
+    g.fillStyle = '#FFFFFF'; g.font = `700 ${ch * .030}px sans-serif`;
+    g.fillText('Ingresar dinero', cw * .12, ch * .417);
+    g.fillStyle = '#3049C7'; g.font = `700 ${ch * .030}px sans-serif`;
+    g.fillText('Ver CLABE', cw * .63, ch * .417);
+    const linea = (y, t2, cc) => {
+      g.strokeStyle = '#E4E6E2'; g.lineWidth = cw * .006;
+      g.beginPath(); g.roundRect(cw * .07, ch * y, cw * .86, ch * .075, ch * .02); g.stroke();
+      g.fillStyle = '#1F2328'; g.font = `700 ${ch * .030}px sans-serif`;
+      g.fillText(t2, cw * .11, ch * (y + .048));
+      g.fillStyle = '#E8392B'; g.beginPath(); g.arc(cw * .78, ch * (y + .038), cw * .026, 0, 7); g.fill();
+      g.fillStyle = cc; g.beginPath(); g.arc(cw * .83, ch * (y + .038), cw * .026, 0, 7); g.fill();
+    };
+    linea(.475, 'Tarjeta Debit', '#F2A024');
+    g.fillStyle = '#1F2328'; g.font = `800 ${ch * .034}px sans-serif`;
+    g.fillText('Tarjeta de crédito', cw * .08, ch * .615);
+    g.fillStyle = '#3049C7'; g.font = `700 ${ch * .028}px sans-serif`;
+    g.fillText('Administrar →', cw * .08, ch * .655);
+    g.fillStyle = '#6A7480'; g.font = `700 ${ch * .026}px sans-serif`;
+    g.fillText('Límite disponible', cw * .08, ch * .715);
+    g.fillText('Consumo del mes', cw * .55, ch * .715);
+    g.fillStyle = '#1F2328'; g.font = `800 ${ch * .042}px sans-serif`;
+    g.fillText('$ 750', cw * .08, ch * .765); g.fillText('$ 300', cw * .55, ch * .765);
+    g.fillStyle = MARCA; g.beginPath(); g.arc(cw * .12, ch * .845, cw * .035, 0, 7); g.fill();
+    g.fillStyle = '#49525A'; g.font = `700 ${ch * .026}px sans-serif`;
+    g.fillText('Hasta 24 MSI en Mercado Libre', cw * .20, ch * .855);
+    g.fillStyle = '#EFEFEC'; g.fillRect(0, ch * .90, cw, ch * .10);            // la barra de abajo
+    g.fillStyle = '#3049C7'; g.beginPath(); g.arc(cw * .5, ch * .945, cw * .055, 0, 7); g.fill();
+    g.fillStyle = '#9AA3AC';
+    [.14, .30, .70, .87].forEach(x => { g.beginPath(); g.arc(cw * x, ch * .945, cw * .028, 0, 7); g.fill(); });
+  }, 640);
   w.telePant.position.set(0, 0, .04); w.tele.add(w.telePant);
-  w.teleLogo = imgPlane('iso', .22, .153, { emissive: .9 });
-  w.teleLogo.position.set(0, -.3, .05); w.tele.add(w.teleLogo);
+  w.teleLogo = imgPlane('iso', .12, .083, { emissive: .9 });
+  w.teleLogo.position.set(-.14, .355, .05); w.tele.add(w.teleLogo);
 
   // LAS DOS PERSONAS: la vendedora detrás del mostrador y el cliente delante, de perfil
-  w.vende = actor(OPERARIO(2)); w.vende.position.set(-4.5, 0, 6.6); w.vende.rotation.y = .28;
+  // La cabeza del cliente caía justo delante de la terminal y de la tarjeta: se va al borde
+  // derecho del cuadro y la tarjeta al izquierdo, así los tres objetos se ven a la vez.
+  w.vende = actor(OPERARIO(2)); w.vende.position.set(-6.6, 0, 6.3); w.vende.rotation.y = .62;
   w.scene.add(w.vende);
-  w.cliente = actor(PASANTE(6)); w.cliente.position.set(-3.1, 0, 9.3); w.cliente.rotation.y = Math.PI - .34;
+  w.cliente = actor(PASANTE(6)); w.cliente.position.set(-2.55, 0, 9.6); w.cliente.rotation.y = Math.PI - .55;
   w.scene.add(w.cliente);
   // el teléfono viaja con la mano del cliente: se coloca a mano en la escena, no cuelga del hueso
   w.telePos = k => {
-    w.tele.position.set(mix(1.05, .28, k), mix(1.98, 1.80, k), mix(1.15, .18, k));
-    w.tele.rotation.set(mix(-.5, -1.15, k), mix(.2, -.1, k), 0);
+    w.tele.position.set(mix(2.0, .42, k), mix(2.05, 1.92, k), mix(1.5, .24, k));
+    w.tele.rotation.set(mix(-.35, -.75, k), mix(-.5, -.25, k), 0);
   };
   w.telePos(0);
   // una caja y una bolsa sobre el mostrador: es una tienda, no un laboratorio
-  const cajita2 = rbox(.6, .5, .5, .06, clay2('#CBB68E')); cajita2.position.set(-1.72, 1.86, -.1); most.add(cajita2);
-  const isoCaja = imgPlane('iso', .34, .236); isoCaja.position.set(-1.72, 1.9, .16); most.add(isoCaja);
+  const cajita2 = rbox(.6, .5, .5, .06, clay2('#CBB68E')); cajita2.position.set(1.72, 1.86, -.1); most.add(cajita2);
+  const isoCaja = imgPlane('iso', .34, .236); isoCaja.position.set(1.72, 1.9, .16); most.add(isoCaja);
 
   // ---------- escena 9: el pizarrón del aviso. Mide 6.4 de ancho → d ≈ 21 y aire.
   // "QUÉ HACER CON TU AGUINALDO O TU PRIMA" (37) a 84 px: 37×.62×84 + 2×37 = 1,999 ≤ 2048. Cabe.
@@ -1381,9 +1453,11 @@ const scenes = [
   },
   overlay(lt, t, L) {
     L.scrim(L.C, 0, 920, .60, '14,28,42');
-    head(L, 'Todo 2006: 52 millones de dólares', [], null, lt);
-    dos(L, 'hoy: eso cada 16 horas', lt, .85);
-    pie(L, 'prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
+    // JP, 4 dic 2026: "lo haría una sola frase… los 52 millones que ganó en 2006, ahora los gana
+    // cada 16 horas". Las dos líneas ya no son dos datos sueltos: son una frase partida en dos.
+    head(L, 'Los 52 millones de 2006', [], null, lt);
+    dos(L, 'hoy los vende cada 16 horas', lt, .85);
+    pie(L, 'dólares · prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
   } },
 
 // 2 ---------------------------------------------------------------- 1999, BUENOS AIRES
@@ -1629,7 +1703,7 @@ const scenes = [
       head: [-.22, -.18, 0], lid: Math.max(.15, L.blink(q, 7)), smile: .3 + ok * .5 });
     // plano medio-corto: caben las dos personas, el mostrador y la terminal. Antes eran 1.7 unidades
     // de ancho (macro); ahora 5.4, que es lo que hace falta para que se entienda la acción.
-    encuadra(w, { cx: -3.9, yBot: 1.18, yTop: 3.10, ancho: mix(4.3, 3.6, L.eio(p)), cz: 10.4, texto: .44 });
+    encuadra(w, { cx: -4.2, yBot: 1.42, yTop: 3.05, ancho: mix(4.6, 3.9, L.eio(p)), cz: 10.0, tilt: .45, texto: .44 });
     w.focusOn(w.term, .4); w.aperture = .00018;
   },
   overlay(lt, t, L) {
