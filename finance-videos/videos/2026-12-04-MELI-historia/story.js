@@ -97,24 +97,45 @@ function cielo(L, w, { sol = [30, 40, -95], nubes = 8, alto = 26, ancho = 170, p
 }
 
 // =================================================================== TEXTURAS COMPARTIDAS
+// La fachada con ventanas. Devuelve DOS texturas con el mismo sorteo:
+//   .map  — el color: pared clara, ventanas encendidas cálidas, apagadas oscuras.
+//   .luz  — el mapa emisivo: NEGRO en todo salvo las ventanas encendidas.
+// JP, 4 dic 2026: "el color de los edificios se va haciendo más oscuro, ¿por qué?". Porque el
+// emissiveMap era la MISMA textura que el color: al bajar emissiveIntensity para apagar las
+// ventanas se apagaba el edificio entero, pared incluida. Con un mapa emisivo aparte, la
+// intensidad solo toca las ventanas y la pared conserva su color.
 function texVentana(L, { filas = 6, cols = 4, encendidas = .45, seed = 5 } = {}) {
-  const r = L.rng(seed);
-  return L.canvasTex((g, cw, ch) => {
-    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cw, ch);
+  const sorteo = [];
+  { const r = L.rng(seed);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < filas; j++) sorteo.push(r() < encendidas); }
+  const rejilla = (g, cw, ch, pinta) => {
     const mx = cw * .10, my = ch * .10, aw = (cw - mx * 2) / cols, ah = (ch - my * 2) / filas;
+    let k = 0;
     for (let i = 0; i < cols; i++) for (let j = 0; j < filas; j++) {
-      g.fillStyle = r() < encendidas ? 'rgba(255,238,190,1)' : 'rgba(46,58,70,.80)';
+      const on = sorteo[k++];
+      const col = pinta(on); if (!col) continue;
+      g.fillStyle = col;
       g.fillRect(mx + i * aw + aw * .14, my + j * ah + ah * .14, aw * .72, ah * .66);
     }
+  };
+  const map = L.canvasTex((g, cw, ch) => {
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cw, ch);
+    rejilla(g, cw, ch, on => on ? 'rgba(255,238,190,1)' : 'rgba(46,58,70,.80)');
   }, 128, 192);
+  const luz = L.canvasTex((g, cw, ch) => {
+    g.fillStyle = '#000000'; g.fillRect(0, 0, cw, ch);
+    rejilla(g, cw, ch, on => on ? '#FFFFFF' : null);
+  }, 128, 192);
+  return { map, luz };
 }
 function vestirVentanas(L, mat, anchoCara, altoPiso, tex) {
-  const t = tex.clone(); t.needsUpdate = true;
-  t.wrapS = t.wrapT = L.THREE.RepeatWrapping; t.repeat.set(1 / anchoCara, 1 / altoPiso);
-  const m = mat.clone(); m.map = t; m.emissiveMap = t; m.emissive = new L.THREE.Color('#FFE6B0');
-  m.emissiveIntensity = .0; return m;
+  const rep = t => { const c = t.clone(); c.needsUpdate = true;
+    c.wrapS = c.wrapT = L.THREE.RepeatWrapping; c.repeat.set(1 / anchoCara, 1 / altoPiso); return c; };
+  const m = mat.clone();
+  m.map = rep(tex.map); m.emissiveMap = rep(tex.luz);
+  m.emissive = new L.THREE.Color('#FFE6B0'); m.emissiveIntensity = .0;
+  return m;
 }
-// Coches de fondo, fusionados en UNA malla. TODO con rbox: ver la regla de mergeGeometries.
 function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651', seed = 3 } = {}) {
   const { rbox, clay2, merged } = L, r = L.rng(seed), piezas = [];
   for (let i = 0; i < n; i++) {
@@ -396,9 +417,11 @@ reparto(L) {
   // ---------- CUATRO camionetas (JP: "pondría más camiones pasando")
   w.vans = [0, 1, 2, 3].map(() => camioneta(L));
   w.vans[0].position.set(23, 0, -5.5); w.vans[0].rotation.y = -.22;
-  w.vans[1].position.set(27, 0, 2.6);  w.vans[1].rotation.y = .10;
-  w.vans[2].position.set(34, 0, 7.2);  w.vans[2].rotation.y = .04;
-  w.vans[3].position.set(14, 0, 9.6);  w.vans[3].rotation.y = .02;
+  // Carriles separados: la camioneta mide 7.5 de largo y 2.1 de ancho, así que dos carriles a
+  // menos de 2.5 de distancia acaban con una van metida dentro de otra (lo cazó choques3d.js).
+  w.vans[1].position.set(27, 0, 3.4);  w.vans[1].rotation.y = .10;
+  w.vans[2].position.set(34, 0, 7.4);  w.vans[2].rotation.y = .04;
+  w.vans[3].position.set(14, 0, 11.2); w.vans[3].rotation.y = .02;
   w.scene.add(...w.vans);
   w.van = w.vans[0];
 
@@ -572,9 +595,9 @@ reparto(L) {
   // LAS DOS PERSONAS: la vendedora detrás del mostrador y el cliente delante, de perfil
   // La cabeza del cliente caía justo delante de la terminal y de la tarjeta: se va al borde
   // derecho del cuadro y la tarjeta al izquierdo, así los tres objetos se ven a la vez.
-  w.vende = actor(OPERARIO(2)); w.vende.position.set(-6.6, 0, 6.3); w.vende.rotation.y = .62;
+  w.vende = actor(OPERARIO(2)); w.vende.position.set(-6.6, 0, 5.8); w.vende.rotation.y = .62;
   w.scene.add(w.vende);
-  w.cliente = actor(PASANTE(6)); w.cliente.position.set(-2.55, 0, 9.6); w.cliente.rotation.y = Math.PI - .55;
+  w.cliente = actor(PASANTE(6)); w.cliente.position.set(-2.55, 0, 10.3); w.cliente.rotation.y = Math.PI - .55;
   w.scene.add(w.cliente);
   // el teléfono viaja con la mano del cliente: se coloca a mano en la escena, no cuelga del hueso
   w.telePos = k => {
@@ -588,7 +611,7 @@ reparto(L) {
 
   // ---------- escena 9: el pizarrón del aviso. Mide 6.4 de ancho → d ≈ 21 y aire.
   // "QUÉ HACER CON TU AGUINALDO O TU PRIMA" (37) a 84 px: 37×.62×84 + 2×37 = 1,999 ≤ 2048. Cabe.
-  const aviso = label3d('ESTE DOMINGO 10:00\nQUÉ HACER CON TU AGUINALDO\nO TU PRIMA DE DICIEMBRE', 6.4, 2.9,
+  const aviso = label3d('ESTE DOMINGO\nQUÉ HACER CON TU AGUINALDO\nO TU PRIMA DE DICIEMBRE', 6.4, 2.9,
     { bg: '#F7F3E6', ink: TINTA, font: '800 86px Unbounded', pw: 2048, ls: 2 });
   aviso.position.set(0, 5.4, -5.5); w.scene.add(aviso); w.aviso = aviso;
 
@@ -1174,9 +1197,12 @@ calle(L) {
   const pl = new THREE.PointLight('#FFD8A0', 10, 24, 2); pl.position.set(0, 7, 6); w.scene.add(pl);
 
   // ---------- la acera y la calle: SOLO una franja, el banco manda el cuadro
-  const acera = rbox(80, .34, 6.5, .04, clay2(ACERA)); acera.position.set(0, .17, 5.6); w.scene.add(acera);
-  const asf = L.mesh(new THREE.PlaneGeometry(80, 12), clay2(ASFALTO, .96), false);
-  asf.rotation.x = -Math.PI / 2; asf.position.set(0, .02, 13); w.scene.add(asf);
+  // La acera tiene que dar para la fila (z 3.7–4.6) Y para tres carriles de peatones que no se
+  // atraviesen: con 6.5 de fondo el peatón de la primera fila caminaba por encima de la cola.
+  const acera = rbox(80, .34, 10.5, .04, clay2(ACERA)); acera.position.set(0, .17, 6.4); w.scene.add(acera);
+  const bordillo = rbox(80, .46, .5, .04, clay2('#A49C8C')); bordillo.position.set(0, .23, 11.9); w.scene.add(bordillo);
+  const asf = L.mesh(new THREE.PlaneGeometry(80, 14), clay2(ASFALTO, .96), false);
+  asf.rotation.x = -Math.PI / 2; asf.position.set(0, .02, 18.6); w.scene.add(asf);
 
   // ---------- los edificios vecinos
   w.locales = [];
@@ -1191,10 +1217,15 @@ calle(L) {
 
   // ---------- LA FILA: empieza EN LA PUERTA, baja los escalones y se va por la calle
   // (JP, punto 8). El primero está al pie de la escalinata y los demás siguen hacia +x.
+  // La escalinata del banco llega hasta z = −0.3 (el grupo está en z −6 y el escalón de abajo
+  // mide 3 de fondo): cualquiera con z menor que eso está DENTRO del edificio, y ahí tenía yo
+  // al primero de la fila. Ahora la fila sale del pie de la escalinata, gira y se va por la
+  // acera, que tiene 34 cm de alto: los que están sobre ella van a y = .34, no a y = 0.
   w.fila = [];
   for (let i = 0; i < 12; i++) {
     const a = actor(PASANTE(i + 2));
-    a.position.set(.4 + i * 1.45, 0, mix(-1.4, 5.2, L.clamp(i / 4)) + (i % 2) * .22);
+    if (i < 1) a.position.set(.6, 0, .6);                                    // al pie de la escalinata
+    else a.position.set(2.2 + (i - 1) * 2.0, .34, 3.4 + (i % 2) * 1.1);      // sobre la acera
     a.rotation.y = -1.25; w.scene.add(a); w.fila.push(a);
     const b = rbox(.5, .62, .22, .06, clay2(['#7A5B3A', '#4A5B6B', '#6B4A4A'][i % 3]));
     b.position.set(.32, .85, .14); a.add(b);
@@ -1202,11 +1233,12 @@ calle(L) {
   w.sentado = w.fila[11];
 
   // ---------- coches pasando y peatones (JP: "que sí se vean coches pasando, personas pasando")
-  w.coches = fila_de_coches(L, { n: 6, x0: -30, paso: 11, z: 12.5, col: '#7A8490', seed: 44 });
+  w.coches = fila_de_coches(L, { n: 6, x0: -30, paso: 11, z: 15.5, col: '#7A8490', seed: 44 });
   w.scene.add(w.coches);
   w.peatones = [];
-  [[-6, 7.6], [4.5, 8.2], [11, 7.2]].forEach(([x, z], i) => {
-    const a = actor(PASANTE(i + 11)); a.position.set(x, 0, z); a.rotation.y = i % 2 ? -1.5 : 1.5; w.scene.add(a); w.peatones.push(a);
+  // tres carriles de verdad (iban a 7.2, 7.6 y 8.2: se atravesaban al cruzarse) y sobre la acera
+  [[-6, 6.6], [4.5, 8.3], [11, 10.0]].forEach(([x, z], i) => {
+    const a = actor(PASANTE(i + 11)); a.position.set(x, .34, z); a.rotation.y = i % 2 ? -1.5 : 1.5; w.scene.add(a); w.peatones.push(a);
   });
 
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
@@ -1278,16 +1310,18 @@ marketsite(L) {
   const tarima = new THREE.Group(); tarima.position.set(0, 0, -1.6); w.scene.add(tarima); w.tarima = tarima;
   tarima.add(rbox(17, .85, 7.4, .1, clay2('#2A3444')));
   tarima.children[0].position.y = .42;
+  // no es una cenefa: es una losa entera, así que la cara pisable queda en y = 1.0 y todo
+  // lo que va encima (el mostrador, el podio, la gente) arranca ahí, no en .85
   const bordeT = rbox(17.2, .2, 7.6, .06, clay2('#46566C')); bordeT.position.y = .9; tarima.add(bordeT);
   // EL MOSTRADOR DE LA CAMPANA, con su letrero NASDAQ: es donde se toca
-  const most2 = new THREE.Group(); most2.position.set(0, .85, -3.1); tarima.add(most2);
+  const most2 = new THREE.Group(); most2.position.set(0, 1.0, -3.1); tarima.add(most2);
   most2.add(rbox(7.4, 1.5, 1.2, .1, clay2('#0E1A2A')));
   most2.children[0].position.y = .75;
   const rotMost = label3d('NASDAQ', 6.6, .82, { bg: '#0E1A2A', ink: '#F2F6FA', font: '800 150px Unbounded', pw: 1024, ls: 10 });
   rotMost.position.set(0, .78, .64); most2.add(rotMost);
   const tapaM = rbox(7.6, .14, 1.4, .05, clay2('#38475C')); tapaM.position.y = 1.55; most2.add(tapaM);
 
-  const podio = new THREE.Group(); podio.position.set(0, .85, -1.2); w.scene.add(podio); w.podio = podio;
+  const podio = new THREE.Group(); podio.position.set(0, 1.0, -1.2); w.scene.add(podio); w.podio = podio;
   podio.add(rbox(3.0, 1.3, 1.4, .1, clay2('#1E2A3A'))); podio.children[0].position.y = .65;
   const tapa = rbox(3.2, .12, 1.6, .05, clay2('#38475C')); tapa.position.y = 1.35; podio.add(tapa);
   const frontPodio = imgPlane('tira', 2.0, .64, { emissive: .7 }); frontPodio.position.set(0, .72, .72); podio.add(frontPodio);
@@ -1301,12 +1335,12 @@ marketsite(L) {
   w.badajo = badajo;
 
   // ---------- el protagonista, de traje, y el equipo aplaudiendo
-  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.8, .85, .95); w.scene.add(w.per);
+  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.8, 1.0, .95); w.scene.add(w.per);
   w.publico = [];
   for (let i = 0; i < 8; i++) {
     const a = actor({ ...TRAJE, seed: 30 + i, shirt: ['#23262F', '#2E2A33', '#1F2630', '#2A2630'][i % 4] });
     const lado = i < 4 ? -1 : 1, n = i % 4;                // cuatro a cada lado, nunca en el eje
-    a.position.set(lado * (3.7 + n * 1.35), .85, -1.0 + n * .95);
+    a.position.set(lado * (3.7 + n * 1.75), 1.0, -1.0 + n * .95);   // 1.35 los dejaba solapados
     a.rotation.y = -lado * .42; w.scene.add(a); w.publico.push(a);
   }
   // LOS FOTOGRAFOS, abajo de la tarima y de espaldas: de ahi salen los flashes
@@ -1332,7 +1366,7 @@ marketsite(L) {
     // de la campana. Dos racimos, uno a cada lado, desde |x| = 6.2 hacia afuera.
     const lado = i < 7 ? -1 : 1, n2 = i % 7;
     const a = actor(PASANTE(70 + i));
-    a.position.set(lado * (6.2 + Math.floor(n2 / 2) * 2.5), 0, 5.9 + (n2 % 2) * 2.0);
+    a.position.set(lado * (8.6 + Math.floor(n2 / 2) * 2.4), 0, 7.4 + (n2 % 2) * 2.2);
     a.rotation.y = Math.PI - lado * .5;                    // de espaldas y girados hacia la tarima
     w.scene.add(a); w.publicoCalle.push(a);
     if (i % 3 === 0) {                                      // uno de cada tres graba con el teléfono
@@ -1435,7 +1469,8 @@ const scenes = [
     w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
     const k1 = L.seg(p, 0, .37), k2 = L.seg(p, .37, .68), k3 = L.seg(p, .68, 1);
     w.vans[0].position.x = mix(23, 62, L.eio(k2));
-    w.vans[0].position.z = mix(-5.5, 2.0, L.eio(k2));        // pasa POR DELANTE de la casa (z −9)
+    w.vans[0].position.z = mix(-5.5, -.6, L.eio(k2));        // por delante de la casa (z −9) y
+    //                                                          fuera del carril de la van 1 (z 3.4)
     w.paquetePos(L.ex(k3));
     L.pose(w.vecina, { armR: [1.2 * k3 + .2, .3, .7], armL: [1.0 * k3 + .2, -.3, .6],
       head: [.2, -.1, 0], lid: .2, smile: .2 + .5 * k3 });
@@ -1455,8 +1490,8 @@ const scenes = [
     L.scrim(L.C, 0, 920, .60, '14,28,42');
     // JP, 4 dic 2026: "lo haría una sola frase… los 52 millones que ganó en 2006, ahora los gana
     // cada 16 horas". Las dos líneas ya no son dos datos sueltos: son una frase partida en dos.
-    head(L, 'Los 52 millones de 2006', [], null, lt);
-    dos(L, 'hoy los vende cada 16 horas', lt, .85);
+    head(L, '52 millones en 16 horas', [], null, lt);
+    dos(L, 'lo que antes vendía en un año', lt, .85);
     pie(L, 'dólares · prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
   } },
 
@@ -1684,7 +1719,7 @@ const scenes = [
     w.enciende(1); w.corre(t); w.trabaja(t, .4); w.humean(t);   // sin pasanVans: una cruzaba el plano
     w.pon(w.pancarta, .001); w.pon(w.most, 1); w.pon(w.aviso, .001); w.pon(w.per, .001);
     w.pon(w.vende, 1); w.pon(w.cliente, 1);
-    w.vans.forEach((v, i) => v.position.set(23 + i * 6, 0, -5.5 - i * 1.2));
+    w.vans.forEach((v, i) => v.position.set(23 + i * 11, 0, -5.5 - i * 1.2));   // 11 > 7.5 de largo
     w.paquetePos(1);
     // el cliente acerca el teléfono a la terminal; en .46 suena y la terminal aprueba
     const acerca = L.eio(L.seg(p, .12, .46));
@@ -1699,7 +1734,7 @@ const scenes = [
     // la vendedora atiende; el cliente extiende el brazo del teléfono
     L.pose(w.vende, { armR: [.85, .3, .5], armL: [.5, -.25, .3],
       head: [-.18, .2, 0], lid: Math.max(.15, L.blink(q, 4)), smile: .7 });
-    L.pose(w.cliente, { armR: [1.05 + acerca * .35, .22, .55 - acerca * .25], armL: [.35, -.2, .2],
+    L.pose(w.cliente, { armR: [1.28 + acerca * .42, .22, .55 - acerca * .25], armL: [.35, -.2, .2],
       head: [-.22, -.18, 0], lid: Math.max(.15, L.blink(q, 7)), smile: .3 + ok * .5 });
     // plano medio-corto: caben las dos personas, el mostrador y la terminal. Antes eran 1.7 unidades
     // de ancho (macro); ahora 5.4, que es lo que hace falta para que se entienda la acción.
