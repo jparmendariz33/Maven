@@ -70,7 +70,7 @@ const MIRA_CAMARA = -.12, MIRA_AVANZA = -.40;      // nunca -1.05: la cara se ro
 // 'mop' y 'short' hacen que el pelo atraviese la gorra. Lo cazó JP en la hoja de QA.
 const OPERARIO = s => ({ shirt: MARCA, pants: '#2E3A47', shoes: '#E8E3D8',
   hair: ['#2A1D14', '#3B2A1E', '#1C1410', '#4A3524'][s % 4],
-  hairStyle: 'side', cap: s % 2 ? MARCA : null, seed: 60 + s });
+  hairStyle: s % 2 ? 'bald' : 'side', cap: s % 2 ? MARCA : null, seed: 60 + s });
 const FUNDADOR = { shirt: '#4C6E8A', pants: '#2E3240', shoes: '#DED8CA', hair: '#241A12', hairStyle: 'side', seed: 17 };
 const TRAJE = { shirt: '#23262F', pants: '#23262F', shoes: '#1A1A1A', hair: '#2A1D14', hairStyle: 'short', collar: 'suit', tie: '#8E2F2F', seed: 23 };
 const PASANTE = s => ({ shirt: ['#6B5B7E', '#4A6B6B', '#8C6B5B', '#5B6B8C', '#7E6A54'][s % 5], pants: '#2E3240',
@@ -132,14 +132,14 @@ function camioneta(L, { logo = true } = {}) {
   const caja = rbox(4.6, 2.1, 2.1, .22, clay2(MARCA)); caja.position.set(-.5, 1.6, 0); g.add(caja);
   const morro = rbox(1.7, 1.35, 2.0, .26, clay2(MARCA)); morro.position.set(2.5, 1.1, 0); g.add(morro);
   const parabrisas = rbox(.14, .9, 1.82, .06, clay2('#263642', .35)); parabrisas.position.set(3.3, 1.6, 0); g.add(parabrisas);
-  [-1, 1].forEach(u => { const v = rbox(1.5, .8, .1, .05, clay2('#263642', .35)); v.position.set(.4, 1.95, u * 1.06); g.add(v); });
+  [-1, 1].forEach(u => { const v = rbox(1.0, .78, .1, .05, clay2('#263642', .35)); v.position.set(1.42, 2.02, u * 1.06); g.add(v); });
   const faldon = rbox(4.6, .36, 2.12, .1, clay2('#1C2A36')); faldon.position.set(-.5, .62, 0); g.add(faldon);
   [-1, 1].forEach(s => [-1, 1].forEach(u => {
     const r = L.mesh(new THREE.CylinderGeometry(.46, .46, .3, 14), clay2('#1E1A17'));
     r.rotation.x = Math.PI / 2; r.position.set(s < 0 ? -1.6 : 2.2, .48, u * 1.02); g.add(r);
   }));
   if (logo) [-1, 1].forEach(u => {
-    const l = imgPlane('logo', 2.3, .96); l.position.set(-.6, 1.72, u * 1.07);
+    const l = imgPlane('logo', 2.5, 1.04); l.position.set(-1.1, 1.66, u * 1.07);
     l.rotation.y = u > 0 ? 0 : Math.PI; g.add(l);
   });
   return g;
@@ -180,12 +180,12 @@ reparto(L) {
     nave.add(l); w.lucernarios.push(l);
   }
   w.lamparas = [];
-  for (let i = -2; i <= 2; i++) {
-    const g = new THREE.Group(); g.position.set(i * 7.5, 10.4, -6);
+  [-19, -12.5, 9.5, 16, 22].forEach(lx => {
+    const g = new THREE.Group(); g.position.set(lx, 10.4, -6);
     const pan = L.mesh(new THREE.ConeGeometry(.95, .7, 18, 1, true), clay2('#8E8A80')); pan.position.y = -.1; g.add(pan);
     const foco = L.mesh(new THREE.SphereGeometry(.28, 14, 10), L.emit('#FFF4D0', 1.5)); foco.position.y = -.42; g.add(foco);
     nave.add(g); w.lamparas.push(foco);
-  }
+  });
 
   // ---------- LA PANCARTA DEL TECHO, con el logotipo: el logo de la primera imagen
   const pancarta = new THREE.Group(); pancarta.position.set(-1, 9.4, -9.4); nave.add(pancarta); w.pancarta = pancarta;
@@ -327,9 +327,11 @@ reparto(L) {
   w.termLuz = imgPlane('logo', .3, .13, { emissive: 1.2 }); w.termLuz.rotation.x = -Math.PI / 2;
   w.termLuz.position.set(0, .085, -.12); term.add(w.termLuz);
   w.tarjeta = new THREE.Group(); most.add(w.tarjeta);
-  const tj = rbox(.86, .03, .55, .06, clay2(CREMA)); w.tarjeta.add(tj);
-  const franja = rbox(.86, .035, .14, .02, clay2(MARCA)); franja.position.set(0, .004, -.17); w.tarjeta.add(franja);
-  const tjl = imgPlane('logo', .4, .17); tjl.rotation.x = -Math.PI / 2; tjl.position.set(.15, .022, .1); w.tarjeta.add(tjl);
+  const tj = rbox(.92, .58, .035, .06, clay2(CREMA)); w.tarjeta.add(tj);
+  const franja = rbox(.92, .15, .04, .02, clay2(MARCA)); franja.position.set(0, .17, .004); w.tarjeta.add(franja);
+  const chip = rbox(.16, .13, .045, .03, clay2('#C9A23E')); chip.position.set(-.28, -.02, .02); w.tarjeta.add(chip);
+  const tjl = imgPlane('logo', .44, .185); tjl.position.set(.14, -.14, .025); w.tarjeta.add(tjl);
+  w.tarjeta.rotation.set(-.22, .18, -.06);
   // EL TELÉFONO, de pie en un soporte, con la pantalla de la app de pagos
   w.tele = new THREE.Group(); w.tele.position.set(.42, 1.59, .02); w.tele.rotation.x = -.42; most.add(w.tele);
   const carcasa = rbox(.52, .04, .98, .08, clay2('#22262B')); w.tele.add(carcasa);
@@ -485,7 +487,14 @@ baires(L) {
 
   // ---------- EL CUARTO: escritorio, monitor de tubo CON LA PÁGINA WEB, mapa de ARGENTINA
   const cuarto = new THREE.Group(); cuarto.position.set(120, 0, 0); w.scene.add(cuarto); w.cuarto = cuarto;
-  const suelo = L.mesh(new THREE.PlaneGeometry(26, 22), clay2('#C0AE8C', .95), false);
+  const damero = L.canvasTex((g, cw, ch) => {
+    g.fillStyle = '#5E6F7A'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#9FB2BC'; g.fillRect(0, 0, cw / 2, ch / 2); g.fillRect(cw / 2, ch / 2, cw / 2, ch / 2);
+    g.strokeStyle = 'rgba(30,40,48,.35)'; g.lineWidth = cw * .03; g.strokeRect(0, 0, cw, ch);
+  }, 64, 64);
+  damero.wrapS = damero.wrapT = THREE.RepeatWrapping; damero.repeat.set(13, 11);
+  const matSuelo = clay2('#8FA4AE', .9); matSuelo.map = damero;
+  const suelo = L.mesh(new THREE.PlaneGeometry(26, 22), matSuelo, false);
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = .02; cuarto.add(suelo);
   const muro = rbox(16, 8, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 4, -5); cuarto.add(muro);
   const muroL = rbox(.4, 8, 12, .04, clay2('#E4D9BE')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
@@ -550,7 +559,8 @@ baires(L) {
     g.fillStyle = '#C2362E'; g.beginPath(); g.arc(cw * .575, ch * .30, cw * .018, 0, 7); g.fill();
   }, 640);
   mapa.position.set(-3.2, 4.4, -4.72); cuarto.add(mapa); w.mapa = mapa;
-  w.mapaLogo = imgPlane('logo', 1.5, .62); w.mapaLogo.position.set(-3.2, 1.6, -4.70); cuarto.add(w.mapaLogo);
+  const cartelML = rbox(3.2, 1.5, .12, .08, clay2('#FBF8F0')); cartelML.position.set(.3, 5.6, -4.74); cuarto.add(cartelML);
+  w.mapaLogo = imgPlane('logo', 2.8, 1.16); w.mapaLogo.position.set(.3, 5.6, -4.66); cuarto.add(w.mapaLogo);
   w.alfileres = [];
   [[-.25, -.55], [-.55, .25], [.15, .55], [-.05, -.05], [.45, .05], [-.65, -.15], [.25, -.35]].forEach(([x, y]) => {
     const a = L.mesh(new THREE.SphereGeometry(.09, 10, 8), clay2('#C2362E'));
@@ -665,6 +675,10 @@ carretera(L) {
     const rotulo = rbox(an * .5, .7, .2, .05, clay2('#E2DCCA')); rotulo.position.set(0, 3.2, 3.1); g.add(rotulo);
     g.position.set(-34 + i * 10, -6, -24); w.scene.add(g); w.torresG.push(g);
   }
+  // el suelo de esa manzana: césped + banqueta, para que las torres no floten
+  const sueloT = new THREE.Group(); sueloT.position.set(5, -6, -24); w.scene.add(sueloT);
+  sueloT.add(rbox(110, .7, 20, .15, clay2(VERDE)));
+  const banqT = rbox(110, .9, 5.5, .12, clay2(ACERA)); banqT.position.set(0, .1, 8.6); sueloT.add(banqT);
 
   // ---------- la ciudad de hoy, al final de la cuesta (escena 7)
   const hoy = new THREE.Group(); hoy.position.set(w.xDe(N - 1) + 7, PERFIL(N - 1) - 7, -12); w.scene.add(hoy); w.hoy = hoy;
@@ -674,6 +688,8 @@ carretera(L) {
     const e = rbox(an, h, 4.6, .06, vestirVentanas(L, clay2(['#DCD2B8', '#C4CDD4', '#E6DEC8'][i % 3]), an, 1.5, texH));
     e.position.set(-10 + i * 4.4, h / 2, -i % 2 * 3); hoy.add(e);
   }
+  const sueloH = rbox(44, .8, 18, .15, clay2(VERDE)); sueloH.position.set(3, -.4, -1); hoy.add(sueloH);
+  const calleH = rbox(44, .9, 6, .12, clay2(ASFALTO)); calleH.position.set(3, -.3, 7.4); hoy.add(calleH);
   for (let i = 0; i < 6; i++) hoy.add(L.tree(-9 + i * 4.6, 3.4, 1.0, VERDE));
 
   // ---------- EL MAPA DE AMÉRICA que se pinta de amarillo, país por país (JP, punto 11)
@@ -795,8 +811,14 @@ calle(L) {
   const vano = rbox(5.6, 5.0, .3, .05, clay2('#2E3A42')); vano.position.set(0, 4.3, 3.9); banco.add(vano);
   [-1, 1].forEach(s => { const h = rbox(2.5, 4.6, .14, .04, clay2('#3E5260')); h.position.set(s * 1.4, 4.1, 4.02); banco.add(h);
     const tir = rbox(.1, 1.2, .1, .04, clay2('#C49A3E')); tir.position.set(s * .35, 3.6, 4.12); banco.add(tir); });
-  w.persiana = rbox(5.8, 5.2, .22, .04, clay2('#6E6A62'));
-  w.persiana.position.set(0, 4.3, 4.18); banco.add(w.persiana);
+  w.persiana = new THREE.Group(); w.persiana.position.set(0, 4.3, 4.18); banco.add(w.persiana);
+  const lamas = [];
+  for (let n = -8; n <= 8; n++) { const la = rbox(5.8, .28, .2, .07, clay2('#8E9AA4'));
+    la.position.y = n * .31; lamas.push(la); }
+  w.persiana.add(merged(lamas, clay2('#8E9AA4')));
+  const guia = [];
+  [-1, 1].forEach(s2 => { const gg = rbox(.22, 5.3, .3, .06, clay2('#5E6A74')); gg.position.x = s2 * 3.0; guia.push(gg); });
+  w.persiana.add(merged(guia, clay2('#5E6A74')));
   // el cajero apagado, al lado de la puerta
   const cajero = new THREE.Group(); cajero.position.set(6.4, 1.6, 3.6); banco.add(cajero);
   cajero.add(rbox(1.4, 2.4, .6, .06, clay2('#A8A294'))); cajero.children[0].position.y = 1.2;
@@ -889,17 +911,18 @@ marketsite(L) {
   const lienzo = rbox(12.6, 11.2, .4, .1, L.emit(MARCA, 1.25)); lienzo.position.set(0, 12.4, 2.85);
   torre.add(lienzo); w.bandas.push(lienzo);
   [-1, 1].forEach(s2 => {                                   // las alas en ángulo: insinúan la curva
-    const ala = rbox(5.2, 11.2, .4, .1, L.emit(MARCA, 1.0));
-    ala.position.set(s2 * 8.3, 12.4, 1.1); ala.rotation.y = -s2 * .62;
+    const ala = rbox(4.0, 10.4, .4, .1, L.emit(MARCA, 1.0));
+    ala.position.set(s2 * 7.6, 12.4, .4); ala.rotation.y = -s2 * .72;
     torre.add(ala); w.bandas.push(ala);
   });
   // el logotipo, enorme, en el centro de la pantalla
   w.pantalla = imgPlane('logo', 10.4, 4.3, { emissive: 1.5 });
   w.pantalla.position.set(0, 13.6, 3.1); torre.add(w.pantalla);
   // la banda de la cotización, debajo del logo
-  w.ticker = label3d('MELI   $18.00   SALIDA A BOLSA', 11.6, 1.3,
-    { bg: '#0E1626', ink: MARCA, font: '800 116px Unbounded', pw: 2048, ls: 4 });
-  w.ticker.position.set(0, 8.9, 3.12); torre.add(w.ticker);
+  // el mensaje que de verdad sale ese dia en la pantalla: la bienvenida al debut
+  w.bienvenida = label3d('BIENVENIDA A NASDAQ\nHOY SALE A BOLSA · MELI', 11.0, 2.2,
+    { bg: MARCA, ink: MARCA_AZUL, font: '800 110px Unbounded', pw: 2048, ls: 4 });
+  w.bienvenida.position.set(0, 9.4, 3.12); torre.add(w.bienvenida);
   // EL LETRERO "NASDAQ", en su banda propia, debajo de todo: es lo que faltaba para situarnos
   const bandaN = rbox(14.6, 2.8, .5, .1, clay2('#0B1220')); bandaN.position.set(0, 4.3, 3.0); torre.add(bandaN);
   w.nasdaq = label3d('NASDAQ', 13.0, 2.0, { bg: '#0B1220', ink: '#F2F6FA', font: '800 230px Unbounded', pw: 2048, ls: 12 });
@@ -908,7 +931,21 @@ marketsite(L) {
   const baseT = rbox(15.5, 3.0, 6.0, .2, clay2('#1A2434')); baseT.position.set(0, 1.5, 0); torre.add(baseT);
 
   // ---------- el podio, el botón y la campana (referencia/nasdaq_campana.jpg)
-  const podio = new THREE.Group(); podio.position.set(0, 0, -1.2); w.scene.add(podio); w.podio = podio;
+  // LA TARIMA: el grupo va encima y los fotografos abajo, asi las caras quedan por encima.
+  // Es mas ancha que el grupo y tiene cara visible: nadie se ve flotando.
+  const tarima = new THREE.Group(); tarima.position.set(0, 0, -1.6); w.scene.add(tarima); w.tarima = tarima;
+  tarima.add(rbox(17, .85, 7.4, .1, clay2('#2A3444')));
+  tarima.children[0].position.y = .42;
+  const bordeT = rbox(17.2, .2, 7.6, .06, clay2('#46566C')); bordeT.position.y = .9; tarima.add(bordeT);
+  // EL MOSTRADOR DE LA CAMPANA, con su letrero NASDAQ: es donde se toca
+  const most2 = new THREE.Group(); most2.position.set(0, .85, -3.1); tarima.add(most2);
+  most2.add(rbox(7.4, 1.5, 1.2, .1, clay2('#0E1A2A')));
+  most2.children[0].position.y = .75;
+  const rotMost = label3d('NASDAQ', 6.6, .82, { bg: '#0E1A2A', ink: '#F2F6FA', font: '800 150px Unbounded', pw: 1024, ls: 10 });
+  rotMost.position.set(0, .78, .64); most2.add(rotMost);
+  const tapaM = rbox(7.6, .14, 1.4, .05, clay2('#38475C')); tapaM.position.y = 1.55; most2.add(tapaM);
+
+  const podio = new THREE.Group(); podio.position.set(0, .85, -1.2); w.scene.add(podio); w.podio = podio;
   podio.add(rbox(3.0, 1.3, 1.4, .1, clay2('#1E2A3A'))); podio.children[0].position.y = .65;
   const tapa = rbox(3.2, .12, 1.6, .05, clay2('#38475C')); tapa.position.y = 1.35; podio.add(tapa);
   const frontPodio = imgPlane('logo', 1.9, .8, { emissive: .7 }); frontPodio.position.set(0, .72, .72); podio.add(frontPodio);
@@ -922,18 +959,25 @@ marketsite(L) {
   w.badajo = badajo;
 
   // ---------- el protagonista, de traje, y el equipo aplaudiendo
-  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.8, 0, .95); w.scene.add(w.per);
+  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.8, .85, .95); w.scene.add(w.per);
   w.publico = [];
   for (let i = 0; i < 8; i++) {
     const a = actor({ ...TRAJE, seed: 30 + i, shirt: ['#23262F', '#2E2A33', '#1F2630', '#2A2630'][i % 4] });
     const lado = i < 4 ? -1 : 1, n = i % 4;                // cuatro a cada lado, nunca en el eje
-    a.position.set(lado * (2.5 + n * 1.15), 0, -1.6 + n * 1.5);
-    a.rotation.y = -lado * .55; w.scene.add(a); w.publico.push(a);
+    a.position.set(lado * (3.7 + n * 1.35), .85, -1.0 + n * .95);
+    a.rotation.y = -lado * .42; w.scene.add(a); w.publico.push(a);
   }
-  const sil = [];
-  for (let i = 0; i < 14; i++) { const x = (i - 6.5) * 1.55, z = -4.2 + (i % 3) * 1.1;
-    sil.push([x, 1.0, z, .42], [x, 1.75, z, .3]); }
-  w.siluetas = blobs(sil, clay2('#1E2838')); w.scene.add(w.siluetas);
+  // LOS FOTOGRAFOS, abajo de la tarima y de espaldas: de ahi salen los flashes
+  w.fotografos = [];
+  for (let i = 0; i < 6; i++) {
+    const a = actor({ ...TRAJE, seed: 50 + i, shirt: '#1B2430', hairStyle: 'bald', cap: '#2A3444' });
+    a.position.set((i - 2.5) * 1.5, 0, 4.6 + (i % 2) * .8); a.rotation.y = Math.PI; w.scene.add(a); w.fotografos.push(a);
+    const cam2 = rbox(.5, .34, .4, .08, clay2('#151C26')); cam2.position.set(0, 1.9, -.42); a.add(cam2);
+    const lente = L.mesh(new THREE.CylinderGeometry(.14, .14, .26, 12), clay2('#0C1016'));
+    lente.rotation.x = Math.PI / 2; lente.position.set(0, 1.9, -.72); a.add(lente);
+    const flash = L.mesh(new THREE.SphereGeometry(.12, 10, 8), L.emit('#FFFFFF', 0));
+    flash.position.set(0, 2.14, -.52); a.add(flash); a.userData.flash = flash;
+  }
 
   // ---------- Times Square alrededor: anuncios apilados sin pared visible entre ellos
   const ts = new THREE.Group(); ts.position.set(0, 0, -26); w.scene.add(ts); w.ts = ts;
@@ -942,7 +986,10 @@ marketsite(L) {
     let y = 1.5;
     for (let n = 0; n < 5 + (i % 3); n++) {
       const h = 2.4 + ((i + n) % 3) * .9;
-      const c = rbox(6.0, h, .3, .05, L.emit(['#E0533A', '#2F7FD6', '#E8B429', '#D63A7A', '#3AB37A'][(i + n) % 5], 1.1));
+      const col = ['#E0533A', '#2F7FD6', '#E8B429', '#D63A7A', '#3AB37A'][(i + n) % 5];
+      const txt = ['BROADWAY', 'EN VIVO', 'TEATRO', '24 HS', 'SHOWS', 'TAXI', 'CAFE', 'NY'][(i * 3 + n) % 8];
+      const c = label3d(txt, 6.0, h, { bg: col, ink: '#FFFFFF', font: `800 ${Math.round(h * 62)}px Unbounded`, pw: 512, ls: 2 });
+      c.material.emissive = new THREE.Color(col); c.material.emissiveIntensity = 1.1;
       c.position.set(x, y + h / 2, 0); ts.add(c); w.carteles.push(c);
       y += h + .22;
     }
@@ -950,7 +997,10 @@ marketsite(L) {
   const tkts = new THREE.Group(); tkts.position.set(-13, 0, 11); ts.add(tkts);
   for (let n = 0; n < 9; n++) { const e = rbox(6, .22, .62, .03, L.emit('#C8203A', .55)); e.position.set(0, .5 + n * .52, -n * .42); tkts.add(e); }
 
-  w.conf = L.burst(5, .34); w.conf.position.set(0, 8.5, 1.5); w.scene.add(w.conf);
+  w.conf = L.burst(5, .34); w.conf.position.set(0, 9.2, 1.5); w.scene.add(w.conf);
+  w.flashes = t => w.fotografos.forEach((a, i) => {
+    a.userData.flash.material.emissiveIntensity = (Math.sin(t * (5 + i * 1.7) + i * 2.1) > .92) ? 7 : 0;
+  });
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
   w.parpadea = t => {
     w.carteles.forEach((c, i) => { c.material.emissiveIntensity = .85 + Math.sin(t * (1.4 + i % 4 * .5) + i) * .35; });
@@ -1142,20 +1192,28 @@ const scenes = [
     const p = P(lt, this), q = L.on2(t);
     w.parpadea(t);
     const entra = L.eio(L.seg(p, .42, .92));                 // el acercamiento al podio
-    L.pose(w.per, { armR: [1.5 - Math.abs(Math.sin(t * 6)) * .5 * (p > .14 && p < .6 ? 1 : 0), .35, .25],
-      armL: [.3, -.2, .3], head: [-.18, -.1, 0], lid: Math.max(.15, L.blink(q, 3)), brow: .4, smile: .75 });
+    const toca = p > .14 && p < .6 ? 1 : 0;
+    L.pose(w.per, { armR: [1.45 - Math.abs(Math.sin(t * 6)) * .55 * toca, .62, .18],
+      armL: [.3, -.3, .25], head: [-.18, -.1, 0], lid: Math.max(.15, L.blink(q, 3)), brow: .4, smile: .75 });
     w.badajo.position.x = Math.sin(t * 22) * .1 * (p > .14 && p < .5 ? 1 : 0);
     w.boton.material.emissiveIntensity = 1.4 + Math.sin(t * 8) * .5;
     w.pantalla.material.emissiveIntensity = mix(.4, 1.6, L.ex(L.seg(p, .10, .35)));
-    w.publico.forEach((a, i) => L.pose(a, { armR: [1.5 + Math.sin(t * 7 + i) * .25, .5, .2],
-      armL: [1.5 + Math.sin(t * 7 + i + 1) * .25, -.5, .2], head: [-.25, (i - 3.5) * .06, 0], lid: .2, smile: .8 }));
+    w.bienvenida.material.emissiveIntensity = mix(.1, 1.3, L.ex(L.seg(p, .18, .42)));
+    w.flashes(t);
+    w.publico.forEach((a, i) => {
+      const ap = .55 + Math.abs(Math.sin(t * 6 + i * .9)) * .45;      // las manos se abren y se cierran
+      L.pose(a, { armR: [1.25 + (i % 2) * .2, ap, .12], armL: [1.25 + (i % 2) * .2, -ap, .12],
+        head: [-.22, (i < 4 ? .35 : -.35), 0], lid: .2, smile: .8 });
+    });
+    w.fotografos.forEach((a, i) => L.pose(a, { armR: [1.35, .28, .1], armL: [1.35, -.28, .1],
+      head: [-.3, 0, 0], lid: .25, smile: .2 }));
     w.conf.visible = p > .3 && p < .94;
     if (w.conf.visible) w.conf.userData.step?.(L.seg(p, .3, .94));
     w.conf.scale.setScalar(Math.max(.001, L.seg(p, .3, .5) * (1 - L.seg(p, .82, .94))));
     // de la torre entera al podio: cambia el tamaño del plano DENTRO de la escena
-    encuadra(w, { cx: 0, yBot: 0, yTop: mix(21, 3.4, entra), ancho: mix(26, 4.3, entra), cy: mix(9.5, 1.9, entra), cz: mix(7, 2.4, entra) });
-    w.cam.position.y = mix(1.4, .9, entra);
-    w.cam.lookAt(0, mix(10.5, 2.1, entra), mix(-14, -1.2, entra));
+    encuadra(w, { cx: mix(0, -.8, entra), yBot: 0, yTop: mix(18, 3.9, entra), ancho: mix(21, 4.6, entra), cy: mix(10.5, 2.5, entra), cz: mix(3, 2.2, entra) });
+    w.cam.position.y = mix(2.2, 2.7, entra);
+    w.cam.lookAt(mix(0, -.8, entra), mix(11.5, 2.7, entra), mix(-14, -1.2, entra));
     w.focusOn(entra > .4 ? w.campana : w.pantalla, .4); w.aperture = mix(.00007, .00016, entra);
   },
   overlay(lt, t, L) {
@@ -1218,12 +1276,12 @@ const scenes = [
     w.vans.forEach((v, i) => v.position.set(23 + i * 6, 0, -5.5 - i * 1.2));
     w.paquetePos(1);
     const acerca = L.eio(L.seg(p, .14, .42));
-    w.tarjeta.position.set(mix(.34, -.26, acerca), mix(1.88, 1.70, acerca), mix(.62, .22, acerca));
-    w.tarjeta.rotation.z = mix(-.5, -.1, acerca);
+    w.tarjeta.position.set(mix(.40, -.22, acerca), mix(1.98, 1.86, acerca), mix(.60, .26, acerca));
+    w.tarjeta.rotation.z = mix(-.18, -.04, acerca);
     w.termLuz.material.emissiveIntensity = mix(.05, 1.4, L.ex(L.seg(p, .40, .55)));
     w.telePant.material.emissiveIntensity = mix(.15, 1.1, L.ex(L.seg(p, .58, .76)));
     w.teleLogo.material.emissiveIntensity = mix(.1, 1.2, L.ex(L.seg(p, .58, .76)));
-    encuadra(w, { cx: -3.96, yBot: 1.45, yTop: 2.25, ancho: mix(1.95, 1.62, L.eio(p)), cy: 1.82, cz: 8.6, texto: .40 });
+    encuadra(w, { cx: -3.96, yBot: 1.48, yTop: 2.34, ancho: mix(2.05, 1.72, L.eio(p)), cy: 1.90, cz: 8.7, texto: .40 });
     w.focusOn(w.term, .1); w.aperture = .00030;
   },
   overlay(lt, t, L) {
@@ -1255,9 +1313,11 @@ const scenes = [
   },
   overlay(lt, t, L) {
     L.kicker('Lo que sigue', 300, L.seg(lt, .12, .5), MARCA);
+    // franja oscura detras: sin ella las cuatro palabras caian sobre los personajes
+    L.scrim(L.C, 1430, 1920, .62 * L.seg(lt, 1.85, 2.3), '14,28,42');
     const pal = ['AGUINALDO', 'PRIMA', 'GRATIFICACIÓN', 'DÉCIMO TERCERO'];
-    pal.forEach((s, i) => L.rise(s, 90, 1560 + i * 48, L.seg(lt, 2.0 + i * .42, 2.4 + i * .42),
-      { s: 34, w: 700, f: L.F.d, c: MARCA }));
+    pal.forEach((s, i) => L.rise(s, 540, 1540 + i * 56, L.seg(lt, 2.0 + i * .42, 2.4 + i * .42),
+      { s: 38, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
   } },
 
 // 10 --------------------------------------------------------------- CIERRE INTERACTIVO
