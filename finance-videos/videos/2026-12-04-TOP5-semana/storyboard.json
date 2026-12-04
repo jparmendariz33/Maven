@@ -22,7 +22,8 @@
    "title": "AMD subió 15% y Nvidia no se movió",
    "logos": [
     "images/logo_amd.png",
-    "images/logo_nvda.png"
+    "images/logo_nvda.png",
+    "images/logo_msft.png"
    ],
    "logo_layout": "bloque",
    "value": 15.52,
@@ -114,7 +115,8 @@
     {
      "name": "Microsoft",
      "value": -5.22,
-     "cue": 1.5
+     "cue": 1.5,
+     "logo": "images/logo_msft.png"
     }
    ],
    "note": "Fuente: Yahoo Finance · cierre de la semana",

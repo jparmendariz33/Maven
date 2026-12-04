@@ -22,5 +22,15 @@
   "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
   "source_url": "https://simpleicons.org/?q=broadcom",
   "kind": "logo"
+ },
+ "images/logo_msft.png": {
+  "title": "Microsoft logo (2012).svg",
+  "credit": "Logo: marca registrada de Microsoft Corporation · uso editorial",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg",
+  "provider": "Wikimedia Commons",
+  "creator": "Microsoft",
+  "license": "Marca registrada · uso editorial",
+  "kind": "logo",
+  "nota": "Logotipo completo (cuadros + palabra). Para la fila de MSFT del ranking."
  }
 }

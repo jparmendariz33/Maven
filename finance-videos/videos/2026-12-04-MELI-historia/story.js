@@ -43,6 +43,8 @@
 //    con CylinderGeometry (indexada). Mezclarlas revienta el motor.
 //  - Mirada de perfil al avanzar: yaw ≈ -0.40, nunca -1.05 (la cara se rompe).
 
+import AMERICA from './america.js';   // siluetas reales de los países (Natural Earth 1:50m)
+
 const P = (lt, s) => lt / (s.t1 - s.t0);
 const mix = (a, b, k) => a + (b - a) * k;
 const cam = (w, pos, tgt) => { w.cam.position.set(...pos); w.cam.lookAt(...tgt); };
@@ -80,8 +82,10 @@ const PASANTE = s => ({ shirt: ['#6B5B7E', '#4A6B6B', '#8C6B5B', '#5B6B8C', '#7E
 // Sol con halo y nubes de blobs, muy al fondo. Va en TODOS los mundos de exterior.
 function cielo(L, w, { sol = [30, 40, -95], nubes = 8, alto = 26, ancho = 170, prof = -100, seed = 4, esc = 1 } = {}) {
   const { THREE } = L, r = L.rng(seed), g = new THREE.Group(); w.scene.add(g);
-  const s = L.mesh(new THREE.SphereGeometry(4.4 * esc, 22, 16), L.emit('#FFF8DC', 2.1)); s.position.set(...sol); g.add(s);
-  const halo = L.mesh(new THREE.SphereGeometry(8.2 * esc, 22, 16), L.emit('#FFF0C2', .20)); halo.position.set(...sol); g.add(halo);
+  // El sol. JP, 4 dic 2026: "hazlo más pequeño, está muy grande el sol. Y hazlo color naranja".
+  // De 4.4 a 2.1 de radio y de crema a naranja; el halo baja en proporción o vuelve a comerse el cielo.
+  const s = L.mesh(new THREE.SphereGeometry(2.1 * esc, 22, 16), L.emit('#FF9A3C', 2.3)); s.position.set(...sol); g.add(s);
+  const halo = L.mesh(new THREE.SphereGeometry(3.4 * esc, 22, 16), L.emit('#FFB65E', .22)); halo.position.set(...sol); g.add(halo);
   const nube = [];
   for (let i = 0; i < nubes; i++) {
     const x = -ancho / 2 + r() * ancho, y = alto + r() * alto * .7, z = prof + r() * 24, e = (2.8 + r() * 2.6) * esc;
@@ -127,22 +131,141 @@ function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651'
 }
 // Una camioneta de reparto. Librea verificada contra referencia/van_mexico.jpg y van_chile.jpg:
 // amarilla entera, el logo en el PANEL CORREDIZO DEL MEDIO, texto azul marino debajo.
+// La camioneta de reparto. Librea verificada contra referencia/van_mexico.jpg: amarilla entera, el logo
+// en el panel corredizo de en medio, faldón oscuro abajo.
+// JP, 4 dic 2026: "el vidrio del camión se está saliendo un poco y aparte como que no tiene un vidrio
+// frontal... le faltan las puertas, los faros de luz, el escape que saque humo". Así que:
+//  · parabrisas INCLINADO en la cara frontal del morro, no una lámina flotando sobre la caja de carga;
+//  · ventanillas de la cabina hundidas en el costado del morro (z ±.99, dentro de la carrocería ±1.0);
+//  · dos puertas con su línea de corte, manija y escalón;
+//  · faros, intermitentes, calaveras, parrilla, defensas y espejos;
+//  · escape con humo: g.humo(t) mueve tres bocanadas que suben y se desvanecen.
 function camioneta(L, { logo = true } = {}) {
-  const { THREE, clay2, rbox, imgPlane } = L, g = new THREE.Group();
+  const { THREE, clay2, rbox, imgPlane, emit } = L, g = new THREE.Group();
+  const VIDRIO = clay2('#22323E', .42), OSCURO = clay2('#1C2A36'), CROMO = clay2('#9AA3A8');
+
+  // ---------- carrocería
   const caja = rbox(4.6, 2.1, 2.1, .22, clay2(MARCA)); caja.position.set(-.5, 1.6, 0); g.add(caja);
   const morro = rbox(1.7, 1.35, 2.0, .26, clay2(MARCA)); morro.position.set(2.5, 1.1, 0); g.add(morro);
-  const parabrisas = rbox(.14, .9, 1.82, .06, clay2('#263642', .35)); parabrisas.position.set(3.3, 1.6, 0); g.add(parabrisas);
-  [-1, 1].forEach(u => { const v = rbox(1.0, .78, .1, .05, clay2('#263642', .35)); v.position.set(1.42, 2.02, u * 1.06); g.add(v); });
-  const faldon = rbox(4.6, .36, 2.12, .1, clay2('#1C2A36')); faldon.position.set(-.5, .62, 0); g.add(faldon);
+  const techoCab = rbox(1.5, .22, 1.9, .1, clay2(MARCA)); techoCab.position.set(2.45, 1.86, 0); g.add(techoCab);
+  const faldon = rbox(4.6, .36, 2.12, .1, OSCURO); faldon.position.set(-.5, .62, 0); g.add(faldon);
+
+  // ---------- PARABRISAS: en la cara de adelante, inclinado hacia atrás
+  const para = rbox(.1, 1.0, 1.72, .06, VIDRIO);
+  para.position.set(3.2, 1.62, 0); para.rotation.z = -.30; g.add(para);
+  const marcoP = rbox(.06, 1.12, 1.84, .06, clay2('#E0CE12'));
+  marcoP.position.set(3.16, 1.62, 0); marcoP.rotation.z = -.30; g.add(marcoP);
+
+  // ---------- VENTANILLAS DE LA CABINA: hundidas en el costado del morro
+  [-1, 1].forEach(u => {
+    const v = rbox(1.15, .62, .06, .05, VIDRIO); v.position.set(2.42, 1.44, u * .99); g.add(v);
+    const esp = rbox(.1, .3, .16, .04, OSCURO); esp.position.set(3.02, 1.56, u * 1.16); g.add(esp);   // espejo
+    const bra = rbox(.06, .06, .22, .03, CROMO); bra.position.set(3.02, 1.5, u * 1.06); g.add(bra);
+  });
+
+  // ---------- PUERTAS de la cabina: línea de corte, manija y escalón
+  [-1, 1].forEach(u => {
+    const corte = rbox(.05, 1.0, .04, .02, clay2('#C9B70F')); corte.position.set(1.78, 1.1, u * 1.01); g.add(corte);
+    const mani = rbox(.26, .07, .06, .03, CROMO); mani.position.set(2.1, 1.12, u * 1.03); g.add(mani);
+    const esca = rbox(.5, .07, .2, .03, OSCURO); esca.position.set(2.3, .58, u * 1.0); g.add(esca);
+  });
+  // la puerta corrediza de la caja: su riel y su manija (es el panel donde va el logo)
+  [-1, 1].forEach(u => {
+    const riel = rbox(2.5, .05, .04, .02, clay2('#C9B70F')); riel.position.set(-1.1, 2.48, u * 1.06); g.add(riel);
+    const m2 = rbox(.2, .06, .06, .03, CROMO); m2.position.set(.08, 1.28, u * 1.07); g.add(m2);
+  });
+  // puertas traseras: dos hojas con su junta al medio
+  const junta = rbox(.05, 1.9, .06, .02, clay2('#C9B70F')); junta.position.set(-2.78, 1.6, 0); g.add(junta);
+  [-1, 1].forEach(u => { const m = rbox(.06, .07, .22, .03, CROMO); m.position.set(-2.8, 1.5, u * .3); g.add(m); });
+
+  // ---------- FAROS, intermitentes, parrilla y defensas
+  const parrilla = rbox(.08, .34, 1.3, .04, OSCURO); parrilla.position.set(3.36, .92, 0); g.add(parrilla);
+  const defD = rbox(.22, .3, 2.0, .08, OSCURO); defD.position.set(3.36, .58, 0); g.add(defD);
+  const defT = rbox(.22, .28, 2.1, .08, OSCURO); defT.position.set(-2.86, .62, 0); g.add(defT);
+  [-1, 1].forEach(u => {
+    const faro = rbox(.1, .3, .42, .08, emit('#FFF6D8', 1.5)); faro.position.set(3.38, 1.06, u * .68); g.add(faro);
+    const inter = rbox(.08, .16, .22, .05, emit('#FF9E1B', 1.1)); inter.position.set(3.37, .78, u * .82); g.add(inter);
+    const cal = rbox(.08, .5, .24, .06, emit('#D8322B', 1.2)); cal.position.set(-2.88, 1.5, u * .82); g.add(cal);
+  });
+
+  // ---------- ruedas (con tapón) y ESCAPE
   [-1, 1].forEach(s => [-1, 1].forEach(u => {
+    const x = s < 0 ? -1.6 : 2.2;
     const r = L.mesh(new THREE.CylinderGeometry(.46, .46, .3, 14), clay2('#1E1A17'));
-    r.rotation.x = Math.PI / 2; r.position.set(s < 0 ? -1.6 : 2.2, .48, u * 1.02); g.add(r);
+    r.rotation.x = Math.PI / 2; r.position.set(x, .48, u * 1.02); g.add(r);
+    const t = L.mesh(new THREE.CylinderGeometry(.2, .2, .34, 12), CROMO);
+    t.rotation.x = Math.PI / 2; t.position.set(x, .48, u * 1.03); g.add(t);
   }));
+  const tubo = L.mesh(new THREE.CylinderGeometry(.09, .09, .5, 10), clay2('#4A4440'));
+  tubo.rotation.z = Math.PI / 2; tubo.position.set(-2.95, .5, -.62); g.add(tubo);
+
+  // ---------- HUMO: tres bocanadas que salen del tubo, suben y se desvanecen
+  const humo = [0, 1, 2].map(i => {
+    const m = L.mesh(new THREE.SphereGeometry(.17, 12, 10), emit('#D8D4CC', .5));
+    m.position.set(-3.2, .5, -.62); g.add(m); return m;
+  });
+  g.humo = t => humo.forEach((m, i) => {
+    const k = ((t * .8 + i / 3) % 1);
+    m.position.set(-3.2 - k * 1.5, .5 + k * .95, -.62 - k * .25);
+    m.scale.setScalar(.5 + k * 2.1);
+    m.material.opacity = (1 - k) * .5; m.material.transparent = true;
+  });
+
   if (logo) [-1, 1].forEach(u => {
     const l = imgPlane('tira', 2.6, .83); l.position.set(-1.1, 1.72, u * 1.07);
     l.rotation.y = u > 0 ? 0 : Math.PI; g.add(l);
   });
   return g;
+}
+
+// El país dibujado en un canvas (para las placas): mismos polígonos, proyección y relleno.
+// Devuelve una función px(lon01, lat01) para poder clavar chinchetas en coordenadas reales.
+function dibujaPais(g, anillos, cw, ch, { pad = .08, relleno = '#E8D9A8', borde = '#6E7A62' } = {}) {
+  let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+  anillos.forEach(r => r.forEach(([x, y]) => {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }));
+  const k = Math.min(cw * (1 - pad * 2) / (x1 - x0), ch * (1 - pad * 2) / ((y1 - y0) * ASP));
+  const ox = cw / 2 - (x0 + x1) / 2 * k, oy = ch / 2 + (y0 + y1) / 2 * k * ASP;
+  const px = (x, y) => [ox + x * k, oy - y * k * ASP];      // la y del canvas crece hacia abajo
+  g.beginPath();
+  anillos.forEach(r => {
+    r.forEach(([x, y], i) => { const [a, b] = px(x, y); i ? g.lineTo(a, b) : g.moveTo(a, b); });
+    g.closePath();
+  });
+  g.fillStyle = relleno; g.fill();
+  g.strokeStyle = borde; g.lineWidth = cw * .008; g.stroke();
+  return px;
+}
+
+// Una silueta de país, extruida de los polígonos reales de america.js.
+// Las coordenadas vienen normalizadas al cuadro [0,1]x[0,1] de una Mercator de 87° de ancho por 103.4 de
+// alto, así que la y hay que estirarla ASP veces o el continente sale achatado.
+// · modo mapa (por omisión): todos los países comparten el centro del cuadro, así encajan entre sí.
+// · modo solo:true: el país se centra y se escala a su propia caja, para que llene una placa (Argentina).
+const ASP = 1.1885;
+function paisMesh(L, anillos, ancho, mat, prof = .5, { solo = false } = {}) {
+  const { THREE } = L;
+  let cx = .5, cy = .5, k = ancho;
+  if (solo) {
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    anillos.forEach(r => r.forEach(([x, y]) => {
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }));
+    cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
+    k = Math.min(ancho / (x1 - x0), ancho * 1.4 / ((y1 - y0) * ASP));
+  }
+  const shapes = anillos.map(r => {
+    const sh = new THREE.Shape();
+    r.forEach(([x, y], i) => {
+      const px = (x - cx) * k, py = (y - cy) * k * ASP;
+      i ? sh.lineTo(px, py) : sh.moveTo(px, py);
+    });
+    sh.closePath(); return sh;
+  });
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: prof, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 1 });
+  geo.computeVertexNormals();
+  return L.mesh(geo, mat);
 }
 
 const worlds = {
@@ -314,29 +437,53 @@ reparto(L) {
   const pc = rbox(.95, .7, .95, .07, clay2('#CBB68E')); w.paquete.add(pc);
   const pl = imgPlane('iso', .46, .32); pl.position.set(0, .06, .49); w.paquete.add(pl);
 
-  // ---------- escena 8: el mostrador, la terminal, LA TARJETA y EL TELÉFONO CON LA APP
-  // (JP, punto 15: "no estás poniendo nada de la aplicación ni de Mercado Pago en el celular")
+  // ---------- escena 8: EL MOSTRADOR DE UNA TIENDA, con alguien PAGANDO.
+  // JP, 4 dic 2026: "como que no se entiende qué es eso, al menos yo no lo entiendo". Y tenía razón:
+  // era un plano macro de 1.7 unidades de ancho sobre una terminal, una tarjeta y un teléfono
+  // sueltos. Un objeto solo no cuenta una acción. Ahora la escena es la acción: una vendedora
+  // detrás del mostrador, un cliente delante acercando el teléfono a la terminal, y la terminal
+  // contestando APROBADO. Eso cualquiera lo reconoce en medio segundo.
   const most = new THREE.Group(); most.position.set(-4, 0, 7.8); w.scene.add(most); w.most = most;
-  const tabla = rbox(3.8, .18, 1.7, .05, clay2('#A58A62')); tabla.position.y = 1.5; most.add(tabla);
-  const patasM = [];
-  [[-1.6, -.6], [-1.6, .6], [1.6, -.6], [1.6, .6]].forEach(([x, z]) => {
-    const p2 = rbox(.14, 1.5, .14, .03, clay2('#8A7050')); p2.position.set(x, .75, z); patasM.push(p2); });
-  most.add(merged(patasM, clay2('#8A7050')));
-  const term = new THREE.Group(); term.position.set(-.34, 1.6, .06); most.add(term); w.term = term;
-  term.add(rbox(.42, .12, .62, .04, clay2('#2E2A26')));
-  const pant = rbox(.34, .02, .3, .02, clay2('#152430')); pant.position.set(0, .07, -.12); term.add(pant);
-  w.termLuz = imgPlane('iso', .22, .152, { emissive: 1.2 }); w.termLuz.rotation.x = -Math.PI / 2;
-  w.termLuz.position.set(0, .085, -.12); term.add(w.termLuz);
-  w.tarjeta = new THREE.Group(); most.add(w.tarjeta);
-  const tj = rbox(.80, .50, .035, .06, clay2(CREMA)); w.tarjeta.add(tj);
-  const franja = rbox(.80, .13, .04, .02, clay2(MARCA)); franja.position.set(0, .15, .004); w.tarjeta.add(franja);
-  const chip = rbox(.16, .13, .045, .03, clay2('#C9A23E')); chip.position.set(-.28, -.02, .02); w.tarjeta.add(chip);
-  const tjl = imgPlane('tira', .42, .134); tjl.position.set(.14, -.14, .025); w.tarjeta.add(tjl);
-  w.tarjeta.rotation.set(-.10, .12, -.03);
-  // EL TELÉFONO, de pie en un soporte, con la pantalla de la app de pagos
-  w.tele = new THREE.Group(); w.tele.position.set(.42, 1.59, .02); w.tele.rotation.x = -.42; most.add(w.tele);
-  const carcasa = rbox(.52, .04, .98, .08, clay2('#22262B')); w.tele.add(carcasa);
-  w.telePant = plaque(.46, .9, (g, cw, ch) => {
+  const tabla = rbox(4.6, .22, 1.7, .06, clay2('#A58A62')); tabla.position.y = 1.5; most.add(tabla);
+  const frente = rbox(4.6, 1.5, .18, .05, clay2('#8A7050')); frente.position.set(0, .75, .76); most.add(frente);
+  const zocaloM = rbox(4.6, .2, 1.7, .04, clay2("#6E5A40")); zocaloM.position.y = .1; most.add(zocaloM);
+  const rotMost = imgPlane('tira', 2.2, .70); rotMost.position.set(-1.0, .92, .87); most.add(rotMost);
+
+  // LA TERMINAL: de pie, con la pantalla hacia la cámara y legible
+  const term = new THREE.Group(); term.position.set(-.1, 1.61, -.08); term.rotation.y = -.26; most.add(term);
+  w.term = term;
+  term.add(rbox(.62, .14, .9, .05, clay2('#2E2A26')));                    // la base
+  const cuerpoT = rbox(.6, .86, .22, .07, clay2('#33302B'));
+  cuerpoT.position.set(0, .5, -.26); cuerpoT.rotation.x = -.26; term.add(cuerpoT);
+  w.termPant = plaque(.5, .54, (g, cw, ch) => {
+    g.fillStyle = '#0E1A22'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#3BD47A'; g.beginPath();                               // la palomita
+    g.arc(cw * .5, ch * .3, cw * .15, 0, 7); g.fill();
+    g.strokeStyle = '#0E1A22'; g.lineWidth = cw * .035; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(cw * .43, ch * .3); g.lineTo(cw * .49, ch * .36); g.lineTo(cw * .58, ch * .24); g.stroke();
+    g.fillStyle = '#3BD47A'; g.font = `800 ${ch * .115}px sans-serif`; g.textAlign = 'center';
+    g.fillText('APROBADO', cw * .5, ch * .59);
+    g.fillStyle = '#F2F4F0'; g.font = `800 ${ch * .17}px sans-serif`;
+    g.fillText('$ 1,250', cw * .5, ch * .82);
+  }, 320);
+  w.termPant.position.set(0, .54, -.13); w.termPant.rotation.x = -.26; term.add(w.termPant);
+  w.termLuz = imgPlane('iso', .3, .208, { emissive: 1.2 });
+  w.termLuz.position.set(0, .92, -.1); w.termLuz.rotation.x = -.26; term.add(w.termLuz);
+
+  // LA TARJETA, de pie en su atril, al lado de la terminal
+  w.tarjeta = new THREE.Group(); w.tarjeta.position.set(1.32, 1.92, -.1); most.add(w.tarjeta);
+  const tj = rbox(.98, .62, .04, .07, clay2(CREMA)); w.tarjeta.add(tj);
+  const franja = rbox(.98, .16, .045, .02, clay2(MARCA)); franja.position.set(0, .19, .006); w.tarjeta.add(franja);
+  const chip = rbox(.19, .16, .05, .03, clay2('#C9A23E')); chip.position.set(-.33, -.03, .025); w.tarjeta.add(chip);
+  const tjl = imgPlane('tira', .52, .166); tjl.position.set(.17, -.18, .03); w.tarjeta.add(tjl);
+  w.tarjeta.rotation.set(-.14, .18, -.02);
+  const atril = rbox(.5, .1, .3, .04, clay2('#6E5A40')); atril.position.set(1.32, 1.62, -.06); most.add(atril);
+
+  // EL TELÉFONO, en la mano del cliente, con la app de pagos
+  w.tele = new THREE.Group(); most.add(w.tele);
+  const carcasa = rbox(.44, .84, .06, .07, clay2('#22262B')); w.tele.add(carcasa);
+  w.telePant = plaque(.38, .76, (g, cw, ch) => {
+    g.textAlign = 'left';
     g.fillStyle = '#F7F7F4'; g.fillRect(0, 0, cw, ch);
     g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .26);                       // cabecera amarilla
     g.fillStyle = MARCA_AZUL; g.font = `800 ${ch * .052}px sans-serif`;
@@ -348,9 +495,24 @@ reparto(L) {
     fila(.34, 'Pagar'); fila(.46, 'Cobrar'); fila(.58, 'Crédito'); fila(.70, 'Tarjeta');
     g.fillStyle = '#B9BFC6'; g.fillRect(cw * .36, ch * .94, cw * .28, ch * .012);
   }, 512);
-  w.telePant.position.set(0, .035, 0); w.telePant.rotation.x = -Math.PI / 2; w.tele.add(w.telePant);
-  w.teleLogo = imgPlane('iso', .20, .139, { emissive: .9 });
-  w.teleLogo.rotation.x = -Math.PI / 2; w.teleLogo.position.set(.09, .05, -.325); w.tele.add(w.teleLogo);
+  w.telePant.position.set(0, 0, .04); w.tele.add(w.telePant);
+  w.teleLogo = imgPlane('iso', .22, .153, { emissive: .9 });
+  w.teleLogo.position.set(0, -.3, .05); w.tele.add(w.teleLogo);
+
+  // LAS DOS PERSONAS: la vendedora detrás del mostrador y el cliente delante, de perfil
+  w.vende = actor(OPERARIO(2)); w.vende.position.set(-4.5, 0, 6.6); w.vende.rotation.y = .28;
+  w.scene.add(w.vende);
+  w.cliente = actor(PASANTE(6)); w.cliente.position.set(-3.1, 0, 9.3); w.cliente.rotation.y = Math.PI - .34;
+  w.scene.add(w.cliente);
+  // el teléfono viaja con la mano del cliente: se coloca a mano en la escena, no cuelga del hueso
+  w.telePos = k => {
+    w.tele.position.set(mix(1.05, .28, k), mix(1.98, 1.80, k), mix(1.15, .18, k));
+    w.tele.rotation.set(mix(-.5, -1.15, k), mix(.2, -.1, k), 0);
+  };
+  w.telePos(0);
+  // una caja y una bolsa sobre el mostrador: es una tienda, no un laboratorio
+  const cajita2 = rbox(.6, .5, .5, .06, clay2('#CBB68E')); cajita2.position.set(-1.72, 1.86, -.1); most.add(cajita2);
+  const isoCaja = imgPlane('iso', .34, .236); isoCaja.position.set(-1.72, 1.9, .16); most.add(isoCaja);
 
   // ---------- escena 9: el pizarrón del aviso. Mide 6.4 de ancho → d ≈ 21 y aire.
   // "QUÉ HACER CON TU AGUINALDO O TU PRIMA" (37) a 84 px: 37×.62×84 + 2×37 = 1,999 ≤ 2048. Cabe.
@@ -388,7 +550,9 @@ reparto(L) {
       v.position.x = ((base[i][0] + t * (4.5 + i * 1.6)) % 78 + 78) % 78 - 16;
       v.position.z = base[i][1];
     });
+    w.vans.forEach(v => v.humo(t));          // el escape echa humo siempre, aunque la van esté parada
   };
+  w.humean = t => w.vans.forEach(v => v.humo(t));
   w.enciende = k => {
     w.lamparas.forEach(f => f.material.emissiveIntensity = 1.5 * k);
     w.lucernarios.forEach(l => l.material.emissiveIntensity = 1.5 * k);
@@ -543,21 +707,36 @@ baires(L) {
   const mapa = plaque(2.8, 4.0, (g, cw, ch) => {
     g.fillStyle = '#F6F0DE'; g.fillRect(0, 0, cw, ch);
     g.fillStyle = '#DCEAF2'; g.fillRect(0, 0, cw, ch);                          // el mar
-    // silueta de Argentina: ancha arriba, afilada hasta Tierra del Fuego
-    g.beginPath();
-    g.moveTo(cw * .30, ch * .10); g.lineTo(cw * .70, ch * .09); g.lineTo(cw * .74, ch * .26);
-    g.lineTo(cw * .66, ch * .42); g.lineTo(cw * .62, ch * .58); g.lineTo(cw * .55, ch * .74);
-    g.lineTo(cw * .48, ch * .88); g.lineTo(cw * .40, ch * .93); g.lineTo(cw * .34, ch * .80);
-    g.lineTo(cw * .33, ch * .60); g.lineTo(cw * .27, ch * .40); g.lineTo(cw * .26, ch * .22);
-    g.closePath();
-    g.fillStyle = '#E8D9A8'; g.fill(); g.strokeStyle = '#6E7A62'; g.lineWidth = cw * .010; g.stroke();
+    // La silueta REAL de Argentina, de los polígonos de Natural Earth que viven en america.js
+    // (JP, 4 dic 2026: "lo mismo con el mapa de Argentina, exactamente lo mismo, por favor hay que cuidar eso").
+    const arg = AMERICA.find(p => p.n === 'Argentina');
+    const vec = AMERICA.filter(p => ['Chile', 'Uruguay', 'Paraguay', 'Bolivia', 'Brasil'].includes(p.n));
+    const px = dibujaPais(g, arg.r, cw, ch, { pad: .12, relleno: '#E8D9A8', borde: '#6E7A62' });
+    vec.forEach(p => {                                                          // los vecinos, apagados
+      g.beginPath();
+      p.r.forEach(r => { r.forEach(([x, y], i) => { const [a2, b2] = px(x, y); i ? g.lineTo(a2, b2) : g.moveTo(a2, b2); }); g.closePath(); });
+      g.fillStyle = '#CBD8DE'; g.fill(); g.strokeStyle = '#A8B6BD'; g.lineWidth = cw * .005; g.stroke();
+    });
+    dibujaPais(g, arg.r, cw, ch, { pad: .12, relleno: '#E8D9A8', borde: '#6E7A62' });  // Argentina, encima
     g.fillStyle = '#394450'; g.font = `800 ${cw * .10}px sans-serif`;
     g.fillText('ARGENTINA', cw * .055, ch * .055);
-    g.fillStyle = '#5A6670'; g.font = `700 ${cw * .052}px sans-serif`;
-    g.fillText('Buenos Aires', cw * .60, ch * .315);
-    g.fillText('Córdoba', cw * .40, ch * .255);
-    g.fillText('Rosario', cw * .52, ch * .225);
-    g.fillStyle = '#C2362E'; g.beginPath(); g.arc(cw * .575, ch * .30, cw * .018, 0, 7); g.fill();
+    // las ciudades, en sus coordenadas de verdad (lon/lat → el cuadro normalizado de america.js)
+    const LON0 = -119, LON1 = -32, YA = Math.log(Math.tan((45 - 56 / 2) * Math.PI / 180)) * 180 / Math.PI;
+    const YB = Math.log(Math.tan((45 + 33.5 / 2) * Math.PI / 180)) * 180 / Math.PI;
+    const uv = (lon, lat) => [(lon - LON0) / (LON1 - LON0),
+      (Math.log(Math.tan((45 + lat / 2) * Math.PI / 180)) * 180 / Math.PI - YA) / (YB - YA)];
+    g.font = `700 ${cw * .05}px sans-serif`;
+    // Rosario queda pegada a Buenos Aires a esta escala y los rótulos se montan: tres bastan.
+    // Mendoza y Córdoba están casi a la misma latitud: si las dos rotulan a la derecha, se montan.
+    // Mendoza rotula a la IZQUIERDA de su punto (der: false).
+    [['Buenos Aires', -58.4, -34.6, true], ['Córdoba', -64.2, -31.4, true],
+     ['Mendoza', -68.8, -32.9, false]].forEach(([nom, lon, lat, der]) => {
+      const [a2, b2] = px(...uv(lon, lat));
+      g.fillStyle = '#C2362E'; g.beginPath(); g.arc(a2, b2, cw * .016, 0, 7); g.fill();
+      g.fillStyle = '#394450'; g.textAlign = der ? 'left' : 'right';
+      g.fillText(nom, a2 + (der ? cw * .028 : -cw * .028), b2 + cw * .018);
+    });
+    g.textAlign = 'left';
   }, 640);
   mapa.position.set(-3.2, 4.4, -4.72); cuarto.add(mapa); w.mapa = mapa;
   const cartelML = rbox(3.2, 1.5, .12, .08, clay2('#FBF8F0')); cartelML.position.set(.3, 5.6, -4.74); cuarto.add(cartelML);
@@ -649,6 +828,33 @@ carretera(L) {
     g.position.set(w.xDe(i), PERFIL(i) + .25, -2.3); via.add(g); w.senales[txt] = g;
   });
 
+  // ---------- CARTELES DE INGRESOS en la cuesta final (JP, 4 dic 2026: "si los edificios los estás
+  // poniendo como si fueran ingresos, poner explícitamente cómo va avanzando el carrito, cuánto ha
+  // alcanzado de ingresos"). Cifras de ingresos netos anuales, de los 10-K de la propia MELI
+  // (Macrotrends sobre SEC): 2015 = 652 M USD, 2020 = 3.974 M, 2024 = 20.777 M.
+  // El 2006 (52 M) es el que ya dice el rótulo de la escena 2, así arranca la serie.
+  w.hitos = []; w.hitoI = [];
+  [[15, '2006', '52 M'], [19, '2015', '652 M'], [24, '2020', '3.974 M'], [29, '2024', '20.777 M']]
+    .forEach(([i, ano, cifra]) => {
+      w.hitoI.push(i);
+      const g = new THREE.Group();
+      const poste = rbox(.16, 4.2, .16, .03, clay2('#9AA3AC')); poste.position.y = 2.1; g.add(poste);
+      // '20.777 M' son 8 caracteres: 8×.62×150 + 2×8 = 760 > 512, se cortaba. Con pw 1024 cabe.
+      const tab = label3d(cifra, 2.7, 1.2, { bg: MARCA, ink: '#1F2328', font: '800 150px Unbounded', pw: 1024, ls: 2 });
+      tab.position.set(0, 4.5, .12); g.add(tab);
+      const sub = label3d(ano, 1.5, .56, { bg: '#2F6B4A', ink: '#F4F2E6', font: '800 120px Unbounded', pw: 384, ls: 2 });
+      sub.position.set(0, 3.6, .12); g.add(sub);
+      // 'ingresos': 8×.62×90 + 8 = 454 > 384, también se cortaba
+      const usd = label3d('ingresos', 1.7, .42, { bg: '#F2EEDC', ink: '#49525A', font: '700 90px Unbounded', pw: 640, ls: 1 });
+      usd.position.set(0, 5.35, .12); g.add(usd);
+      g.position.set(w.xDe(i), PERFIL(i) + .25, 3.1); via.add(g); w.hitos.push(g);
+    });
+  // se encienden cuando el carrito llega a ellos, no con el reloj: así siempre están en cuadro
+  w.muestraHitos = avance => w.hitos.forEach((h, j) => {
+    const i = w.hitoI[j];
+    w.pon(h, L.ex(L.clamp((avance - (i - 4.5)) / 2.2)) * (1 - L.clamp((avance - (i + 2.6)) / 1.4)));
+  });
+
   // ---------- el carrito de reparto, con el personaje dentro
   const carro = new THREE.Group(); w.scene.add(carro); w.carro = carro;
   const cesta = rbox(1.9, .95, 1.5, .18, clay2(MARCA)); cesta.position.y = .78; carro.add(cesta);
@@ -677,10 +883,14 @@ carretera(L) {
     const rotulo = rbox(an * .5, .7, .2, .05, clay2('#E2DCCA')); rotulo.position.set(0, 3.2, 3.1); g.add(rotulo);
     g.position.set(-34 + i * 10, -6, -24); w.scene.add(g); w.torresG.push(g);
   }
-  // el suelo de esa manzana: césped + banqueta, para que las torres no floten
+  // el suelo de esa manzana: césped, banqueta Y UN BLOQUE DE TIERRA que baja hasta fuera de cuadro.
+  // JP, 4 dic 2026: "se sigue viendo una parte azul debajo del pasto y de la calle… parece que está
+  // flotando esa ciudad". Una losa de 70 cm no tapa el cielo de abajo; un talud de 70 m sí.
   const sueloT = new THREE.Group(); sueloT.position.set(5, -6, -24); w.scene.add(sueloT);
-  sueloT.add(rbox(110, .7, 20, .15, clay2(VERDE)));
-  const banqT = rbox(110, .9, 5.5, .12, clay2(ACERA)); banqT.position.set(0, .1, 8.6); sueloT.add(banqT);
+  sueloT.add(rbox(150, .7, 34, .15, clay2(VERDE)));
+  const banqT = rbox(150, .9, 5.5, .12, clay2(ACERA)); banqT.position.set(0, .1, 12.0); sueloT.add(banqT);
+  const taludT = rbox(150, 70, 33, .2, clay2('#7E6B4E')); taludT.position.set(0, -35.3, 0); sueloT.add(taludT);
+  const roca = rbox(150, 12, 33.6, .3, clay2('#6B5B43')); roca.position.set(0, -6.2, 0); sueloT.add(roca);
 
   // ---------- la ciudad de hoy, al final de la cuesta (escena 7)
   const hoy = new THREE.Group(); hoy.position.set(w.xDe(N - 1) + 7, PERFIL(N - 1) - 7, -12); w.scene.add(hoy); w.hoy = hoy;
@@ -690,48 +900,48 @@ carretera(L) {
     const e = rbox(an, h, 4.6, .06, vestirVentanas(L, clay2(['#DCD2B8', '#C4CDD4', '#E6DEC8'][i % 3]), an, 1.5, texH));
     e.position.set(-10 + i * 4.4, h / 2, -i % 2 * 3); hoy.add(e);
   }
-  const sueloH = rbox(44, .8, 18, .15, clay2(VERDE)); sueloH.position.set(3, -.4, -1); hoy.add(sueloH);
-  const calleH = rbox(44, .9, 6, .12, clay2(ASFALTO)); calleH.position.set(3, -.3, 7.4); hoy.add(calleH);
-  for (let i = 0; i < 6; i++) hoy.add(L.tree(-9 + i * 4.6, 3.4, 1.0, VERDE));
+  // mismo arreglo que arriba: césped ancho, calle y un talud de tierra que baja fuera de cuadro
+  const sueloH = rbox(80, .8, 34, .15, clay2(VERDE)); sueloH.position.set(3, -.4, -1); hoy.add(sueloH);
+  const calleH = rbox(80, .9, 6, .12, clay2(ASFALTO)); calleH.position.set(3, -.3, 11.0); hoy.add(calleH);
+  const banqH = rbox(80, .95, 2.2, .1, clay2(ACERA)); banqH.position.set(3, -.25, 7.3); hoy.add(banqH);
+  const taludH = rbox(80, 70, 33, .2, clay2('#7E6B4E')); taludH.position.set(3, -35.6, -1); hoy.add(taludH);
+  const rocaH = rbox(80, 11, 33.6, .3, clay2('#6B5B43')); rocaH.position.set(3, -6.0, -1); hoy.add(rocaH);
+  for (let i = 0; i < 8; i++) hoy.add(L.tree(-13 + i * 4.6, 3.4, 1.0, VERDE));
 
   // ---------- EL MAPA DE AMÉRICA que se pinta de amarillo, país por país (JP, punto 11)
-  // Cada país es su propia malla para poder teñirla sola; el tablero oscila como si girara.
-  const PAISES = [
-    ['México',        -1.5,  6.3, 3.6, 2.1],
-    ['Centroamérica',  0.3,  4.6, 1.8, 0.9],
-    ['Colombia',       0.6,  3.2, 1.8, 1.5],
-    ['Venezuela',      2.4,  3.7, 1.6, 1.0],
-    ['Ecuador',       -0.3,  2.1, 1.0, 0.9],
-    ['Perú',           0.2,  0.5, 1.7, 2.1],
-    ['Brasil',         3.0,  0.9, 3.8, 3.6],
-    ['Bolivia',        1.7, -0.9, 1.5, 1.3],
-    ['Paraguay',       2.8, -1.7, 1.1, 1.0],
-    ['Chile',          0.3, -3.6, 0.7, 4.2],
-    ['Argentina',      1.5, -3.8, 1.8, 4.2],
-    ['Uruguay',        2.8, -3.0, 0.9, 0.7],
-  ];
+  // JP, 4 dic 2026: "busca en internet un mapa de América… no lo hagas como en cuadros como lo tienes
+  // ahorita porque no se entiende que es América". Así que ya no son cuadros: cada país es su SILUETA
+  // REAL, extruida de los polígonos de Natural Earth 1:50m que viven en america.js. Sigue siendo una
+  // malla por país, que es lo que permite teñirlos de uno en uno.
   const mapaG = new THREE.Group();
   const MAPA_POS = [w.xDe(N - 1) + 13, PERFIL(N - 1) + 4, -6];
   mapaG.position.set(...MAPA_POS); w.scene.add(mapaG); w.mapaG = mapaG; w.MAPA_POS = MAPA_POS;
   const marcoM = rbox(13.4, 19.0, .3, .25, clay2('#F2EEDC'));              // el marco
   marcoM.position.set(1, 1.2, -.55); mapaG.add(marcoM);
-  const tablero = rbox(12.2, 17.8, .3, .2, clay2('#1E3A52'));                  // el mar, OSCURO
+  const tablero = rbox(12.2, 17.8, .3, .2, clay2('#17364E'));              // el mar, OSCURO
   tablero.position.set(1, 1.2, -.3); mapaG.add(tablero);
+
+  const PINTA = ['México', 'Guatemala', 'Honduras', 'El Salvador', 'Nicaragua', 'Costa Rica', 'Panamá',
+    'R. Dominicana', 'Colombia', 'Venezuela', 'Ecuador', 'Perú', 'Brasil', 'Bolivia', 'Paraguay',
+    'Chile', 'Argentina', 'Uruguay'];                                      // los 18, en orden norte→sur
   w.paises = [];
-  PAISES.forEach(([nom, x, y, an, al], i) => {
-    const m = rbox(an, al, .55, .12, clay2('#8CA0A8'));
-    m.position.set(x, y, 0); mapaG.add(m);
-    w.paises.push({ m, nom, i, base: new THREE.Color('#8CA0A8'), oro: new THREE.Color(MARCA) });
+  const grisM = new THREE.Color('#6E7F8A'), oroM = new THREE.Color(MARCA);
+  AMERICA.forEach(p => {
+    const m = paisMesh(L, p.r, 11.6, clay2(p.ml ? '#8CA0A8' : '#5A6A74'), .5);
+    m.position.set(1, 1.2, -.1); mapaG.add(m);
+    const i = PINTA.indexOf(p.n);
+    w.paises.push({ m, nom: p.n, ml: p.ml, i, base: new THREE.Color(p.ml ? '#8CA0A8' : '#5A6A74'), oro: oroM });
   });
   w.mapaLogo = imgPlane('marca', 3.4, 3.14); w.mapaLogo.position.set(1, 11.4, .3); mapaG.add(w.mapaLogo);
   w.mapaRot = label3d('18 PAÍSES', 5.2, 1.0, { bg: MARCA_AZUL, ink: '#F4F2E6', font: '800 132px Unbounded', pw: 1024, ls: 3 });
   w.mapaRot.position.set(1, -8.6, .3); mapaG.add(w.mapaRot);
-  // enciende los países en orden; k va de 0 a 1 y al final están los 12 en amarillo
+  // enciende los 18 países de Mercado Libre de norte a sur; los demás se quedan grises
   w.pinta = k => {
     w.paises.forEach(p => {
-      const kk = L.clamp((k - p.i / w.paises.length * .9) / .14);
+      if (p.i < 0) return;                                   // EE. UU., Cuba, Guyanas: contexto, no se pintan
+      const kk = L.clamp((k - p.i / PINTA.length * .9) / .14);
       p.m.material.color.copy(p.base).lerp(p.oro, kk);
-      p.m.position.z = kk * .55;
+      p.m.position.z = -.1 + kk * .5;
     });
   };
   w.gira = t => { mapaG.rotation.y = Math.sin(t * .35) * .20; };   // oscila; a .34 se escorzaba demasiado
@@ -821,6 +1031,62 @@ calle(L) {
   const guia = [];
   [-1, 1].forEach(s2 => { const gg = rbox(.22, 5.3, .3, .06, clay2('#5E6A74')); gg.position.x = s2 * 3.0; guia.push(gg); });
   w.persiana.add(merged(guia, clay2('#5E6A74')));
+  // ---------- CINTAS DE CLAUSURADO cruzadas sobre la persiana, y el cartel colgado.
+  // JP, 4 dic 2026: "ya te entendí que es que ya lo clausuraron… ponle como de las cintas amarillas
+  // de que cerrado o clausurado o algo así que sí se dé a entender de que está cerrado".
+  // Van en su propio grupo, pegadas a la persiana, y bajan con ella.
+  w.cintas = new THREE.Group(); w.cintas.position.set(0, 0, .22); w.persiana.add(w.cintas);
+  const cintaTex = L.canvasTex((g, cw, ch) => {
+    g.fillStyle = '#F2C21A'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#1F2328'; g.font = `800 ${ch * .52}px Unbounded, sans-serif`;
+    g.textBaseline = 'middle';
+    for (let i = 0; i < 6; i++) g.fillText('CLAUSURADO', cw * (.02 + i * .17), ch * .5);
+  }, 2048, 128);
+  [[-.36, 1.0], [.36, -1.0]].forEach(([rot, s]) => {
+    const m = clay2('#F2C21A', 1, .1); m.map = cintaTex;
+    const c = L.mesh(new THREE.PlaneGeometry(7.0, .62), m, false);
+    c.position.set(0, s * .5, 0); c.rotation.z = rot; w.cintas.add(c);
+  });
+  // El cartel iba en el centro y se comía el cruce de las cintas; baja al pie de la persiana.
+  const chapa = label3d('CERRADO', 2.1, .82, { bg: '#F2EEDC', ink: '#A8241C', font: '800 150px Unbounded', pw: 512, ls: 4 });
+  chapa.position.set(0, -2.05, .06); chapa.rotation.z = .08; w.cintas.add(chapa);
+  const candado = rbox(.44, .56, .18, .14, clay2('#6E7A84')); candado.position.set(0, -.02, .12); w.cintas.add(candado);
+
+  // ---------- LLUVIA Y RAYOS (JP: "yo pondría rayos, yo pondría de que lluvia, si se puede")
+  // 220 gotas en un solo grupo; caen en bucle y se recolocan arriba. El rayo es un plano que
+  // enciende dos cuadros, más un flash de la luz de la escena.
+  const gotas = [], rr = L.rng(91);
+  for (let i = 0; i < 220; i++) {
+    const g2 = L.mesh(new THREE.PlaneGeometry(.05, .95), L.emit('#CFE0EA', .55), false);
+    g2.position.set(rr() * 76 - 38, rr() * 30, rr() * 26 - 6);
+    g2.userData.v = 26 + rr() * 16; g2.rotation.z = .12;
+    gotas.push(g2); w.scene.add(g2);
+  }
+  w.lluvia = (t, k) => gotas.forEach((g2, i) => {
+    g2.position.y = 30 - ((t * g2.userData.v + i * 3.1) % 32);
+    g2.material.opacity = .55 * k; g2.material.transparent = true;
+    g2.visible = k > .02;
+  });
+  const rayoTex = L.canvasTex((g, cw, ch) => {
+    g.clearRect(0, 0, cw, ch);
+    g.strokeStyle = '#FFFFFF'; g.lineWidth = cw * .07; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(cw * .52, 0);
+    [[.38, .22], [.56, .34], [.34, .56], [.52, .68], [.26, 1]].forEach(([x, y]) => g.lineTo(cw * x, ch * y));
+    g.stroke();
+  }, 256, 1024);
+  const matRayo = L.emit('#FFFFFF', 2.6); matRayo.map = rayoTex; matRayo.transparent = true;
+  w.rayo = L.mesh(new THREE.PlaneGeometry(9, 34), matRayo, false);
+  w.rayo.position.set(-19, 19, -16); w.scene.add(w.rayo);
+  const flash = new THREE.PointLight('#DCEAF6', 0, 120, 2); flash.position.set(-14, 22, 4); w.scene.add(flash);
+  // dos relámpagos, en 0.34 y 0.70 de la escena, de dos cuadros cada uno
+  w.apagaLluvia = () => { w.lluvia(0, 0); w.rayo.visible = false; };
+  w.relampago = p => {
+    const g2 = Math.max(L.clamp(1 - Math.abs(p - .34) / .035), L.clamp(1 - Math.abs(p - .70) / .030));
+    w.rayo.material.opacity = g2; w.rayo.visible = g2 > .02;
+    w.rayo.position.x = p < .5 ? -19 : 16;
+    flash.intensity = g2 * 180;
+  };
+
   // el cajero apagado, al lado de la puerta
   const cajero = new THREE.Group(); cajero.position.set(6.4, 1.6, 3.6); banco.add(cajero);
   cajero.add(rbox(1.4, 2.4, .6, .06, clay2('#A8A294'))); cajero.children[0].position.y = 1.2;
@@ -922,9 +1188,11 @@ marketsite(L) {
   w.pantalla.position.set(0, 14.1, 3.1); torre.add(w.pantalla);
   // la banda de la cotización, debajo del logo
   // el mensaje que de verdad sale ese dia en la pantalla: la bienvenida al debut
-  w.bienvenida = label3d('BIENVENIDA A NASDAQ\nHOY SALE A BOLSA · MELI', 11.0, 2.2,
-    { bg: MARCA, ink: MARCA_AZUL, font: '800 110px Unbounded', pw: 2048, ls: 4 });
-  w.bienvenida.position.set(0, 9.4, 3.12); torre.add(w.bienvenida);
+  // El mensaje que de verdad sale ese día en la pantalla. Iba en y 9.4 y se metía en la franja del
+  // título de arriba; baja a 7.4, justo encima de la banda NASDAQ, donde queda dentro del cuadro.
+  w.bienvenida = label3d('BIENVENIDA A NASDAQ\nHOY SALE A BOLSA · MELI', 10.4, 2.0,
+    { bg: MARCA, ink: MARCA_AZUL, font: '800 104px Unbounded', pw: 2048, ls: 4 });
+  w.bienvenida.position.set(0, 7.4, 3.12); torre.add(w.bienvenida);
   // EL LETRERO "NASDAQ", en su banda propia, debajo de todo: es lo que faltaba para situarnos
   const bandaN = rbox(14.6, 2.8, .5, .1, clay2('#0B1220')); bandaN.position.set(0, 4.3, 3.0); torre.add(bandaN);
   w.nasdaq = label3d('NASDAQ', 13.0, 2.0, { bg: '#0B1220', ink: '#F2F6FA', font: '800 230px Unbounded', pw: 2048, ls: 12 });
@@ -981,7 +1249,47 @@ marketsite(L) {
     flash.position.set(0, 2.14, -.52); a.add(flash); a.userData.flash = flash;
   }
 
+  // ---------- EL PÚBLICO DE LA CALLE, delante de los fotógrafos.
+  // JP, 4 dic 2026: "se ve como que muy vacío la escena de la mitad para abajo, abajo de los
+  // paparazzis se ve un terreno baldío totalmente solo: o pon más gente o acerca la escena".
+  // Se hacen las dos: catorce personas en dos filas, vallas de prensa, trípodes y alfombra; y el
+  // plano general de la escena 6 se cierra un poco (cy 11.4, yTop 17).
+  w.publicoCalle = [];
+  for (let i = 0; i < 14; i++) {
+    // Misma lección que con los fotógrafos: NADA en el eje de la cámara, o tapa el primer plano
+    // de la campana. Dos racimos, uno a cada lado, desde |x| = 6.2 hacia afuera.
+    const lado = i < 7 ? -1 : 1, n2 = i % 7;
+    const a = actor(PASANTE(70 + i));
+    a.position.set(lado * (6.2 + Math.floor(n2 / 2) * 2.5), 0, 5.9 + (n2 % 2) * 2.0);
+    a.rotation.y = Math.PI - lado * .5;                    // de espaldas y girados hacia la tarima
+    w.scene.add(a); w.publicoCalle.push(a);
+    if (i % 3 === 0) {                                      // uno de cada tres graba con el teléfono
+      const tel = rbox(.22, .4, .04, .03, L.emit('#BFD8E8', .8));
+      tel.position.set(.1, 2.3, -.42); a.add(tel); a.userData.tel = tel;
+    }
+  }
+  // las vallas de prensa, entre la tarima y el público
+  [-1, 1].forEach(lado => [0, 1, 2].forEach(i => {
+    const x = lado * (6.0 + i * 3.1);
+    [1.12, .68].forEach(y2 => {
+      const b = rbox(2.9, .1, .12, .04, clay2('#A8B0B8')); b.position.set(x, y2, 4.9); w.scene.add(b);
+    });
+    const po = rbox(.12, 1.25, .12, .04, clay2('#8A9299')); po.position.set(x - 1.45, .62, 4.9); w.scene.add(po);
+  }));
+  // la alfombra y dos trípodes de televisión
+  const alf = rbox(26, .08, 5.0, .04, clay2('#8E2A2A')); alf.position.set(0, .04, 2.6); w.scene.add(alf);
+  [-10.6, 10.6].forEach(x => {
+    const g2 = new THREE.Group(); g2.position.set(x, 0, 5.0); w.scene.add(g2);
+    [0, 2.1, 4.2].forEach(r => { const pa = rbox(.08, 2.2, .08, .02, clay2('#2A3038'));
+      pa.position.set(Math.sin(r) * .4, 1.1, Math.cos(r) * .4); pa.rotation.z = Math.sin(r) * .12; g2.add(pa); });
+    const cam3 = rbox(.7, .5, 1.1, .08, clay2('#151C24')); cam3.position.y = 2.42; g2.add(cam3);
+    const lente2 = L.mesh(new THREE.CylinderGeometry(.17, .17, .4, 12), clay2('#0C1016'));
+    lente2.rotation.x = Math.PI / 2; lente2.position.set(0, 2.42, -.72); g2.add(lente2);
+  });
+
   // ---------- Times Square alrededor: anuncios apilados sin pared visible entre ellos
+  const MARCAS_TS = ['ts_cocacola', 'ts_samsung', 'ts_mcdonalds', 'ts_toyota', 'ts_spotify',
+    'ts_nike', 'ts_handm', 'ts_visa', 'ts_amex'];
   const ts = new THREE.Group(); ts.position.set(0, 0, -26); w.scene.add(ts); w.ts = ts;
   w.carteles = [];
   [-20, -13.5, 13.5, 20].forEach((x, i) => {
@@ -990,9 +1298,18 @@ marketsite(L) {
       const h = 2.4 + ((i + n) % 3) * .9;
       const col = ['#E0533A', '#2F7FD6', '#E8B429', '#D63A7A', '#3AB37A'][(i + n) % 5];
       const txt = ['BROADWAY', 'EN VIVO', 'TEATRO', '24 HS', 'SHOWS', 'TAXI', 'CAFE', 'NY'][(i * 3 + n) % 8];
-      const c = label3d(txt, 6.0, h, { bg: col, ink: '#FFFFFF', font: `800 ${Math.round(h * 62)}px Unbounded`, pw: 512, ls: 2 });
+      // uno de cada dos anuncios lleva un LOGO real; el resto, palabra. Mezclados se leen como
+      // pantallas de Times Square y no como una pared de rótulos iguales (JP, 4 dic 2026).
+      const conLogo = (i + n) % 2 === 0;
+      const c = label3d(conLogo ? '' : txt, 6.0, h,
+        { bg: col, ink: '#FFFFFF', font: `800 ${Math.round(h * 62)}px Unbounded`, pw: 512, ls: 2 });
       c.material.emissive = new THREE.Color(col); c.material.emissiveIntensity = 1.1;
       c.position.set(x, y + h / 2, 0); ts.add(c); w.carteles.push(c);
+      if (conLogo) {
+        const clave = MARCAS_TS[(i * 4 + n) % MARCAS_TS.length];
+        const lg = imgPlane(clave, 4.6, Math.min(h * .62, 2.3), { emissive: 1.4 });
+        lg.position.set(x, y + h / 2, .12); ts.add(lg);
+      }
       y += h + .22;
     }
   });
@@ -1043,7 +1360,7 @@ const scenes = [
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t);
-    w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
+    w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
     const k1 = L.seg(p, 0, .37), k2 = L.seg(p, .37, .68), k3 = L.seg(p, .68, 1);
     w.vans[0].position.x = mix(23, 62, L.eio(k2));
     w.vans[0].position.z = mix(-5.5, 2.0, L.eio(k2));        // pasa POR DELANTE de la casa (z −9)
@@ -1107,6 +1424,7 @@ const scenes = [
     w.pon(w.hoy, .001); w.pon(w.mapaG, .001); w.pinta(0); w.gira(0);
     w.pon(w.senales['2007'], .001); w.pon(w.senales['HOY'], .001);
     w.pon(w.senales['1999'], 1); w.pon(w.senales['2001'], 1);
+    w.hitos.forEach(h => w.pon(h, .001));          // los carteles de ingresos son de la escena 7
     const avance = mix(3.2, 9.6, L.eio(L.seg(p, 0, .42)));
     w.ponCarro(avance);
     w.derrumbe(11, L.eio(L.seg(p, .38, 1)));
@@ -1134,6 +1452,11 @@ const scenes = [
     const p = P(lt, this), q = L.on2(t);
     w.pasa(t, L);
     w.persiana.position.y = mix(9.9, 4.3, L.eio(L.seg(p, .18, .52)));
+    // llueve de principio a fin y caen dos relámpagos (JP, 4 dic 2026)
+    w.lluvia(t, L.seg(p, 0, .22) * .9 + .1);
+    w.relampago(p);
+    // las cintas de clausurado aparecen cuando la persiana ya llegó abajo
+    w.cintas.children.forEach(c => c.scale.setScalar(Math.max(.001, L.back(L.seg(p, .54, .74)))));
     w.locales.forEach((lo, i) => {
       const k = L.eio(L.seg(p, .34 + i * .16, .62 + i * .16));
       lo.pers.position.y = mix(5.8, 2.2, k);
@@ -1200,7 +1523,10 @@ const scenes = [
     w.badajo.position.x = Math.sin(t * 22) * .1 * (p > .14 && p < .5 ? 1 : 0);
     w.boton.material.emissiveIntensity = 1.4 + Math.sin(t * 8) * .5;
     w.pantalla.material.emissiveIntensity = mix(.4, 1.6, L.ex(L.seg(p, .10, .35)));
-    w.bienvenida.material.emissiveIntensity = mix(.1, 1.3, L.ex(L.seg(p, .18, .42)));
+    // La bienvenida se lee en el plano general; al cerrar sobre el podio queda justo en la franja
+    // del título, así que se apaga y se esconde (JP vio el texto encima del rótulo).
+    w.bienvenida.material.emissiveIntensity = mix(.1, 1.3, L.ex(L.seg(p, .18, .42))) * (1 - entra);
+    w.pon(w.bienvenida, Math.max(.001, 1 - L.clamp((entra - .25) / .25)));
     w.flashes(t);
     w.publico.forEach((a, i) => {
       const ap = .55 + Math.abs(Math.sin(t * 6 + i * .9)) * .45;      // las manos se abren y se cierran
@@ -1209,11 +1535,16 @@ const scenes = [
     });
     w.fotografos.forEach((a, i) => L.pose(a, { armR: [1.35, .28, .1], armL: [1.35, -.28, .1],
       head: [-.3, 0, 0], lid: .25, smile: .2 }));
+    // el público de la calle aplaude y los que graban mantienen el teléfono arriba
+    w.publicoCalle.forEach((a, i) => {
+      const alto = a.userData.tel ? 1.6 : 1.15 + Math.abs(Math.sin(t * 5.4 + i)) * .4;
+      L.pose(a, { armR: [alto, .3, .12], armL: [alto, -.3, .12], head: [-.26, 0, 0], lid: .22, smile: .6 });
+    });
     w.conf.visible = p > .3 && p < .94;
     if (w.conf.visible) w.conf.userData.step?.(L.seg(p, .3, .94));
     w.conf.scale.setScalar(Math.max(.001, L.seg(p, .3, .5) * (1 - L.seg(p, .82, .94))));
     // de la torre entera al podio: cambia el tamaño del plano DENTRO de la escena
-    encuadra(w, { cx: mix(0, -.8, entra), yBot: 0, yTop: mix(18, 3.9, entra), ancho: mix(21, 4.6, entra), cy: mix(10.5, 2.5, entra), cz: mix(3, 2.2, entra) });
+    encuadra(w, { cx: mix(0, -.8, entra), yBot: 0, yTop: mix(17, 3.9, entra), ancho: mix(19, 4.6, entra), cy: mix(11.4, 2.5, entra), cz: mix(3, 2.2, entra) });
     w.cam.position.y = mix(2.2, 2.7, entra);
     w.cam.lookAt(mix(0, -.8, entra), mix(11.5, 2.7, entra), mix(-14, -1.2, entra));
     w.focusOn(entra > .4 ? w.campana : w.pantalla, .4); w.aperture = mix(.00007, .00016, entra);
@@ -1237,6 +1568,7 @@ const scenes = [
     w.rearma(11, L.eio(L.seg(p, 0, .50)));
     const avance = mix(9.6, 32.2, L.eio(L.seg(p, .10, .78)));
     const c = w.ponCarro(avance);
+    w.muestraHitos(avance);        // los carteles de ingresos salen cuando el carrito llega a ellos
     L.pose(w.per, { armR: [.95, .4, .75], armL: [.95, -.4, .75],
       head: [.08, MIRA_AVANZA, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .3, smile: .5 });
     const llega = L.ex(L.seg(p, .45, .80));
@@ -1262,32 +1594,46 @@ const scenes = [
     head(L, '18 países', [], 'Hoy', lt);
     dos(L, '3 países, 95% de los ingresos', lt, 1.0);
     L.txt('10-K 2025 (SEC)', 90, 860, { s: 24, c: CREMA, a: .72 * L.seg(lt, 1.6, 2.1) });
-    L.txt('en México, la autoridad de competencia analizó juntos a Amazon y a Mercado Libre, y cerró el caso sin sanción',
-      90, 892, { s: 21, c: CREMA, a: .66 * L.seg(lt, 1.9, 2.4) });
+    // la línea de 110 caracteres se salía del cuadro a 21 px: se parte en dos
+    L.txt('en México, competencia analizó juntos a Amazon y a Mercado Libre', 90, 890,
+      { s: 21, c: CREMA, a: .66 * L.seg(lt, 1.9, 2.4) });
+    L.txt('y cerró el caso sin sanción', 90, 916, { s: 21, c: CREMA, a: .66 * L.seg(lt, 2.0, 2.5) });
   } },
 
 // 8 ---------------------------------------------------------------- NO SOLO VENDE (DETALLE)
 // El ÚNICO plano detalle del video: el mostrador con la terminal, la tarjeta y EL TELÉFONO con
 // la app de pagos (JP, punto 15). Sin efecto de sonido, a propósito.
-{ id: 'pago', world: 'reparto', d: 8.3, sfx: [], year: null,
+{ id: 'pago', world: 'reparto', d: 8.3, sfx: [[.46, 'pop']], year: null,
   cap: 'No solo vende: también cobra, presta y da tarjetas. Una buena parte de tu dinero va a pasar por ahí.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .4);   // sin pasanVans: una cruzaba el plano detalle
+    w.enciende(1); w.corre(t); w.trabaja(t, .4); w.humean(t);   // sin pasanVans: una cruzaba el plano
     w.pon(w.pancarta, .001); w.pon(w.most, 1); w.pon(w.aviso, .001); w.pon(w.per, .001);
+    w.pon(w.vende, 1); w.pon(w.cliente, 1);
     w.vans.forEach((v, i) => v.position.set(23 + i * 6, 0, -5.5 - i * 1.2));
     w.paquetePos(1);
-    const acerca = L.eio(L.seg(p, .14, .42));
-    w.tarjeta.position.set(mix(.40, -.22, acerca), mix(1.98, 1.86, acerca), mix(.60, .26, acerca));
-    w.tarjeta.rotation.z = mix(-.18, -.04, acerca);
-    w.termLuz.material.emissiveIntensity = mix(.05, 1.4, L.ex(L.seg(p, .40, .55)));
-    w.telePant.material.emissiveIntensity = mix(.15, 1.1, L.ex(L.seg(p, .58, .76)));
-    w.teleLogo.material.emissiveIntensity = mix(.1, 1.2, L.ex(L.seg(p, .58, .76)));
-    encuadra(w, { cx: -3.96, yBot: 1.48, yTop: 2.34, ancho: mix(2.05, 1.72, L.eio(p)), cy: 1.90, cz: 8.7, texto: .40 });
-    w.focusOn(w.term, .1); w.aperture = .00030;
+    // el cliente acerca el teléfono a la terminal; en .46 suena y la terminal aprueba
+    const acerca = L.eio(L.seg(p, .12, .46));
+    w.telePos(acerca);
+    const ok = L.ex(L.seg(p, .46, .60));
+    w.termPant.material.emissiveIntensity = 0;                 // la placa no es emisiva: se ve por luz
+    w.termLuz.material.emissiveIntensity = mix(.2, 1.4, ok);
+    w.telePant.material.emissiveIntensity = mix(.1, .5, L.ex(L.seg(p, .06, .3)));
+    w.teleLogo.material.emissiveIntensity = mix(.1, 1.2, L.ex(L.seg(p, .06, .3)));
+    w.tarjeta.position.y = 1.92 + L.ex(L.seg(p, .62, .78)) * .1;
+    w.tarjeta.rotation.y = .18 + Math.sin(t * .9) * .10;
+    // la vendedora atiende; el cliente extiende el brazo del teléfono
+    L.pose(w.vende, { armR: [.85, .3, .5], armL: [.5, -.25, .3],
+      head: [-.18, .2, 0], lid: Math.max(.15, L.blink(q, 4)), smile: .7 });
+    L.pose(w.cliente, { armR: [1.05 + acerca * .35, .22, .55 - acerca * .25], armL: [.35, -.2, .2],
+      head: [-.22, -.18, 0], lid: Math.max(.15, L.blink(q, 7)), smile: .3 + ok * .5 });
+    // plano medio-corto: caben las dos personas, el mostrador y la terminal. Antes eran 1.7 unidades
+    // de ancho (macro); ahora 5.4, que es lo que hace falta para que se entienda la acción.
+    encuadra(w, { cx: -3.9, yBot: 1.18, yTop: 3.10, ancho: mix(4.3, 3.6, L.eio(p)), cz: 10.4, texto: .44 });
+    w.focusOn(w.term, .4); w.aperture = .00018;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .58, '14,28,42');
+    L.scrim(L.C, 0, 900, .72, '14,28,42');     // el fondo es estantería amarilla: hace falta más velo
     head(L, 'Mercado Pago, en 8 países', [], 'No solo vende', lt);
     L.rise('cobra  →  la terminal', 90, 580, L.seg(lt, .9, 1.35), { s: 38, c: MARCA });
     L.rise('presta  →  la app del teléfono', 90, 630, L.seg(lt, 1.35, 1.8), { s: 38, c: MARCA });
@@ -1304,7 +1650,7 @@ const scenes = [
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.enciende(1); w.corre(t); w.trabaja(t, .6); w.pasanVans(t);
-    w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.per, 1);
+    w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.per, 1);
     const sale = L.back(L.seg(p, .08, .40));
     w.pon(w.aviso, sale); w.aviso.position.y = 5.4 + Math.sin(t * 1.2) * .05;
     w.per.position.set(-2.4, 0, 4.4); w.per.rotation.y = .35;
@@ -1330,7 +1676,7 @@ const scenes = [
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.enciende(1); w.corre(t); w.trabaja(t, .25); w.pasanVans(t);
-    w.pon(w.pancarta, .001); w.pon(w.most, .001);
+    w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001);
     // el pizarrón se queda atrás al cerrar el plano: en primer plano caía sobre el rótulo
     w.pon(w.aviso, Math.max(.001, 1 - L.seg(p, 0, .3))); w.aviso.position.y = 5.4;
     w.per.position.set(0, 0, 6.4); w.per.rotation.y = 0;
@@ -1361,6 +1707,13 @@ export default {
   tail: 2.0,
   // los logotipos reales, declarados para que player.js los cargue con L.loadImgs
   images: { logo: 'images/logo.png', retro: 'images/retro.png', ebay: 'images/logo_ebay.png',
-    iso: 'images/iso.png', tira: 'images/tira.png', marca: 'images/marca.png' },
+    iso: 'images/iso.png', tira: 'images/tira.png', marca: 'images/marca.png',
+    // los anuncios de Times Square: marcas que de verdad tienen pantalla ahí (JP, 4 dic 2026:
+    // "pon más logos también… para que se note que son logos y que son pantallas")
+    ts_cocacola: 'images/ts_cocacola.png', ts_samsung: 'images/ts_samsung.png',
+    ts_mcdonalds: 'images/ts_mcdonalds.png', ts_toyota: 'images/ts_toyota.png',
+    ts_spotify: 'images/ts_spotify.png', ts_nike: 'images/ts_nike.png',
+    ts_handm: 'images/ts_handm.png', ts_visa: 'images/ts_visa.png',
+    ts_amex: 'images/ts_americanexpress.png' },
   worlds, scenes,
 };

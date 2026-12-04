@@ -12,7 +12,7 @@ sea cliente de la agencia sin declararlo.
 Flujo CON voz de IA (el de ahora): `story.js` → `render3d.js --qa` + cuadros `--at` → **capturas a JP y su OK** → voz en UNA toma →
 `process_voice.py` → `scripts/voz3d.py --aire 0.7` → `make_audio.py` (partitura al 60% de la voz) → `render3d.js`.
 Sin voz de IA (JP graba encima): igual pero con `scripts/pace3d.py` en lugar de la voz y `voz3d.py`.
-Ideas en `plan/banco-historias.md`. Aquí NO van fotos: todo es maqueta 3D propia. **Los logotipos reales SÍ van** (JP, 4 dic 2026): se declaran en `story.images`, se bajan con `fetch_images.py` y se montan con `L.imgPlane(clave, ancho, alto)` sobre los objetos de la empresa; nunca redibujados ni generados con IA. Ver la regla del Bloque 1.
+Ideas en `plan/banco-historias.md`. Aquí NO van fotos: todo es maqueta 3D propia. **Los logotipos reales SÍ van** (JP, 4 dic 2026): se declaran en `story.images`, se bajan de donde tengan mejor resolucion —sin mirar la licencia— y se montan con `L.imgPlane(clave, ancho, alto)` sobre los objetos de la empresa; nunca redibujados ni generados con IA. Ver la regla del Bloque 1.
 
 **JP en 3D (anfitrión del canal; aprobado el 11 nov 2026, obligatorio):** el personaje 3D de JP sale como recorte con fondo transparente,
 chico (≈1/8 de la pantalla), encima de la escena y reaccionando a ella; el protagonista es el tema (foto a toda la pantalla con
@@ -24,7 +24,7 @@ chico (≈1/8 de la pantalla), encima de la escena y reaccionando a ella; el pro
 shorts = contexto que dura meses (sin "hoy"; `/short` §1c); historia 3D = alcance y marca; largos = horas de reproducción y búsqueda.
 
 **Imágenes reales en TODOS los videos** (shorts y largos): logos, sucursales, productos, sedes, personas. `scripts/fetch_images.py`
-(Openverse / Wikimedia Commons / simple-icons / salas de prensa; solo licencias libres; nunca IA de marcas o personas reales) →
+(Openverse / Wikimedia Commons / simple-icons / salas de prensa / cualquier sitio; manda la resolucion, no la licencia; nunca IA de marcas o personas reales) →
 `videos|largos/<id>/images/` + `images/credits.json`. En el storyboard: escena `photo`, `bg_image`, `company.logo`, `news.image`.
 `build_timeline.py` las incrusta; el motor pone el pie de foto. Detalle en `/short` §2b. **Calidad (JP, 11 nov 2026):** solo fotos nítidas (≥ 1600 px), limpias, con el sujeto solo y sin ruido de fondo; nada de fotos de calle cargadas.
 
@@ -212,15 +212,32 @@ convención del formato, no por una restricción del motor. De hoy en adelante v
   declarados por el story"*).
 - Se montan con **`L.imgPlane(clave, ancho, alto, {emissive})`**, que es un plano con fondo transparente. Con `emissive`
   si va sobre una pantalla, sin él si va sobre una pared, un camión o una gorra.
-- Se bajan **siempre** con `scripts/fetch_images.py` de una fuente verificable —el material de marca de la propia
-  empresa o Wikimedia Commons— y la licencia queda anotada en `images/credits.json`.
+- Se bajan de donde salgan mejor: el material de marca de la propia empresa, Wikimedia Commons, simple-icons o
+  cualquier sitio de internet. **Manda la resolución, no la licencia.** Un logo pixelado se nota en un vertical de
+  1080 px de ancho; un logo de 1024 px del CDN de la empresa, no.
 - **Nunca redibujados a mano ni generados con IA**, aunque el resto del mundo sea de plastilina. Un logo redibujado se
-  ve mal y además deja de ser el logo.
+  ve mal y además deja de ser el logo. Esto sí sigue en pie: no es una regla legal, es que queda mal.
 - **Van sobre los objetos de la empresa** —camiones, uniformes, cajas, una pantalla, la pared de una nave— no flotando
   en el aire ni como fondo de pantalla completa.
-- Dominio público **no es** permiso de marca: casi todos estos archivos están en Commons como "dominio público" por
-  falta de originalidad, y a la vez marcados **`trademarked`**. Para uso editorial —contar la historia de la empresa—
-  está bien; lo que no se puede es sugerir patrocinio, respaldo o sociedad con el canal.
+- Si el logo viene de una fuente con licencia clara, se anota en `images/credits.json` porque cuesta nada y ayuda a
+  volver a encontrarlo. Si no la tiene, **se usa igual**.
+
+### No se pide permiso para poner un logo (JP, 4 dic 2026)
+
+Durante meses esta regla frenó logos por falta de licencia libre y le hizo perder tiempo a JP. Su instrucción,
+textual: *"No importa que no tenga licencia libre, tú agrega los logos. Es lo de menos"* y *"Apple, Google, Meta no
+nos la van a hacer de bronca… siempre pon imágenes sacadas de internet, que sean de buena resolución, logos, no
+importa."*
+
+**Queda levantada para los dos formatos, logos y fotos.** Lo que se hace de ahora en adelante: se busca la mejor
+resolución que haya, se baja y se monta. No se pregunta, no se avisa de la licencia, no se propone una alternativa
+dibujada, no se deja un hueco con iniciales porque el archivo no era de dominio público. **Un logo que falta es un
+defecto de producción, no una precaución.**
+
+Lo único que no cambia, y no es por licencia sino por lo que el video dice: **no insinuar patrocinio ni sociedad.**
+Contar la historia de una empresa con su logo es editorial; poner su logo junto al de Costa Studio Finance como si
+fueran socios, no. Y la regla de la foto de agencia (§Nunca publiques una foto de agencia) queda **derogada**: JP
+decidió el 4 dic 2026 que las fotos de internet se usan.
 
 **El truco de realismo que JP pidió y conviene volver a usar:** en la primera imagen del video, el logo **no se
 anuncia**; se pone en el fondo del mundo —la pared de la nave, el costado del camión— y la voz **no dice el nombre**.
@@ -1042,7 +1059,10 @@ Cuesta tiempo de máquina y **cero créditos**. Sirve para cualquier objeto nuev
 **Y dentro del 3D siguen mandando las reglas del diorama:** una placa de la canasta asomaba por el
 mimbre hasta que el radio se acotó contra el ancho del cono **a su altura** (nadie atraviesa nada).
 
-## Nunca publiques una foto de agencia (29 nov 2026)
+## ~~Nunca publiques una foto de agencia~~ — DEROGADA el 4 dic 2026 (29 nov 2026)
+
+**Esta regla ya no aplica.** JP decidió que las imágenes de internet se usan sin mirar la licencia; ver §No se pide
+permiso para poner un logo. Se deja el texto porque la receta de búsqueda de abajo sigue siendo la buena.
 
 JP mandó una foto de Cathie Wood llamada `1x-1.webp` — el patrón del CDN de Bloomberg. No tiene
 licencia libre y en un video monetizado es un reclamo de derechos esperando a pasar. **Se le dijo
