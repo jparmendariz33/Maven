@@ -80,15 +80,18 @@ function vestirVentanas(L, mat, anchoCara, altoPiso, tex) {
 }
 // Coches de fondo, fusionados en UNA malla: la regla de eficiencia (merged) para no morir en CPU.
 function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651', seed = 3 } = {}) {
-  const { THREE, rbox, clay2, merged } = L, r = L.rng(seed), piezas = [];
+  const { rbox, clay2, merged } = L, r = L.rng(seed), piezas = [];
   for (let i = 0; i < n; i++) {
     const x = x0 + i * paso + r() * 1.4, l = 2.6 + r() * .9;
     const cuerpo = rbox(l, .62, 1.3, .18, clay2(col)); cuerpo.position.set(x, .52, z);
     const techo = rbox(l * .52, .48, 1.16, .16, clay2(col)); techo.position.set(x - .1, 1.04, z);
     piezas.push(cuerpo, techo);
+    // Las ruedas también con rbox: mergeGeometries EXIGE que todas las geometrías tengan los
+    // mismos atributos, y CylinderGeometry viene indexada mientras ExtrudeGeometry (rbox) no.
+    // Mezclarlas revienta el motor con "failed with geometry at index 2". Lección nueva.
     [-1, 1].forEach(s => [-1, 1].forEach(u => {
-      const rr = L.mesh(new THREE.CylinderGeometry(.24, .24, .16, 12), clay2('#1E1A17'));
-      rr.rotation.x = Math.PI / 2; rr.position.set(x + s * l * .32, .25, z + u * .62); piezas.push(rr);
+      const rd = rbox(.46, .46, .18, .22, clay2('#1E1A17'));
+      rd.position.set(x + s * l * .32, .25, z + u * .62); piezas.push(rd);
     }));
   }
   return merged(piezas, clay2(col));

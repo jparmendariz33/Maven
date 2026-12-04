@@ -1,0 +1,26 @@
+{
+ "images/logo_amd.png": {
+  "title": "amd",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=amd",
+  "kind": "logo"
+ },
+ "images/logo_nvda.png": {
+  "title": "nvidia",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=nvidia",
+  "kind": "logo"
+ },
+ "images/logo_aapl.png": {
+  "title": "apple",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=apple",
+  "kind": "logo"
+ },
+ "images/logo_avgo.png": {
+  "title": "broadcom",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=broadcom",
+  "kind": "logo"
+ }
+}
