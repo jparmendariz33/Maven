@@ -1,31 +1,46 @@
 // MERCADO LIBRE: de un cuarto en Buenos Aires a 18 países — historia 3D "Costa Diorama v2"
 // PUENTE al largo del domingo 6: "Qué hacer con tu aguinaldo o tu prima de diciembre".
-// Guion: videos/2026-12-04-MELI-historia/guion.md (v3)
+// Guion: videos/2026-12-04-MELI-historia/guion.md (v3)   ·   MAQUETA v2 (correcciones de JP, 4 dic)
 //
-// MOTOR: el arco clásico (origen, conflicto, caída, apuesta, hoy). NO "construido desde cero":
-// ese encadena frases con "pero" y "así que", y por eso JP tumbó el guion anterior. Aquí cada
-// escena es UNA IMAGEN que se entiende sola.
+// MOTOR: el arco clásico (origen, conflicto, caída, apuesta, hoy). Cada escena es UNA IMAGEN
+// que se entiende sola.
 //
-// LO QUE JP PIDIÓ Y DÓNDE VIVE:
-//  1. Mundos realistas y detallados  → cada mundo trae sus tres profundidades y gente/coches que
-//     se mueven. El Obelisco con la 9 de Julio, el centro de reparto con camionetas, la calle del
-//     banco con locales y transeúntes, el MarketSite con pantallas.
-//  2. La gráfica como CARRETERA      → mundo 'carretera': el personaje va en un carrito de reparto
-//     por una carretera suspendida que se derrumba (esc. 3) y se vuelve a armar hasta hoy (esc. 7).
-//  3. Logotipos reales               → images/logo.png (el de hoy) y images/retro.png (el antiguo,
-//     para 2001 y 2007: el de hoy en 2007 sería anacronismo). Se montan con L.imgPlane.
-//  4. El logo en la PRIMERA imagen   → pared del fondo de la nave, escena 1, y la voz NUNCA dice
-//     el nombre: el espectador reconoce la empresa solo.
+// ============ LO QUE JP CORRIGIÓ SOBRE LA PRIMERA HOJA DE QA, Y DÓNDE VIVE ============
+//  1. CIELO AZUL EN TODAS LAS ESCENAS, con nubes y sol   → cielo() + paleta nueva (familia azul).
+//     Fuera el naranja y el gris: el color institucional que queda es el AMARILLO de la marca.
+//  2. El camión se mezclaba con la casa                  → la casa a z −9 y la camioneta a z +2.
+//  3. La casa, con más diseño y más colores              → zócalo, marco, balcón, macetas, dos tonos.
+//  4. Buenos Aires más azul, más verde, más árboles      → plaza con césped, 34 árboles, cielo alto.
+//  5. El mapa de atrás no se entendía                    → mapa de ARGENTINA rotulado, con el logo.
+//  6. Escena 1: logo más claro y MÁS camionetas          → pancarta de techo + 4 camionetas pasando.
+//  7. La carretera: qué es lo que recorre                → asfalto de verdad, línea discontinua y
+//     carteles de autopista con los años. Rotulado "línea de tiempo · no es la cotización".
+//  8. El banco: más cerca, que parezca banco, fila desde
+//     la puerta, calle solo un poco, coches y gente      → mundo 'calle' rehecho con frontón,
+//     seis columnas, letrero dorado, escalones y faroles.
+//  9. eBay con su logo                                   → images/logo_ebay.png en la placa.
+// 10. El Nasdaq no se entendía                           → torre cilíndrica de pantallas con el
+//     contenido AMARILLO de la marca y el letrero "NASDAQ" debajo (referencia/nasdaq_torre.jpg).
+// 11. 18 países: un mapa que se va pintando de amarillo  → mapaAmerica(), país por país, girando.
+// 12. Las gorras se encimaban con el pelo                → con gorra va hairStyle 'side' (cine.js
+//     suprime el volumen de arriba cuando hay gorra); nunca 'mop' ni 'short'.
+// 13. El logo en la ropa de la gente                     → chaleco de alta visibilidad + logo.
+// 14. Más dinámico; la tecnología de las bodegas         → clasificadora de rodillos, brazo robot
+//     y pantalla de control en la nave.
+// 15. Faltaban la app y la página web                    → la web en el monitor del cuarto (esc. 2 y 5)
+//     y el teléfono con Mercado Pago en el plano detalle (esc. 8).
 //
 // REGLAS DE LA CASA QUE ESTE ARCHIVO RESPETA, con dónde:
 //  - La franja de arriba (49%) es del rótulo        → encuadra(), ninguna cámara puesta a ojo.
+//  - Los rótulos SE AJUSTAN SOLOS                   → ajusta(): nunca se acorta el texto.
 //  - ALTO_PERSONA = 2.35, no 1.95.
 //  - label3d usa ink/font (CSS), nunca fg/size; y el texto que no cabe SE RECORTA.
 //  - Un hijo se posiciona en coordenadas LOCALES.
 //  - El mundo es UNO y persiste: cada update fija TODO lo visible, aunque sea para apagarlo.
 //  - sfx en FRACCIÓN de escena (0..1), nunca en segundos. Se comprueban en build/sfx.json.
-//  - ao: true NO se usa en este servidor.
 //  - Nadie atraviesa nada: z_objeto + fondo_objeto/2 < z_personaje.
+//  - mergeGeometries EXIGE los mismos atributos: rbox (ExtrudeGeometry, sin índice) NO se mezcla
+//    con CylinderGeometry (indexada). Mezclarlas revienta el motor.
 //  - Mirada de perfil al avanzar: yaw ≈ -0.40, nunca -1.05 (la cara se rompe).
 
 const P = (lt, s) => lt / (s.t1 - s.t0);
@@ -41,33 +56,50 @@ function encuadra(w, { cx, yBot, yTop, ancho, aire = 1.15, texto = TEXTO, tilt =
   return d;
 }
 
-// ---------------------------------------------------------------- paleta: UNA familia, cálida
-// (regla de JP: un video entero tiene UNA paleta; cambia el VALOR, no la familia de color)
-const ARENA = '#EBE0BE', ARENA_OSC = '#C9A878', TERRA = '#A9633F', TERRA_HONDO = '#4E2B20';
-const TINTA = '#2B1C14', MOSTAZA = '#D99A28', CREMA = '#F6F0DE';
-// El amarillo de la marca SOLO en sus objetos (cajas, camionetas, chalecos, el carrito).
+// ---------------------------------------------------------------- paleta: UNA familia, AZUL
+// (JP, 4 dic: "en todas las escenas el cielo azul"; el único color de marca es el amarillo)
+const CIELO = '#8CC4E6', CIELO_ALTO = '#4E8CC0', CIELO_GRIS = '#8A97A4', CIELO_PLOMO = '#55606B';
+const SUELO = '#C8BC9C', ASFALTO = '#6C6862', ACERA = '#B9B1A0';
+const VERDE = '#5E8A48', VERDE_OSC = '#3C5F33';
+const TINTA = '#20282E', CREMA = '#F6F0DE', PIEDRA = '#E6DEC9';
 const MARCA = '#FFE600', MARCA_AZUL = '#2D3277';
 const ALTO_PERSONA = 2.35;
 const MIRA_CAMARA = -.12, MIRA_AVANZA = -.40;      // nunca -1.05: la cara se rompe
 
-const OPERARIO = s => ({ shirt: MARCA, pants: '#2E3A47', shoes: '#E8E3D8', hair: ['#2A1D14','#3B2A1E','#1C1410','#4A3524'][s % 4],
-  hairStyle: ['short','side','short','mop'][s % 4], cap: s % 2 ? MARCA : null, seed: 60 + s });
+// Con gorra, hairStyle 'side': cine.js suprime el volumen de arriba solo en ese estilo, así que
+// 'mop' y 'short' hacen que el pelo atraviese la gorra. Lo cazó JP en la hoja de QA.
+const OPERARIO = s => ({ shirt: MARCA, pants: '#2E3A47', shoes: '#E8E3D8',
+  hair: ['#2A1D14', '#3B2A1E', '#1C1410', '#4A3524'][s % 4],
+  hairStyle: 'side', cap: s % 2 ? MARCA : null, seed: 60 + s });
 const FUNDADOR = { shirt: '#4C6E8A', pants: '#2E3240', shoes: '#DED8CA', hair: '#241A12', hairStyle: 'side', seed: 17 };
 const TRAJE = { shirt: '#23262F', pants: '#23262F', shoes: '#1A1A1A', hair: '#2A1D14', hairStyle: 'short', collar: 'suit', tie: '#8E2F2F', seed: 23 };
-const PASANTE = s => ({ shirt: ['#6B5B7E','#4A6B6B','#8C6B5B','#5B6B8C','#7E6A54'][s % 5], pants: '#2E3240',
+const PASANTE = s => ({ shirt: ['#6B5B7E', '#4A6B6B', '#8C6B5B', '#5B6B8C', '#7E6A54'][s % 5], pants: '#2E3240',
   shoes: '#DADADA', hair: '#241A12', hairStyle: s % 2 ? 'short' : 'side', seed: 90 + s });
 
+// =================================================================== CIELO (lo que pidió JP)
+// Sol con halo y nubes de blobs, muy al fondo. Va en TODOS los mundos de exterior.
+function cielo(L, w, { sol = [30, 40, -95], nubes = 8, alto = 26, ancho = 170, prof = -100, seed = 4, esc = 1 } = {}) {
+  const { THREE } = L, r = L.rng(seed), g = new THREE.Group(); w.scene.add(g);
+  const s = L.mesh(new THREE.SphereGeometry(4.4 * esc, 22, 16), L.emit('#FFF8DC', 2.1)); s.position.set(...sol); g.add(s);
+  const halo = L.mesh(new THREE.SphereGeometry(8.2 * esc, 22, 16), L.emit('#FFF0C2', .20)); halo.position.set(...sol); g.add(halo);
+  const nube = [];
+  for (let i = 0; i < nubes; i++) {
+    const x = -ancho / 2 + r() * ancho, y = alto + r() * alto * .7, z = prof + r() * 24, e = (2.8 + r() * 2.6) * esc;
+    for (let n = 0; n < 5; n++) nube.push([x + (n - 2) * e * .78, y + (r() - .5) * e * .45, z, e * (.55 + r() * .5)]);
+  }
+  g.add(L.blobs(nube, L.emit('#FDFBF6', .34)));
+  w.cieloG = g; w.sol = s; w.halo = halo;
+  return g;
+}
+
 // =================================================================== TEXTURAS COMPARTIDAS
-// Una rejilla de ventanas puesta de map Y de emissiveMap: así las divisiones se ven aunque el
-// edificio esté apagado, y al encender solo brillan los vidrios. (Lección del interés compuesto:
-// sin esto los edificios parecen linternas.)
 function texVentana(L, { filas = 6, cols = 4, encendidas = .45, seed = 5 } = {}) {
   const r = L.rng(seed);
   return L.canvasTex((g, cw, ch) => {
     g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cw, ch);
     const mx = cw * .10, my = ch * .10, aw = (cw - mx * 2) / cols, ah = (ch - my * 2) / filas;
     for (let i = 0; i < cols; i++) for (let j = 0; j < filas; j++) {
-      g.fillStyle = r() < encendidas ? 'rgba(255,238,190,1)' : 'rgba(40,34,30,.78)';
+      g.fillStyle = r() < encendidas ? 'rgba(255,238,190,1)' : 'rgba(46,58,70,.80)';
       g.fillRect(mx + i * aw + aw * .14, my + j * ah + ah * .14, aw * .72, ah * .66);
     }
   }, 128, 192);
@@ -76,9 +108,9 @@ function vestirVentanas(L, mat, anchoCara, altoPiso, tex) {
   const t = tex.clone(); t.needsUpdate = true;
   t.wrapS = t.wrapT = L.THREE.RepeatWrapping; t.repeat.set(1 / anchoCara, 1 / altoPiso);
   const m = mat.clone(); m.map = t; m.emissiveMap = t; m.emissive = new L.THREE.Color('#FFE6B0');
-  m.emissiveIntensity = .0; return m;                      // la escena enciende subiendo esto
+  m.emissiveIntensity = .0; return m;
 }
-// Coches de fondo, fusionados en UNA malla: la regla de eficiencia (merged) para no morir en CPU.
+// Coches de fondo, fusionados en UNA malla. TODO con rbox: ver la regla de mergeGeometries.
 function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651', seed = 3 } = {}) {
   const { rbox, clay2, merged } = L, r = L.rng(seed), piezas = [];
   for (let i = 0; i < n; i++) {
@@ -86,9 +118,6 @@ function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651'
     const cuerpo = rbox(l, .62, 1.3, .18, clay2(col)); cuerpo.position.set(x, .52, z);
     const techo = rbox(l * .52, .48, 1.16, .16, clay2(col)); techo.position.set(x - .1, 1.04, z);
     piezas.push(cuerpo, techo);
-    // Las ruedas también con rbox: mergeGeometries EXIGE que todas las geometrías tengan los
-    // mismos atributos, y CylinderGeometry viene indexada mientras ExtrudeGeometry (rbox) no.
-    // Mezclarlas revienta el motor con "failed with geometry at index 2". Lección nueva.
     [-1, 1].forEach(s => [-1, 1].forEach(u => {
       const rd = rbox(.46, .46, .18, .22, clay2('#1E1A17'));
       rd.position.set(x + s * l * .32, .25, z + u * .62); piezas.push(rd);
@@ -96,172 +125,240 @@ function fila_de_coches(L, { n = 7, x0 = -22, paso = 7.5, z = 0, col = '#5A5651'
   }
   return merged(piezas, clay2(col));
 }
+// Una camioneta de reparto. Librea verificada contra referencia/van_mexico.jpg y van_chile.jpg:
+// amarilla entera, el logo en el PANEL CORREDIZO DEL MEDIO, texto azul marino debajo.
+function camioneta(L, { logo = true } = {}) {
+  const { THREE, clay2, rbox, imgPlane } = L, g = new THREE.Group();
+  const caja = rbox(4.6, 2.1, 2.1, .22, clay2(MARCA)); caja.position.set(-.5, 1.6, 0); g.add(caja);
+  const morro = rbox(1.7, 1.35, 2.0, .26, clay2(MARCA)); morro.position.set(2.5, 1.1, 0); g.add(morro);
+  const parabrisas = rbox(.14, .9, 1.82, .06, clay2('#263642', .35)); parabrisas.position.set(3.3, 1.6, 0); g.add(parabrisas);
+  [-1, 1].forEach(u => { const v = rbox(1.5, .8, .1, .05, clay2('#263642', .35)); v.position.set(.4, 1.95, u * 1.06); g.add(v); });
+  const faldon = rbox(4.6, .36, 2.12, .1, clay2('#1C2A36')); faldon.position.set(-.5, .62, 0); g.add(faldon);
+  [-1, 1].forEach(s => [-1, 1].forEach(u => {
+    const r = L.mesh(new THREE.CylinderGeometry(.46, .46, .3, 14), clay2('#1E1A17'));
+    r.rotation.x = Math.PI / 2; r.position.set(s < 0 ? -1.6 : 2.2, .48, u * 1.02); g.add(r);
+  }));
+  if (logo) [-1, 1].forEach(u => {
+    const l = imgPlane('logo', 2.3, .96); l.position.set(-.6, 1.72, u * 1.07);
+    l.rotation.y = u > 0 ? 0 : Math.PI; g.add(l);
+  });
+  return g;
+}
 
 const worlds = {
 
 // ===================================================================================
 // MUNDO 1 · 'reparto' — el centro de reparto y la calle de la entrega (escenas 1, 8, 9, 10)
-// Verificado: flota propia de camionetas de última milla; los totes de empaque son AZULES
-// cuando cada pieza va a un cliente distinto y AMARILLOS cuando el tote entero es de un solo
-// comprador. Ese detalle casi nadie lo sabe y es lo que hace que la nave se vea de verdad.
-// Librea de la camioneta, contra la foto de referencia (referencia/van_chile.jpg): amarilla
-// entera, logotipo ARRIBA en el panel lateral trasero, texto azul marino, furgoneta compacta.
+// Rehecho contra referencia/bodega_pasillo.jpg y bodega_amplia.jpg: la estantería es AMARILLA,
+// las columnas BLANCAS, el techo tiene lucernarios y de él cuelga una PANCARTA AMARILLA con el
+// logotipo — que es justo "el logo en la primera imagen" que pidió JP, puesto donde de verdad
+// está en una nave suya. El personal lleva CHALECO DE ALTA VISIBILIDAD amarillo verdoso.
+// Tecnología de bodega (JP, punto 14): clasificadora de rodillos, brazo robot y pantalla de control.
 // ===================================================================================
 reparto(L) {
-  const { THREE, clay2, rbox, actor, merged, blobs, imgPlane, label3d } = L;
-  const w = L.cineWorld({ bg: ARENA, bg2: '#D8C79B', floor: '#B9A98A', fog: [70, 300],
-    hemi: .62, key: 3.1, keyPos: [-14, 20, 16], keyCol: '#FFEFD2',
-    rim: 2.2, rimPos: [13, 11, -10], rimCol: '#FFD9A0', fill: .45 });
+  const { THREE, clay2, rbox, actor, merged, blobs, imgPlane, label3d, plaque } = L;
+  const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: SUELO, fog: [120, 460],
+    hemi: .78, key: 3.3, keyPos: [-14, 22, 16], keyCol: '#FFF6E2',
+    rim: 2.1, rimPos: [13, 12, -10], rimCol: '#CFE4F6', fill: .55 });
+  cielo(L, w, { sol: [34, 44, -96], nubes: 9, seed: 4 });
 
-  // ---------- la nave: suelo, vigas, lámparas colgantes, pared del fondo
+  // ---------- la nave: piso, columnas blancas, vigas y lucernarios
   const nave = new THREE.Group(); w.scene.add(nave); w.nave = nave;
-  const piso = L.mesh(new THREE.PlaneGeometry(60, 34), clay2('#CFC0A2', .95), false);
+  const piso = L.mesh(new THREE.PlaneGeometry(64, 36), clay2('#D7D2C4', .95), false);
   piso.rotation.x = -Math.PI / 2; piso.position.set(0, .01, -4); nave.add(piso);
-
-  const pared = rbox(42, 13, .6, .1, clay2('#E3D7B6')); pared.position.set(0, 6.5, -14); nave.add(pared);
-  // EL LOGO EN LA PRIMERA IMAGEN (lo que pidió JP): grande, en la pared, sin decir el nombre.
-  const logoPared = imgPlane('logo', 8, 3.3); logoPared.position.set(-1.5, 8.6, -13.6); nave.add(logoPared);
-  w.logoPared = logoPared;
-
+  const pared = rbox(44, 13.5, .6, .1, clay2('#EDE8DA')); pared.position.set(0, 6.7, -14); nave.add(pared);
+  const cols = [];
+  [-15, -5, 5, 15].forEach(x => { const c = rbox(.9, 12, .9, .08, clay2('#FBF8F0')); c.position.set(x, 6, -11); cols.push(c); });
+  nave.add(merged(cols, clay2('#FBF8F0')));
   const vigas = [];
-  for (let i = -3; i <= 3; i++) { const v = rbox(40, .34, .34, .06, clay2('#8E8266')); v.position.set(0, 11.6, -12 + i * 3.4); vigas.push(v); }
-  nave.add(merged(vigas, clay2('#8E8266')));
+  for (let i = -3; i <= 3; i++) { const v = rbox(42, .34, .34, .06, clay2('#C9C3B2')); v.position.set(0, 12.2, -12 + i * 3.4); vigas.push(v); }
+  nave.add(merged(vigas, clay2('#C9C3B2')));
+  // lucernarios: la nave real es clarísima porque entra luz por el techo
+  w.lucernarios = [];
+  for (let i = -2; i <= 2; i++) {
+    const l = rbox(7, .2, 2.6, .05, L.emit('#FFFDF2', 1.5)); l.position.set(i * 9, 12.5, -8);
+    nave.add(l); w.lucernarios.push(l);
+  }
   w.lamparas = [];
   for (let i = -2; i <= 2; i++) {
-    const g = new THREE.Group(); g.position.set(i * 7.5, 10.2, -7);
-    const cable = L.mesh(new THREE.CylinderGeometry(.03, .03, 1.4, 6), clay2('#3A332A')); cable.position.y = .7; g.add(cable);
-    const pan = L.mesh(new THREE.ConeGeometry(.95, .7, 18, 1, true), clay2('#6E6250')); pan.position.y = -.1; g.add(pan);
-    const foco = L.mesh(new THREE.SphereGeometry(.28, 14, 10), L.emit('#FFE9B8', 1.5)); foco.position.y = -.42; g.add(foco);
+    const g = new THREE.Group(); g.position.set(i * 7.5, 10.4, -6);
+    const pan = L.mesh(new THREE.ConeGeometry(.95, .7, 18, 1, true), clay2('#8E8A80')); pan.position.y = -.1; g.add(pan);
+    const foco = L.mesh(new THREE.SphereGeometry(.28, 14, 10), L.emit('#FFF4D0', 1.5)); foco.position.y = -.42; g.add(foco);
     nave.add(g); w.lamparas.push(foco);
   }
 
-  // ---------- la estantería del fondo, con totes AZULES y AMARILLOS alternados
-  const estante = new THREE.Group(); estante.position.set(0, 0, -11.4); nave.add(estante);
-  const marcos = [], totesA = [], totesM = [];
-  for (let n = 0; n < 3; n++) {
-    const balda = rbox(30, .18, 2.2, .04, clay2('#7A6E58')); balda.position.set(0, 1.5 + n * 2.3, 0); marcos.push(balda);
-    for (let i = -9; i <= 9; i++) {
-      const t = rbox(1.26, .82, 1.7, .12, clay2('#FFF'));
-      t.position.set(i * 1.5, 2.05 + n * 2.3, 0);
-      ((i + n) % 2 ? totesM : totesA).push(t);
+  // ---------- LA PANCARTA DEL TECHO, con el logotipo: el logo de la primera imagen
+  const pancarta = new THREE.Group(); pancarta.position.set(-1, 9.4, -9.4); nave.add(pancarta); w.pancarta = pancarta;
+  const lona = rbox(12.5, 3.6, .14, .06, clay2(MARCA)); pancarta.add(lona);
+  const logoLona = imgPlane('logo', 9.4, 3.9); logoLona.position.set(0, 0, .1); pancarta.add(logoLona);
+  [-1, 1].forEach(s => { const t = rbox(.07, 1.5, .07, .02, clay2('#4A4A46')); t.position.set(s * 5.6, 2.55, 0); pancarta.add(t); });
+  // y el mismo logo en la pared del fondo, más chico, por si la cámara abre
+  const logoPared = imgPlane('logo', 6, 2.5); logoPared.position.set(15, 6.4, -13.6); nave.add(logoPared);
+  w.logoPared = logoPared;
+
+  // ---------- la estantería: AMARILLA, como en las fotos de sus bodegas
+  const estante = new THREE.Group(); estante.position.set(0, 0, -11.6); nave.add(estante);
+  const marcos = [], cajas = [];
+  for (let n = 0; n < 4; n++) {
+    const balda = rbox(32, .18, 2.2, .04, clay2(MARCA)); balda.position.set(0, 1.5 + n * 2.2, 0); marcos.push(balda);
+    for (let i = -10; i <= 10; i++) {
+      const t = rbox(1.26, .78, 1.7, .1, clay2('#FFF'));
+      t.position.set(i * 1.5, 2.0 + n * 2.2, 0); cajas.push(t);
     }
   }
-  for (let i = -5; i <= 5; i++) { const p = rbox(.22, 7.2, 2.2, .04, clay2('#6E624E')); p.position.set(i * 3, 3.6, 0); marcos.push(p); }
-  estante.add(merged(marcos, clay2('#7A6E58')), merged(totesA, clay2('#2F5BA8')), merged(totesM, clay2(MARCA)));
+  for (let i = -5; i <= 5; i++) { const p = rbox(.24, 8.6, 2.2, .04, clay2(MARCA)); p.position.set(i * 3, 4.3, 0); marcos.push(p); }
+  estante.add(merged(marcos, clay2(MARCA)), merged(cajas, clay2('#D8CDB6')));
 
-  // ---------- la banda transportadora con cajas que corren (lo que PASA durante la escena)
-  const banda = new THREE.Group(); banda.position.set(0, 0, -2.2); nave.add(banda);
-  const mesa = rbox(34, .5, 2.0, .08, clay2('#5E5444')); mesa.position.y = 1.5; banda.add(mesa);
+  // ---------- la clasificadora de rodillos + el brazo robot + la pantalla de control
+  const banda = new THREE.Group(); banda.position.set(0, 0, -2.4); nave.add(banda);
+  const mesa = rbox(34, .5, 2.0, .08, clay2('#8E8A80')); mesa.position.y = 1.5; banda.add(mesa);
+  const rodillos = [];
+  for (let i = -33; i <= 33; i++) { const r = rbox(.2, .2, 1.9, .09, clay2('#B8B2A4')); r.position.set(i * .5, 1.82, 0); rodillos.push(r); }
+  banda.add(merged(rodillos, clay2('#B8B2A4')));
   const patas = [];
-  for (let i = -7; i <= 7; i++) { const p = rbox(.22, 1.3, .22, .04, clay2('#4A4236')); p.position.set(i * 2.4, .65, 0); patas.push(p); }
-  banda.add(merged(patas, clay2('#4A4236')));
+  for (let i = -7; i <= 7; i++) { const p = rbox(.22, 1.3, .22, .04, clay2('#6E6A62')); p.position.set(i * 2.4, .65, 0); patas.push(p); }
+  banda.add(merged(patas, clay2('#6E6A62')));
   w.cajas = [];
   for (let i = 0; i < 16; i++) {
-    const c = rbox(1.0, .72, 1.0, .07, clay2('#C9A06A'));
+    const c = rbox(1.0, .72, 1.0, .07, clay2('#CBB68E'));
     const cinta = rbox(1.02, .14, .2, .02, clay2(MARCA)); cinta.position.y = .38;
-    const gc = new THREE.Group(); gc.add(c, cinta); gc.position.set(-17 + i * 2.2, 2.12, 0);
+    const gc = new THREE.Group(); gc.add(c, cinta); gc.position.set(-17 + i * 2.2, 2.28, 0);
     banda.add(gc); w.cajas.push(gc);
   }
+  // brazo robot que toma una caja de la banda y la deja en el carro (lo que PASA en la escena)
+  const robot = new THREE.Group(); robot.position.set(8.4, 0, -1.0); nave.add(robot); w.robot = robot;
+  const pedestal = L.mesh(new THREE.CylinderGeometry(.5, .66, 1.3, 16), clay2('#E8E4DA')); pedestal.position.y = .65; robot.add(pedestal);
+  const hombro = new THREE.Group(); hombro.position.y = 1.3; robot.add(hombro); w.robotH = hombro;
+  const brazo1 = rbox(.3, 2.4, .3, .12, clay2(MARCA)); brazo1.position.y = 1.2; hombro.add(brazo1);
+  const codo = new THREE.Group(); codo.position.y = 2.4; hombro.add(codo); w.robotC = codo;
+  const brazo2 = rbox(.26, 1.9, .26, .1, clay2('#E8E4DA')); brazo2.position.y = .95; codo.add(brazo2);
+  const pinza = rbox(.5, .22, .5, .06, clay2('#4A4A46')); pinza.position.y = 1.9; codo.add(pinza);
+  // la pantalla de control, con la cuenta de paquetes
+  const control = new THREE.Group(); control.position.set(-12.5, 0, -1.6); nave.add(control); w.control = control;
+  const poste = rbox(.18, 2.6, .18, .04, clay2('#6E6A62')); poste.position.y = 1.3; control.add(poste);
+  w.controlPant = plaque(2.4, 1.5, (g, cw, ch) => {
+    g.fillStyle = '#132430'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .2);
+    g.fillStyle = '#132430'; g.font = `700 ${ch * .13}px sans-serif`; g.fillText('PAQUETES / HORA', cw * .05, ch * .15);
+    g.fillStyle = '#EAF6FF'; g.font = `800 ${ch * .42}px sans-serif`; g.fillText('54,180', cw * .06, ch * .68);
+    g.fillStyle = MARCA; for (let i = 0; i < 9; i++) g.fillRect(cw * (.06 + i * .1), ch * .78, cw * .07, ch * (.04 + i * .015));
+  }, 768);
+  w.controlPant.position.set(0, 3.1, .1); control.add(w.controlPant);
 
-  // ---------- cuatro personas trabajando DE VERDAD (una escanea, una empuja, una apila, una cierra)
+  // ---------- cinco personas trabajando, con CHALECO de alta visibilidad y el logo
   w.op = [];
-  const sitios = [[-7.5, 1.6], [-1.4, 2.4], [4.6, 1.2], [9.8, 2.8]];
-  sitios.forEach(([x, z], i) => { const a = actor(OPERARIO(i)); a.position.set(x, 0, z); a.rotation.y = i % 2 ? -.5 : .4; nave.add(a); w.op.push(a); });
-  // el chaleco lleva el logo, chico (coordenadas LOCALES: cuelga del actor)
-  w.op.forEach(a => { const l = imgPlane('logo', .62, .26); l.position.set(0, 1.18, .34); a.add(l); });
-  // el destello del escáner
+  const sitios = [[-7.5, 1.6], [-1.4, 2.4], [4.6, 1.2], [9.8, 3.0], [-12.5, 1.0]];
+  sitios.forEach(([x, z], i) => {
+    const a = actor(OPERARIO(i)); a.position.set(x, 0, z); a.rotation.y = i % 2 ? -.5 : .4; nave.add(a); w.op.push(a);
+    const chaleco = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); chaleco.position.set(0, 1.18, 0); a.add(chaleco);
+    const l = imgPlane('logo', .66, .28); l.position.set(0, 1.26, .34); a.add(l);
+  });
   const scan = L.mesh(new THREE.BoxGeometry(.1, .1, 1.6), L.emit('#FF4D3D', 2));
   scan.position.set(-7.5, 1.95, .3); nave.add(scan); w.scan = scan;
-  // un carro de carga que una de ellas empuja
-  const carro = new THREE.Group(); carro.position.set(4.6, 0, 2.6); nave.add(carro); w.carro = carro;
-  carro.add(rbox(1.8, .16, 1.2, .04, clay2('#6E624E')));
-  carro.children[0].position.y = .62;
+  const carro = new THREE.Group(); carro.position.set(4.6, 0, 2.8); nave.add(carro); w.carro = carro;
+  const plataforma = rbox(1.8, .16, 1.2, .04, clay2('#8E8A80')); plataforma.position.y = .62; carro.add(plataforma);
   [[-.7, -.45], [-.7, .45], [.7, -.45], [.7, .45]].forEach(([x, z]) => {
     const r = L.mesh(new THREE.CylinderGeometry(.18, .18, .1, 10), clay2('#211C18'));
     r.rotation.x = Math.PI / 2; r.position.set(x, .2, z); carro.add(r);
   });
-  [0, 1, 2].forEach(n => { const c = rbox(.9, .64, .9, .07, clay2('#C9A06A')); c.position.set(0, 1.0 + n * .66, 0); carro.add(c); });
+  [0, 1, 2].forEach(n => { const c = rbox(.9, .64, .9, .07, clay2('#CBB68E')); c.position.set(0, 1.0 + n * .66, 0); carro.add(c); });
 
-  // ---------- el portón y, detrás, la calle
-  const porton = new THREE.Group(); porton.position.set(17.5, 0, -2); nave.add(porton);
-  const marco = [rbox(.5, 9, .5, .06, clay2('#8E8266')), rbox(.5, 9, .5, .06, clay2('#8E8266')), rbox(.5, .5, 7.4, .06, clay2('#8E8266'))];
-  marco[0].position.set(0, 4.5, -3.5); marco[1].position.set(0, 4.5, 3.5); marco[2].position.set(0, 9, 0);
-  porton.add(merged(marco, clay2('#8E8266')));
+  // ---------- el portón y, detrás, la calle con CIELO
+  const porton = new THREE.Group(); porton.position.set(18.5, 0, -2); nave.add(porton);
+  const marco = [rbox(.5, 9.5, .5, .06, clay2('#C9C3B2')), rbox(.5, 9.5, .5, .06, clay2('#C9C3B2')), rbox(.5, .5, 7.4, .06, clay2('#C9C3B2'))];
+  marco[0].position.set(0, 4.75, -3.5); marco[1].position.set(0, 4.75, 3.5); marco[2].position.set(0, 9.5, 0);
+  porton.add(merged(marco, clay2('#C9C3B2')));
 
-  // ---------- la camioneta de reparto (librea verificada contra la foto)
-  function camioneta(conLogo = true) {
-    const g = new THREE.Group();
-    const caja = rbox(4.6, 2.1, 2.1, .22, clay2(MARCA)); caja.position.set(-.5, 1.6, 0); g.add(caja);
-    const morro = rbox(1.7, 1.35, 2.0, .26, clay2(MARCA)); morro.position.set(2.5, 1.1, 0); g.add(morro);
-    const parabrisas = rbox(.14, .9, 1.82, .06, clay2('#2A3038', .35)); parabrisas.position.set(3.3, 1.6, 0); g.add(parabrisas);
-    [-1, 1].forEach(s => [-1, 1].forEach(u => {
-      const r = L.mesh(new THREE.CylinderGeometry(.46, .46, .3, 14), clay2('#1E1A17'));
-      r.rotation.x = Math.PI / 2; r.position.set(s < 0 ? -1.6 : 2.2, .48, u * 1.02); g.add(r);
-    }));
-    if (conLogo) {                                     // ARRIBA, en el panel lateral trasero
-      [-1, 1].forEach(u => { const l = imgPlane('logo', 2.2, .92); l.position.set(-.9, 2.15, u * 1.07);
-        l.rotation.y = u > 0 ? 0 : Math.PI; g.add(l); });
-    }
-    return g;
-  }
-  w.vans = [camioneta(), camioneta()];
-  w.vans[0].position.set(22, 0, -5.5); w.vans[0].rotation.y = -.25;
-  w.vans[1].position.set(24.5, 0, 2.0); w.vans[1].rotation.y = .1;
+  // ---------- CUATRO camionetas (JP: "pondría más camiones pasando")
+  w.vans = [0, 1, 2, 3].map(() => camioneta(L));
+  w.vans[0].position.set(23, 0, -5.5); w.vans[0].rotation.y = -.22;
+  w.vans[1].position.set(27, 0, 2.6);  w.vans[1].rotation.y = .10;
+  w.vans[2].position.set(34, 0, 7.2);  w.vans[2].rotation.y = .04;
+  w.vans[3].position.set(14, 0, 9.6);  w.vans[3].rotation.y = .02;
   w.scene.add(...w.vans);
-  w.van = w.vans[0];                                   // la que la cámara sigue a la calle
+  w.van = w.vans[0];
 
-  // ---------- la calle de la entrega: fachadas con ventanas, coches, peatones, la casa
-  const calle = new THREE.Group(); calle.position.set(46, 0, 0); w.scene.add(calle); w.calle = calle;
-  const texV = texVentana(L, { filas: 5, cols: 3, encendidas: .35, seed: 11 });
+  // ---------- la calle de la entrega: fachadas, árboles, coches, peatones y LA CASA
+  const calle = new THREE.Group(); calle.position.set(50, 0, 0); w.scene.add(calle); w.calle = calle;
+  const texV = texVentana(L, { filas: 5, cols: 3, encendidas: .30, seed: 11 });
   w.fachadas = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const h = 7 + (i % 3) * 2.4, an = 5.4;
-    const f = rbox(an, h, 4, .1, vestirVentanas(L, clay2(['#D8C7A2','#C8B48F','#E0D2B2'][i % 3]), an, 1.7, texV));
-    f.position.set(-14 + i * 6, h / 2, -9); calle.add(f); w.fachadas.push(f);
+    const f = rbox(an, h, 4, .1, vestirVentanas(L, clay2(['#DCCBA6', '#B7C7D2', '#E4D9BC', '#C8D4C0'][i % 4]), an, 1.7, texV));
+    f.position.set(-20 + i * 6, h / 2, -16); calle.add(f); w.fachadas.push(f);
   }
-  calle.add(fila_de_coches(L, { n: 6, x0: -16, paso: 6.4, z: -2.6, col: '#6B6560', seed: 7 }));
+  for (let i = -3; i <= 4; i++) calle.add(L.tree(i * 7.5, -11.5, 1.05, VERDE));
+  calle.add(fila_de_coches(L, { n: 6, x0: -18, paso: 6.4, z: -6.4, col: '#7A8A96', seed: 7 }));
   w.transeuntes = [];
-  for (let i = 0; i < 4; i++) { const a = actor(PASANTE(i)); a.position.set(-10 + i * 5.5, 0, 1.6); a.rotation.y = i % 2 ? 1.5 : -1.5; calle.add(a); w.transeuntes.push(a); }
+  for (let i = 0; i < 5; i++) { const a = actor(PASANTE(i)); a.position.set(-12 + i * 5.5, 0, -1.4); a.rotation.y = i % 2 ? 1.5 : -1.5; calle.add(a); w.transeuntes.push(a); }
 
-  // la casa de la entrega, al final del recorrido del gancho
-  const casa = new THREE.Group(); casa.position.set(12.5, 0, -3); calle.add(casa); w.casa = casa;
-  casa.add(rbox(6, 5.4, 5, .12, clay2('#E6D6B4')));
-  casa.children[0].position.y = 2.7;
-  const tejado = L.mesh(new THREE.ConeGeometry(4.6, 2.2, 4), clay2(TERRA)); tejado.rotation.y = Math.PI / 4; tejado.position.y = 6.5; casa.add(tejado);
-  const puerta = rbox(1.5, 2.8, .18, .05, clay2('#7A4A2E')); puerta.position.set(0, 1.4, 2.55); casa.add(puerta);
-  [[-1.9, 3.3], [1.9, 3.3]].forEach(([x, y]) => { const v = rbox(1.3, 1.3, .14, .05, clay2('#BFD8E8')); v.position.set(x, y, 2.55); casa.add(v); });
-  w.vecina = actor(PASANTE(7)); w.vecina.position.set(.1, 0, 3.3); w.vecina.rotation.y = .1; casa.add(w.vecina);
-  // la caja que recibe, con su logotipo
-  w.paquete = new THREE.Group(); w.paquete.position.set(.8, 1.0, 4.0); casa.add(w.paquete);
-  const pc = rbox(.95, .7, .95, .07, clay2('#C9A06A')); w.paquete.add(pc);
+  // LA CASA, con más diseño y dos tonos (JP, punto 3). Y al FONDO: su cara frontal queda en
+  // z = −9 + 2.5 = −6.5, y la camioneta pasa a z = +2 → ya no se encima (JP, punto 2).
+  const casa = new THREE.Group(); casa.position.set(12.5, 0, -9); calle.add(casa); w.casa = casa;
+  const cuerpoCasa = rbox(6.4, 5.4, 5, .12, clay2('#EFE3C6')); cuerpoCasa.position.y = 2.7; casa.add(cuerpoCasa);
+  const zocalo = rbox(6.6, 1.1, 5.2, .1, clay2('#7E93A4')); zocalo.position.y = .55; casa.add(zocalo);
+  const tejado = L.mesh(new THREE.ConeGeometry(4.9, 2.3, 4), clay2('#9B4F3C')); tejado.rotation.y = Math.PI / 4; tejado.position.y = 6.5; casa.add(tejado);
+  const cornisa = rbox(6.9, .3, 5.5, .08, clay2('#FBF6E8')); cornisa.position.y = 5.5; casa.add(cornisa);
+  const marcoP = rbox(2.1, 3.3, .2, .06, clay2('#3D6A7A')); marcoP.position.set(0, 1.65, 2.52); casa.add(marcoP);
+  const puerta = rbox(1.5, 2.8, .22, .05, clay2('#2E5260')); puerta.position.set(0, 1.4, 2.6); casa.add(puerta);
+  [[-2.1, 3.4], [2.1, 3.4]].forEach(([x, y]) => {
+    const mv = rbox(1.7, 1.7, .14, .05, clay2('#FBF6E8')); mv.position.set(x, y, 2.52); casa.add(mv);
+    const v = rbox(1.3, 1.3, .16, .05, clay2('#A9CDE2')); v.position.set(x, y, 2.58); casa.add(v);
+    const maceta = rbox(1.4, .34, .36, .08, clay2('#A8563C')); maceta.position.set(x, 2.4, 2.72); casa.add(maceta);
+    casa.add(L.blobs([[x - .3, 2.72, 2.76, .26], [x, 2.8, 2.78, .3], [x + .32, 2.7, 2.74, .24]], clay2(VERDE)));
+  });
+  const balcon = rbox(3.0, .22, .9, .06, clay2('#FBF6E8')); balcon.position.set(0, 3.9, 2.9); casa.add(balcon);
+  w.vecina = actor(PASANTE(7)); w.vecina.position.set(.1, 0, 3.4); w.vecina.rotation.y = .1; casa.add(w.vecina);
+  w.paquete = new THREE.Group(); w.paquete.position.set(.8, 1.0, 4.1); casa.add(w.paquete);
+  const pc = rbox(.95, .7, .95, .07, clay2('#CBB68E')); w.paquete.add(pc);
   const pl = imgPlane('logo', .72, .3); pl.position.set(0, .06, .49); w.paquete.add(pl);
 
-  // ---------- escena 8: el mostrador, la terminal y la tarjeta (plano DETALLE)
-  const most = new THREE.Group(); most.position.set(-4, 0, 7.5); w.scene.add(most); w.most = most;
-  const tabla = rbox(3.4, .18, 1.6, .05, clay2('#8A6A46')); tabla.position.y = 1.1; most.add(tabla);
-  const term = new THREE.Group(); term.position.set(-.5, 1.2, .1); most.add(term); w.term = term;
+  // ---------- escena 8: el mostrador, la terminal, LA TARJETA y EL TELÉFONO CON LA APP
+  // (JP, punto 15: "no estás poniendo nada de la aplicación ni de Mercado Pago en el celular")
+  const most = new THREE.Group(); most.position.set(-4, 0, 7.8); w.scene.add(most); w.most = most;
+  const tabla = rbox(3.8, .18, 1.7, .05, clay2('#A58A62')); tabla.position.y = 1.5; most.add(tabla);
+  const patasM = [];
+  [[-1.6, -.6], [-1.6, .6], [1.6, -.6], [1.6, .6]].forEach(([x, z]) => {
+    const p2 = rbox(.14, 1.5, .14, .03, clay2('#8A7050')); p2.position.set(x, .75, z); patasM.push(p2); });
+  most.add(merged(patasM, clay2('#8A7050')));
+  const term = new THREE.Group(); term.position.set(-.34, 1.6, .06); most.add(term); w.term = term;
   term.add(rbox(.42, .12, .62, .04, clay2('#2E2A26')));
-  const pant = rbox(.34, .02, .3, .02, clay2('#1A2630')); pant.position.set(0, .07, -.12); term.add(pant);
+  const pant = rbox(.34, .02, .3, .02, clay2('#152430')); pant.position.set(0, .07, -.12); term.add(pant);
   w.termLuz = imgPlane('logo', .3, .13, { emissive: 1.2 }); w.termLuz.rotation.x = -Math.PI / 2;
   w.termLuz.position.set(0, .085, -.12); term.add(w.termLuz);
   w.tarjeta = new THREE.Group(); most.add(w.tarjeta);
   const tj = rbox(.86, .03, .55, .06, clay2(CREMA)); w.tarjeta.add(tj);
   const franja = rbox(.86, .035, .14, .02, clay2(MARCA)); franja.position.set(0, .004, -.17); w.tarjeta.add(franja);
   const tjl = imgPlane('logo', .4, .17); tjl.rotation.x = -Math.PI / 2; tjl.position.set(.15, .022, .1); w.tarjeta.add(tjl);
-  w.tele = new THREE.Group(); w.tele.position.set(.9, 1.22, .2); most.add(w.tele);
-  w.tele.add(rbox(.38, .03, .72, .05, clay2('#23262B')));
-  w.telePant = rbox(.33, .012, .66, .03, L.emit('#F2E6C8', .9)); w.telePant.position.y = .022; w.tele.add(w.telePant);
+  // EL TELÉFONO, de pie en un soporte, con la pantalla de la app de pagos
+  w.tele = new THREE.Group(); w.tele.position.set(.42, 1.59, .02); w.tele.rotation.x = -.42; most.add(w.tele);
+  const carcasa = rbox(.52, .04, .98, .08, clay2('#22262B')); w.tele.add(carcasa);
+  w.telePant = plaque(.46, .9, (g, cw, ch) => {
+    g.fillStyle = '#F7F7F4'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .26);                       // cabecera amarilla
+    g.fillStyle = MARCA_AZUL; g.font = `800 ${ch * .052}px sans-serif`;
+    g.fillText('DINERO DISPONIBLE', cw * .08, ch * .12);
+    g.fillStyle = '#132430'; g.font = `800 ${ch * .085}px sans-serif`; g.fillText('$ 4,820', cw * .08, ch * .225);
+    const fila = (y, t) => { g.fillStyle = '#ECECE6'; g.fillRect(cw * .06, ch * y, cw * .88, ch * .095);
+      g.fillStyle = MARCA; g.fillRect(cw * .09, ch * (y + .018), cw * .11, ch * .06);
+      g.fillStyle = '#394450'; g.font = `700 ${ch * .05}px sans-serif`; g.fillText(t, cw * .24, ch * (y + .065)); };
+    fila(.34, 'Pagar'); fila(.46, 'Cobrar'); fila(.58, 'Crédito'); fila(.70, 'Tarjeta');
+    g.fillStyle = '#B9BFC6'; g.fillRect(cw * .36, ch * .94, cw * .28, ch * .012);
+  }, 512);
+  w.telePant.position.set(0, .035, 0); w.telePant.rotation.x = -Math.PI / 2; w.tele.add(w.telePant);
+  w.teleLogo = imgPlane('logo', .3, .125, { emissive: .9 });
+  w.teleLogo.rotation.x = -Math.PI / 2; w.teleLogo.position.set(.09, .05, -.325); w.tele.add(w.teleLogo);
 
-  // ---------- escena 9: el pizarrón del aviso (dos líneas, pw 2048)
-  // caracteres × 0.62 × tamaño + ls × caracteres ≤ pw  →  "QUÉ HACER CON TU AGUINALDO" (26) a 104 px
-  // pide 26×0.62×104 + 2×26 = 1,728 ≤ 2048. Cabe. El pizarrón mide 6.4 de ancho → d ≈ 21.
-  const aviso = label3d('ESTE DOMINGO 10:00\nQUÉ HACER CON TU AGUINALDO O TU PRIMA', 6.4, 2.4,
-    { bg: '#F4EFE0', ink: TINTA, font: '800 104px Unbounded', pw: 2048, ls: 2 });
-  aviso.position.set(0, 5.2, -5.5); w.scene.add(aviso); w.aviso = aviso;
+  // ---------- escena 9: el pizarrón del aviso. Mide 6.4 de ancho → d ≈ 21 y aire.
+  // "QUÉ HACER CON TU AGUINALDO O TU PRIMA" (37) a 84 px: 37×.62×84 + 2×37 = 1,999 ≤ 2048. Cabe.
+  const aviso = label3d('ESTE DOMINGO 10:00\nQUÉ HACER CON TU AGUINALDO\nO TU PRIMA DE DICIEMBRE', 6.4, 2.9,
+    { bg: '#F7F3E6', ink: TINTA, font: '800 86px Unbounded', pw: 2048, ls: 2 });
+  aviso.position.set(0, 5.4, -5.5); w.scene.add(aviso); w.aviso = aviso;
 
   // ---------- escena 10: el personaje del cierre (primer plano)
-  w.per = actor(OPERARIO(0)); w.per.position.set(0, 0, 6.2); w.scene.add(w.per);
-  const perLogo = imgPlane('logo', .62, .26); perLogo.position.set(0, 1.18, .34); w.per.add(perLogo);
+  w.per = actor(OPERARIO(0)); w.per.position.set(0, 0, 6.4); w.scene.add(w.per);
+  const chalecoP = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); chalecoP.position.set(0, 1.18, 0); w.per.add(chalecoP);
+  const perLogo = imgPlane('logo', .66, .28); perLogo.position.set(0, 1.26, .34); w.per.add(perLogo);
 
   // ---------- API del mundo: cada escena fija TODO, aunque sea para apagarlo
   w.corre = t => { w.cajas.forEach((c, i) => { c.position.x = ((-17 + i * 2.2 + t * 2.6) % 37 + 37) % 37 - 18.5; }); };
@@ -271,182 +368,241 @@ reparto(L) {
     L.pose(w.op[1], { walk: q * 3.4, amp: .5, armR: [1.1, .1, .9], armL: [1.1, -.1, .9], head: [.1, .15, 0], lid: .2, smile: .25 });
     L.pose(w.op[2], { armR: [1.3 + Math.sin(q * 2.2) * .5, .25, .4], armL: [1.1 + Math.cos(q * 2.2) * .4, -.25, .4], head: [.2, .1, 0], lid: .2, smile: .3 });
     L.pose(w.op[3], { armR: [.8 + Math.sin(q * 2.7 + 1) * .4, .3, .7], armL: [.8 + Math.sin(q * 2.7) * .4, -.3, .7], head: [.3, -.1, 0], lid: .2, smile: .2 });
+    L.pose(w.op[4], { armR: [1.0 + Math.sin(q * 1.9) * .3, .2, .6], armL: [.9, -.2, .5], head: [.15, .35, 0], lid: .2, smile: .25 });
     w.scan.material.emissiveIntensity = (Math.sin(t * 7) > .6 ? 2.4 : .05) * k;
     w.carro.position.x = 4.6 + Math.sin(t * .5) * 1.2;
+    // el brazo robot: gira, baja a la banda, sube y deja la caja (un ciclo de 4 s)
+    const ci = (t % 4) / 4;
+    w.robotH.rotation.y = Math.sin(ci * Math.PI * 2) * .9;
+    w.robotC.rotation.z = -.5 + Math.sin(ci * Math.PI * 2 + 1.2) * .45;
+    w.transeuntes.forEach((a, i) => L.pose(a, { walk: q * 3 + i, amp: .45, head: [.05, i % 2 ? 1.2 : -1.2, 0], lid: .2 }));
   };
-  w.enciende = k => { w.lamparas.forEach(f => f.material.emissiveIntensity = 1.5 * k);
-    w.fachadas.forEach(f => f.material.emissiveIntensity = .55 * k); };
-  w.paquetePos = k => { w.paquete.position.set(.8, mix(1.0, 1.35, k), mix(4.0, 3.5, k)); w.paquete.rotation.z = -.5 * k; };
+  // las camionetas pasan por la calle de delante, en bucle (JP: "más camiones pasando")
+  w.pasanVans = t => {
+    const base = [[23, -5.5], [27, 2.6], [34, 7.2], [14, 9.6]];
+    w.vans.forEach((v, i) => {
+      if (i === 0) return;                                   // la 0 la mueve la escena del gancho
+      v.position.x = ((base[i][0] + t * (4.5 + i * 1.6)) % 78 + 78) % 78 - 16;
+      v.position.z = base[i][1];
+    });
+  };
+  w.enciende = k => {
+    w.lamparas.forEach(f => f.material.emissiveIntensity = 1.5 * k);
+    w.lucernarios.forEach(l => l.material.emissiveIntensity = 1.5 * k);
+    w.fachadas.forEach(f => f.material.emissiveIntensity = .35 * k);
+  };
+  w.paquetePos = k => { w.paquete.position.set(.8, mix(1.0, 1.35, k), mix(4.1, 3.6, k)); w.paquete.rotation.z = -.5 * k; };
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
   return w;
 },
 
 // ===================================================================================
 // MUNDO 2 · 'baires' — el Obelisco, la 9 de Julio y el cuarto (escenas 2 y 5)
-// Verificado (Gobierno de la Ciudad y Gobierno nacional): Plaza de la República, cruce de
-// Corrientes y 9 de Julio; 67.5 m; hormigón armado hueco; ~3.5 m de lado en la base, SE
-// ESTRECHA hacia arriba y remata en PUNTA PIRAMIDAL con cuatro ventanas.
-// Los cuatro rasgos con que se reconoce y que son los que se construyen: el obelisco blanco
-// que se adelgaza, la avenida absurdamente ancha, los taxis NEGROS CON TECHO AMARILLO y los
-// colectivos. OJO: es 1999 — nada de pantallas LED; letreros de neón sobre las cornisas.
+// Verificado (Gobierno de la Ciudad): Plaza de la República, cruce de Corrientes y 9 de Julio;
+// 67.5 m; hormigón; se estrecha hacia arriba y remata en punta piramidal con cuatro ventanas.
+// JP, puntos 1 y 4: "Buenos Aires no es así, es más azul, es más verde, hay muchos árboles…
+// le hace falta nubes, el cielo azul, el sol". Contra referencia/obelisco.jpg: cielo azul claro,
+// césped a los lados de la plaza, hileras de árboles en los camellones y edificios a los dos lados.
+// Es 1999: nada de pantallas LED; letreros de neón sobre las cornisas.
 // ===================================================================================
 baires(L) {
-  const { THREE, clay2, rbox, actor, merged, imgPlane } = L;
-  const w = L.cineWorld({ bg: '#C9B48A', bg2: '#8E7A5A', floor: '#6E6659', fog: [60, 320],
-    hemi: .5, key: 2.6, keyPos: [-18, 16, 14], keyCol: '#FFE2B0',
-    rim: 2.4, rimPos: [16, 9, -12], rimCol: '#FFC98A', fill: .4 });
+  const { THREE, clay2, rbox, actor, merged, imgPlane, plaque, label3d } = L;
+  const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: VERDE_OSC, fog: [200, 900],
+    hemi: .80, key: 3.0, keyPos: [-18, 24, 16], keyCol: '#FFF7E6',
+    rim: 2.0, rimPos: [16, 11, -12], rimCol: '#CFE6F8', fill: .55 });
+  cielo(L, w, { sol: [-26, 46, -104], nubes: 11, alto: 30, ancho: 200, seed: 12, esc: 1.25 });
 
-  // ---------- el obelisco: tronco de pirámide que se adelgaza + punta piramidal
-  const ob = new THREE.Group(); ob.position.set(0, 0, -30); w.scene.add(ob); w.ob = ob;
-  const H = 22, base = 1.15, top = .62;                       // 67.5 m a escala del diorama
-  const fuste = L.mesh(new THREE.CylinderGeometry(top, base, H, 4), clay2('#F0EBDD', .88));
+  // ---------- el obelisco
+  const ob = new THREE.Group(); ob.position.set(0, 0, -22); w.scene.add(ob); w.ob = ob;
+  const H = 24, base = 1.3, top = .7;
+  const fuste = L.mesh(new THREE.CylinderGeometry(top, base, H, 4), clay2('#F4F0E4', .88));
   fuste.rotation.y = Math.PI / 4; fuste.position.y = H / 2; ob.add(fuste);
-  const punta = L.mesh(new THREE.ConeGeometry(top * 1.42, 2.3, 4), clay2('#F0EBDD', .88));
+  const punta = L.mesh(new THREE.ConeGeometry(top * 1.42, 2.3, 4), clay2('#F4F0E4', .88));
   punta.rotation.y = Math.PI / 4; punta.position.y = H + 1.15; ob.add(punta);
-  [0, 1, 2, 3].forEach(i => {                                  // las cuatro ventanas del ápice
+  [0, 1, 2, 3].forEach(i => {
     const v = rbox(.2, .3, .06, .02, clay2('#4A4038'));
     const a = i * Math.PI / 2; v.position.set(Math.sin(a) * top * .98, H - .5, Math.cos(a) * top * .98);
     v.rotation.y = a; ob.add(v);
   });
-  const plaza = L.mesh(new THREE.CylinderGeometry(6.5, 6.5, .3, 28), clay2('#BFB69C', .95));
+  const plaza = L.mesh(new THREE.CylinderGeometry(7.5, 7.5, .3, 32), clay2('#D6CFBB', .95));
   plaza.position.y = .15; ob.add(plaza);
+  // el CÉSPED de la Plaza de la República, que es lo que le faltaba de verde
+  const cesped = L.mesh(new THREE.CylinderGeometry(15, 15, .16, 36), clay2(VERDE, .95));
+  cesped.position.y = .08; ob.add(cesped);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; ob.add(L.tree(Math.sin(a) * 12.5, -30 + Math.cos(a) * 12.5 + 30, 1.1, VERDE)); }
 
-  // ---------- la avenida: absurdamente ancha, con camellones
+  // ---------- la avenida: absurdamente ancha, camellones VERDES y muchos árboles
   const av = new THREE.Group(); w.scene.add(av); w.av = av;
-  const asfalto = L.mesh(new THREE.PlaneGeometry(200, 30), clay2('#5B564E', .96), false);
+  const asfalto = L.mesh(new THREE.PlaneGeometry(220, 30), clay2(ASFALTO, .96), false);
   asfalto.rotation.x = -Math.PI / 2; asfalto.position.set(0, .02, -14); av.add(asfalto);
+  const rayas = [];
+  for (let i = -26; i <= 26; i++) [-13, -18].forEach(z => {
+    const r = rbox(2.4, .04, .2, .02, clay2('#E8E2CE')); r.position.set(i * 4.2, .05, z); rayas.push(r); });
+  av.add(merged(rayas, clay2('#E8E2CE')));
   const camellones = [];
-  [-20.5, -7.5].forEach(z => { const c = rbox(190, .3, 1.4, .06, clay2('#7E8A62')); c.position.set(0, .16, z); camellones.push(c); });
-  av.add(merged(camellones, clay2('#7E8A62')));
-  for (let i = -6; i <= 6; i++) { const a = L.tree(i * 14, -20.5, .9, '#5F7A4A'); av.add(a); }
+  [-20.5, -7.5].forEach(z => { const c = rbox(200, .34, 1.8, .06, clay2(VERDE)); c.position.set(0, .18, z); camellones.push(c); });
+  av.add(merged(camellones, clay2(VERDE)));
+  for (let i = -8; i <= 8; i++) { av.add(L.tree(i * 12, -20.5, 1.15, VERDE)); av.add(L.tree(i * 12 + 6, -7.5, .95, VERDE_OSC)); }
 
   // taxis NEGROS CON TECHO AMARILLO (el rasgo porteño) + colectivos + coches
   w.taxis = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 7; i++) {
     const g = new THREE.Group();
     const cu = rbox(3.1, .72, 1.4, .2, clay2('#17181A')); cu.position.y = .6; g.add(cu);
-    const te = rbox(1.6, .5, 1.3, .18, clay2(MOSTAZA)); te.position.set(-.1, 1.2, 0); g.add(te);
+    const te = rbox(1.6, .5, 1.3, .18, clay2(MARCA)); te.position.set(-.1, 1.2, 0); g.add(te);
     [-1, 1].forEach(s => [-1, 1].forEach(u => { const r = L.mesh(new THREE.CylinderGeometry(.26, .26, .16, 12), clay2('#0E0D0C'));
       r.rotation.x = Math.PI / 2; r.position.set(s * 1.0, .28, u * .68); g.add(r); }));
     g.position.set(-60 + i * 22, 0, -11 - (i % 2) * 6); av.add(g); w.taxis.push(g);
   }
   w.colectivos = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const g = new THREE.Group();
-    const cu = rbox(7.4, 2.5, 2.3, .18, clay2(['#B85A3A', '#3A6BA8', '#4E8A5A'][i])); cu.position.y = 1.5; g.add(cu);
-    const fr = rbox(7.2, .7, 2.32, .06, clay2('#DED6C2')); fr.position.y = 2.1; g.add(fr);
-    g.position.set(-70 + i * 46, 0, -23); av.add(g); w.colectivos.push(g);
+    const cu = rbox(7.4, 2.5, 2.3, .18, clay2(['#C2603C', '#3A6BA8', '#4E8A5A', '#B8A23A'][i])); cu.position.y = 1.5; g.add(cu);
+    const fr = rbox(7.2, .7, 2.32, .06, clay2('#EFEADA')); fr.position.y = 2.1; g.add(fr);
+    g.position.set(-70 + i * 40, 0, -23); av.add(g); w.colectivos.push(g);
   }
-  av.add(fila_de_coches(L, { n: 9, x0: -70, paso: 15, z: -17, col: '#7A7266', seed: 21 }));
+  av.add(fila_de_coches(L, { n: 9, x0: -70, paso: 15, z: -17, col: '#8A94A0', seed: 21 }));
 
-  // ---------- los edificios de la avenida, con ventanas de verdad y neón (1999)
-  const texV = texVentana(L, { filas: 8, cols: 5, encendidas: .42, seed: 33 });
+  // ---------- los edificios de la avenida, a los DOS lados (como en la foto)
+  const texV = texVentana(L, { filas: 8, cols: 5, encendidas: .30, seed: 33 });
   w.edificios = [];
   const manzana = new THREE.Group(); w.scene.add(manzana);
-  for (let i = 0; i < 9; i++) {
-    const an = 8.5, h = 17 + ((i * 7) % 4) * 4.5;
-    const e = rbox(an, h, 9, .08, vestirVentanas(L, clay2(['#D8C9A6', '#C2B090', '#E2D6B8'][i % 3]), an, 2.1, texV));
-    e.position.set(-44 + i * 11, h / 2, -42); manzana.add(e); w.edificios.push(e);
-    // locales en planta baja, con vitrina iluminada
-    const loc = rbox(an * .9, 2.6, .4, .05, L.emit('#FFE0A8', .5)); loc.position.set(-44 + i * 11, 1.4, -37.4); manzana.add(loc);
-    // letrero de neón sobre la cornisa (NO pantallas LED: es 1999)
-    const neon = rbox(an * .55, 1.0, .2, .06, L.emit(['#FF7A4D', '#5BD2FF', '#FFD24D'][i % 3], 1.6));
-    neon.position.set(-44 + i * 11, h + .8, -37.6); manzana.add(neon); w.edificios.push(neon);
+  for (let i = 0; i < 11; i++) {
+    if (i === 5) continue;                       // el hueco por el que se ve el Obelisco contra el cielo
+    const an = 8.5, h = (i === 4 || i === 6 ? 9 : 13) + ((i * 7) % 4) * 3.5;
+    const e = rbox(an, h, 9, .08, vestirVentanas(L, clay2(['#B9C3CC', '#A6B4C0', '#C4CBD2', '#AEBCC4'][i % 4]), an, 2.1, texV));
+    e.position.set(-55 + i * 11, h / 2, -58); manzana.add(e); w.edificios.push(e);
+    const loc = rbox(an * .9, 2.6, .4, .05, L.emit('#FFE8BE', .5)); loc.position.set(-55 + i * 11, 1.4, -53.4); manzana.add(loc);
+    const neon = rbox(an * .55, 1.0, .2, .06, L.emit(['#FF7A4D', '#5BD2FF', '#FFD24D'][i % 3], 1.5));
+    neon.position.set(-55 + i * 11, h + .8, -53.6); manzana.add(neon); w.edificios.push(neon);
   }
   // el edificio por el que sube la cámara: enfrente, más cerca
   const casaG = new THREE.Group(); casaG.position.set(7, 0, -6); w.scene.add(casaG); w.edif = casaG;
   const anE = 9, hE = 22;
-  const cuerpo = rbox(anE, hE, 8, .08, vestirVentanas(L, clay2('#DACBA8'), anE, 2.2, texVentana(L, { filas: 8, cols: 5, encendidas: .3, seed: 9 })));
+  const cuerpo = rbox(anE, hE, 8, .08, vestirVentanas(L, clay2('#E2D8BE'), anE, 2.2, texVentana(L, { filas: 8, cols: 5, encendidas: .26, seed: 9 })));
   cuerpo.position.y = hE / 2; casaG.add(cuerpo);
-  // la ventana iluminada del cuarto piso: es por donde entra la cámara
   const vent = rbox(2.2, 1.9, .3, .06, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.2, 9.4, 4.05); casaG.add(vent); w.ventana = vent;
 
-  // ---------- EL CUARTO (dentro): escritorio, monitor de tubo, CPU beige, mapa de papel
+  // ---------- EL CUARTO: escritorio, monitor de tubo CON LA PÁGINA WEB, mapa de ARGENTINA
   const cuarto = new THREE.Group(); cuarto.position.set(120, 0, 0); w.scene.add(cuarto); w.cuarto = cuarto;
-  const suelo = L.mesh(new THREE.PlaneGeometry(22, 18), clay2('#B8A684', .95), false);
-  suelo.rotation.x = -Math.PI / 2; cuarto.add(suelo);
-  const muro = rbox(16, 8, .4, .04, clay2('#E0D4B4')); muro.position.set(0, 4, -5); cuarto.add(muro);
-  const muroL = rbox(.4, 8, 12, .04, clay2('#D6C8A6')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
-  // la ventana del cuarto, por la que se ve la avenida desenfocada
-  const hueco = rbox(3.2, 2.6, .25, .06, L.emit('#D8C79B', .55)); hueco.position.set(4.6, 4.2, -4.9); cuarto.add(hueco);
+  const suelo = L.mesh(new THREE.PlaneGeometry(26, 22), clay2('#C0AE8C', .95), false);
+  suelo.rotation.x = -Math.PI / 2; suelo.position.y = .02; cuarto.add(suelo);
+  const muro = rbox(16, 8, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 4, -5); cuarto.add(muro);
+  const muroL = rbox(.4, 8, 12, .04, clay2('#E4D9BE')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
+  // la ventana del cuarto: por ella se ve CIELO AZUL, no un hueco ocre
+  const hueco = rbox(3.4, 2.8, .25, .06, L.emit(CIELO, .85)); hueco.position.set(4.6, 4.2, -4.9); cuarto.add(hueco);
+  const cruz = rbox(.12, 2.8, .3, .02, clay2('#FBF6E8')); cruz.position.set(4.6, 4.2, -4.78); cuarto.add(cruz);
 
   const escr = new THREE.Group(); escr.position.set(-1.5, 0, -2.4); cuarto.add(escr);
-  const tablero = rbox(4.2, .14, 2.0, .04, clay2('#8A6A46')); tablero.position.y = 1.5; escr.add(tablero);
+  const tablero = rbox(4.2, .14, 2.0, .04, clay2('#A58A62')); tablero.position.y = 1.5; escr.add(tablero);
   [[-1.9, -.85], [-1.9, .85], [1.9, -.85], [1.9, .85]].forEach(([x, z]) => {
-    const p = rbox(.14, 1.5, .14, .03, clay2('#6E5236')); p.position.set(x, .75, z); escr.add(p); });
-  // monitor de TUBO: fondo profundo, no una pantalla plana
-  const crt = new THREE.Group(); crt.position.set(-.6, 1.6, -.4); escr.add(crt); w.crt = crt;
-  crt.add(rbox(1.5, 1.3, 1.45, .1, clay2('#D8CDB4')));
+    const p = rbox(.14, 1.5, .14, .03, clay2('#8A7050')); p.position.set(x, .75, z); escr.add(p); });
+  // monitor de TUBO con LA PÁGINA WEB dentro (JP, punto 15: "la podrías poner en la computadora")
+  const crt = new THREE.Group(); crt.position.set(-.7, 1.6, -.35); crt.rotation.y = .42; escr.add(crt); w.crt = crt;
+  crt.add(rbox(1.5, 1.3, 1.45, .1, clay2('#E0D6BE')));
   crt.children[0].position.y = .72;
-  const vidrio = rbox(1.15, .95, .1, .06, clay2('#1C2630')); vidrio.position.set(0, .76, .74); crt.add(vidrio);
-  w.crtImg = imgPlane('retro', 1.0, .4, { emissive: .85 }); w.crtImg.position.set(0, .76, .8); crt.add(w.crtImg);
-  const cpu = rbox(1.7, .5, 1.5, .06, clay2('#DCD2BA')); cpu.position.set(1.3, 1.82, -.3); escr.add(cpu);
-  const tecla = rbox(1.5, .09, .55, .03, clay2('#C8C0AC')); tecla.position.set(-.5, 1.62, .62); escr.add(tecla);
-  const taza = L.mesh(new THREE.CylinderGeometry(.14, .12, .24, 12), clay2(TERRA)); taza.position.set(1.1, 1.69, .5); escr.add(taza);
+  const vidrio = rbox(1.18, .98, .1, .06, clay2('#132430')); vidrio.position.set(0, .76, .74); crt.add(vidrio);
+  w.web = plaque(1.08, .86, (g, cw, ch) => {
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = MARCA; g.fillRect(0, 0, cw, ch * .20);                        // la barra amarilla
+    g.fillStyle = '#FFFFFF'; g.fillRect(cw * .34, ch * .055, cw * .58, ch * .085);   // el buscador
+    g.fillStyle = '#9AA3AC'; g.font = `600 ${ch * .055}px sans-serif`; g.fillText('buscar productos…', cw * .37, ch * .122);
+    g.fillStyle = '#EDF2F6'; g.fillRect(0, ch * .20, cw, ch * .07);             // la barra de categorías
+    g.fillStyle = '#5A6670'; g.font = `600 ${ch * .045}px sans-serif`;
+    ['Categorías', 'Ofertas', 'Vender', 'Ayuda'].forEach((t, i) => g.fillText(t, cw * (.04 + i * .25), ch * .252));
+    for (let i = 0; i < 6; i++) {                                               // la rejilla de anuncios
+      const x = cw * (.045 + (i % 3) * .325), y = ch * (.32 + Math.floor(i / 3) * .33);
+      g.fillStyle = '#F4F5F3'; g.fillRect(x, y, cw * .28, ch * .30);
+      g.fillStyle = ['#8FB4D6', '#D6B98F', '#A9C9A0', '#D69F9F', '#B3A9D6', '#D6CE8F'][i];
+      g.fillRect(x + cw * .02, y + ch * .02, cw * .24, ch * .17);
+      g.fillStyle = '#2E3942'; g.font = `800 ${ch * .055}px sans-serif`; g.fillText('$ ' + (120 + i * 37), x + cw * .02, y + ch * .255);
+    }
+  }, 640);
+  w.web.position.set(0, .76, .80); crt.add(w.web);
+  w.crtImg = imgPlane('retro', .62, .25, { emissive: .9 }); w.crtImg.position.set(-.26, 1.08, .82); crt.add(w.crtImg);
+  const cpu = rbox(1.7, .5, 1.5, .06, clay2('#E4DCC4')); cpu.position.set(1.3, 1.82, -.3); escr.add(cpu);
+  const tecla = rbox(1.5, .09, .55, .03, clay2('#D0C8B4')); tecla.position.set(-.5, 1.62, .62); escr.add(tecla);
+  const taza = L.mesh(new THREE.CylinderGeometry(.14, .12, .24, 12), clay2('#A8563C')); taza.position.set(1.1, 1.69, .5); escr.add(taza);
   const silla = new THREE.Group(); silla.position.set(-1.4, 0, .9); cuarto.add(silla);
-  silla.add(rbox(.9, .12, .9, .05, clay2('#5B4A38'))); silla.children[0].position.y = .9;
-  const resp = rbox(.9, 1.0, .12, .05, clay2('#5B4A38')); resp.position.set(0, 1.45, -.4); silla.add(resp);
+  silla.add(rbox(.9, .12, .9, .05, clay2('#6B5A44'))); silla.children[0].position.y = .9;
+  const resp = rbox(.9, 1.0, .12, .05, clay2('#6B5A44')); resp.position.set(0, 1.45, -.4); silla.add(resp);
 
-  // el mapa de América, de PAPEL, clavado con alfileres
-  const mapa = L.plaque(3.0, 3.8, (g, cw, ch) => {
-    g.fillStyle = '#F2E9D2'; g.fillRect(0, 0, cw, ch);
-    g.strokeStyle = 'rgba(60,45,30,.55)'; g.lineWidth = cw * .016;
-    g.beginPath();                                            // silueta esquemática del continente
-    g.moveTo(cw * .42, ch * .06); g.bezierCurveTo(cw * .80, ch * .10, cw * .74, ch * .30, cw * .56, ch * .36);
-    g.bezierCurveTo(cw * .50, ch * .40, cw * .62, ch * .46, cw * .70, ch * .56);
-    g.bezierCurveTo(cw * .80, ch * .72, cw * .60, ch * .96, cw * .46, ch * .92);
-    g.bezierCurveTo(cw * .34, ch * .88, cw * .40, ch * .62, cw * .30, ch * .48);
-    g.bezierCurveTo(cw * .20, ch * .34, cw * .20, ch * .12, cw * .42, ch * .06); g.stroke();
-    g.fillStyle = 'rgba(60,45,30,.10)'; g.fill();
-  }, 512);
-  mapa.position.set(-3.2, 4.3, -4.72); cuarto.add(mapa); w.mapa = mapa;
+  // EL MAPA: ahora es ARGENTINA, rotulada, con el logo y chinchetas en las ciudades.
+  // (JP, punto 5: "no se entiende qué es el mapa que está atrás… si es Argentina, especificar
+  //  que es Argentina y hacer mejor ese mapa. Yo pondría también el logo ahí.")
+  const mapa = plaque(2.8, 4.0, (g, cw, ch) => {
+    g.fillStyle = '#F6F0DE'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#DCEAF2'; g.fillRect(0, 0, cw, ch);                          // el mar
+    // silueta de Argentina: ancha arriba, afilada hasta Tierra del Fuego
+    g.beginPath();
+    g.moveTo(cw * .30, ch * .10); g.lineTo(cw * .70, ch * .09); g.lineTo(cw * .74, ch * .26);
+    g.lineTo(cw * .66, ch * .42); g.lineTo(cw * .62, ch * .58); g.lineTo(cw * .55, ch * .74);
+    g.lineTo(cw * .48, ch * .88); g.lineTo(cw * .40, ch * .93); g.lineTo(cw * .34, ch * .80);
+    g.lineTo(cw * .33, ch * .60); g.lineTo(cw * .27, ch * .40); g.lineTo(cw * .26, ch * .22);
+    g.closePath();
+    g.fillStyle = '#E8D9A8'; g.fill(); g.strokeStyle = '#6E7A62'; g.lineWidth = cw * .010; g.stroke();
+    g.fillStyle = '#394450'; g.font = `800 ${cw * .10}px sans-serif`;
+    g.fillText('ARGENTINA', cw * .055, ch * .055);
+    g.fillStyle = '#5A6670'; g.font = `700 ${cw * .052}px sans-serif`;
+    g.fillText('Buenos Aires', cw * .60, ch * .315);
+    g.fillText('Córdoba', cw * .40, ch * .255);
+    g.fillText('Rosario', cw * .52, ch * .225);
+    g.fillStyle = '#C2362E'; g.beginPath(); g.arc(cw * .575, ch * .30, cw * .018, 0, 7); g.fill();
+  }, 640);
+  mapa.position.set(-3.2, 4.4, -4.72); cuarto.add(mapa); w.mapa = mapa;
+  w.mapaLogo = imgPlane('logo', 1.5, .62); w.mapaLogo.position.set(-3.2, 1.6, -4.70); cuarto.add(w.mapaLogo);
   w.alfileres = [];
-  [[-.25, -.55], [-.55, .25], [.15, .55], [-.05, -.05], [.45, .05], [-.65, -.15], [.25, -.35]].forEach(([x, y], i) => {
-    const a = L.mesh(new THREE.SphereGeometry(.09, 10, 8), clay2(MOSTAZA));
-    a.position.set(-3.2 + x * 2.6, 4.3 + y * 3.0, -4.58); cuarto.add(a); w.alfileres.push(a);
+  [[-.25, -.55], [-.55, .25], [.15, .55], [-.05, -.05], [.45, .05], [-.65, -.15], [.25, -.35]].forEach(([x, y]) => {
+    const a = L.mesh(new THREE.SphereGeometry(.09, 10, 8), clay2('#C2362E'));
+    a.position.set(-3.2 + x * 2.4, 4.4 + y * 3.2, -4.58); cuarto.add(a); w.alfileres.push(a);
   });
 
   w.fund = actor(FUNDADOR); w.fund.position.set(-2.6, 0, -.4); w.fund.rotation.y = .55; cuarto.add(w.fund);
   w.socio = actor(TRAJE); w.socio.position.set(.9, 0, -.2); w.socio.rotation.y = -.75; cuarto.add(w.socio);
-  // escena 5: el cuarto creció — dos escritorios más y tres personas al fondo
   w.extra = new THREE.Group(); cuarto.add(w.extra);
   [[-5.4, -2.2], [3.6, -2.6]].forEach(([x, z]) => {
-    const t = rbox(3.0, .12, 1.5, .04, clay2('#8A6A46')); t.position.set(x, 1.5, z); w.extra.add(t);
-    const m = rbox(1.1, 1.0, 1.1, .08, clay2('#D8CDB4')); m.position.set(x, 2.06, z - .2); w.extra.add(m);
+    const t = rbox(3.0, .12, 1.5, .04, clay2('#A58A62')); t.position.set(x, 1.5, z); w.extra.add(t);
+    const m = rbox(1.1, 1.0, 1.1, .08, clay2('#E0D6BE')); m.position.set(x, 2.06, z - .2); w.extra.add(m);
+    const p = rbox(.9, .74, .06, .03, L.emit('#FFFFFF', .7)); p.position.set(x, 2.18, z + .36); w.extra.add(p);
   });
   w.gente = [];
   [[-5.4, -1.0], [3.6, -1.3], [-1.0, -3.6]].forEach(([x, z], i) => {
     const a = actor(PASANTE(i)); a.position.set(x, 0, z); a.rotation.y = i - 1; w.extra.add(a); w.gente.push(a);
   });
-  // la placa de eBay que baja sobre el escritorio (texto; si el logo libre sale limpio, se cambia)
-  w.placa = L.label3d('EBAY', 1.9, .62, { bg: CREMA, ink: TINTA, font: '800 128px Unbounded', pw: 1024, ls: 4 });
-  w.placa.position.set(-.1, 2.3, -1.3); cuarto.add(w.placa);
+  // LA PLACA DE eBAY, con su logotipo real (JP, punto 9)
+  w.placa = new THREE.Group(); w.placa.position.set(-.1, 2.3, -1.3); cuarto.add(w.placa);
+  const tabl = rbox(2.1, .78, .1, .08, clay2('#FBF8F0')); w.placa.add(tabl);
+  const ebay = imgPlane('ebay', 1.6, .58); ebay.position.set(0, 0, .07); w.placa.add(ebay);
 
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
   w.circula = t => {
-    w.taxis.forEach((g, i) => { g.position.x = ((-60 + i * 22 + t * (7 + i % 3)) % 150 + 150) % 150 - 75; });
-    w.colectivos.forEach((g, i) => { g.position.x = ((-70 + i * 46 + t * 5.5) % 150 + 150) % 150 - 75; });
+    w.taxis.forEach((g, i) => { g.position.x = ((-60 + i * 22 + t * (7 + i % 3)) % 160 + 160) % 160 - 80; });
+    w.colectivos.forEach((g, i) => { g.position.x = ((-70 + i * 40 + t * 5.5) % 160 + 160) % 160 - 80; });
   };
   return w;
 },
 
 // ===================================================================================
-// MUNDO 3 · 'carretera' — la gráfica convertida en carretera (escenas 3 y 7)
-// Lo que pidió JP: "como el video de SpaceX… con el personaje en un carrito de Mercado Libre…
-// que la gráfica sea más bien como una carretera… y que se vea hasta la actualidad."
-// IMPORTANTE: es una LÍNEA DE TIEMPO con hitos verificados, NO una cotización. Una curva de
-// precio subiendo hasta hoy se lee como "mira cuánto habrías ganado", y eso no lo hace el canal.
-// Va rotulado: "línea de tiempo, no cotización".
+// MUNDO 3 · 'carretera' — la línea de tiempo convertida en carretera (escenas 3 y 7)
+// JP pidió el recurso ("como el video de SpaceX, con el personaje en un carrito") y luego dijo
+// que no se entendía QUÉ recorre. Las tres cosas que lo arreglan, y están todas aquí:
+//   a) la calzada parece una carretera: asfalto oscuro, arcén claro y LÍNEA DISCONTINUA central;
+//   b) los años van en CARTELES DE AUTOPISTA verdes, grandes, uno por hito;
+//   c) va rotulado en pantalla "línea de tiempo · no es la cotización".
+// Es deliberadamente una LÍNEA DE TIEMPO y no un precio: una curva de cotización subiendo hasta
+// hoy se lee como "mira cuánto habrías ganado", y eso el canal no lo hace.
+// Al final de la cuesta está el MAPA DE AMÉRICA que se va pintando de amarillo (JP, punto 11).
 // ===================================================================================
 carretera(L) {
   const { THREE, clay2, rbox, actor, merged, imgPlane, label3d } = L;
-  const w = L.cineWorld({ bg: '#8A5A3E', bg2: '#3E2218', floor: false, fog: [50, 260],
-    hemi: .42, key: 2.4, keyPos: [-12, 18, 14], keyCol: '#FFD9A8',
-    rim: 2.6, rimPos: [14, 8, -10], rimCol: '#FF9E5E', fill: .35 });
+  const w = L.cineWorld({ bg: CIELO, bg2: CIELO_ALTO, floor: false, fog: [130, 520],
+    hemi: .72, key: 2.9, keyPos: [-12, 22, 16], keyCol: '#FFF6E6',
+    rim: 2.0, rimPos: [14, 10, -10], rimCol: '#CFE6F8', fill: .50 });
+  cielo(L, w, { sol: [30, 42, -92], nubes: 10, alto: 28, ancho: 180, seed: 23 });
 
-  // ---------- la carretera por tramos: sube, se derrumba, se vuelve a armar
-  const N = 34, LARGO = 2.2, ANCHO = 3.4;
-  const PERFIL = i => {                                   // el relieve de la línea de tiempo
+  // ---------- la carretera por tramos
+  const N = 34, LARGO = 2.2, ANCHO = 3.6;
+  const PERFIL = i => {
     const x = i / (N - 1);
     if (x < .30) return 1.2 + x * 7;                       // 1999 → 2000: arranque
     if (x < .44) return 3.3 - (x - .30) * 14;              // el derrumbe de las puntocom
@@ -457,67 +613,112 @@ carretera(L) {
   const via = new THREE.Group(); w.scene.add(via); w.via = via;
   for (let i = 0; i < N; i++) {
     const g = new THREE.Group();
-    const losa = rbox(LARGO, .5, ANCHO, .06, clay2('#6B6258'));
-    const linea = rbox(LARGO * .4, .06, .18, .02, clay2('#E8DFC6')); linea.position.y = .27;
-    g.add(losa, linea);
+    const losa = rbox(LARGO, .5, ANCHO, .06, clay2('#55514C'));           // asfalto
+    const arcenA = rbox(LARGO, .54, .34, .04, clay2('#E8E2CE'));           // arcén pintado
+    const arcenB = rbox(LARGO, .54, .34, .04, clay2('#E8E2CE'));
+    arcenA.position.z = ANCHO / 2 - .17; arcenB.position.z = -ANCHO / 2 + .17;
+    g.add(losa, arcenA, arcenB);
+    if (i % 2 === 0) {                                                     // línea discontinua
+      const linea = rbox(LARGO * .55, .06, .2, .02, clay2('#F2EEDC')); linea.position.y = .27; g.add(linea);
+    }
     g.position.set(-N * LARGO / 2 + i * LARGO, PERFIL(i), 0);
     via.add(g); w.bloques.push({ g, y0: PERFIL(i), i });
   }
   w.xDe = i => -N * LARGO / 2 + i * LARGO;
   w.yDe = i => PERFIL(i);
 
-  // ---------- señales de carretera con los años
+  // ---------- CARTELES DE AUTOPISTA con los años, grandes y legibles
+  // "1999" son 4 caracteres: 4×.62×150 + 3×4 = 384 ≤ 512. Cabe de sobra.
   w.senales = {};
   [[1, '1999'], [12, '2001'], [20, '2007'], [31, 'HOY']].forEach(([i, txt]) => {
     const g = new THREE.Group();
-    const poste = rbox(.12, 2.2, .12, .03, clay2('#4E463C')); poste.position.y = 1.1; g.add(poste);
-    const cartel = label3d(txt, 1.5, .62, { bg: '#2F6B4A', ink: '#F2EFE2', font: '800 120px Unbounded', pw: 512, ls: 3 });
-    cartel.position.y = 2.35; g.add(cartel);
-    g.position.set(w.xDe(i), PERFIL(i) + .25, -1.9); via.add(g); w.senales[txt] = g;
+    [-1, 1].forEach(s => { const poste = rbox(.14, 3.0, .14, .03, clay2('#9AA3AC')); poste.position.set(0, 1.5, s * .55); g.add(poste); });
+    const cartel = label3d(txt, 2.8, 1.2, { bg: '#2F6B4A', ink: '#F4F2E6', font: '800 150px Unbounded', pw: 512, ls: 3 });
+    cartel.position.set(0, 3.5, .1); g.add(cartel);
+    g.position.set(w.xDe(i), PERFIL(i) + .25, -2.3); via.add(g); w.senales[txt] = g;
   });
 
   // ---------- el carrito de reparto, con el personaje dentro
   const carro = new THREE.Group(); w.scene.add(carro); w.carro = carro;
   const cesta = rbox(1.9, .95, 1.5, .18, clay2(MARCA)); cesta.position.y = .78; carro.add(cesta);
-  const logoCarro = imgPlane('logo', 1.1, .46); logoCarro.position.set(0, .82, .77); carro.add(logoCarro);
-  const logoCarro2 = imgPlane('logo', 1.1, .46); logoCarro2.position.set(0, .82, -.77); logoCarro2.rotation.y = Math.PI; carro.add(logoCarro2);
-  const cajita = rbox(.7, .55, .7, .06, clay2('#C9A06A')); cajita.position.set(-.4, 1.4, 0); carro.add(cajita);
+  [[0, .77], [0, -.77]].forEach(([x, z], i) => {
+    const l = imgPlane('logo', 1.1, .46); l.position.set(x, .82, z); if (i) l.rotation.y = Math.PI; carro.add(l); });
+  const cajita = rbox(.7, .55, .7, .06, clay2('#CBB68E')); cajita.position.set(-.4, 1.4, 0); carro.add(cajita);
   [[-.7, -.78], [-.7, .78], [.7, -.78], [.7, .78]].forEach(([x, z]) => {
     const r = L.mesh(new THREE.CylinderGeometry(.34, .34, .18, 14), clay2('#1E1A17'));
     r.rotation.x = Math.PI / 2; r.position.set(x, .36, z); carro.add(r);
   });
   w.per = actor(OPERARIO(0)); w.per.position.set(.45, .95, 0); carro.add(w.per);
-  const perLogo = imgPlane('logo', .6, .25); perLogo.position.set(0, 1.18, .34); w.per.add(perLogo);
+  const chal = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); chal.position.set(0, 1.18, 0); w.per.add(chal);
+  const perLogo = imgPlane('logo', .64, .27); perLogo.position.set(0, 1.26, .34); w.per.add(perLogo);
 
-  // ---------- el fondo: oficinas en silueta cuyas ventanas se apagan (escena 3)
+  // ---------- el fondo de la escena 3: OFICINAS que se apagan. Ahora se leen como edificios
+  // (ventanas de verdad, cornisa y portal), no como barras grises: JP dijo que no se entendían.
   const texV = texVentana(L, { filas: 9, cols: 4, encendidas: .9, seed: 77 });
-  w.torres = [];
-  for (let i = 0; i < 7; i++) {
-    const an = 5.5, h = 14 + ((i * 5) % 4) * 5;
-    const e = rbox(an, h, 5, .06, vestirVentanas(L, clay2('#3A2A22'), an, 1.6, texV));
-    e.position.set(-30 + i * 10, h / 2 - 6, -22); w.scene.add(e); w.torres.push(e);
+  w.torres = []; w.torresG = [];
+  for (let i = 0; i < 8; i++) {
+    const an = 6.0, h = 14 + ((i * 5) % 4) * 5, g = new THREE.Group();
+    const e = rbox(an, h, 6, .06, vestirVentanas(L, clay2('#8C97A2'), an, 1.6, texV));
+    e.position.y = h / 2; g.add(e); w.torres.push(e);
+    const cor = rbox(an + .5, .5, 6.5, .06, clay2('#B6BFC8')); cor.position.y = h + .2; g.add(cor);
+    const portal = rbox(an * .4, 2.4, .4, .06, clay2('#3E4A54')); portal.position.set(0, 1.2, 3.1); g.add(portal);
+    const rotulo = rbox(an * .5, .7, .2, .05, clay2('#E2DCCA')); rotulo.position.set(0, 3.2, 3.1); g.add(rotulo);
+    g.position.set(-34 + i * 10, -6, -24); w.scene.add(g); w.torresG.push(g);
   }
+
   // ---------- la ciudad de hoy, al final de la cuesta (escena 7)
-  const hoy = new THREE.Group(); hoy.position.set(w.xDe(N - 1) + 6, PERFIL(N - 1) - 7, -10); w.scene.add(hoy); w.hoy = hoy;
-  const texH = texVentana(L, { filas: 10, cols: 5, encendidas: .7, seed: 101 });
-  for (let i = 0; i < 6; i++) {
+  const hoy = new THREE.Group(); hoy.position.set(w.xDe(N - 1) + 7, PERFIL(N - 1) - 7, -12); w.scene.add(hoy); w.hoy = hoy;
+  const texH = texVentana(L, { filas: 10, cols: 5, encendidas: .55, seed: 101 });
+  for (let i = 0; i < 7; i++) {
     const an = 4.6, h = 9 + ((i * 3) % 4) * 4;
-    const e = rbox(an, h, 4.6, .06, vestirVentanas(L, clay2('#C6B48E'), an, 1.5, texH));
+    const e = rbox(an, h, 4.6, .06, vestirVentanas(L, clay2(['#DCD2B8', '#C4CDD4', '#E6DEC8'][i % 3]), an, 1.5, texH));
     e.position.set(-10 + i * 4.4, h / 2, -i % 2 * 3); hoy.add(e);
   }
-  const letrero = imgPlane('logo', 4.2, 1.75, { emissive: .8 }); letrero.position.set(2, 11.5, 2.6); hoy.add(letrero);
+  for (let i = 0; i < 6; i++) hoy.add(L.tree(-9 + i * 4.6, 3.4, 1.0, VERDE));
 
-  // ---------- el mapa de América con los puntos que se encienden
-  const mapaG = new THREE.Group(); mapaG.position.set(w.xDe(N - 1) - 2, PERFIL(N - 1) + 7, -16); w.scene.add(mapaG); w.mapaG = mapaG;
-  w.puntos = [];
-  for (let i = 0; i < 18; i++) {
-    const a = i / 17, x = Math.sin(a * 5.6) * 2.6 + (a - .5) * 1.4, y = -5.4 + a * 10.6;
-    const p = L.mesh(new THREE.SphereGeometry(.26, 12, 10), L.emit(MOSTAZA, 1.6));
-    p.position.set(x, y, 0); mapaG.add(p); w.puntos.push(p);
-  }
+  // ---------- EL MAPA DE AMÉRICA que se pinta de amarillo, país por país (JP, punto 11)
+  // Cada país es su propia malla para poder teñirla sola; el tablero oscila como si girara.
+  const PAISES = [
+    ['México',        -1.5,  6.3, 3.6, 2.1],
+    ['Centroamérica',  0.3,  4.6, 1.8, 0.9],
+    ['Colombia',       0.6,  3.2, 1.8, 1.5],
+    ['Venezuela',      2.4,  3.7, 1.6, 1.0],
+    ['Ecuador',       -0.3,  2.1, 1.0, 0.9],
+    ['Perú',           0.2,  0.5, 1.7, 2.1],
+    ['Brasil',         3.0,  0.9, 3.8, 3.6],
+    ['Bolivia',        1.7, -0.9, 1.5, 1.3],
+    ['Paraguay',       2.8, -1.7, 1.1, 1.0],
+    ['Chile',          0.3, -3.6, 0.7, 4.2],
+    ['Argentina',      1.5, -3.8, 1.8, 4.2],
+    ['Uruguay',        2.8, -3.0, 0.9, 0.7],
+  ];
+  const mapaG = new THREE.Group();
+  const MAPA_POS = [w.xDe(N - 1) + 13, PERFIL(N - 1) + 4, -6];
+  mapaG.position.set(...MAPA_POS); w.scene.add(mapaG); w.mapaG = mapaG; w.MAPA_POS = MAPA_POS;
+  const marcoM = rbox(13.4, 19.0, .3, .25, clay2('#F2EEDC'));              // el marco
+  marcoM.position.set(1, 1.2, -.55); mapaG.add(marcoM);
+  const tablero = rbox(12.2, 17.8, .3, .2, clay2('#1E3A52'));                  // el mar, OSCURO
+  tablero.position.set(1, 1.2, -.3); mapaG.add(tablero);
+  w.paises = [];
+  PAISES.forEach(([nom, x, y, an, al], i) => {
+    const m = rbox(an, al, .55, .12, clay2('#8CA0A8'));
+    m.position.set(x, y, 0); mapaG.add(m);
+    w.paises.push({ m, nom, i, base: new THREE.Color('#8CA0A8'), oro: new THREE.Color(MARCA) });
+  });
+  w.mapaLogo = imgPlane('logo', 5.6, 2.3); w.mapaLogo.position.set(1, 11.0, .3); mapaG.add(w.mapaLogo);
+  w.mapaRot = label3d('18 PAÍSES', 5.2, 1.0, { bg: MARCA_AZUL, ink: '#F4F2E6', font: '800 132px Unbounded', pw: 1024, ls: 3 });
+  w.mapaRot.position.set(1, -8.6, .3); mapaG.add(w.mapaRot);
+  // enciende los países en orden; k va de 0 a 1 y al final están los 12 en amarillo
+  w.pinta = k => {
+    w.paises.forEach(p => {
+      const kk = L.clamp((k - p.i / w.paises.length * .9) / .14);
+      p.m.material.color.copy(p.base).lerp(p.oro, kk);
+      p.m.position.z = kk * .55;
+    });
+  };
+  w.gira = t => { mapaG.rotation.y = Math.sin(t * .35) * .20; };   // oscila; a .34 se escorzaba demasiado
 
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
-  // la carretera se derrumba por delante del carrito (escena 3) y se rearma desde abajo (escena 7)
   w.derrumbe = (desde, k) => {
     w.bloques.forEach(b => {
       if (b.i < desde) { b.g.position.y = b.y0; b.g.rotation.z = 0; b.g.visible = true; return; }
@@ -534,7 +735,6 @@ carretera(L) {
       b.g.rotation.z = (1 - kk) * .35; b.g.visible = kk > .02;
     });
   };
-  // el carrito va SOBRE la carretera: su y sale del perfil, nunca a mano
   w.ponCarro = f => {
     const i = L.clamp(f, 0, N - 1.001), a = Math.floor(i), k = i - a;
     const x = mix(w.xDe(a), w.xDe(a + 1), k), y = mix(PERFIL(a), PERFIL(a + 1), k);
@@ -546,242 +746,304 @@ carretera(L) {
 },
 
 // ===================================================================================
-// MUNDO 4 · 'calle' — la calle del banco en la crisis (escena 4)
-// Es una ESQUINA, no un fondo: el banco con sus escalones, columnas, persiana y cajero
-// apagado; a los lados una farmacia, una panadería y un kiosco CON VITRINA; una fila de ocho
-// personas; coches pasando y dos peatones en primer plano. Es el mundo más oscuro del video.
-// Lo que NO va: ni banderas, ni consignas, ni carteles, ni cacerolas, ni policía.
+// MUNDO 4 · 'calle' — la puerta del banco en la crisis (escena 4)
+// JP, punto 8: "no se ve que sea un banco… la fila debería empezar a partir de la puerta, no a
+// través de todo el edificio, y pues recorrer toda la calle… de nuevo ahí el fondo azul… 3/4 de
+// la pantalla es la calle y no debería… que el banco tenga más figura de banco."
+// Contra referencia/banco_icono.jpg, lo que hace que un edificio se lea como banco:
+// ESCALONES anchos, SEIS COLUMNAS, FRONTÓN TRIANGULAR, letrero DORADO y faroles a los lados.
+// El cielo va azul pero NUBLADO y plomizo: es el mundo más oscuro del video (arco de luz),
+// y eso se consigue bajando el VALOR del mismo azul, no cambiando de familia de color.
 // ===================================================================================
 calle(L) {
   const { THREE, clay2, rbox, actor, merged, label3d } = L;
-  const w = L.cineWorld({ bg: '#6B4430', bg2: TERRA_HONDO, floor: '#4A3A30', fog: [40, 200],
-    hemi: .34, key: 1.7, keyPos: [-10, 14, 10], keyCol: '#E8B87E',
-    rim: 1.5, rimPos: [12, 7, -8], rimCol: '#C88A58', fill: .28 });
+  const w = L.cineWorld({ bg: CIELO_GRIS, bg2: CIELO_PLOMO, floor: '#6E6A62', fog: [140, 480],
+    hemi: .50, key: 1.9, keyPos: [-10, 18, 12], keyCol: '#E6E8EA',
+    rim: 1.4, rimPos: [12, 8, -8], rimCol: '#9FB0BE', fill: .38 });
+  cielo(L, w, { sol: [-30, 36, -80], nubes: 12, alto: 22, ancho: 120, prof: -74, seed: 31, esc: 1.5 });
+  w.sol.material.emissiveIntensity = .45; w.halo.material.emissiveIntensity = .08;   // sol tapado
 
-  const acera = rbox(70, .34, 7, .04, clay2('#6E6254')); acera.position.set(0, .17, 2.2); w.scene.add(acera);
-
-  // ---------- el banco
-  const banco = new THREE.Group(); banco.position.set(0, 0, -4.5); w.scene.add(banco); w.banco = banco;
-  const fach = rbox(13, 11, 6, .08, clay2('#8E8068')); fach.position.y = 5.5; banco.add(fach);
-  [0, 1, 2].forEach(n => { const e = rbox(9.5 - n * .8, .36, 2.2 - n * .5, .05, clay2('#7E7360'));
-    e.position.set(0, .18 + n * .36, 3.4 - n * .45); banco.add(e); });
-  [-2.6, 2.6].forEach(x => {
-    const c = L.mesh(new THREE.CylinderGeometry(.52, .58, 6.4, 16), clay2('#9A8C72'));
-    c.position.set(x, 4.5, 2.9); banco.add(c);
-    const cap = rbox(1.5, .4, 1.5, .06, clay2('#9A8C72')); cap.position.set(x, 7.8, 2.9); banco.add(cap);
+  // ---------- EL BANCO, de frente: escalones, seis columnas, frontón y letrero dorado
+  const banco = new THREE.Group(); banco.position.set(0, 0, -6); w.scene.add(banco); w.banco = banco;
+  const fach = rbox(15, 11.5, 7, .08, clay2('#D8D2C2')); fach.position.y = 5.75; banco.add(fach);
+  const esc = [];
+  [0, 1, 2, 3].forEach(n => { const e = rbox(13 - n * .7, .4, 3.0 - n * .55, .05, clay2('#C6C0B0'));
+    e.position.set(0, .2 + n * .4, 4.2 - n * .5); esc.push(e); });
+  banco.add(merged(esc, clay2('#C6C0B0')));
+  // SEIS columnas (las del icono son seis; con dos no se lee como banco)
+  const basas = [];
+  [-5.2, -3.1, -1.0, 1.0, 3.1, 5.2].forEach(x => {
+    const c = L.mesh(new THREE.CylinderGeometry(.46, .52, 6.8, 18), clay2('#EFEADA'));
+    c.position.set(x, 5.4, 3.3); banco.add(c);
+    const cap = rbox(1.32, .42, 1.32, .06, clay2('#EFEADA')); cap.position.set(x, 8.95, 3.3); basas.push(cap);
+    const bas = rbox(1.32, .38, 1.32, .06, clay2('#EFEADA')); bas.position.set(x, 2.15, 3.3); basas.push(bas);
   });
-  const dintel = rbox(8.4, .7, 1.6, .06, clay2('#9A8C72')); dintel.position.set(0, 8.1, 2.9); banco.add(dintel);
-  // la persiana metálica, que BAJA durante la escena
-  w.persiana = rbox(5.4, 4.6, .22, .04, clay2('#5E5A52'));
-  w.persiana.position.set(0, 4.6, 3.02); banco.add(w.persiana);
-  const puertaH = rbox(5.4, 4.6, .14, .04, clay2('#2A231C')); puertaH.position.set(0, 2.5, 2.98); banco.add(puertaH);
-  // el letrero de bronce, SIN nombre (no se nombra ni se marca ningún banco)
-  const letrero = rbox(2.6, .7, .12, .05, clay2('#8A6E3A')); letrero.position.set(0, 9.0, 3.02); banco.add(letrero);
-  // el cajero apagado
-  const cajero = new THREE.Group(); cajero.position.set(4.6, 0, 3.0); banco.add(cajero);
-  cajero.add(rbox(1.3, 2.2, .5, .06, clay2('#6E6458'))); cajero.children[0].position.y = 1.4;
-  const pantC = rbox(.8, .6, .1, .04, clay2('#1C1A18')); pantC.position.set(0, 1.9, .28); cajero.add(pantC);
+  banco.add(merged(basas, clay2('#EFEADA')));
+  const arquitrabe = rbox(13.4, .9, 1.9, .06, clay2('#EFEADA')); arquitrabe.position.set(0, 9.6, 3.3); banco.add(arquitrabe);
+  // EL FRONTÓN: es la pieza que de verdad dice "banco"
+  const fr = [];
+  for (let n = 0; n < 7; n++) {
+    const an = 14.2 - n * 1.9, l = rbox(an, .42, 1.9, .05, clay2('#F4F0E2'));
+    l.position.set(0, 10.3 + n * .42, 3.3); fr.push(l);
+  }
+  banco.add(merged(fr, clay2('#F4F0E2')));
+  // el letrero DORADO, sin nombre: no se nombra ni se marca ningún banco
+  const placa = rbox(7.0, 1.0, .16, .06, clay2('#C49A3E', .45, .5)); placa.position.set(0, 9.6, 4.3); banco.add(placa);
+  w.letrero = label3d('BANCO', 5.6, .78, { bg: '#C49A3E', ink: '#3A2E12', font: '800 128px Unbounded', pw: 1024, ls: 8 });
+  w.letrero.position.set(0, 9.6, 4.42); banco.add(w.letrero);
+  // las puertas, con la persiana metálica que BAJA durante la escena
+  const vano = rbox(5.6, 5.0, .3, .05, clay2('#2E3A42')); vano.position.set(0, 4.3, 3.9); banco.add(vano);
+  [-1, 1].forEach(s => { const h = rbox(2.5, 4.6, .14, .04, clay2('#3E5260')); h.position.set(s * 1.4, 4.1, 4.02); banco.add(h);
+    const tir = rbox(.1, 1.2, .1, .04, clay2('#C49A3E')); tir.position.set(s * .35, 3.6, 4.12); banco.add(tir); });
+  w.persiana = rbox(5.8, 5.2, .22, .04, clay2('#6E6A62'));
+  w.persiana.position.set(0, 4.3, 4.18); banco.add(w.persiana);
+  // el cajero apagado, al lado de la puerta
+  const cajero = new THREE.Group(); cajero.position.set(6.4, 1.6, 3.6); banco.add(cajero);
+  cajero.add(rbox(1.4, 2.4, .6, .06, clay2('#A8A294'))); cajero.children[0].position.y = 1.2;
+  const pantC = rbox(.85, .65, .12, .04, clay2('#1C222A')); pantC.position.set(0, 1.7, .34); cajero.add(pantC);
+  // dos faroles, uno a cada lado de los escalones (están en la referencia y lo cambian todo)
+  w.faroles = [];
+  [-7.6, 7.6].forEach(x => {
+    const g = new THREE.Group(); g.position.set(x, 0, 4.6); banco.add(g);
+    const p = L.mesh(new THREE.CylinderGeometry(.14, .2, 5.4, 12), clay2('#3E4A54')); p.position.y = 2.7; g.add(p);
+    const l = L.mesh(new THREE.SphereGeometry(.44, 14, 12), L.emit('#FFE2A8', 1.6)); l.position.y = 5.6; g.add(l);
+    w.faroles.push(l);
+  });
+  const pl = new THREE.PointLight('#FFD8A0', 10, 24, 2); pl.position.set(0, 7, 6); w.scene.add(pl);
 
-  // ---------- los locales de al lado, CON VITRINA (farmacia, panadería, kiosco)
+  // ---------- la acera y la calle: SOLO una franja, el banco manda el cuadro
+  const acera = rbox(80, .34, 6.5, .04, clay2(ACERA)); acera.position.set(0, .17, 5.6); w.scene.add(acera);
+  const asf = L.mesh(new THREE.PlaneGeometry(80, 12), clay2(ASFALTO, .96), false);
+  asf.rotation.x = -Math.PI / 2; asf.position.set(0, .02, 13); w.scene.add(asf);
+
+  // ---------- los edificios vecinos
   w.locales = [];
-  [[-13, '#8C5B4A'], [13, '#7A6B46'], [23, '#5E6B5A']].forEach(([x, col], i) => {
-    const g = new THREE.Group(); g.position.set(x, 0, -4.5); w.scene.add(g);
-    const cuerpo = rbox(9, 7.5, 6, .08, clay2(col)); cuerpo.position.y = 3.75; g.add(cuerpo);
-    const vitrina = rbox(6.4, 2.9, .3, .05, L.emit('#FFD9A0', .7)); vitrina.position.set(0, 2.1, 3.05); g.add(vitrina);
-    const toldo = rbox(7.2, .22, 1.6, .06, clay2(TERRA)); toldo.position.set(0, 4.0, 3.6); g.add(toldo);
-    // la persiana de cada local, que va bajando una tras otra
-    const pers = rbox(6.4, 2.9, .16, .04, clay2('#5E5A52')); pers.position.set(0, 2.1, 3.14); g.add(pers);
+  [[-15.5, '#C2B9A4'], [15.5, '#B6BFC8'], [26, '#CFC6AE']].forEach(([x, col], i) => {
+    const g = new THREE.Group(); g.position.set(x, 0, -6); w.scene.add(g);
+    const cuerpo = rbox(10, 8.5, 7, .08, clay2(col)); cuerpo.position.y = 4.25; g.add(cuerpo);
+    const vitrina = rbox(7.0, 3.0, .3, .05, L.emit('#FFE2A8', .7)); vitrina.position.set(0, 2.2, 3.55); g.add(vitrina);
+    const toldo = rbox(7.8, .22, 1.7, .06, clay2(['#9B4F3C', '#3D6A7A', '#6E8A4A'][i])); toldo.position.set(0, 4.2, 4.1); g.add(toldo);
+    const pers = rbox(7.0, 3.0, .16, .04, clay2('#6E6A62')); pers.position.set(0, 2.2, 3.66); g.add(pers);
     w.locales.push({ g, pers, vitrina });
   });
 
-  // ---------- la fila de ocho personas, pegada a la pared
+  // ---------- LA FILA: empieza EN LA PUERTA, baja los escalones y se va por la calle
+  // (JP, punto 8). El primero está al pie de la escalinata y los demás siguen hacia +x.
   w.fila = [];
-  for (let i = 0; i < 8; i++) {
-    const a = actor(PASANTE(i + 2)); a.position.set(-5.6 + i * 1.5, 0, 1.0); a.rotation.y = -.25; w.scene.add(a); w.fila.push(a);
-    // una bolsa o una carpeta en la mano
+  for (let i = 0; i < 12; i++) {
+    const a = actor(PASANTE(i + 2));
+    a.position.set(.4 + i * 1.45, 0, mix(-1.4, 5.2, L.clamp(i / 4)) + (i % 2) * .22);
+    a.rotation.y = -1.25; w.scene.add(a); w.fila.push(a);
     const b = rbox(.5, .62, .22, .06, clay2(['#7A5B3A', '#4A5B6B', '#6B4A4A'][i % 3]));
     b.position.set(.32, .85, .14); a.add(b);
   }
-  // uno se sienta en el escalón
-  w.sentado = w.fila[7];
+  w.sentado = w.fila[11];
 
-  // ---------- coches pasando y dos peatones en PRIMER PLANO, desenfocados
-  w.coches = fila_de_coches(L, { n: 5, x0: -24, paso: 11, z: 7.5, col: '#5E564E', seed: 44 });
+  // ---------- coches pasando y peatones (JP: "que sí se vean coches pasando, personas pasando")
+  w.coches = fila_de_coches(L, { n: 6, x0: -30, paso: 11, z: 12.5, col: '#7A8490', seed: 44 });
   w.scene.add(w.coches);
   w.peatones = [];
-  [[-3.5, 11.5], [2.8, 12.2]].forEach(([x, z], i) => {
-    const a = actor(PASANTE(i + 11)); a.position.set(x, 0, z); a.rotation.y = i ? -1.5 : 1.5; w.scene.add(a); w.peatones.push(a);
+  [[-6, 7.6], [4.5, 8.2], [11, 7.2]].forEach(([x, z], i) => {
+    const a = actor(PASANTE(i + 11)); a.position.set(x, 0, z); a.rotation.y = i % 2 ? -1.5 : 1.5; w.scene.add(a); w.peatones.push(a);
   });
 
-  // ---------- el farol: la única luz cálida
-  const farol = new THREE.Group(); farol.position.set(8.5, 0, 3.6); w.scene.add(farol);
-  const poste = L.mesh(new THREE.CylinderGeometry(.12, .16, 6.2, 10), clay2('#3A342C')); poste.position.y = 3.1; farol.add(poste);
-  const luz = L.mesh(new THREE.SphereGeometry(.42, 14, 12), L.emit('#FFD9A0', 1.8)); luz.position.y = 6.3; farol.add(luz);
-  const pl = new THREE.PointLight('#FFC98A', 14, 26, 2); pl.position.set(8.5, 6.3, 3.6); w.scene.add(pl);
-
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
-  w.pasa = t => {
-    w.coches.position.x = ((t * 6) % 60 + 60) % 60 - 30;
-    w.peatones.forEach((a, i) => { a.position.x = ((i ? 2.8 : -3.5) + (i ? -1 : 1) * t * 1.8 + 30) % 24 - 12; });
+  w.pasa = (t, L2) => {
+    w.coches.position.x = ((t * 7) % 66 + 66) % 66 - 33;
+    w.peatones.forEach((a, i) => {
+      const dir = i % 2 ? -1 : 1;
+      a.position.x = (([-6, 4.5, 11][i] + dir * t * 2.0) % 30 + 30) % 30 - 12;
+      L.pose(a, { walk: L.on2(t) * 3.2 + i, amp: .5, head: [.05, dir * 1.2, 0], lid: .2 });
+    });
   };
   return w;
 },
 
 // ===================================================================================
-// MUNDO 5 · 'marketsite' — la campana, que NO es un piso de remate (escena 6)
-// LA CORRECCIÓN DE REALISMO MÁS IMPORTANTE DEL GUION: Mercado Libre cotiza en Nasdaq, y
-// Nasdaq NO TIENE PISO DE REMATE. No hay operadores gritando con papelitos. La campana se
-// toca en el MarketSite de Times Square: un podio con una pantalla curva gigante detrás.
-// Times Square, ya investigado en CLAUDE.md: las fachadas enteras son pantallas, letreros
-// apilados sin pared visible entre ellos, y las escaleras rojas translúcidas del TKTS.
-// Las pantallas TIENEN que brillar solas (emissive + emissiveMap) o se leen como carteles apagados.
+// MUNDO 5 · 'marketsite' — el Nasdaq MarketSite (escena 6)
+// LA CORRECCIÓN DE REALISMO MÁS IMPORTANTE: Mercado Libre cotiza en Nasdaq, y Nasdaq NO TIENE
+// PISO DE REMATE. No hay operadores gritando con papelitos. La campana se toca en el MarketSite
+// de Times Square.
+// JP, punto 10: "cuando llegues a la parte del Nasdaq, no se entiende bien qué es eso del Nasdaq.
+// Te voy a pasar una imagen para que la remedes." Contra referencia/nasdaq_torre.jpg, los cuatro
+// rasgos con que se reconoce y que son los que se construyen:
+//   1. una TORRE CILÍNDRICA que es toda pantalla, de siete pisos, en la esquina de la manzana;
+//   2. el contenido de la pantalla es AMARILLO con el logotipo de la empresa que debuta;
+//   3. debajo, el letrero "NASDAQ" en una banda horizontal propia;
+//   4. alrededor, anuncios luminosos apilados sin pared visible entre ellos (Times Square).
+// Las pantallas TIENEN que brillar solas (emissive) o se leen como carteles apagados.
 // ===================================================================================
 marketsite(L) {
-  const { THREE, clay2, rbox, actor, merged, imgPlane, blobs } = L;
-  const w = L.cineWorld({ bg: '#4A3A52', bg2: '#241C2E', floor: '#3A3240', fog: [40, 190],
-    hemi: .40, key: 2.0, keyPos: [-9, 13, 11], keyCol: '#FFE0C0',
-    rim: 2.8, rimPos: [10, 8, -7], rimCol: '#FFB86B', fill: .35 });
+  const { THREE, clay2, rbox, actor, merged, imgPlane, blobs, label3d } = L;
+  const w = L.cineWorld({ bg: '#2E4866', bg2: '#15243A', floor: '#2A3340', fog: [70, 320],
+    hemi: .46, key: 2.0, keyPos: [-9, 15, 12], keyCol: '#DCE8F6',
+    rim: 2.8, rimPos: [10, 9, -7], rimCol: '#FFC98A', fill: .38 });
+  cielo(L, w, { sol: [-34, 40, -86], nubes: 7, alto: 30, ancho: 120, prof: -84, seed: 41 });
+  w.sol.material.emissiveIntensity = .7;
 
-  // ---------- la pantalla curva gigante detrás del podio, con el logo DE ENTONCES (2007)
-  const muro = new THREE.Group(); muro.position.set(0, 0, -6.5); w.scene.add(muro);
-  const curva = L.mesh(new THREE.CylinderGeometry(9, 9, 7.2, 36, 1, true, -.75, 1.5), clay2('#15131C'));
-  curva.position.set(0, 4.6, -3); muro.add(curva);
-  w.pantalla = imgPlane('retro', 7.5, 2.9, { emissive: .9 });
-  w.pantalla.position.set(0, 5.2, 3.2); muro.add(w.pantalla);
-  const halo = rbox(9.6, 4.6, .2, .3, L.emit('#2B2340', .9)); halo.position.set(0, 5.0, 3.0); muro.add(halo);
+  // ---------- LA TORRE DE PANTALLAS: el rasgo que hace reconocible el Nasdaq
+  const torre = new THREE.Group(); torre.position.set(0, 0, -16); w.scene.add(torre); w.torre = torre;
+  const marcoT = rbox(14.5, 19, 5.5, .3, clay2('#0B1220')); marcoT.position.y = 10.5; torre.add(marcoT);
+  // la pantalla de frente, amarilla, que es como se ve cuando debuta una empresa
+  w.bandas = [];
+  const lienzo = rbox(12.6, 11.2, .4, .1, L.emit(MARCA, 1.25)); lienzo.position.set(0, 12.4, 2.85);
+  torre.add(lienzo); w.bandas.push(lienzo);
+  [-1, 1].forEach(s2 => {                                   // las alas en ángulo: insinúan la curva
+    const ala = rbox(5.2, 11.2, .4, .1, L.emit(MARCA, 1.0));
+    ala.position.set(s2 * 8.3, 12.4, 1.1); ala.rotation.y = -s2 * .62;
+    torre.add(ala); w.bandas.push(ala);
+  });
+  // el logotipo, enorme, en el centro de la pantalla
+  w.pantalla = imgPlane('logo', 10.4, 4.3, { emissive: 1.5 });
+  w.pantalla.position.set(0, 13.6, 3.1); torre.add(w.pantalla);
+  // la banda de la cotización, debajo del logo
+  w.ticker = label3d('MELI   $18.00   SALIDA A BOLSA', 11.6, 1.3,
+    { bg: '#0E1626', ink: MARCA, font: '800 116px Unbounded', pw: 2048, ls: 4 });
+  w.ticker.position.set(0, 8.9, 3.12); torre.add(w.ticker);
+  // EL LETRERO "NASDAQ", en su banda propia, debajo de todo: es lo que faltaba para situarnos
+  const bandaN = rbox(14.6, 2.8, .5, .1, clay2('#0B1220')); bandaN.position.set(0, 4.3, 3.0); torre.add(bandaN);
+  w.nasdaq = label3d('NASDAQ', 13.0, 2.0, { bg: '#0B1220', ink: '#F2F6FA', font: '800 230px Unbounded', pw: 2048, ls: 12 });
+  w.nasdaq.position.set(0, 4.3, 3.3); torre.add(w.nasdaq);
+  // la base del edificio, en la calle
+  const baseT = rbox(15.5, 3.0, 6.0, .2, clay2('#1A2434')); baseT.position.set(0, 1.5, 0); torre.add(baseT);
 
-  // ---------- el podio, el botón y la campana
+  // ---------- el podio, el botón y la campana (referencia/nasdaq_campana.jpg)
   const podio = new THREE.Group(); podio.position.set(0, 0, -1.2); w.scene.add(podio); w.podio = podio;
-  podio.add(rbox(2.6, 1.25, 1.3, .1, clay2('#2E2838'))); podio.children[0].position.y = .63;
-  const tapa = rbox(2.8, .12, 1.5, .05, clay2('#4A4256')); tapa.position.y = 1.3; podio.add(tapa);
+  podio.add(rbox(3.0, 1.3, 1.4, .1, clay2('#1E2A3A'))); podio.children[0].position.y = .65;
+  const tapa = rbox(3.2, .12, 1.6, .05, clay2('#38475C')); tapa.position.y = 1.35; podio.add(tapa);
+  const frontPodio = imgPlane('logo', 1.9, .8, { emissive: .7 }); frontPodio.position.set(0, .72, .72); podio.add(frontPodio);
   const boton = L.mesh(new THREE.CylinderGeometry(.2, .2, .12, 16), L.emit('#E04A3A', 1.4));
-  boton.position.set(.7, 1.4, .25); podio.add(boton); w.boton = boton;
-  // la campana
-  const campana = new THREE.Group(); campana.position.set(-.75, 1.95, 0); podio.add(campana); w.campana = campana;
+  boton.position.set(.8, 1.45, .25); podio.add(boton); w.boton = boton;
+  const campana = new THREE.Group(); campana.position.set(-.8, 2.0, 0); podio.add(campana); w.campana = campana;
   const cuerpoC = L.mesh(new THREE.CylinderGeometry(.34, .62, .78, 20), clay2('#C9992E', .5, .4));
   campana.add(cuerpoC);
   const yugo = rbox(1.1, .14, .16, .04, clay2('#5B4A2E')); yugo.position.y = .52; campana.add(yugo);
   const badajo = L.mesh(new THREE.SphereGeometry(.14, 12, 10), clay2('#8A6E2A')); badajo.position.y = -.42; campana.add(badajo);
   w.badajo = badajo;
 
-  // ---------- el protagonista, de traje, y la docena de personas aplaudiendo
-  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.75, 0, .95); w.scene.add(w.per);
+  // ---------- el protagonista, de traje, y el equipo aplaudiendo
+  w.per = actor({ ...TRAJE, seed: 24 }); w.per.position.set(-.8, 0, .95); w.scene.add(w.per);
   w.publico = [];
-  for (let i = 0; i < 8; i++) {                              // ocho actores reales...
-    const a = actor({ ...TRAJE, seed: 30 + i, shirt: ['#23262F','#2E2A33','#1F2630','#2A2630'][i % 4] });
-    const an = (i - 3.5) * .95; a.position.set(an * 1.35, 0, 2.4 + (i % 2) * 1.1);
-    a.rotation.y = -an * .12; w.scene.add(a); w.publico.push(a);
+  for (let i = 0; i < 8; i++) {
+    const a = actor({ ...TRAJE, seed: 30 + i, shirt: ['#23262F', '#2E2A33', '#1F2630', '#2A2630'][i % 4] });
+    const lado = i < 4 ? -1 : 1, n = i % 4;                // cuatro a cada lado, nunca en el eje
+    a.position.set(lado * (2.5 + n * 1.15), 0, -1.6 + n * 1.5);
+    a.rotation.y = -lado * .55; w.scene.add(a); w.publico.push(a);
   }
-  // ...y el resto, siluetas fusionadas (regla de eficiencia)
   const sil = [];
-  for (let i = 0; i < 14; i++) {
-    const x = (i - 6.5) * 1.25, z = 5.2 + (i % 3) * 1.1;
-    sil.push([x, 1.0, z, .42], [x, 1.75, z, .3]);
-  }
-  w.siluetas = blobs(sil, clay2('#2A2430')); w.scene.add(w.siluetas);
+  for (let i = 0; i < 14; i++) { const x = (i - 6.5) * 1.55, z = -4.2 + (i % 3) * 1.1;
+    sil.push([x, 1.0, z, .42], [x, 1.75, z, .3]); }
+  w.siluetas = blobs(sil, clay2('#1E2838')); w.scene.add(w.siluetas);
 
-  // ---------- Times Square por el ventanal: fachadas HECHAS de pantallas, letreros apilados
-  const ts = new THREE.Group(); ts.position.set(0, 0, -17); w.scene.add(ts); w.ts = ts;
+  // ---------- Times Square alrededor: anuncios apilados sin pared visible entre ellos
+  const ts = new THREE.Group(); ts.position.set(0, 0, -26); w.scene.add(ts); w.ts = ts;
   w.carteles = [];
-  const cols = [-14, -8.5, -3, 3, 8.5, 14];
-  cols.forEach((x, i) => {
+  [-20, -13.5, 13.5, 20].forEach((x, i) => {
     let y = 1.5;
-    for (let n = 0; n < 4 + (i % 3); n++) {                  // apilados, sin pared visible entre ellos
-      const h = 2.2 + ((i + n) % 3) * .9;
-      const c = rbox(5.0, h, .3, .05, L.emit(['#E0533A', '#2F7FD6', '#E8B429', '#D63A7A', '#3AB37A'][(i + n) % 5], 1.1));
+    for (let n = 0; n < 5 + (i % 3); n++) {
+      const h = 2.4 + ((i + n) % 3) * .9;
+      const c = rbox(6.0, h, .3, .05, L.emit(['#E0533A', '#2F7FD6', '#E8B429', '#D63A7A', '#3AB37A'][(i + n) % 5], 1.1));
       c.position.set(x, y + h / 2, 0); ts.add(c); w.carteles.push(c);
       y += h + .22;
     }
   });
-  // el edificio en cuña y las escaleras rojas translúcidas del TKTS
-  const cuna = L.mesh(new THREE.CylinderGeometry(1.2, 2.4, 16, 3), clay2('#2A2430')); cuna.position.set(0, 8, 6); ts.add(cuna);
-  const tkts = new THREE.Group(); tkts.position.set(-9, 0, 9); ts.add(tkts);
+  const tkts = new THREE.Group(); tkts.position.set(-13, 0, 11); ts.add(tkts);
   for (let n = 0; n < 9; n++) { const e = rbox(6, .22, .62, .03, L.emit('#C8203A', .55)); e.position.set(0, .5 + n * .52, -n * .42); tkts.add(e); }
 
-  w.conf = L.burst(5, .34); w.conf.position.set(0, 7.5, 1.5); w.scene.add(w.conf);
+  w.conf = L.burst(5, .34); w.conf.position.set(0, 8.5, 1.5); w.scene.add(w.conf);
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
-  w.parpadea = t => { w.carteles.forEach((c, i) => { c.material.emissiveIntensity = .85 + Math.sin(t * (1.4 + i % 4 * .5) + i) * .35; }); };
+  w.parpadea = t => {
+    w.carteles.forEach((c, i) => { c.material.emissiveIntensity = .85 + Math.sin(t * (1.4 + i % 4 * .5) + i) * .35; });
+    w.bandas.forEach((b, i) => { b.material.emissiveIntensity = 1.05 + Math.sin(t * 2.2 - i * .6) * .22; });
+  };
   return w;
 },
 };
 
 // =================================================================== capa editorial 2D
-function head(L, titulo, subs, kicker, lt, { ink = CREMA, acento = MOSTAZA } = {}) {
+// EL RÓTULO SE AJUSTA SOLO (regla de la maquetación). En la primera hoja de QA salieron los seis
+// títulos cortados porque escribí 72 px fijos: "Argentina, diciembre de 2001" son 28 caracteres y
+// a 72 px pide 1,129 px de los 900 útiles. ajusta() los calcula; el texto NUNCA se acorta.
+const ajusta = (txt, base, min) => Math.max(min, Math.min(base, Math.floor(860 / (txt.length * .66))));
+function head(L, titulo, subs, kicker, lt, { ink = CREMA, acento = MARCA } = {}) {
   if (kicker) L.kicker(kicker, 300, L.seg(lt, .12, .5), acento);
-  L.rise(titulo, 90, 460, L.seg(lt, .25, .85), { s: 72, w: 800, f: L.F.d, c: ink });
-  (subs || []).forEach((s, i) => L.rise(s, 90, 560 + i * 54, L.seg(lt, .55 + i * .18, 1.1 + i * .18), { s: 40, c: ink, a: .9 }));
+  L.rise(titulo, 90, 460, L.seg(lt, .25, .85), { s: ajusta(titulo, 74, 44), w: 800, f: L.F.d, c: ink });
+  (subs || []).forEach((s, i) => L.rise(s, 90, 560 + i * 54, L.seg(lt, .55 + i * .18, 1.1 + i * .18),
+    { s: ajusta(s, 40, 24), c: ink, a: .9 }));
+}
+function dos(L, texto, lt, t0, color) {        // la segunda línea del rótulo en dos tiempos
+  L.rise(texto, 90, 572, L.seg(lt, t0, t0 + .6), { s: ajusta(texto, 56, 26), w: 800, f: L.F.d, c: color || MARCA });
 }
 function pie(L, texto, lt, t0 = 1.4) {
   L.txt(texto, 90, 880, { s: 24, c: CREMA, a: .72 * L.seg(lt, t0, t0 + .5) });
 }
 
+// En un vertical el cuadro mide 0.3015·d de ancho y 0.536·d de alto, así que pedir "ancho" grande
+// manda la cámara lejísimos y desperdicia el alto. Las dos restricciones se igualan cuando
+// ancho ≈ 1.25 × yTop: por eso casi todos los encuadres de abajo siguen esa proporción.
 const scenes = [
 
 // 1 ---------------------------------------------------------------- GANCHO, tres tiempos
-// La toma sale de la nave, sigue a la camioneta por la calle y termina en la puerta de una casa.
-// El logo está en la pared desde el cuadro 1 y la voz NUNCA dice el nombre: eso es lo que pidió JP.
+// La toma sale de la nave, sigue a una camioneta por la calle y termina en la puerta de una casa.
+// La PANCARTA del techo con el logotipo está en el cuadro 1 y la voz NUNCA dice el nombre.
 { id: 'gancho', world: 'reparto', d: 9.5, sfx: [[.06, 'ticks', .8, .5]], year: null,
   cap: 'Lo que esta empresa vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto en Buenos Aires.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t);
-    w.pon(w.most, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
+    w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t);
+    w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
     const k1 = L.seg(p, 0, .37), k2 = L.seg(p, .37, .68), k3 = L.seg(p, .68, 1);
-    // la camioneta arranca en el segundo tiempo y llega a la casa en el tercero
-    w.vans[0].position.x = mix(22, 58, L.eio(k2)) + L.eio(k3) * 0;
-    w.vans[0].position.z = mix(-5.5, -1.2, L.eio(k2));
+    w.vans[0].position.x = mix(23, 62, L.eio(k2));
+    w.vans[0].position.z = mix(-5.5, 2.0, L.eio(k2));        // pasa POR DELANTE de la casa (z −9)
     w.paquetePos(L.ex(k3));
     L.pose(w.vecina, { armR: [1.2 * k3 + .2, .3, .7], armL: [1.0 * k3 + .2, -.3, .6],
       head: [.2, -.1, 0], lid: .2, smile: .2 + .5 * k3 });
     if (k3 < .02) {
-      // tiempo 1: la nave entera, plano general
-      encuadra(w, { cx: 1, yBot: 0, yTop: mix(12.5, 10, L.eio(k1)), ancho: mix(34, 28, L.eio(k1)), cy: 5.5, tilt: 1.2, cz: mix(2, 0, k1) });
-      if (k2 > .01) {                                        // tiempo 2: la cámara sigue a la camioneta
+      encuadra(w, { cx: 1, yBot: 0, yTop: mix(12.5, 11, L.eio(k1)), ancho: mix(15.6, 13.8, L.eio(k1)), cy: 5.6, tilt: 1.2, cz: mix(4, 0, k1) });
+      if (k2 > .01) {
         const vx = w.vans[0].position.x;
-        encuadra(w, { cx: mix(1, vx - 2, L.eio(k2)), yBot: 0, yTop: mix(10, 7.2, L.eio(k2)), ancho: mix(28, 17, L.eio(k2)), cy: mix(5.5, 3.4, L.eio(k2)), tilt: .6 });
+        encuadra(w, { cx: mix(1, vx - 1, L.eio(k2)), yBot: 0, yTop: mix(11, 7.2, L.eio(k2)), ancho: mix(13.8, 9, L.eio(k2)), cy: mix(5.6, 3.4, L.eio(k2)), tilt: .6, cz: mix(0, 6, L.eio(k2)) });
       }
-    } else {                                                 // tiempo 3: la puerta de la casa
-      const cx = 46 + 12.5;
-      encuadra(w, { cx: mix(cx - 6, cx, L.eio(k3)), yBot: 0, yTop: mix(8, 6.4, L.eio(k3)), ancho: mix(15, 10, L.eio(k3)), cy: 3.0, cz: 3.0 });
+    } else {
+      const cx = 50 + 12.5;
+      encuadra(w, { cx: mix(cx - 5, cx, L.eio(k3)), yBot: 0, yTop: mix(8.4, 7.4, L.eio(k3)), ancho: mix(10.5, 9.2, L.eio(k3)), cy: 3.2, cz: mix(1, -2.5, L.eio(k3)) });
     }
-    w.focusOn(k3 > .02 ? w.vecina : w.op[1], 1.2); w.aperture = .00013;
+    w.focusOn(k3 > .02 ? w.vecina : w.op[1], 1.2); w.aperture = .00012;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 920, .62, '28,18,10');
+    L.scrim(L.C, 0, 920, .60, '14,28,42');
     head(L, 'Todo 2006: 52 millones de dólares', [], null, lt);
-    // el rótulo en DOS TIEMPOS (uno de los dos del video): la segunda línea cae ~0.3 s después
-    L.rise('hoy: eso cada 16 horas', 90, 572, L.seg(lt, .85, 1.45), { s: 54, w: 800, f: L.F.d, c: MOSTAZA });
+    dos(L, 'hoy: eso cada 16 horas', lt, .85);
     pie(L, 'prospecto 2007 y 10-K 2025 (SEC) · 28,893 M en 2025 ÷ 365 días', lt, 1.5);
   } },
 
 // 2 ---------------------------------------------------------------- 1999, BUENOS AIRES
+// Tres tiempos: la Plaza de la República con cielo azul y árboles → la cámara sube por la fachada
+// → dentro del cuarto, con la PÁGINA WEB en el monitor y el mapa de ARGENTINA detrás.
 { id: 'baires', world: 'baires', d: 8.3, sfx: [[.72, 'pop']], year: '1999',
   cap: 'Era 1999, y la idea era que cualquiera pudiera vender cualquier cosa, a cualquiera, por internet.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.circula(t); w.pon(w.extra, .001); w.pon(w.placa, .001); w.pon(w.socio, .001);
-    w.crtImg.material.emissiveIntensity = .0;                // en 1999 la pantalla aún no muestra la marca
-    const k1 = L.seg(p, 0, .36), k2 = L.seg(p, .36, .60), k3 = L.seg(p, .60, 1);
-    // los alfileres: uno primero, luego tres más (lo que PASA en la escena)
+    w.web.material.emissiveIntensity = 0; w.crtImg.material.emissiveIntensity = .9;
+    const k1 = L.seg(p, 0, .34), k2 = L.seg(p, .34, .58), k3 = L.seg(p, .58, 1);
     w.alfileres.forEach((a, i) => w.pon(a, i === 0 ? L.back(L.seg(p, .70, .80)) : i < 4 ? L.back(L.seg(p, .80 + i * .04, .90 + i * .04)) : .001));
     L.pose(w.fund, { armR: [1.25 * L.seg(p, .66, .84) + .2, .34, .5], armL: [.3, -.2, .3],
       head: [.18, -.3, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .25, smile: .3 });
     if (k3 < .02) {
-      // tiempo 1: la Plaza de la República · tiempo 2: la cámara sube por la fachada
-      const subiendo = L.eio(k2);
-      encuadra(w, { cx: mix(0, 6, subiendo), yBot: 0, yTop: mix(27, 13, subiendo),
-        ancho: mix(56, 16, subiendo), cy: mix(13, 9, subiendo), cz: mix(-26, -2, subiendo), tilt: mix(2.5, .5, subiendo) });
-      w.focusOn(subiendo > .5 ? w.ventana : w.ob, 2); w.aperture = .00009;
+      const sube = L.eio(k2);
+      encuadra(w, { cx: mix(0, 6, sube), yBot: 0, yTop: mix(27, 13, sube),
+        ancho: mix(24, 16.2, sube), cy: mix(12.5, 9, sube), cz: mix(-18, -2, sube), tilt: mix(2.0, .5, sube) });
+      w.focusOn(sube > .5 ? w.ventana : w.ob, 2); w.aperture = .00007;
     } else {
-      // tiempo 3: dentro del cuarto, plano entero
-      encuadra(w, { cx: 120 - 2.2, yBot: 0, yTop: mix(6.6, 5.8, L.eio(k3)), ancho: mix(10, 8, L.eio(k3)), cz: 1.2 });
-      w.focusOn(w.fund, 1.3); w.aperture = .00016;
+      encuadra(w, { cx: mix(118.6, 118.2, L.eio(k3)), yBot: 0, yTop: mix(6.8, 6.2, L.eio(k3)), ancho: mix(8.5, 7.8, L.eio(k3)), cz: 1.4 });
+      w.focusOn(w.fund, 1.3); w.aperture = .00014;
     }
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .58, '40,26,12');
+    L.scrim(L.C, 0, 900, .56, '14,28,42');
     head(L, 'Buenos Aires, 1999', [], 'El origen', lt);
-    L.rise('vender cualquier cosa, a cualquiera', 90, 568, L.seg(lt, .8, 1.4), { s: 44, c: MOSTAZA });
+    dos(L, 'vender cualquier cosa, a cualquiera', lt, .8);
     L.yearChip('1999', null, L.seg(lt, .3, .8), CREMA);
   } },
 
@@ -790,77 +1052,69 @@ const scenes = [
   cap: 'Meses después el mundo dejó de creer en internet. Las empresas se quedaron sin dinero y cerraron.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.pon(w.hoy, .001); w.pon(w.mapaG, .001); w.puntos.forEach(o => w.pon(o, .001));
+    w.pon(w.hoy, .001); w.pon(w.mapaG, .001); w.pinta(0); w.gira(0);
     w.pon(w.senales['2007'], .001); w.pon(w.senales['HOY'], .001);
     w.pon(w.senales['1999'], 1); w.pon(w.senales['2001'], 1);
-    // el carrito llega al borde y FRENA; la carretera se desprende por delante de él
     const avance = mix(3.2, 9.6, L.eio(L.seg(p, 0, .42)));
     w.ponCarro(avance);
     w.derrumbe(11, L.eio(L.seg(p, .38, 1)));
-    // las ventanas de las oficinas se apagan una por una
-    w.torres.forEach((e, i) => { e.material.emissiveIntensity = .9 * (1 - L.clamp((p - .35 - i * .07) / .2)); });
+    // las ventanas de las oficinas se apagan una por una: la consecuencia se VE
+    w.torres.forEach((e, i) => { e.material.emissiveIntensity = .9 * (1 - L.clamp((p - .32 - i * .07) / .2)); });
     const frena = L.seg(p, .40, .58);
     L.pose(w.per, { armR: [1.0 + frena * .5, .5, .9], armL: [1.0 + frena * .5, -.5, .9],
       head: [-.1 - frena * .2, MIRA_AVANZA, 0], lid: Math.max(.15, L.blink(q, 1)), brow: -.4 * frena, smile: -.5 * frena });
     const c = w.carro.position;
-    encuadra(w, { cx: c.x + 4, yBot: c.y - 7, yTop: c.y + 6, ancho: 30, cz: 2 });
+    encuadra(w, { cx: c.x + 3, yBot: c.y - 7, yTop: c.y + 6, ancho: 16.2, cz: 3 });
     w.focusOn(w.carro, 1.2); w.aperture = .00010;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .66, '40,16,8');
+    L.scrim(L.C, 0, 900, .62, '14,28,42');
     head(L, 'El dinero para internet se acabó', [], null, lt);
-    pie(L, 'estallido de las puntocom, 2000–2002 · línea de tiempo, no cotización', lt, 1.2);
+    pie(L, 'estallido de las puntocom, 2000–2002 · línea de tiempo, no es la cotización', lt, 1.2);
   } },
 
 // 4 ---------------------------------------------------------------- Y EN SU PAÍS, LA CRISIS
-// Plano medio en PICADO: la cámara mira desde arriba y empequeñece a la gente. Es el mundo más
-// oscuro del video (arco de luz). Las persianas BAJAN y la fila NO AVANZA.
+// Plano medio del BANCO, con la fila saliendo de la puerta. La calle queda en una franja: el
+// cuadro es del banco (JP). Picado suave y mundo nublado: es el punto más oscuro del arco de luz.
 { id: 'crisis', world: 'calle', d: 7.9, sfx: [[.30, 'door']], year: '2001',
   cap: 'Y en diciembre de 2001 su país entró en crisis. La gente hacía fila en los bancos.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.pasa(t);
-    w.persiana.position.y = mix(9.1, 4.6, L.eio(L.seg(p, .18, .52)));    // la del banco, primero
-    w.locales.forEach((lo, i) => {                                        // y luego las de los locales
+    w.pasa(t, L);
+    w.persiana.position.y = mix(9.9, 4.3, L.eio(L.seg(p, .18, .52)));
+    w.locales.forEach((lo, i) => {
       const k = L.eio(L.seg(p, .34 + i * .16, .62 + i * .16));
-      lo.pers.position.y = mix(5.6, 2.1, k);
+      lo.pers.position.y = mix(5.8, 2.2, k);
       lo.vitrina.material.emissiveIntensity = .7 * (1 - k * .9);
     });
     w.fila.forEach((a, i) => {                                            // la fila NO avanza
-      const esp = Math.sin(t * .6 + i) * .02;
-      L.pose(a, { armR: [.12, .16, .2], armL: [.12, -.16, .2], head: [.06, -.2 + Math.sin(t * .4 + i) * .12, 0],
-        lid: Math.max(.2, L.blink(q, i)), brow: -.2, smile: -.25, bob: esp,
-        sit: i === 7 ? L.ex(L.seg(p, .55, .78)) : 0 });
-      a.position.y = i === 7 ? mix(0, .38, L.ex(L.seg(p, .55, .78))) : 0;
-      a.position.z = i === 7 ? mix(1.0, -.9, L.ex(L.seg(p, .55, .78))) : 1.0;
+      L.pose(a, { armR: [.12, .16, .2], armL: [.12, -.16, .2], head: [.06, -1.1 + Math.sin(t * .4 + i) * .14, 0],
+        lid: Math.max(.2, L.blink(q, i)), brow: -.2, smile: -.25, bob: Math.sin(t * .6 + i) * .02 });
     });
-    // uno de atrás se encoge de hombros
-    L.pose(w.fila[5], { armR: [.5 + Math.sin(t * 1.1) * .25, .5, .2], armL: [.5 + Math.sin(t * 1.1) * .25, -.5, .2],
-      head: [.1, .2, 0], lid: .3, brow: -.3, smile: -.3 });
-    // PICADO: la cámara arriba, mirando abajo
-    const d = encuadra(w, { cx: 1, yBot: 0, yTop: 12.5, ancho: mix(32, 27, L.eio(p)), cy: 5.2, tilt: 5.4, cz: 9 });
-    w.cam.position.y += 1.6;  w.cam.lookAt(1, 2.6, -2);
-    w.focusOn(w.fila[3], 1.1); w.aperture = .00017;          // los peatones de delante, desenfocados
+    L.pose(w.fila[6], { armR: [.5 + Math.sin(t * 1.1) * .25, .5, .2], armL: [.5 + Math.sin(t * 1.1) * .25, -.5, .2],
+      head: [.1, -1.4, 0], lid: .3, brow: -.3, smile: -.3 });
+    encuadra(w, { cx: 1.2, yBot: 0, yTop: mix(12.0, 11.2, L.eio(p)), ancho: mix(15.0, 14.0, L.eio(p)), cy: 5.4, tilt: 2.6, cz: 9 });
+    w.focusOn(w.fila[2], 1.1); w.aperture = .00013;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .7, '30,12,8');
+    L.scrim(L.C, 0, 900, .66, '10,20,30');
     head(L, 'Argentina, diciembre de 2001', [], 'La caída', lt);
     pie(L, 'la propia empresa lo describe en su prospecto de 2007 (SEC)', lt, 1.3);
     L.yearChip('2001', '1999', L.seg(lt, .3, .9), CREMA);
   } },
 
 // 5 ---------------------------------------------------------------- EL GIGANTE SE HACE SOCIO
-// El MISMO cuarto de la escena 2, ahora con más luz, dos escritorios más y tres personas al
-// fondo: el cuarto creció. Plano americano del apretón de manos.
+// El MISMO cuarto de la escena 2, ahora con dos escritorios más y tres personas al fondo: el
+// cuarto creció. Plano americano del apretón de manos, con la placa de eBay bajando.
 { id: 'ebay', world: 'baires', d: 7.4, sfx: [[.62, 'vote']], year: null,
   cap: 'Entonces eBay, el gigante de las subastas, se hizo su socio… y aceptó no competirle en la región.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.circula(t); w.pon(w.extra, 1); w.pon(w.socio, 1);
-    w.alfileres.forEach(a => w.pon(a, 1));                   // ya hay MUCHOS alfileres
-    w.crtImg.material.emissiveIntensity = .85;               // el logo DE ENTONCES en el monitor
+    w.alfileres.forEach(a => w.pon(a, 1));
+    w.crtImg.material.emissiveIntensity = .9;
     const baja = L.back(L.seg(p, .52, .82));
-    w.pon(w.placa, baja); w.placa.position.y = mix(4.2, 2.3, L.eio(L.seg(p, .52, .82)));
+    w.pon(w.placa, baja); w.placa.position.y = mix(4.4, 2.5, L.eio(L.seg(p, .52, .82)));
     const mano = L.eio(L.seg(p, .40, .66));
     L.pose(w.fund, { armR: [1.15 * mano + .1, .62 * mano + .1, .35], armL: [.25, -.2, .3],
       head: [.05, -.45, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .3, smile: .55 });
@@ -868,130 +1122,142 @@ const scenes = [
       head: [.05, .45, 0], lid: Math.max(.15, L.blink(q, 5)), brow: .2, smile: .45 });
     w.gente.forEach((a, i) => L.pose(a, { armR: [.6 + Math.sin(t * 1.6 + i) * .3, .2, .5], armL: [.6, -.2, .5],
       head: [.15, (i - 1) * .3, 0], lid: .25, smile: .3 }));
-    encuadra(w, { cx: 120 - .9, yBot: .3, yTop: mix(3.6, 3.2, L.eio(p)), ancho: mix(5.6, 4.8, L.eio(p)), cy: 1.9, cz: 1.4 });
-    w.focusOn(w.fund, 1.4); w.aperture = .00020;
+    encuadra(w, { cx: 119.1, yBot: .2, yTop: mix(4.0, 3.5, L.eio(p)), ancho: mix(4.9, 4.4, L.eio(p)), cy: 2.0, cz: 1.4 });
+    w.focusOn(w.fund, 1.4); w.aperture = .00018;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .58, '40,26,12');
+    L.scrim(L.C, 0, 900, .56, '14,28,42');
     head(L, 'Se volvió su socio', [], 'La apuesta', lt);
-    // el SEGUNDO y último rótulo en dos tiempos del video
-    L.rise('y aceptó no competirle', 90, 572, L.seg(lt, .9, 1.5), { s: 54, w: 800, f: L.F.d, c: MOSTAZA });
+    dos(L, 'y aceptó no competirle', lt, .9);
     pie(L, 'septiembre de 2001 · prospecto de MercadoLibre ante la SEC', lt, 1.6);
   } },
 
-// 6 ---------------------------------------------------------------- LA CAMPANA (MarketSite)
+// 6 ---------------------------------------------------------------- LA CAMPANA (Nasdaq MarketSite)
+// DOS tamaños de plano dentro de la escena: primero la torre de pantallas con el letrero NASDAQ
+// (para que se entienda DÓNDE estamos, que es lo que JP no veía), y luego la cámara entra al
+// podio y a la campana. Contrapicado en los dos.
 { id: 'campana', world: 'marketsite', d: 7.0, sfx: [[.22, 'applause']], year: '2007',
   cap: 'En 2007 llegó a la bolsa de Nueva York, ocho años después de aquel cuarto.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.parpadea(t);
-    const golpe = L.seg(p, .14, .30);
-    L.pose(w.per, { armR: [1.5 - Math.abs(Math.sin(t * 6)) * .5 * (golpe > 0 && p < .5 ? 1 : 0), .35, .25],
+    const entra = L.eio(L.seg(p, .42, .92));                 // el acercamiento al podio
+    L.pose(w.per, { armR: [1.5 - Math.abs(Math.sin(t * 6)) * .5 * (p > .14 && p < .6 ? 1 : 0), .35, .25],
       armL: [.3, -.2, .3], head: [-.18, -.1, 0], lid: Math.max(.15, L.blink(q, 3)), brow: .4, smile: .75 });
-    w.badajo.position.x = Math.sin(t * 22) * .1 * (p > .14 && p < .45 ? 1 : 0);
+    w.badajo.position.x = Math.sin(t * 22) * .1 * (p > .14 && p < .5 ? 1 : 0);
     w.boton.material.emissiveIntensity = 1.4 + Math.sin(t * 8) * .5;
-    w.pantalla.material.emissiveIntensity = mix(.25, .95, L.ex(L.seg(p, .22, .45)));
+    w.pantalla.material.emissiveIntensity = mix(.4, 1.6, L.ex(L.seg(p, .10, .35)));
     w.publico.forEach((a, i) => L.pose(a, { armR: [1.5 + Math.sin(t * 7 + i) * .25, .5, .2],
       armL: [1.5 + Math.sin(t * 7 + i + 1) * .25, -.5, .2], head: [-.25, (i - 3.5) * .06, 0], lid: .2, smile: .8 }));
-    // confeti CHICO, calibrado para este contrapicado, y extinguido antes de la 7
-    w.conf.visible = p > .2 && p < .92;
-    if (w.conf.visible) w.conf.userData.step?.(L.seg(p, .2, .92));
-    w.conf.scale.setScalar(Math.max(.001, L.seg(p, .2, .4) * (1 - L.seg(p, .78, .92))));
-    // CONTRAPICADO: cámara baja mirando hacia arriba
-    encuadra(w, { cx: 0, yBot: 0, yTop: mix(8.6, 7.6, L.eio(p)), ancho: mix(12, 10.5, L.eio(p)), cy: 3.4, cz: 3.2 });
-    w.cam.position.y = 1.0; w.cam.lookAt(0, 4.6, -2);
-    w.focusOn(w.campana, .4); w.aperture = .00014;
+    w.conf.visible = p > .3 && p < .94;
+    if (w.conf.visible) w.conf.userData.step?.(L.seg(p, .3, .94));
+    w.conf.scale.setScalar(Math.max(.001, L.seg(p, .3, .5) * (1 - L.seg(p, .82, .94))));
+    // de la torre entera al podio: cambia el tamaño del plano DENTRO de la escena
+    encuadra(w, { cx: 0, yBot: 0, yTop: mix(21, 3.4, entra), ancho: mix(26, 4.3, entra), cy: mix(9.5, 1.9, entra), cz: mix(7, 2.4, entra) });
+    w.cam.position.y = mix(1.4, .9, entra);
+    w.cam.lookAt(0, mix(10.5, 2.1, entra), mix(-14, -1.2, entra));
+    w.focusOn(entra > .4 ? w.campana : w.pantalla, .4); w.aperture = mix(.00007, .00016, entra);
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .6, '26,16,34');
+    L.scrim(L.C, 0, 900, .58, '12,22,38');
     head(L, 'Nasdaq, 2007', [], 'La salida a bolsa', lt);
     pie(L, 'salió a $18.00 por acción · símbolo MELI · prospecto 424B1 (SEC)', lt, 1.3);
     L.yearChip('2007', '2001', L.seg(lt, .3, .9), CREMA);
   } },
 
 // 7 ---------------------------------------------------------------- DE AHÍ PARA ARRIBA
-// El mismo mundo de la 3: los bloques se vuelven a colocar desde abajo y la carretera trepa
-// hasta HOY. Es lo que pidió JP: "que de preferencia se vea ya cómo está en la actualidad".
+// Los bloques se vuelven a colocar y la carretera trepa hasta HOY; al llegar, la cámara pasa al
+// MAPA DE AMÉRICA, que gira y se va pintando de amarillo país por país (JP, punto 11).
 { id: 'hoy', world: 'carretera', d: 7.0, sfx: [[.35, 'rise']], year: null,
   cap: 'Y de ahí para arriba: hoy vende en dieciocho países y le pelea el continente a Amazon.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     Object.values(w.senales).forEach(s => w.pon(s, 1));
-    w.torres.forEach(e => e.material.emissiveIntensity = .15);
-    w.rearma(11, L.eio(L.seg(p, 0, .55)));
-    const avance = mix(9.6, 32.2, L.eio(L.seg(p, .12, 1)));
+    w.torres.forEach(e => e.material.emissiveIntensity = .12);
+    w.rearma(11, L.eio(L.seg(p, 0, .50)));
+    const avance = mix(9.6, 32.2, L.eio(L.seg(p, .10, .78)));
     const c = w.ponCarro(avance);
     L.pose(w.per, { armR: [.95, .4, .75], armL: [.95, -.4, .75],
       head: [.08, MIRA_AVANZA, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .3, smile: .5 });
-    // la ciudad de hoy y el mapa aparecen al final de la cuesta
-    const llega = L.ex(L.seg(p, .55, .95));
-    w.pon(w.hoy, Math.max(.001, llega)); w.pon(w.mapaG, Math.max(.001, llega));
-    w.puntos.forEach((o, i) => w.pon(o, L.back(L.seg(p, .62 + i * .018, .72 + i * .018))));
-    encuadra(w, { cx: c.x + 2, yBot: c.y - 8, yTop: c.y + 9, ancho: 30, cz: 3 });
-    w.focusOn(w.carro, 1.4); w.aperture = .00009;
+    const llega = L.ex(L.seg(p, .45, .80));
+    w.pon(w.hoy, Math.max(.001, llega));
+    // el mapa aparece y se pinta; el tablero oscila como si girara
+    const abre = L.ex(L.seg(p, .52, .74));
+    w.pon(w.mapaG, Math.max(.001, abre));
+    w.pinta(L.clamp((p - .56) / .40)); w.gira(t);
+    const [mx, my, mz] = w.MAPA_POS;
+    if (p < .58) {
+      encuadra(w, { cx: c.x + 2, yBot: c.y - 8, yTop: c.y + 9, ancho: 21, cz: 4 });
+      w.focusOn(w.carro, 1.4);
+    } else {
+      const k = L.eio(L.seg(p, .58, .82));
+      encuadra(w, { cx: mix(c.x + 2, mx + 1, k), yBot: mix(c.y - 8, my - 10.6, k), yTop: mix(c.y + 9, my + 11.0, k),
+        ancho: mix(21, 13.5, k), cz: mix(4, mz + 8, k) });
+      w.focusOn(w.mapaG, 2);
+    }
+    w.aperture = .00007;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .58, '34,20,10');
+    L.scrim(L.C, 0, 900, .56, '14,28,42');
     head(L, '18 países', [], 'Hoy', lt);
-    L.txt('10-K 2025 (SEC)', 90, 860, { s: 24, c: CREMA, a: .72 * L.seg(lt, 1.2, 1.7) });
+    dos(L, '3 países, 95% de los ingresos', lt, 1.0);
+    L.txt('10-K 2025 (SEC)', 90, 860, { s: 24, c: CREMA, a: .72 * L.seg(lt, 1.6, 2.1) });
     L.txt('en México, la autoridad de competencia analizó juntos a Amazon y a Mercado Libre, y cerró el caso sin sanción',
-      90, 892, { s: 21, c: CREMA, a: .66 * L.seg(lt, 1.5, 2.0) });
+      90, 892, { s: 21, c: CREMA, a: .66 * L.seg(lt, 1.9, 2.4) });
   } },
 
 // 8 ---------------------------------------------------------------- NO SOLO VENDE (DETALLE)
-// El ÚNICO plano detalle del video. Etiquetas que APUNTAN con línea punteada a la cosa exacta.
-// Sin efecto de sonido, a propósito.
+// El ÚNICO plano detalle del video: el mostrador con la terminal, la tarjeta y EL TELÉFONO con
+// la app de pagos (JP, punto 15). Sin efecto de sonido, a propósito.
 { id: 'pago', world: 'reparto', d: 8.3, sfx: [], year: null,
   cap: 'No solo vende: también cobra, presta y da tarjetas. Una buena parte de tu dinero va a pasar por ahí.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .4);
-    w.pon(w.most, 1); w.pon(w.aviso, .001); w.pon(w.per, .001);
-    w.vans[0].position.set(22, 0, -5.5);
+    w.enciende(1); w.corre(t); w.trabaja(t, .4);   // sin pasanVans: una cruzaba el plano detalle
+    w.pon(w.pancarta, .001); w.pon(w.most, 1); w.pon(w.aviso, .001); w.pon(w.per, .001);
+    w.vans.forEach((v, i) => v.position.set(23 + i * 6, 0, -5.5 - i * 1.2));
     w.paquetePos(1);
-    // la tarjeta se acerca a la terminal y la terminal se enciende
     const acerca = L.eio(L.seg(p, .14, .42));
-    w.tarjeta.position.set(mix(.9, -.42, acerca), mix(1.45, 1.3, acerca), mix(.75, .18, acerca));
+    w.tarjeta.position.set(mix(.34, -.26, acerca), mix(1.88, 1.70, acerca), mix(.62, .22, acerca));
     w.tarjeta.rotation.z = mix(-.5, -.1, acerca);
     w.termLuz.material.emissiveIntensity = mix(.05, 1.4, L.ex(L.seg(p, .40, .55)));
-    w.telePant.material.emissiveIntensity = mix(.1, 1.0, L.ex(L.seg(p, .58, .74)));
-    encuadra(w, { cx: -4, yBot: .9, yTop: 1.9, ancho: mix(1.9, 1.55, L.eio(p)), cy: 1.3, cz: 8.1, texto: .44 });
-    w.focusOn(w.term, .1); w.aperture = .00034;
+    w.telePant.material.emissiveIntensity = mix(.15, 1.1, L.ex(L.seg(p, .58, .76)));
+    w.teleLogo.material.emissiveIntensity = mix(.1, 1.2, L.ex(L.seg(p, .58, .76)));
+    encuadra(w, { cx: -3.96, yBot: 1.45, yTop: 2.25, ancho: mix(1.95, 1.62, L.eio(p)), cy: 1.82, cz: 8.6, texto: .40 });
+    w.focusOn(w.term, .1); w.aperture = .00030;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .6, '28,18,10');
+    L.scrim(L.C, 0, 900, .58, '14,28,42');
     head(L, 'Mercado Pago, en 8 países', [], 'No solo vende', lt);
-    // las tres etiquetas entran UNA POR UNA, al ritmo de la voz
-    L.rise('cobra  →  la terminal', 90, 580, L.seg(lt, .9, 1.35), { s: 38, c: MOSTAZA });
-    L.rise('presta  →  el teléfono', 90, 630, L.seg(lt, 1.35, 1.8), { s: 38, c: MOSTAZA });
-    L.rise('tarjetas  →  la tarjeta', 90, 680, L.seg(lt, 1.8, 2.25), { s: 38, c: MOSTAZA });
+    L.rise('cobra  →  la terminal', 90, 580, L.seg(lt, .9, 1.35), { s: 38, c: MARCA });
+    L.rise('presta  →  la app del teléfono', 90, 630, L.seg(lt, 1.35, 1.8), { s: 38, c: MARCA });
+    L.rise('tarjetas  →  la tarjeta', 90, 680, L.seg(lt, 1.8, 2.25), { s: 38, c: MARCA });
     pie(L, '10-K 2025 (SEC) · 93 millones de usuarios al mes', lt, 2.4);
   } },
 
 // 9 ---------------------------------------------------------------- EL AVISO DEL DOMINGO
 // El pizarrón ES el texto, así que la franja reservada es chica. Las cuatro palabras del sueldo
-// extra aparecen en el aire, una por una: es la escena que vuelve internacional el video.
+// extra aparecen una por una: es la escena que vuelve internacional el video.
 // ⚠️ CADA TÉRMINO SE VERIFICA CONTRA LA LEY DE SU PAÍS ANTES DE ROTULARLO.
 { id: 'aviso', world: 'reparto', trans: 'cont', d: 8.3, sfx: [[.32, 'shine']], year: 'EL DOMINGO',
   cap: 'En diciembre te cae un sueldo extra. Aguinaldo, prima, gratificación, décimo tercero. El domingo te digo qué hacer con él.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .6);
-    w.pon(w.most, .001); w.pon(w.per, 1);
+    w.enciende(1); w.corre(t); w.trabaja(t, .6); w.pasanVans(t);
+    w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.per, 1);
     const sale = L.back(L.seg(p, .08, .40));
-    w.pon(w.aviso, sale); w.aviso.position.y = 5.2 + Math.sin(t * 1.2) * .05;
-    w.per.position.set(-2.2, 0, 4.2); w.per.rotation.y = .35;
+    w.pon(w.aviso, sale); w.aviso.position.y = 5.4 + Math.sin(t * 1.2) * .05;
+    w.per.position.set(-2.4, 0, 4.4); w.per.rotation.y = .35;
     L.pose(w.per, { armL: [1.2 * sale + .2, -.5, .5], armR: [.3, .2, .3],
       head: [-.1, .3 * sale, 0], lid: Math.max(.15, L.blink(q, 3)), brow: .4, smile: .5 });
-    encuadra(w, { cx: 0, yBot: 0, yTop: 7.2, ancho: mix(7.2, 6.8, L.eio(p)), texto: .26, cz: -1.5 });
+    encuadra(w, { cx: -.4, yBot: 0, yTop: 7.4, ancho: mix(7.4, 7.0, L.eio(p)), texto: .26, cz: -1.2 });
     w.focusOn(sale > .4 ? w.aviso : w.per, 1.4); w.aperture = .00011;
   },
   overlay(lt, t, L) {
-    L.kicker('Lo que sigue', 300, L.seg(lt, .12, .5), MOSTAZA);
-    // las cuatro palabras, una por una, y se quedan
+    L.kicker('Lo que sigue', 300, L.seg(lt, .12, .5), MARCA);
     const pal = ['AGUINALDO', 'PRIMA', 'GRATIFICACIÓN', 'DÉCIMO TERCERO'];
     pal.forEach((s, i) => L.rise(s, 90, 1560 + i * 48, L.seg(lt, 2.0 + i * .42, 2.4 + i * .42),
-      { s: 34, w: 700, f: L.F.d, c: MOSTAZA }));
+      { s: 34, w: 700, f: L.F.d, c: MARCA }));
   } },
 
 // 10 --------------------------------------------------------------- CIERRE INTERACTIVO
@@ -1001,27 +1267,27 @@ const scenes = [
   cap: 'Y antes de que se te vaya… ¿en qué se te va?',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .25);
-    w.pon(w.most, .001); w.pon(w.aviso, 1);
-    w.aviso.position.y = 5.2;
-    w.per.position.set(0, 0, 6.6); w.per.rotation.y = 0;
+    w.enciende(1); w.corre(t); w.trabaja(t, .25); w.pasanVans(t);
+    w.pon(w.pancarta, .001); w.pon(w.most, .001);
+    // el pizarrón se queda atrás al cerrar el plano: en primer plano caía sobre el rótulo
+    w.pon(w.aviso, Math.max(.001, 1 - L.seg(p, 0, .3))); w.aviso.position.y = 5.4;
+    w.per.position.set(0, 0, 6.4); w.per.rotation.y = 0;
     const pre = L.eio(L.seg(p, .15, .55));
     L.pose(w.per, { armL: [.5 * pre + .25, -.55 * pre - .15, .55 * pre + .25],
       armR: [.5 * pre + .25, .55 * pre + .15, .55 * pre + .25],
       head: [-.04, MIRA_CAMARA, 0], lid: Math.max(.15, L.blink(q, 4)), brow: .2 + pre * .35, smile: .4 });
-    encuadra(w, { cx: 0, yBot: 0, yTop: ALTO_PERSONA + .2, ancho: mix(3.4, 2.7, L.eio(p)), cz: 3.4 });
+    encuadra(w, { cx: 0, yBot: 0, yTop: ALTO_PERSONA + .2, ancho: mix(3.4, 2.9, L.eio(p)), cz: 3.4 });
     w.focusOn(w.per, 1.4); w.aperture = .00022;
   },
   overlay(lt, t, L) {
-    L.scrim(L.C, 0, 900, .66, '28,18,10');
+    L.scrim(L.C, 0, 900, .64, '14,28,42');
     L.rise('¿En qué se te va', 540, 430, L.seg(lt, .35, .95), { f: L.F.s, it: 1, s: 96, c: CREMA, al: 'center' });
-    L.rise('a ti?', 540, 548, L.seg(lt, .7, 1.3), { f: L.F.s, it: 1, s: 96, c: MOSTAZA, al: 'center' });
-    // las tres opciones de la encuesta, en pantalla y en el comentario fijado
+    L.rise('a ti?', 540, 548, L.seg(lt, .7, 1.3), { f: L.F.s, it: 1, s: 96, c: MARCA, al: 'center' });
     ['1 · pagar deudas', '2 · regalos', '3 · lo guardo'].forEach((s, i) =>
-      L.rise(s, 540, 1480 + i * 56, L.seg(lt, 1.1 + i * .3, 1.5 + i * .3), { s: 40, w: 700, f: L.F.d, c: MOSTAZA, al: 'center' }));
+      L.rise(s, 540, 1480 + i * 56, L.seg(lt, 1.1 + i * .3, 1.5 + i * .3), { s: 40, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
     L.rise('Desde la costa, todo se ve con claridad.', 540, 1700, L.seg(lt, 2.2, 2.8),
       { f: L.F.s, it: 1, s: 40, c: CREMA, al: 'center', a: .85 });
-    L.scrim(L.C, 1790, 1920, .55, '20,12,8');
+    L.scrim(L.C, 1790, 1920, .55, '10,18,28');
     L.txt('Contenido educativo · No es asesoría financiera', 540, 1862,
       { s: 23, c: CREMA, al: 'center', a: .72 * L.seg(lt, 2.4, 3.0) });
   } },
@@ -1032,6 +1298,6 @@ export default {
   title: 'Lo que vendía en un año, hoy lo vende en 16 horas',
   tail: 2.0,
   // los logotipos reales, declarados para que player.js los cargue con L.loadImgs
-  images: { logo: 'images/logo.png', retro: 'images/retro.png' },
+  images: { logo: 'images/logo.png', retro: 'images/retro.png', ebay: 'images/logo_ebay.png' },
   worlds, scenes,
 };
