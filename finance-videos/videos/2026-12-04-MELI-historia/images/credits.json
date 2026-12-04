@@ -34,5 +34,35 @@
   "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
   "source_url": "https://simpleicons.org/?q=ebay",
   "kind": "logo"
+ },
+ "images/iso.png": {
+  "provider": "Mercado Libre (CDN de marca de la propia empresa)",
+  "source_url": "https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/6.6.94/mercadolibre/favicon.svg",
+  "creator": "MercadoLibre, Inc.",
+  "license": "Marca registrada de MercadoLibre, Inc. · uso editorial (el video cuenta la historia de la empresa). NO es material de dominio público ni de licencia libre: lo autorizó JP el 4 dic 2026.",
+  "credit": "Logo: marca registrada de MercadoLibre, Inc.",
+  "kind": "logo",
+  "title": "Isotipo de Mercado Libre (el apretón de manos)",
+  "nota": "Archivo oficial de la empresa, rasterizado del SVG del sitio. Para los sitios chicos: chalecos, gorras, cajas, terminal, teléfono."
+ },
+ "images/marca.png": {
+  "provider": "Mercado Libre (CDN de marca de la propia empresa)",
+  "source_url": "https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/6.6.94/mercadolibre/favicon.svg",
+  "creator": "MercadoLibre, Inc.",
+  "license": "Marca registrada de MercadoLibre, Inc. · uso editorial (el video cuenta la historia de la empresa). NO es material de dominio público ni de licencia libre: lo autorizó JP el 4 dic 2026.",
+  "credit": "Logo: marca registrada de MercadoLibre, Inc.",
+  "kind": "logo",
+  "title": "Logotipo vertical de Mercado Libre (isotipo + palabra)",
+  "nota": "Lockup vertical. Para superficies cuadradas: el mapa y la pantalla del Nasdaq."
+ },
+ "images/tira.png": {
+  "provider": "Mercado Libre (CDN de marca de la propia empresa)",
+  "source_url": "https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/6.6.94/mercadolibre/favicon.svg",
+  "creator": "MercadoLibre, Inc.",
+  "license": "Marca registrada de MercadoLibre, Inc. · uso editorial (el video cuenta la historia de la empresa). NO es material de dominio público ni de licencia libre: lo autorizó JP el 4 dic 2026.",
+  "credit": "Logo: marca registrada de MercadoLibre, Inc.",
+  "kind": "logo",
+  "title": "Logotipo horizontal de Mercado Libre (isotipo + palabra)",
+  "nota": "Lockup horizontal. Para superficies anchas: la pancarta de la nave, las camionetas, el carrito, el cartel del cuarto, el podio y la tarjeta."
  }
 }
