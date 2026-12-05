@@ -101,8 +101,15 @@ def aire(vdir, idx, t0s, t1s, seg, cw, anclada):
 
 def main(vdir, extra=0.0):
     src = open(os.path.join(vdir, 'story.js'), encoding='utf-8').read()
-    caps = [c.replace("\\'", "'") for c in re.findall(r"\bcap:\s*'((?:[^'\\]|\\.)*)'", src)]
+    # Solo los `cap:` que son narración de una escena: al principio de su línea y con texto de verdad.
+    # `cap: '#2A3444'` (el color de la gorra de un actor) se colaba y CORRÍA TODAS LAS ESCENAS UNA
+    # POSICIÓN: el gancho duraba .4 s y la última escena se quedaba fuera del video (4 dic 2026).
+    caps = [c.replace("\\'", "'") for c in
+            re.findall(r"^\s*cap:\s*'((?:[^'\\]|\\.)*)'", src, re.M) if not c.startswith('#')]
     if not caps: sys.exit('❌ story.js no tiene escenas con cap:')
+    nesc = len(re.findall(r"^\s*\{\s*id:\s*'", src, re.M))
+    if nesc and nesc != len(caps):
+        sys.exit(f'❌ {nesc} escenas en story.js pero {len(caps)} cap: — revisa cuál sobra o falta')
     W = json.load(open(os.path.join(vdir, 'build', 'whisper.json'), encoding='utf-8'))
     wd, VDUR = W['words'], W['duration']
 

@@ -64,6 +64,7 @@ const CIELO = '#8CC4E6', CIELO_ALTO = '#4E8CC0', CIELO_GRIS = '#8A97A4', CIELO_P
 const SUELO = '#C8BC9C', ASFALTO = '#6C6862', ACERA = '#B9B1A0';
 const VERDE = '#5E8A48', VERDE_OSC = '#3C5F33';
 const TINTA = '#20282E', CREMA = '#F6F0DE', PIEDRA = '#E6DEC9';
+const GORRA_PRENSA = '#2A3444';   // ver nota en la multitud del Nasdaq
 const MARCA = '#FFE600', MARCA_AZUL = '#2D3277';
 const ALTO_PERSONA = 2.35;
 const MIRA_CAMARA = -.12, MIRA_AVANZA = -.40;      // nunca -1.05: la cara se rompe
@@ -1365,7 +1366,8 @@ marketsite(L) {
   // LOS FOTOGRAFOS, abajo de la tarima y de espaldas: de ahi salen los flashes
   w.fotografos = [];
   for (let i = 0; i < 6; i++) {
-    const a = actor({ ...TRAJE, seed: 50 + i, shirt: '#1B2430', hairStyle: 'bald', cap: '#2A3444' });
+    // GORRA en una constante a propósito: `cap: '...'` literal lo confunde voz3d.py con un cap: de escena.
+    const a = actor({ ...TRAJE, seed: 50 + i, shirt: '#1B2430', hairStyle: 'bald', cap: GORRA_PRENSA });
     a.position.set([-7.2, -5.4, -3.6, 3.6, 5.4, 7.2][i], 0, 3.8 + (i % 2) * .9); a.rotation.y = Math.PI - [-1, -1, -1, 1, 1, 1][i] * .35; w.scene.add(a); w.fotografos.push(a);
     const cam2 = rbox(.5, .34, .4, .08, clay2('#151C26')); cam2.position.set(0, 1.9, -.42); a.add(cam2);
     const lente = L.mesh(new THREE.CylinderGeometry(.14, .14, .26, 12), clay2('#0C1016'));
