@@ -48,4 +48,5 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 
 | Fecha | Título | Duración | Notas |
 |---|---|---|---|
+| 2026-12-06 | Todo lo que debes saber de tu aguinaldo: cuánto te toca, cuánto te quita el SAT y qué hacer con él | 8:05 | 45 escenas · SAT en el gancho · comparación de 6 países · escalera de 11 ETFs · modo sin voz |
 | 2026-11-29 | Así invertiría hoy en México y en Latinoamérica si empezara desde cero | 11:44 | 52 escenas · canasta 3D · gráficas pictóricas · modo sin voz |
