@@ -2,7 +2,7 @@
 **Publicar: SÁBADO 5 dic 2026** (puente al largo del domingo sobre el aguinaldo)
 
 **Este video YA LLEVA VOZ** (Francisco, vidIQ, una sola toma — 14 créditos). No hay que grabar nada.
-Duración 68.2 s · 10 escenas · 176 palabras · 160 palabras/min · animación original en 3D.
+Duración 66.6 s · 10 escenas · 176 palabras · 160 palabras/min · animación original en 3D.
 Música al 60% del nivel de la voz (medido), pico en −0.5 dBFS.
 Cierra con pregunta y **avisa en pantalla (pizarrón) que el domingo sale el largo**.
 Lleva logotipos reales: Mercado Libre, eBay y nueve marcas en la escena del Nasdaq.
