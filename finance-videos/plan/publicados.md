@@ -35,6 +35,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 ## Publicaciones (pestaña Publicaciones de YouTube; skill `/publicacion`)
 | Fecha | Tema | Carpeta |
 |---|---|---|
+| sáb 5 dic 2026 ≈17:00 | Las 14 empresas de chips cayeron el viernes 4 y aun así la mayoría cerró la semana arriba; ninguna cerca de su máximo | `videos/2026-12-05-POST-CHIPS/` |
 | mar 1 dic 2026 ≈17:00 | Diciembre arrancó al revés: Wall Street subió y la BMV fue la única que cerró abajo (0.41%) | `videos/2026-12-01-POST-DICIEMBRE/` |
 | lun 30 nov 2026 ≈17:00 | Noviembre cerró y la BMV fue el único índice grande que ganó (+3.09%); en dólares cerró 1.3% abajo | `videos/2026-11-30-POST-NOVIEMBRE/` |
 | sáb 28 nov 2026 ≈17:00 | El dato de la semana: el dólar cerró en 19.70 pesos, su nivel más alto en un año (+3.2% en la semana, +9.6% en 2026) | `videos/2026-11-28-POST-PESO/` |

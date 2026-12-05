@@ -1,0 +1,54 @@
+{
+  "title": "Las 14 empresas de chips cayeron el viernes, y aun así la mayoría cerró la semana arriba",
+  "host": { "outfit": "polo", "accessory": "ninguno", "prop": "ninguno" },
+  "sources": "Yahoo Finance · cierres del viernes 4 de diciembre de 2026",
+  "slides": [
+    {
+      "type": "portada",
+      "kicker": "Semana del 27 de noviembre al 4 de diciembre de 2026",
+      "title": "Catorce empresas de chips. El viernes cayeron las catorce.",
+      "size": 58,
+      "sub": "Y aun así, la mayoría cerró la semana en verde.",
+      "host": { "act": "senala", "mood": "down" },
+      "host_size": 250
+    },
+    {
+      "type": "rondas",
+      "kicker": "Cómo cerraron la semana",
+      "title": "Del 27 de noviembre al 4 de diciembre",
+      "sub": "Variación de cierre a cierre.",
+      "show_names": true,
+      "rows": [
+        {"name": "Micron",   "value": 12.39, "text": "12.39%"},
+        {"name": "Marvell",  "value": 8.09,  "text": "8.09%"},
+        {"name": "AMD",      "value": 6.27,  "text": "6.27%"},
+        {"name": "Nvidia",   "value": -7.76, "text": "(7.76%)"},
+        {"name": "Qualcomm", "value": -9.65, "text": "(9.65%)"}
+      ]
+    },
+    {
+      "type": "dato",
+      "kicker": "Pero el viernes 4, todas abajo",
+      "title": "Ninguna de las catorce se salvó",
+      "bullets": [
+        "La que menos cayó fue Qualcomm, 4.18%",
+        "La que más, AMD, 8.01% en un solo día",
+        "Nvidia cerró el viernes 7.81% abajo"
+      ]
+    },
+    {
+      "type": "rondas",
+      "kicker": "Y el contexto que casi nadie pone",
+      "title": "Qué tan lejos están de su máximo de 12 meses",
+      "show_names": true,
+      "rows": [
+        {"name": "Intel",    "value": -58.5, "text": "(58.5%)"},
+        {"name": "Appl. Mat.","value": -55.5, "text": "(55.5%)"},
+        {"name": "Lam Res.", "value": -54.7, "text": "(54.7%)"},
+        {"name": "Marvell",  "value": -52.0, "text": "(52.0%)"},
+        {"name": "Nvidia",   "value": -42.0, "text": "(42.0%)"}
+      ]
+    }
+  ],
+  "text": "En la semana del 27 de noviembre al 4 de diciembre de 2026, las catorce empresas de semiconductores que seguimos cayeron el viernes. Todas. La que menos, Qualcomm, un 4.18%; la que más, AMD, un 8.01% en un solo día.\n\nY aun así la mayoría cerró la semana en verde: Micron subió 12.39%, Marvell 8.09% y AMD 6.27%. Del otro lado, Nvidia perdió 7.76% y Qualcomm 9.65%.\n\nEl contexto que casi nadie pone: ninguna está cerca de su máximo de los últimos doce meses. Intel está 58.5% abajo, Applied Materials 55.5% y Nvidia 42%.\n\nUna semana verde no borra un año en rojo. ¿Tú en qué plazo mides?\n\nFuente: Yahoo Finance, cierres del viernes 4 de diciembre de 2026.\nContenido educativo. No es asesoría financiera ni una recomendación de compra o venta.\nCosta Studio Finance, by JP Armendáriz.\n\n#semiconductores #Nvidia #inversiones"
+}
