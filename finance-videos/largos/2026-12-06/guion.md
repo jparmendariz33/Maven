@@ -1,260 +1,300 @@
-# Guion de rodaje · largo del domingo 6 de diciembre de 2026
+# Guion de rodaje · largo del domingo 6 de diciembre de 2026 — **v2**
 
-**Título:** Qué hacer con tu aguinaldo: 5 opciones ordenadas por riesgo
-**Búsqueda objetivo:** "en que invertir mi aguinaldo"
-**Formato:** 16:9 · 1920×1080 · 34 escenas · ~750 palabras · 6:15–6:40 estimado · modo sin voz (JP graba)
-**Eje del calendario:** 🛡️ Patrimonio en México (Defensa) · 📅 aguinaldo
-
----
-
-## ⚠️ El problema que encontré con el plan original, y cómo lo resolví
-
-El calendario traía estos cinco capítulos: (1) deudas caras, (2) fondo de emergencia, (3) CETES,
-(4) ETFs, (5) un gusto. **Cuatro de los cinco son exactamente el largo del 29 de noviembre**
-("Así invertiría hoy en México…"): su paso 1 fue deudas caras + fondo de emergencia, su paso 3 fue
-CETES con las apps y sus tasas, y sus pasos 4 y 5 fueron plataformas y ETFs. Publicar eso a siete
-días rompe la regla de no repetir nada de `publicados.md`.
-
-**Qué hice.** Mismo título y misma búsqueda objetivo —valen, y la temporada es ahora—, pero el
-contenido se mueve a **la aritmética propia del aguinaldo**, que es lo único que el largo pasado no
-tocó:
-
-1. **Se añade un capítulo que no existía:** cuánto del aguinaldo es tuyo de verdad. La ley, el
-   mínimo, la parte proporcional y la exención de ISR. Nadie hace ese cálculo y es el que cambia la
-   cifra con la que decides todo lo demás.
-2. **La deuda de tarjeta deja de ser un consejo y se vuelve un número.** El largo pasado decía
-   "paga tus deudas caras". Aquí está la tasa real que publica Banco de México —**51.34%**— puesta
-   junto a lo que paga un CETE hoy —**6.20%**—. Ocho veces. Ése es el video.
-3. **Los escalones 3 y 4 (CETES y ETFs) se cuentan en una escena cada uno y mandan al largo del
-   domingo pasado.** Eso convierte el traslape en una virtud: es exactamente el video relacionado
-   que los datos de vidIQ dicen que el canal necesita (los largos retienen 86 s y no les llega
-   nadie).
-4. **El escalón 5 crece.** "Un gusto, con presupuesto" era una línea en el calendario y es el único
-   capítulo verdaderamente del aguinaldo. Se queda con escena propia y con el reparto en dona.
-
-## Lo que quedó decidido
-
-- **Nada de las iniciativas para subir el aguinaldo a 30 días.** Hay varias y ninguna está aprobada:
-  el texto vigente de la LFT dice quince días. Entrar ahí es política y está prohibido en el canal.
-  Se cuenta la ley como está hoy, sin adjetivos.
-- **El ISR exacto no se calcula en pantalla.** El procedimiento de retención es opcional entre dos
-  métodos y depende de la tabla mensual: cualquier cifra que pusiéramos sería discutible. Lo que sí
-  es exacto y útil es **el umbral exento**, y eso es lo que va.
-- **La escalera es el hilo visual de todo el video**, con JP en 3D subiéndola. Aparece en el minuto
-  1:10 y vuelve en cada capítulo con el escalón actual encendido, para que nunca se pierda dónde va.
-- **Las columnas son pictóricas** (`ICON` + `pila()`): el 51.34% son tarjetas de crédito apiladas,
-  el 6.20% son monedas. Es la gráfica que funcionó la semana pasada y aquí el contraste es el tema.
-- **Los primeros 15 segundos llevan tres planos** (regla de la retención del 29 nov): gancho →
-  la fecha límite → el número grande.
-- **Cierre con principio general**, nunca con veredicto ni con "invierte en X".
-
-## Datos verificados que entran (todos de fuente primaria)
-
-| Dato | Cifra | Fuente primaria | Cómo lo nombra la fuente |
-|---|---|---|---|
-| Aguinaldo mínimo legal | **15 días de salario, "por lo menos"** | Ley Federal del Trabajo, **art. 87**, texto vigente (última reforma de la ley DOF 14-05-2026) | *"un aguinaldo anual… equivalente a quince días de salario, por lo menos"* |
-| Fecha límite de pago | **antes del 20 de diciembre** | LFT art. 87 | *"deberá pagarse antes del día veinte de diciembre"* |
-| Parte proporcional | **sí, cualquiera que fuere el tiempo trabajado** | LFT art. 87, 2º párrafo | *"la parte proporcional del mismo, conforme al tiempo que hubieren trabajado"* |
-| Exención de ISR | **30 días de salario mínimo general** | Ley del ISR, **art. 93 fr. XIV** | *"hasta el equivalente del salario mínimo general… elevado a 30 días"* |
-| UMA 2026 | **$117.31 diarios** | INEGI, publicada en **DOF 9 ene 2026**, vigente desde el 1 feb 2026 | "Unidad de Medida y Actualización" |
-| **Monto exento del aguinaldo** | **$3,519.30** | 30 × $117.31 (aritmética sobre las dos anteriores) | — |
-| Tasa efectiva de tarjeta de crédito | **51.34%** · no totaleros **sin** promociones | Banco de México, **SIE cuadro CF840**, bimestre **ene-feb 2026** | "Tasa efectiva promedio ponderado por saldo de tarjetas de crédito" |
-| — mismo cuadro, referencia | 36.29% no totaleros (con y sin promociones) · 22.82% todos los clientes | Banxico CF840, ene-feb 2026 | idem |
-| CETES 28 días | **6.20%** | Banco de México, **SIE cuadro CF107**, colocación del **26 nov 2026** | "Tasa de rendimiento" |
-
-**Dos precisiones que NO se pueden perder al rotular:**
-- El 51.34% **no es el CAT** y no es lo que paga todo el mundo. Es la tasa efectiva de quien **no
-  liquida su saldo completo** y **no trae una promoción a meses**. Si pagas completo, no pagas
-  intereses. En pantalla va con esa letra chica, siempre.
-- La exención la fija la ley en **salario mínimo**, y se calcula con la **UMA** por la desindexación
-  de 2016. El rótulo dice "30 días de UMA" y el pie de fuente dice el artículo.
-
-**Marcados `ilustrativo`:** el sueldo de ejemplo de $7,000 al mes y el reparto 50/30/20. No son
-datos de nadie: son supuestos nuestros.
+**Título:** Todo lo que debes saber de tu aguinaldo: cuánto te toca, cuánto te quita el SAT y qué hacer con él
+**Búsqueda objetivo:** "aguinaldo" (+73.7% de crecimiento, 181 mil búsquedas al mes, México 25%)
+**Miniatura:** cara de JP + **logo del SAT** + bloque 3+2 de plataformas · texto `¿CUÁNTO TE QUITA EL SAT?`
+**Formato:** 16:9 · modo sin voz (JP graba) · ~44 escenas · 6:30–7:00
 
 ---
 
-# Las 34 escenas
+## Qué cambió respecto de la v1, y por qué
+
+- **El SAT sube al gancho.** vidIQ: el video más fuerte del tema es del impuesto (352 mil vistas,
+  VPH 2.61, 5.9% de likes). La gente no busca "dónde invertir": busca cuánto le van a quitar.
+- **El video deja de ser una lista de opciones y se vuelve "todo lo que debes saber"**: qué es, por
+  qué existe, cuánto te toca, cuánto te quitan, qué hacer.
+- **Entra la comparación regional** (una escena) y **la escalera de riesgo** con ETFs y acciones.
+- **El gusto deja de ser un permiso y se vuelve una advertencia con tope**, con el carrito que se
+  desfonda.
+- **Fuera el paraguas y la tormenta**: ya se usaron el 29 de noviembre.
+
+## La promesa del gancho, con tu corrección
+
+> «…vas a saber exactamente qué es, **cuánto te van a quitar y qué hacer con lo que te quede**.»
+
+Quité "cada peso": quien lo vea desde Colombia o Perú no cuenta en pesos.
+
+## Datos verificados
+
+| Dato | Cifra | Fuente |
+|---|---|---|
+| Mínimo legal | **15 días**, pagadero **antes del 20 de diciembre** | LFT art. 87 (texto vigente) |
+| Parte proporcional | sí, cualquiera que sea el tiempo trabajado | LFT art. 87, 2º párrafo |
+| **Antes de 1970 era voluntario** | la reforma de ese año lo volvió obligatorio | **Profedet (STPS, gob.mx)** |
+| **El mínimo no sube desde 1970** | sigue en 15 días | Profedet · Milenio |
+| Exención de ISR | **30 días de UMA = $3,519.30** | LISR art. 93 fr. XIV · UMA 2026 $117.31 (DOF 9 ene 2026) |
+| Tarjeta de crédito | **51.34%** · no totaleros sin promoción | Banxico SIE CF840, ene-feb 2026 |
+| CETES 28 días | **6.20%** | Banxico SIE CF107, 26 nov 2026 |
+| Las 7 grandes en el S&P 500 | **alrededor de un tercio** | varias fuentes, 32–35% según metodología |
+
+**Comparación regional — `[VERIFICAR]` cada una en su ley antes de grabar** (hoy vienen de
+comparativos, no de fuente primaria): Colombia 30 días · Perú un sueldo · Brasil un sueldo ·
+Argentina medio sueldo en diciembre · Chile sin obligación legal general.
+
+**Lo que NO afirmo:** por qué el legislador lo hizo obligatorio. Busqué la exposición de motivos de
+1970 y no la encontré. Tu hipótesis (que diciembre es de mucho gasto) es razonable, pero sin la
+fuente no se dice como hecho. Lo que sí es verificable —que antes era un regalo voluntario y que el
+mínimo lleva 56 años congelado— cuenta la misma historia y es más fuerte.
+
+## La escalera de riesgo: cómo la escribo para que no sea una recomendación
+
+Es la parte más delicada del video. La regla: **se explica qué sigue cada instrumento y qué tan
+concentrado es; nunca cuál es mejor ni cuál comprar.** El orden es por concentración, que es un hecho
+estructural, no una opinión.
+
+| Escalón | Qué es | Qué tan repartido |
+|---|---|---|
+| 1 | **VT** | Miles de empresas de decenas de países |
+| 2 | **VTI** | Todo el mercado de EE.UU. |
+| 3 | **VOO** | Las 500 más grandes de EE.UU. |
+| 4 | **VOOG** | Solo las de crecimiento del S&P 500 |
+| 5 | **SMH** | Un solo sector: semiconductores |
+| 6 | **EWZ** | Un solo país: Brasil |
+| 7 | **Acciones sueltas** | Una sola empresa (las 7 grandes como ejemplo) |
+
+**Y el remate que vuelve educativa la sección en vez de una lista de compras:** esas siete ya pesan
+alrededor de un tercio del S&P 500, así que quien tiene un ETF del índice **ya las trae adentro**.
+Comprarlas aparte no diversifica: concentra. **`[VERIFICAR]`** qué instrumentos ofrece hoy cada
+plataforma antes de rotularlo.
+
+---
+
+# Las escenas
 
 ### 1 · `hook` — 0:00
-> «El aguinaldo no es un regalo de la empresa. Es una parte de tu sueldo que la ley te obliga a recibir una vez al año.»
+> «El 20 de diciembre, a más tardar, vas a tener tu aguinaldo en la mano.»
 
-**VE:** fondo oscuro de la paleta. Un sobre de nómina entra desde abajo y se abre. **JP en 3D** abajo a la derecha, chico, señalando el sobre. Rótulo en dos tiempos: `EL AGUINALDO` y 0.3 s después, en acento, `NO ES UN BONO`.
+**VE:** foto real de fondo · **el sobre de aguinaldo en 3D** entra y se abre · **JP en 3D** abajo a la izquierda. Rótulo en dos tiempos: `TU AGUINALDO` → `ANTES DE QUE SE TE VAYA`.
 
-### 2 · `bignum` — 0:06 · **corte de plano**
-> «Y tiene fecha: antes del 20 de diciembre, por ley.»
+### 2 · `statement` — la promesa · **corte**
+> «Antes de que se te vaya: al final de este video vas a saber exactamente qué es, cuánto te van a quitar y qué hacer con lo que te quede.»
 
-**VE:** primer plano de un calendario de diciembre; el 20 se enciende en acento y el reloj `ICON.reloj` avanza al lado. Pie: `Fuente: Ley Federal del Trabajo, art. 87`.
+**VE:** tres fichas que entran una por una: `QUÉ ES` · `CUÁNTO TE QUITAN` · `QUÉ HACER`.
 
-### 3 · `bignum` — 0:12 · **corte de plano**
-> «Pero esto es lo que casi nadie hace: con el aguinaldo se puede ganar 51.34% garantizado. Y no es invirtiéndolo.»
+### 3 · `bignum` — el anzuelo del SAT · **corte**
+> «Y te adelanto la que más duele: hay una parte de tu aguinaldo que no paga nada de impuesto, y casi nadie sabe cuál es.»
 
-**VE:** `51.34%` a toda pantalla, entrando de golpe. Debajo, chico: `tasa efectiva anual de tarjeta de crédito · clientes que no liquidan su saldo, sin promoción`. Pie: `Fuente: Banxico, SIE CF840, ene-feb 2026`.
+**VE:** `$3,519.30` entra de golpe, y se tapa a medias con una cinta `¿POR QUÉ ESTA CIFRA?`. Pie: `Ley del ISR, art. 93 fr. XIV`.
 
-### 4 · `statement` — la promesa
-> «En este video te voy a ordenar cinco cosas que puedes hacer con tu aguinaldo, de la que más te conviene a la que menos. Y vas a ver que la primera no es una inversión.»
+### 4 · `chapter` — Qué es
+> «Empecemos por lo básico. El aguinaldo no es un regalo de la empresa: es parte de tu sueldo, y la ley obliga a pagártelo una vez al año.»
 
-**VE:** la **escalera de 5 escalones** se dibuja de izquierda a derecha, los cinco apagados y sin etiqueta todavía. JP en 3D al pie del primer escalón, de perfil, mirando hacia arriba.
+**VE:** rótulo `1 · QUÉ ES` · el sobre 3D girando.
 
-### 5 · `chapter` — Paso 0
-> «Antes de decidir qué hacer con él, hay que saber cuánto es tuyo de verdad. Porque no todo lo que dice tu recibo llega a tu cuenta.»
+### 5 · `timeline` — por qué existe
+> «Y no siempre fue así. Antes de 1970 sí era un regalo: el patrón lo daba en Navidad si quería. La reforma a la Ley Federal del Trabajo de ese año lo volvió obligatorio.»
 
-**VE:** rótulo `PRIMERO: ¿CUÁNTO ES TUYO?` · el sobre de la escena 1 vuelve, ahora con una parte sombreada.
+**VE:** línea de tiempo `ANTES DE 1970 · voluntario` → `1970 · obligatorio por ley` → `HOY`. Pie: `Profedet (STPS)`.
 
-### 6 · `rows` — la ley
-> «La ley dice quince días de salario, por lo menos. Eso es el mínimo; tu empresa te puede dar más, nunca menos.»
+### 6 · `metric` — el dato que pica
+> «Y algo llamativo: el mínimo que fijó esa ley, quince días de salario, no se ha movido en más de cincuenta años.»
 
-**VE:** dos filas. `MÍNIMO LEGAL · 15 días de salario` con el billete `ICON.billete` ondeando · `FECHA LÍMITE · antes del 20 de diciembre`. Pie: `Fuente: LFT, art. 87`.
+**VE:** `15 días` grande · debajo `sin cambio desde 1970` · un reloj que gira muy rápido. Pie: `Profedet · LFT art. 87`.
 
-### 7 · `statement` — proporcional
-> «Y si no cumpliste el año completo, te toca la parte proporcional al tiempo que trabajaste, aunque hayas entrado en noviembre.»
+### 7 · `chapter` — Cuánto te toca
+> «Segundo: cuánto te toca.»
 
-**VE:** una barra de 12 meses se llena solo hasta noviembre y el monto de abajo baja con ella, en vivo. Pie: `Fuente: LFT, art. 87, segundo párrafo`.
+**VE:** rótulo `2 · CUÁNTO TE TOCA`.
 
-### 8 · `chapter` — el impuesto
-> «Y luego viene el impuesto.»
+### 8 · `rows` — el mínimo y la fecha
+> «Quince días de salario, por lo menos. Tu empresa te puede dar más, nunca menos. Y la fecha límite es el 20 de diciembre.»
 
-**VE:** rótulo `Y LUEGO, EL ISR` · el sobre se parte en dos pedazos de distinto tamaño.
+**VE:** dos filas con sus cifras. Pie: `LFT art. 87`.
 
-### 9 · `bignum` — el umbral
-> «Una parte de tu aguinaldo está exenta: treinta días de la unidad de medida y actualización, que este año son tres mil quinientos diecinueve pesos con treinta centavos. Lo que recibas por debajo de esa cifra no paga nada de impuesto. Lo que pase de ahí, sí.»
+### 9 · `statement` — proporcional
+> «Si no cumpliste el año completo, te toca la parte proporcional al tiempo que trabajaste, aunque hayas entrado en noviembre.»
 
-**VE:** `$3,519.30` grande. Debajo: `30 días de UMA · UMA 2026 = $117.31`. Una línea horizontal marca el umbral y una columna de billetes sube hasta cruzarla: lo que queda abajo se queda verde, lo que la pasa se vuelve gris. Pie: `Fuentes: Ley del ISR, art. 93 fr. XIV · UMA 2026, INEGI (DOF 9 ene 2026)`.
+**VE:** barra de 12 meses que se llena parcialmente y el monto baja con ella. **JP en 3D.**
 
-### 10 · `compare` — en números
-> «En números: si ganas alrededor de siete mil pesos al mes, tus quince días caen completos en la parte exenta y no te retienen nada. Si ganas más, la diferencia paga impuesto, y por eso el aguinaldo que te llega siempre es menor que el que calculaste.»
+### 10 · `chapter` — fuera de México
+> «Ahora, si me ves desde otro país, esto cambia bastante.»
 
-**VE:** dos columnas. Izquierda `$7,000 al mes` → `aguinaldo $3,500` → `ISR: $0`. Derecha `$18,000 al mes` → `aguinaldo $9,000` → `paga ISR sobre $5,480.70`. Las dos con la etiqueta `ilustrativo` pegada al sueldo. **JP en 3D** señalando la columna izquierda.
+**VE:** las cinco banderas entrando.
 
-### 11 · `chapter` — Escalón 1
-> «Escalón uno, y es el que más dinero te hace: la deuda de tu tarjeta de crédito.»
+### 11 · `rows` + banderas — la comparación
+> «En Colombia son treinta días. En Perú y en Brasil, un sueldo completo. En Argentina, medio sueldo en diciembre y la otra mitad en junio. Y en Chile no hay obligación legal: depende de cada empresa.»
 
-**VE:** la escalera vuelve; **el escalón 1 se enciende** y se etiqueta `DEUDA CARA`. JP en 3D pisándolo. Los otros cuatro siguen apagados.
+**VE:** filas con bandera, país y cuánto. Pie: `[VERIFICAR] ley de cada país`.
 
-### 12 · `statement` — la letra chica primero
-> «Banco de México publica la tasa que de verdad pagan los tarjetahabientes. Si pagas tu saldo completo cada mes, no pagas intereses.»
+### 12 · `statement` — el remate
+> «México, con quince días, es de los que menos paga de la región.»
 
-**VE:** la tarjeta `ICON.tarjeta` se balancea sola en el centro. Rótulo: `SI PAGAS COMPLETO, NO PAGAS INTERESES`.
+**VE:** la fila de México se queda sola y encendida, las demás se apagan.
 
-### 13 · `bars` — **la gráfica del video**
-> «Pero si no lo pagas completo y no tienes una promoción a meses, la tasa efectiva promedio es 51.34% al año. Ponlo junto a lo que paga un CETE a 28 días hoy: 6.20%. Son ocho veces.»
+### 13 · `chapter` — El SAT
+> «Y ahora sí, la pregunta que todos hacen: ¿cuánto se queda el SAT?»
 
-**VE:** dos columnas **pictóricas** con eje X y eje Y visibles. La de `51.34%` hecha de **tarjetas de crédito apiladas**; la de `6.20%` hecha de **una sola moneda** que gira. El valor de cada columna aparece solo cuando la pila está completa. Letra chica bajo la columna alta: `clientes que no liquidan su saldo, sin promoción`. Pie: `Fuentes: Banxico, SIE CF840 (ene-feb 2026) y CF107 (colocación 26 nov 2026)`.
+**VE:** rótulo `3 · CUÁNTO TE QUITAN` · **logo del SAT**.
 
-### 14 · `statement` — por qué importa
+### 14 · `bignum` — la exención
+> «La ley del impuesto sobre la renta exenta una parte: treinta días de la UMA. Con el valor de este año son tres mil quinientos diecinueve pesos con treinta centavos.»
+
+**VE:** la cinta de la escena 3 se cae y revela `$3,519.30` completo. Pie: `LISR art. 93 fr. XIV · UMA 2026 (DOF)`.
+
+### 15 · `cascade` — qué parte paga
+> «Debajo de esa cifra no te retienen nada. Lo que la pase, sí paga impuesto.»
+
+**VE:** cascada `Tu aguinaldo` → `Paga ISR` (rojo) → `Libre de impuesto` (verde). Etiqueta `ilustrativo`.
+
+### 16 · `compare` — en la práctica
+> «En la práctica: si ganas alrededor de siete mil al mes, tus quince días caen completos en la parte exenta. Si ganas más, la diferencia es ingreso gravable, y por eso el aguinaldo que te llega siempre es menor al que calculaste.»
+
+**VE:** dos tarjetas, las dos con `ilustrativo`.
+
+### 17 · `chapter` — Qué hacer
+> «Ya sabes cuánto es tuyo. Ahora, qué hacer con él, en orden: de lo que más te conviene a lo que menos.»
+
+**VE:** rótulo `4 · QUÉ HACER` · **el sobre 3D se abre y los billetes se reparten en cuatro montones**.
+
+### 18 · `chapter` — Paso 1
+> «Primero: tu deuda de tarjeta. Y no es un consejo, es una cuenta.»
+
+**VE:** rótulo `PASO 1 · TU DEUDA DE TARJETA`.
+
+### 19 · `app` — la tarjeta
+> «Banco de México publica la tasa que de verdad pagan los tarjetahabientes. Si liquidas tu saldo cada mes, no pagas intereses.»
+
+**VE:** pantalla de app redibujada, saldo y tasa. `ilustrativo`. Pie: `Banxico CF840`.
+
+### 20 · `bars` — las ocho veces
+> «Pero si no lo liquidas y no traes promoción a meses, la tasa efectiva promedio es 51.34% al año. Ponlo junto a lo que paga un CETE a 28 días hoy: 6.20%. Son ocho veces.»
+
+**VE:** columnas pictóricas: tarjetas apiladas contra una moneda. Ejes visibles. Pie: `Banxico CF840 y CF107`.
+
+### 21 · `statement` — por qué importa
 > «Cada peso que uses para bajar esa deuda te está dando 51.34% seguro, sin riesgo y sin impuestos. No hay ninguna inversión que te ofrezca eso.»
 
-**VE:** la columna de tarjetas se va vaciando de arriba hacia abajo, tarjeta por tarjeta, mientras un contador baja. El escudo `ICON.escudo` late al lado de la palabra `seguro`.
+**VE:** la pila de tarjetas se vacía una por una. **JP en 3D.**
 
-### 15 · `statement` — la regla
-> «Por eso la regla es incómoda pero simple: si traes saldo en la tarjeta, ahí va tu aguinaldo. Completo, si alcanza.»
+### 22 · `chapter` — Paso 2
+> «Segundo: tu fondo de emergencia. Tres meses de tus gastos, en algo de donde puedas sacarlo el mismo día. No es una inversión, es un seguro.»
 
-**VE:** rótulo en dos tiempos: `LA REGLA INCÓMODA` y después, en acento, `PRIMERO LA DEUDA`. Fondo limpio, sin gráfica.
+**VE:** rótulo `PASO 2 · TU FONDO` · **los cuatro frascos 3D**, el segundo llenándose.
 
-### 16 · `chapter` — Escalón 2
-> «Escalón dos: tu fondo de emergencia.»
+### 23 · `compare` — de golpe
+> «Y el aguinaldo es la única vez al año en que puedes armarlo de golpe, en vez de a cuentagotas durante doce meses.»
 
-**VE:** escalera; **escalones 1 y 2 encendidos**, el 2 etiquetado `FONDO DE EMERGENCIA`. JP en 3D un escalón más arriba.
+**VE:** `A cuentagotas · 12 meses` contra `De golpe · un día`, resaltado el segundo. `ilustrativo`.
 
-### 17 · `bignum` — tres meses
-> «Tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día. No es una inversión, es un seguro.»
+### 24 · `chapter` — Paso 3
+> «Tercero: el dinero que vas a necesitar pronto, en menos de dos años.»
 
-**VE:** `3 MESES` grande con el paraguas `ICON.paraguas` abierto debajo y la viñeta `VINETA.tormenta` lloviendo encima: la lluvia se detiene bajo la copa del paraguas. El texto se queda en su columna de 960 px.
+**VE:** rótulo `PASO 3 · CORTO PLAZO`.
 
-### 18 · `statement` — por qué el aguinaldo
-> «Y el aguinaldo es la única vez al año en que puedes armarlo de un jalón en vez de a cuentagotas.»
+### 25 · `app` — cetesdirecto
+> «Ahí va a algo que no se mueva: CETES a 28 días, que hoy pagan 6.20%, o un pagaré a plazo en un banco o una sofipo regulada.»
 
-**VE:** doce monedas pequeñas cayendo de una en una a la izquierda contra un solo montón que cae completo a la derecha. Rótulo: `DE UN JALÓN, NO A CUENTAGOTAS`.
+**VE:** app de cetesdirecto redibujada, con su logo. `ilustrativo`. Pie: `Banxico CF107`.
 
-### 19 · `chapter` — Escalón 3
-> «Escalón tres: el dinero que vas a necesitar pronto, en menos de dos años.»
+### 26 · `chapter` — Paso 4
+> «Y cuarto: el largo plazo. Aquí conviene explicar algo que casi siempre se cuenta mal.»
 
-**VE:** escalera; **tres escalones encendidos**, el 3 etiquetado `CORTO PLAZO`. JP en 3D.
+**VE:** rótulo `PASO 4 · LARGO PLAZO`.
 
-### 20 · `rows` — corto plazo, y al largo pasado
-> «Ahí va a algo que no se mueva: CETES a 28 días, que hoy pagan 6.20%, o un pagaré a plazo. Esto lo expliqué completo en el video del domingo pasado, plataforma por plataforma, y te lo dejo en la descripción.»
+### 27 · `statement` — la idea
+> «No todo lo que llamamos invertir tiene el mismo riesgo. Piénsalo como una escalera, de lo más repartido a lo más concentrado.»
 
-**VE:** dos filas con `CETES 28 días · 6.20%` y `Pagaré a plazo · tasa según la institución`. Abajo, una tarjeta de video relacionado con la miniatura del largo del 29 de noviembre. Pie: `Fuente: Banxico, SIE CF107, colocación del 26 nov 2026`.
+**VE:** los siete escalones se dibujan vacíos, de abajo hacia arriba.
 
-### 21 · `chapter` — Escalón 4
-> «Escalón cuatro: el largo plazo, más de dos años.»
+### 28 · `rows` + logos — abajo de la escalera
+> «Hasta abajo, lo más repartido: un ETF que sigue a todo el mundo. Compras una sola cosa y adentro vienen miles de empresas de decenas de países. Un escalón arriba, uno que sigue a todo el mercado de Estados Unidos. Y luego uno que sigue solo a las 500 empresas más grandes.»
 
-**VE:** escalera; **cuatro escalones encendidos**, el 4 etiquetado `LARGO PLAZO`.
+**VE:** tres filas: `VT · todo el mundo` · `VTI · todo EE.UU.` · `VOO · las 500 más grandes`.
 
-### 22 · `canasta` (prop 3D) — los ETFs
-> «Aquí van los ETFs, que son canastas de muchas empresas en una sola compra. También lo vimos completo el domingo pasado.»
+### 29 · `rows` — arriba de la escalera
+> «Más arriba empiezas a concentrarte: uno de puras empresas de crecimiento, uno de un solo sector como semiconductores, o uno de un solo país, como Brasil.»
 
-**VE:** la **canasta 3D** de la semana pasada, con las placas cayendo dentro. Portafolio **por sectores, sin un solo nombre de empresa**. El texto se queda en su columna.
+**VE:** tres filas: `VOOG · crecimiento` · `SMH · semiconductores` · `EWZ · Brasil`.
 
-### 23 · `statement` — lo que sí agrega hoy
-> «Lo único que agrego hoy: el aguinaldo es dinero que no estaba en tu presupuesto, así que es el mejor dinero que existe para empezar algo de largo plazo. No le quitas nada a tu mes.»
+### 30 · `statement` + logos — hasta arriba
+> «Y hasta arriba, lo más concentrado que existe: comprar acciones de una sola empresa. Las siete grandes de tecnología son el ejemplo que todo el mundo conoce.»
 
-**VE:** un calendario mensual con todos los días ya comprometidos en gris y un bloque aparte, en acento, flotando fuera de él. Rótulo: `DINERO QUE NO ESTABA EN TU MES`. **JP en 3D**.
+**VE:** los **siete logos** en bloque 3+2+2 sobre fondo oscuro.
 
-### 24 · `chapter` — Escalón 5
-> «Y escalón cinco: un gusto. En serio.»
+### 31 · `donut` — el detalle que cambia todo
+> «Pero aquí está el detalle: esas siete pesan alrededor de un tercio del S&P 500. Si ya tienes un ETF que sigue ese índice, ya las traes adentro.»
 
-**VE:** escalera con **los cinco escalones encendidos**, el 5 etiquetado `UN GUSTO`. JP en 3D arriba, por primera vez mirando a cámara.
+**VE:** dona del S&P 500 con un tercio resaltado, los siete logos dentro de ese gajo. Pie: `varias fuentes, 32–35% según metodología`.
 
-### 25 · `statement` — el permiso
-> «Si pagaste tu deuda, tienes tu fondo y ya guardaste algo, gastarte una parte en algo que querías no es un error financiero.»
+### 32 · `statement` — el criterio
+> «Comprarlas aparte no te diversifica más: te concentra más en lo mismo. Y eso no está mal ni bien. Solo tienes que saber que lo estás haciendo.»
 
-**VE:** tres palomitas que se van marcando una por una a la izquierda; cuando la tercera se marca, se abre un candado a la derecha.
+**VE:** rótulo en dos tiempos: `NO ES DIVERSIFICAR` → en acento, `ES CONCENTRAR`. **JP en 3D.**
 
-### 26 · `statement` — y por qué
-> «Es lo que hace que el año que viene vuelvas a hacer todo esto. Ponle un número antes de salir a gastarlo: un porcentaje fijo, decidido en frío.»
+### 33 · `rows` + logos — dónde
+> «En México puedes comprar casi todo esto desde GBM, Kuspit o Nu, y los CETES desde cetesdirecto.»
 
-**VE:** rótulo `DECÍDELO EN FRÍO` · la flecha `ICON.flecha` flotando en círculo, cerrando el ciclo del año.
+**VE:** filas con los logos de las plataformas. Pie: `[VERIFICAR] catálogo de cada plataforma`.
 
-### 27 · `donut` — el reparto
+### 34 · `chapter` — Paso 5
+> «Y quinto, el que más me importa: date un gusto. En serio.»
+
+**VE:** rótulo `PASO 5 · UN GUSTO` · el cuarto frasco, el más chico.
+
+### 35 · `list` — las tres condiciones
+> «Si ya pagaste tu deuda cara, tienes tu fondo y ya apartaste lo que vas a invertir, gastarte una parte en diciembre no es un error. Es lo que hace que el año que viene vuelvas a hacer todo esto.»
+
+**VE:** tres palomitas que se marcan y abren un candado.
+
+### 36 · `statement` — la condición
+> «Pero con una condición, y es la más importante de todo el video: ponle un número antes de salir a gastarlo.»
+
+**VE:** rótulo en dos tiempos: `PONLE UN NÚMERO` → `ANTES DE SALIR`.
+
+### 37 · **el carrito** — la consecuencia, vista
+> «Porque lo que pasa casi siempre es esto: sales por un regalo, te encuentras tres ofertas, y el gusto que ibas a darte con el veinte por ciento se te comió el ochenta.»
+
+**VE:** **objeto 3D nuevo**: un carrito se llena de regalos, **cruza la línea marcada `20%`** y **se desfonda**; todo se cae. Sin rótulo explicativo: se ve.
+
+### 38 · `statement` — el daño
+> «Y ahí se te cayeron los cuatro escalones anteriores.»
+
+**VE:** los cuatro frascos llenos se vacían de golpe.
+
+### 39 · `cascade` — el reparto
 > «Un reparto que funciona, y es solo un ejemplo: la mitad a la deuda o al fondo, según cuál te falte; treinta por ciento a invertir; veinte por ciento al gusto.»
 
-**VE:** dona de tres gajos que se arman al decirse: `50% deuda o fondo` · `30% invertir` · `20% gusto`. Etiqueta `ilustrativo` pegada a la dona.
+**VE:** cascada con los cuatro tramos. Etiqueta `ilustrativo`.
 
-### 28 · `statement` — la variante
-> «Si no traes deuda y ya tienes fondo, la mitad se va a invertir.»
+### 40 · `donut` — la variante
+> «Si no traes deuda y ya tienes fondo, esa mitad se va a invertir.»
 
-**VE:** la misma dona se reacomoda en vivo a `50% invertir · 30% corto plazo · 20% gusto`. Nada se redibuja desde cero: los gajos giran.
+**VE:** la dona se reacomoda en vivo. `ilustrativo`.
 
-### 29 · `list` — los cinco, juntos
-> «Fíjate en el orden, porque es lo único que de verdad importa de este video.»
+### 41 · `statement` — lo que no cambia
+> «El número puede ser otro. Lo que no puede cambiar es que lo decidas antes, en frío, y no formado en la caja.»
 
-**VE:** los cinco escalones como lista, cada uno con su icono a la **derecha y alineados**: deuda (tarjeta) · fondo (paraguas) · corto plazo (moneda) · largo plazo (canasta) · gusto (regalo). Sin marca de agua detrás.
+**VE:** rótulo `DECÍDELO EN FRÍO` · el carrito, ahora con la línea respetada.
 
-### 30 · `statement` — el criterio
-> «Los cinco escalones están puestos de mayor a menor beneficio seguro, no de mayor a menor emoción.»
+### 42 · `list` — los cinco
+> «Los cinco están en ese orden por una razón: de mayor a menor beneficio seguro, no de mayor a menor emoción.»
 
-**VE:** la escalera completa, y una flecha que recorre los cinco escalones de abajo hacia arriba mientras un medidor de "beneficio seguro" baja. Rótulo: `DE MAYOR A MENOR BENEFICIO SEGURO`.
+**VE:** los cinco pasos con sus iconos **a la derecha y alineados**. **JP en 3D.**
 
-### 31 · `bignum` — el recordatorio
+### 43 · `timeline` — la fecha
 > «Y no se te pase la fecha: antes del 20 de diciembre.»
 
-**VE:** el calendario de la escena 2 vuelve, cerrando el paréntesis. Pie: `Fuente: LFT, art. 87`.
+**VE:** diciembre corriendo, el 20 encendido. Pie: `LFT art. 87`.
 
-### 32 · `statement` — el cierre conceptual
-> «El aguinaldo es el único dinero del año que llega sin estar comprometido.»
+### 44 · `outro`
+> «El aguinaldo es el único dinero del año que llega sin estar comprometido. Lo que decidas en diciembre lo vas a traer cargando todo el año que entra. Nos vemos el próximo domingo.»
 
-**VE:** fondo limpio, el sobre de la escena 1 abierto y vacío, y la escalera de fondo muy tenue.
-
-### 33 · `statement` — el principio general
-> «Lo que decidas en diciembre es lo que vas a traer cargando todo el año que entra.»
-
-**VE:** el calendario pasa de diciembre a los doce meses del año siguiente, de un barrido.
-
-### 34 · `outro`
-> «Nos vemos el próximo domingo.»
-
-**VE:** cierre de marca, logo + FINANCE, aviso legal, y **JP en 3D** despidiéndose. Aviso: `Contenido educativo. No es asesoría financiera ni una recomendación de compra o venta.`
+**VE:** cierre de marca · **JP en 3D** · aviso legal.
 
 ---
 
-## Lo que falta y de quién depende
-
-- **Tu OK a este guion** (primera puerta). Hasta que lo des no construyo storyboard ni maqueta.
-- **Decidir si la escalera necesita renderer nuevo.** Tal como está escrita la puedo armar con
-  `list` + el host en 3D, y se ve bien; una `escalera` propia en `engine/long.js` se vería mejor y
-  es ~1 hora de trabajo, cero créditos. Tú dices.
-- **Fotos reales:** para este largo hacen falta pocas y ninguna de marca — sobre de nómina, una
-  tarjeta, un calendario. Las busco con licencia libre en Wikimedia Commons cuando apruebes.
-- **Verificar de nuevo el CETE** el sábado 5 de diciembre: la colocación es semanal y el 6.20% es
-  del 26 de noviembre. Si cambió, se actualizan las escenas 13 y 20.
+## Lo que falta
+- **Tu OK a este guion.** No construyo nada hasta entonces.
+- **La llave de Pexels**, para las fotos de personas y de Navidad.
+- Verificar: las cinco leyes de la región, el catálogo de cada plataforma, y el peso exacto de las siete.
+- Logo de **Microsoft** (tenemos los otros seis de las siete grandes) y el del **SAT**.
