@@ -394,7 +394,27 @@ R.hook = (s, t) => {
 R.statement = (s, t) => {
   const th = themeOf(s), ink = th === 'blue' ? B.arena : B.negro, em = th === 'blue' ? B.mostaza : B.azul;
   if (s.kicker) kicker(s.kicker, L, 300, s.t0 + .1, t, ink);
-  const AW = s.prop ? 960 : CW;                       // la canasta 3D se queda con la derecha
+  const lgs = (s.logos || []).slice(0, 8);
+  const AW = (s.prop || lgs.length) ? 960 : CW;       // la canasta 3D o el bloque de logos se quedan con la derecha
+  // Bloque de logos a la derecha (5 dic 2026). Antes solo `hook` y `canasta` sabían dibujar logos,
+  // así que un `statement` con "logos" los ignoraba en silencio: la escena de las siete grandes
+  // salía sin una sola marca.
+  if (lgs.length) {
+    const cols = Math.min(3, Math.ceil(lgs.length / 2)), filas = Math.ceil(lgs.length / cols);
+    const CE = 150, GAP = 28, BW = cols * CE + (cols - 1) * GAP, BH = filas * CE + (filas - 1) * GAP;
+    const bx = RX - BW, by = 520 - BH / 2, dk = themeOf(s) === 'blue';
+    lgs.forEach((lg, i) => {
+      const im = img(lg); if (!im) return;
+      const t1 = s.t0 + .4 + i * .14, k = seg(t, t1, t1 + .6); if (k <= 0) return;
+      const cx = bx + (i % cols) * (CE + GAP), cy = by + Math.floor(i / cols) * (CE + GAP);
+      const fl = Math.sin((t - s.t0) * .9 + i * 1.7) * 6;          // flotación lenta, nunca quietos
+      const pl = logoPlate(lg, im, dk);
+      C.save(); C.globalAlpha *= ex(k);
+      if (pl) { C.fillStyle = pl; rr(cx - 8, cy - 8 + fl, CE + 16, CE + 16, 18); C.fill(); }
+      contain(im, cx, cy + fl, CE, CE);
+      C.restore();
+    });
+  }
   const size = s.size || 86, lines = wrap(s.text, F.d, 600, size, AW), lh = size * 1.22;
   const y0 = 520 - (lines.length - 1) * lh / 2, emw = (s.emphasis || '').toLowerCase().split(/\s+/).filter(Boolean).map(w => w.replace(/[^\p{L}\p{N}%$]/gu, ''));
   lines.forEach((l, i) => {

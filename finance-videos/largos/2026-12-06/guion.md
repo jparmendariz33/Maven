@@ -52,15 +52,23 @@ Es la parte más delicada del video. La regla: **se explica qué sigue cada inst
 concentrado es; nunca cuál es mejor ni cuál comprar.** El orden es por concentración, que es un hecho
 estructural, no una opinión.
 
-| Escalón | Qué es | Qué tan repartido |
-|---|---|---|
-| 1 | **VT** | Miles de empresas de decenas de países |
-| 2 | **VTI** | Todo el mercado de EE.UU. |
-| 3 | **VOO** | Las 500 más grandes de EE.UU. |
-| 4 | **VOOG** | Solo las de crecimiento del S&P 500 |
-| 5 | **SMH** | Un solo sector: semiconductores |
-| 6 | **EWZ** | Un solo país: Brasil |
-| 7 | **Acciones sueltas** | Una sola empresa (las 7 grandes como ejemplo) |
+| | Ticker | Nombre oficial | Qué sigue |
+|---|---|---|---|
+| **Todo el mundo** | **VT** | Vanguard Total World Stock ETF | Miles de empresas de todo el mundo |
+| **Una región** | **VTI** | Vanguard Total Stock Market ETF | Todo el mercado de EE.UU. |
+| | **VXUS** | Vanguard Total International Stock ETF | Todo lo que NO es EE.UU. |
+| | **VWO** | Vanguard FTSE Emerging Markets ETF | Mercados emergentes |
+| **Un índice** | **VOO** | Vanguard S&P 500 ETF | Las 500 más grandes de EE.UU. |
+| | **QQQ** | Invesco QQQ Trust | Las 100 del Nasdaq, muy cargado a tecnología |
+| **Un estilo** | **VOOG** | Vanguard S&P 500 Growth ETF | Solo las de crecimiento del S&P 500 |
+| **Un sector** | **SMH** | VanEck Semiconductor ETF | Semiconductores |
+| **Un país** | **NAFTRAC** | iShares NAFTRAC (BMV) | La bolsa mexicana |
+| | **MCHI** | iShares MSCI China ETF | La bolsa de China |
+| | **EWZ** | iShares MSCI Brazil ETF | La bolsa de Brasil |
+| **Lo más concentrado** | — | acciones sueltas | Una sola empresa (las 7 grandes de ejemplo) |
+
+Los once existen y se verificaron contra datos de mercado el 4 de diciembre de 2026. **No pongo
+activos bajo gestión en pantalla**: las fuentes no coinciden entre sí, y la escalera no los necesita.
 
 **Y el remate que vuelve educativa la sección en vez de una lista de compras:** esas siete ya pesan
 alrededor de un tercio del S&P 500, así que quien tiene un ETF del índice **ya las trae adentro**.
@@ -207,14 +215,19 @@ plataforma antes de rotularlo.
 **VE:** los siete escalones se dibujan vacíos, de abajo hacia arriba.
 
 ### 28 · `rows` + logos — abajo de la escalera
-> «Hasta abajo, lo más repartido: un ETF que sigue a todo el mundo. Compras una sola cosa y adentro vienen miles de empresas de decenas de países. Un escalón arriba, uno que sigue a todo el mercado de Estados Unidos. Y luego uno que sigue solo a las 500 empresas más grandes.»
+> «Hasta abajo, lo más repartido. VT trae miles de empresas de todo el mundo en una sola compra. VTI trae todo el mercado de Estados Unidos. Y VXUS, todo lo que no es Estados Unidos.»
 
-**VE:** tres filas: `VT · todo el mundo` · `VTI · todo EE.UU.` · `VOO · las 500 más grandes`.
+**VE:** tres filas con ticker y qué sigue: `VT · todo el mundo` · `VTI · todo EE.UU.` · `VXUS · fuera de EE.UU.`
 
 ### 29 · `rows` — arriba de la escalera
-> «Más arriba empiezas a concentrarte: uno de puras empresas de crecimiento, uno de un solo sector como semiconductores, o uno de un solo país, como Brasil.»
+> «Un escalón arriba te pegas a un índice. VOO sigue a las 500 empresas más grandes de Estados Unidos, QQQ a las 100 del Nasdaq, muy cargado a tecnología, y VOOG solo a las de crecimiento. VWO, a los mercados emergentes.»
 
-**VE:** tres filas: `VOOG · crecimiento` · `SMH · semiconductores` · `EWZ · Brasil`.
+**VE:** cuatro filas: `VOO · las 500 más grandes` · `QQQ · Nasdaq 100` · `VOOG · crecimiento` · `VWO · emergentes`.
+
+### 29b · `rows` — un sector, o un país
+> «Y más arriba te concentras de verdad. SMH es un solo sector: semiconductores. Y hay uno por país: NAFTRAC sigue a la bolsa mexicana, MCHI a la de China y EWZ a la de Brasil.»
+
+**VE:** cuatro filas con **bandera** donde aplique: `SMH · semiconductores` · `🇲🇽 NAFTRAC · bolsa mexicana` · `🇨🇳 MCHI · China` · `🇧🇷 EWZ · Brasil`.
 
 ### 30 · `statement` + logos — hasta arriba
 > «Y hasta arriba, lo más concentrado que existe: comprar acciones de una sola empresa. Las siete grandes de tecnología son el ejemplo que todo el mundo conoce.»
