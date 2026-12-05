@@ -651,8 +651,9 @@ tramo, mida lo que mida la barra. Y como la barra se escala en `y`, el repeat se
 (`repeat.y = alto / ALTO_BILLETE`) para que el billete nunca se estire.
 
 El mismo truco sirve para que los edificios dejen de parecer linternas: una rejilla de ventanas (con
-unas apagadas) puesta de `map` **y** de `emissiveMap`, así las divisiones se ven aunque la ciudad esté
-apagada y al encender solo brillen los vidrios.
+unas apagadas) de `map`, **y una SEGUNDA textura con fondo negro de `emissiveMap`**, así las divisiones
+se ven aunque la ciudad esté apagada y al encender solo brillen los vidrios. (Aquí decía "la misma
+textura de `map` y de `emissiveMap`" y era un error: ver §El emissiveMap NO puede ser el mismo mapa.)
 
 ## Nadie flota, y lo que se ganó no se desaparece (JP, 27 nov 2026)
 
@@ -684,6 +685,83 @@ La causa no era la x: era el **fondo** (la dimensión z) y había dos errores en
   negativo".
 - La solución fue **darle fondo a las barras** (1.5 las normales, 3.0 los descansos) para que quepan los dos
   planos: los hitos atrás, el personaje a `z = 0.55`, pisando y por delante.
+
+## El detector de choques, y los cuatro engaños de una caja envolvente (JP, 4–5 dic 2026)
+
+*"Son objetos sólidos, así que, en todo caso, deberían chocar."* JP cazó a ojo, dos revisiones
+seguidas, lo que yo no veía leyendo código. De ahí salió `scripts/choques3d.js`, que carga la
+historia en el motor de verdad y mide cajas envolventes:
+
+```bash
+node scripts/choques3d.js videos/<id>                          # objetos de primer nivel
+node scripts/choques3d.js videos/<id> --dentro most --min .03  # los HIJOS de una mesa de utilería
+```
+
+Lo que aprendimos construyéndolo, y vale para cualquier maqueta:
+- **La caja de un GRUPO miente.** La de la tarima llega hasta arriba del mostrador que lleva
+  encima, así que todo el que se para en ella "choca" con ella. Hacen falta **dos pasadas**: la
+  del bulto para descartar barato, y una **a nivel de malla** para juzgar.
+- **Hermanos dentro del mismo grupo son invisibles al primer nivel.** La terminal, la tarjeta y
+  el teléfono de la escena de pagos cuelgan los tres del mostrador. Por eso existe `--dentro`, y
+  por eso NO se activa en todos los grupos: una camioneta, un edificio o un mapa son UNA pieza
+  montada a propósito y sus partes se solapan — con todo activado salieron 866 falsos positivos.
+- **Un objeto INCLINADO se hunde aunque su origen esté a la altura correcta.** Al girar −θ rad
+  sobre x, la esquina baja cae `alto/2·cos θ + fondo/2·|sin θ|` por debajo del origen. La terminal
+  a −.30 rad baja .107 y el teléfono a −.75 rad baja .357. **Calcula la esquina, no el centro.**
+- **Lo que JP ve es más fino que el umbral cómodo.** Esas tres piezas medían 0.05, 0.107 y 0.357 de
+  hundimiento y el umbral por defecto es 0.22. En una mesa de utilería corre con `--min .03`.
+
+## Un objeto sobre un suelo que se acaba está flotando (JP, 4 dic 2026)
+
+*"Ese letrero está flotando."* Los carteles de la carretera iban a z −2.3 y la calzada llega a
+±1.8: los postes quedaban plantados en el aire. **Antes de colocar algo fuera del objeto principal,
+comprueba que haya suelo en ESA coordenada**; si no lo hay, añádelo (una banqueta que empalme con
+el arcén) en vez de mover el objeto a un sitio peor. Es la hermana de "nadie flota".
+
+## Un pin sobre un mapa va en coordenadas de verdad (JP, 4 dic 2026)
+
+*"Hay unos pines rojos que están en el mar."* Estaban puestos a ojo sobre la placa. Si el mapa se
+dibuja de polígonos reales, **el dibujo publica su transformación** y los objetos 3D de encima
+salen de lon/lat. De píxel del lienzo a local del plano: `lx = (px/cw − .5) × ancho`,
+`ly = (.5 − py/ch) × alto`. Vale para cualquier chincheta, bandera o etiqueta sobre un mapa.
+
+## El emissiveMap NO puede ser el mismo mapa que el color (JP, 4 dic 2026)
+
+*"El color de los edificios se va haciendo más oscuro, ¿por qué?"* Porque la rejilla de ventanas
+estaba puesta de `map` **y** de `emissiveMap`: al bajar `emissiveIntensity` para ir apagando las
+luces se apagaba la fachada entera. Van **dos texturas**: la de color, que no cambia nunca, y una
+de luz con fondo NEGRO donde solo son blancas las ventanas encendidas. (La regla de "los edificios
+dejan de parecer linternas" decía *map y emissiveMap con la misma textura*: eso era el error.)
+
+## El sol se sube mirando el rótulo, no el cielo (JP, 4 dic 2026)
+
+JP pidió el sol más arriba "sin que se mezcle con el título". Subirlo lo mismo en los cinco mundos
+lo metió en el subtítulo de dos escenas: cada mundo tiene su cámara, así que lo que en uno queda a
+media altura en otro cae sobre el rótulo. **Se valida en la hoja de QA escena por escena**, y si
+estorba se corre de lado antes que bajarlo.
+
+## Un rótulo recortado parece una oclusión (4 dic 2026)
+
+JP: *"el letrero de cerrado no se alcanza a leer completo"*. Yo busqué qué objeto lo tapaba. No lo
+tapaba nada: `CERRADO` son 7 caracteres × .62 × 150 px + 4 × 7 = **679 px** en un lienzo `pw` de
+512, así que `label3d` cortaba la palabra. **Ante un texto 3D incompleto, la primera sospecha es
+siempre el lienzo**, no la cámara ni la geometría — es el tercer video seguido en que pasa.
+
+## El rótulo dice el verbo y la moneda (JP, 4 dic 2026)
+
+*"Especificar si lo gana, si lo pierde, si es en dólares, si es en pesos argentinos."* Un número
+grande sin verbo ni moneda no significa nada, y el espectador rellena el hueco con lo más
+llamativo (supone que es ganancia). **Y el verbo tiene que ser el verdadero:** los 52 millones de
+MELI son ingresos, así que el rótulo dice *vende*, no *gana*. Si el verbo que pega más no es
+cierto, se cambia el verbo, no el dato.
+
+## El nombre de la empresa va en el PRIMER renglón de la narración (JP, 4 dic 2026)
+
+*"El primer renglón de la narración debe decir a fuerzas Mercado Libre, para que quede claro."*
+Esto **acota** el truco de realismo (poner el logo en el fondo y no nombrar la empresa): el logo
+escondido sirve para la imagen, pero la voz sí la nombra desde la primera frase. Quien ve en
+silencio tiene el logo; quien ve con audio tiene el nombre. Los dos saben de quién se habla en los
+tres primeros segundos.
 
 ## Un objeto SOBRE una barra no puede quedar delante de las barras vecinas (27 nov 2026)
 

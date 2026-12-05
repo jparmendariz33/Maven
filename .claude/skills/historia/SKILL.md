@@ -486,15 +486,17 @@ diciendo qué comprar. Y activa `transparent = true` o el alfa del lienzo sale n
 ## 5. Ritmo, revisión, audio y render
 **Con voz de IA (el flujo de ahora):**
 ```bash
+node scripts/choques3d.js videos/$ID                 # que ningún objeto se meta en otro (ver abajo)
 node engine3d/render3d.js videos/$ID --qa            # hoja de revisión build/qa.jpg (2 cuadros por escena) + build/sfx.json
 node engine3d/render3d.js videos/$ID --at 3.5 12     # cuadros de cada momento con ACCIÓN, a tamaño completo
 #    ↑↑ MANDA ESTO A JP Y ESPERA SU OK. No se gasta voz ni render sin eso. ↑↑
-#    Mide el texto hablado: si pasa de 1,000 caracteres son 56 créditos en vez de 28.
+#    Mide el texto hablado: si pasa de 1,000 caracteres son 28 créditos en vez de 14.
 #    vidiq_voiceover_generate en UNA llamada (voz Francisco) → audio/voice_raw.mp3
 echo '{"format":"long"}' > videos/$ID/storyboard.json        # para que process_voice deje el ritmo natural
 .venv/bin/python scripts/process_voice.py videos/$ID         # → audio/voice.wav + build/whisper.json
 .venv/bin/python scripts/voz3d.py videos/$ID --aire 0.7      # sincroniza escenas y subtítulos con la voz real
-.venv/bin/python scripts/make_audio.py videos/$ID            # música al 60% de la voz (es el valor por defecto)
+.venv/bin/python scripts/make_audio.py videos/$ID --musica 3.15   # y LEE el balance que imprime: tiene que decir 60%
+#    --musica no es una constante: con 2.50 esta historia dio 48%. Súbelo hasta que diga 60% y el pico quede bajo −0.5 dBFS.
 node engine3d/render3d.js videos/$ID --jobs 3                # → $ID.mp4 (≈35 min: en segundo plano, y sigue con youtube.md)
 # al terminar saca SOLO la miniatura: videos/$ID/miniatura.jpg (1080x1920, el cuadro del gancho, sin subtítulo).
 node engine3d/render3d.js videos/$ID --mini 4.2 --hq          # solo si quieres OTRO cuadro que el del gancho
@@ -512,7 +514,60 @@ Sin voz de IA (si JP graba él): igual, pero `pace3d.py` en lugar de la voz, `pr
   - **Un objeto que cae sobre otro acaba DENTRO:** calcula la tapa con `getWorldPosition` del grupo, no con coordenadas locales.
   - **Lo que baja desde arriba pasa por detrás del rótulo:** que llegue pronto a la zona visible y se quede ahí.
   - **Una plaquita con fondo transparente sale negra:** `pl.material.transparent = true`.
-  - Distancias: `media_altura = tan(25°) × distancia`, `media_anchura = media_altura × 0.5625`.
+  - Distancias: `media_altura = tan(15°) × distancia`, `media_anchura = media_altura × 0.5625` (el `fov` es 30°).
+
+### Nada se mete en nada: corre `choques3d.js` antes de mandar la hoja (JP, 4–5 dic 2026)
+
+*"Son objetos sólidos, así que, en todo caso, deberían chocar."* JP cazó a ojo lo que yo no veía
+leyendo código, dos revisiones seguidas. Ahora hay un detector:
+
+```bash
+node scripts/choques3d.js videos/$ID                      # los objetos de primer nivel del mundo
+node scripts/choques3d.js videos/$ID --dentro most --min .03   # y los HIJOS de un grupo de utilería
+```
+Carga la historia en el motor de verdad, muestrea 7 momentos por escena y mide cajas envolventes.
+Cuatro cosas que aprendimos haciéndolo:
+- **La caja de un GRUPO miente.** La de la tarima llega hasta arriba del mostrador que lleva encima,
+  así que todo el que se para en ella "choca" con ella: 41 falsos positivos. Hace falta una segunda
+  pasada **a nivel de malla**.
+- **`--dentro <grupo>` es obligatorio para una mesa de utilería.** La terminal, la tarjeta y el
+  teléfono de la escena de pagos cuelgan del MISMO grupo, así que al primer nivel eran invisibles.
+  No se activa en todos los grupos: una camioneta, un edificio o un mapa son UNA pieza montada a
+  propósito y sus partes se solapan — con todo activado salieron **866 falsos positivos**.
+- **El umbral de 0.22 deja pasar lo que JP sí ve.** Las tres piezas hundidas en el mostrador medían
+  0.05, 0.107 y 0.357. Para una mesa de utilería corre con `--min .03`.
+- **Un objeto INCLINADO se hunde aunque su origen esté a la altura correcta.** Al girar −θ rad sobre
+  x, la esquina baja cae `alto/2·cos θ + fondo/2·|sin θ|` por debajo del origen. La terminal a −.30
+  rad baja .107 y el teléfono a −.75 rad baja .357: puestos "a la altura de la tapa", los dos se
+  metían en la mesa. **Calcula la esquina, no el centro.**
+
+### Un objeto sobre un suelo que se acaba está flotando (JP, 4 dic 2026)
+
+*"Ese letrero está flotando."* Los carteles de la carretera iban a z −2.3 y la calzada llega a ±1.8:
+los postes quedaban plantados en el aire. **Antes de colocar algo fuera del objeto principal,
+comprueba que haya suelo en ESA coordenada**, y si no lo hay, añádelo (una banqueta que empalme con
+el arcén) en vez de mover el objeto a un sitio peor.
+
+### Un pin sobre un mapa va en coordenadas de verdad, no a ojo (JP, 4 dic 2026)
+
+*"Hay unos pines rojos que están en el mar."* Estaban puestos a ojo sobre la placa. Si el mapa se
+dibuja de polígonos reales, **el dibujo publica su transformación** (`AR.px`, `AR.uv`, `AR.cw`,
+`AR.ch`) y los objetos 3D de encima salen de lon/lat; de px del lienzo a local del plano:
+`lx = (px/cw − .5) × ancho`, `ly = (.5 − py/ch) × alto`.
+
+### El sol se sube mirando el rótulo, no el cielo (JP, 4 dic 2026)
+
+JP pidió el sol más arriba "sin que se mezcle con el título". Al subirlo 13 unidades en los cinco
+mundos se metió en el subtítulo de dos escenas. **La altura del sol se valida en la hoja de QA
+escena por escena**, porque cada mundo tiene su cámara: lo que en uno queda a media altura, en otro
+cae justo sobre el rótulo. Si estorba, córrelo de lado antes que bajarlo.
+
+### El emissiveMap NO puede ser el mismo mapa que el color (JP, 4 dic 2026)
+
+*"El color de los edificios se va haciendo más oscuro, ¿por qué?"* Porque la rejilla de ventanas
+estaba puesta de `map` **y** de `emissiveMap`: al bajar `emissiveIntensity` para apagar las luces se
+apagaba la fachada entera. Van **dos texturas**: la de color (que no cambia) y una de luz con fondo
+NEGRO donde solo son blancas las ventanas encendidas.
 - Si cambias un `cap`, hay que regenerar la voz: **vuelve a pedirle el OK a JP antes de gastar los créditos**.
 - Al terminar: `ffprobe` (1080x1920, h264 + aac, duración) y revisa 3 cuadros del MP4. Copia `build/qa.jpg` a `cuadros_clave.jpg`.
 - `--hq` renderiza el 3D al 100% con sombras más suaves (2.5x más lento): solo si JP lo pide.
