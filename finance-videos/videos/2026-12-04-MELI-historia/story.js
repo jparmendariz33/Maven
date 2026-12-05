@@ -1716,15 +1716,32 @@ const scenes = [
     w.alfileres.forEach((a, i) => w.pon(a, i === 0 ? L.back(L.seg(p, .70, .80)) : i < 4 ? L.back(L.seg(p, .80 + i * .04, .90 + i * .04)) : .001));
     L.pose(w.fund, { armR: [1.25 * L.seg(p, .66, .84) + .2, .34, .5], armL: [.3, -.2, .3],
       head: [.18, -.3, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .25, smile: .3 });
-    if (k3 < .02) {
-      // JP, 5 dic 2026: "le haces zoom a la casa y entonces ya ahí es cuando aparece la escena
-      // del cuarto". El acercamiento termina en la ventana iluminada del primer piso (y 3.9).
+    // JP, 5 dic 2026: "que sea una sola escena: ves la ciudad, haces zoom en la casa, y ya en la
+    // casa se ve al personaje en la computadora. Se veía muy poco orgánico". Antes la cámara
+    // saltaba de la fachada al cuarto (que vive en x 120): un corte disfrazado. Ahora el cuarto se
+    // MUEVE dentro de la casa, a escala .2, justo detrás de la ventana iluminada, y la cámara hace
+    // un solo movimiento hacia delante: ciudad → ventana → dentro del cuarto, sin cortar.
+    const S = .2, VENT = [6.3, 3.9, -1.4];          // la ventana del primer piso, en coordenadas de mundo
+    w.cuarto.scale.setScalar(S);
+    w.cuarto.position.set(6.3 - S * -2.6, 3.25, -3.0 - S * -.4);   // el fundador cae justo detrás de la ventana
+    const dentro = k3 > .001;
+    w.pon(w.edif, dentro ? .001 : 1);               // la fachada se quita cuando la ventana ya llena el cuadro
+    if (!dentro) {
+      // ciudad → ventana: el cuadro se cierra hasta ser más chico que el vidrio (1.6 × 1.5), así que
+      // el último instante es luz cálida pura y el cambio de la fachada no se ve.
       const sube = L.eio(k2);
-      encuadra(w, { cx: mix(0, 7.4, sube), yBot: mix(0, 1.6, sube), yTop: mix(27, 6.6, sube),
-        ancho: mix(24, 6.4, sube), cy: mix(12.5, 4.0, sube), cz: mix(-18, 2.2, sube), tilt: mix(2.0, .2, sube) });
+      // encuadra reserva el 49% de arriba para el rótulo, así que apunta MÁS ALTO que el `cy` que
+      // le das: al final hay que bajarlo .34 o el cuadro acaba en la pared de encima de la ventana.
+      const an = mix(24, .78, sube), cy = mix(12.5, VENT[1] - .34, sube), h = an * .75;
+      encuadra(w, { cx: mix(0, VENT[0], sube), yBot: cy - h / 2, yTop: cy + h / 2,
+        ancho: an, cy, cz: mix(-18, VENT[2], sube), tilt: mix(2.0, .1, sube) });
       w.focusOn(sube > .5 ? w.ventana : w.ob, 2); w.aperture = .00007;
     } else {
-      encuadra(w, { cx: mix(118.6, 118.2, L.eio(k3)), yBot: 0, yTop: mix(6.8, 6.2, L.eio(k3)), ancho: mix(8.5, 7.8, L.eio(k3)), cz: 1.4 });
+      // y sigue avanzando hacia dentro: el objetivo pasa de la ventana al escritorio del fundador.
+      const e = L.eio(k3);
+      const an = mix(.78, 1.06, e), cy = mix(VENT[1] - .34, 3.6, e);
+      encuadra(w, { cx: VENT[0], yBot: 3.34, yTop: cy + .42, ancho: an, cy,
+        cz: mix(VENT[2], -2.92, e) });
       w.focusOn(w.fund, 1.3); w.aperture = .00014;
     }
   },
@@ -1804,6 +1821,8 @@ const scenes = [
   cap: 'Entonces eBay se hizo su socio… y aceptó no competirle en la región.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
+    // el cuarto vuelve a su sitio y a su escala: la escena 2 lo mete dentro de la casa a escala .2
+    w.cuarto.scale.setScalar(1); w.cuarto.position.set(120, 0, 0); w.pon(w.edif, 1);
     w.circula(t); w.pon(w.extra, 1); w.pon(w.socio, 1);
     w.alfileres.forEach(a => w.pon(a, 1));
     w.crtImg.material.emissiveIntensity = .9;

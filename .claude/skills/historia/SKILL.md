@@ -588,6 +588,21 @@ arriba no haya cielo: un plafón plano del tamaño del suelo, con moldura y dos 
 cajas y ya está."* Un ciclo de coger/soltar se lee como error. Basta con trasladarse con algo en las manos, ida y
 vuelta, la caja declarada en `w.enBrazos`.
 
+### Entrar a un sitio es MOVER el sitio, no cortar a él (JP, 5 dic 2026)
+"Ves la ciudad, haces zoom en la casa y luego la siguiente escena es adentro de la casa, pero se ve muy raro, no se
+ve nada orgánico." Aunque las dos tomas estén en la MISMA escena, si la cámara salta de la fachada al interior —que
+vive en otro rincón del mundo— se lee como un corte disfrazado. Lo que lo vuelve continuo:
+- **El interior se muda a donde está la fachada**, a escala, justo detrás de la ventana (`cuarto.scale.setScalar(.2)`
+  y `position` calculada para que el protagonista caiga detrás del vidrio). La escena siguiente que use ese interior
+  lo devuelve a su sitio: el mundo persiste.
+- **El cambio se tapa con la luz:** el acercamiento termina con el cuadro MÁS CHICO que el vidrio iluminado
+  (ancho .78 contra una ventana de 1.6), así que el último instante es luz cálida pura y nadie ve desaparecer la
+  fachada (`w.pon(w.edif, .001)`).
+- **La cámara no invierte la marcha.** Dentro sigue avanzando hacia el escritorio; si entras empujando y luego sales
+  hacia atrás, el ojo lee dos tomas.
+- Y ojo con el 49% del rótulo: `encuadra` apunta MÁS ALTO que el `cy` que le das (`+.536·d·texto/2`). Al cerrar sobre
+  un objeto pequeño hay que restarle esa cantidad al `cy` o acabas encuadrando la pared de encima.
+
 ### Un objeto sobre un suelo que se acaba está flotando (JP, 4 dic 2026)
 
 *"Ese letrero está flotando."* Los carteles de la carretera iban a z −2.3 y la calzada llega a ±1.8:
