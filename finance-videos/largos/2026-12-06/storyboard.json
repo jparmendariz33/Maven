@@ -19,17 +19,42 @@
     "mood": "up",
     "pos": "bl"
    },
-   "say": "El aguinaldo no es un regalo de la empresa. Es una parte de tu sueldo que la ley te obliga a recibir una vez al año."
+   "say": "El aguinaldo no es un regalo de la empresa."
   },
   {
-   "type": "bignum",
+   "type": "statement",
+   "text": "Es una parte de tu sueldo, no un regalo.",
+   "emphasis": "no un regalo",
+   "icon": "billete",
+   "say": "Es una parte de tu sueldo que la ley te obliga a recibir una vez al año."
+  },
+  {
+   "type": "timeline",
    "kicker": "Cuándo te lo tienen que pagar",
-   "value": 20,
-   "suffix": "",
-   "decimals": 0,
-   "label": "de diciembre, a más tardar. Lo fija la ley, no la empresa.",
-   "cue_value": "20",
-   "tone": "flat",
+   "title": "Diciembre, día por día",
+   "events": [
+    {
+     "date": "1 dic",
+     "label": "Empieza el mes",
+     "tone": "blue"
+    },
+    {
+     "date": "15 dic",
+     "label": "Muchas empresas ya pagaron",
+     "tone": "blue"
+    },
+    {
+     "date": "20 dic",
+     "label": "Fecha límite por ley",
+     "tone": "down",
+     "cue": "20"
+    },
+    {
+     "date": "24 dic",
+     "label": "Ya debiste recibirlo",
+     "tone": "up"
+    }
+   ],
    "source": "Ley Federal del Trabajo, art. 87",
    "say": "Y tiene fecha: antes del 20 de diciembre, por ley."
   },
@@ -46,9 +71,42 @@
    "say": "Pero esto es lo que casi nadie hace: con el aguinaldo se puede ganar 51.34% garantizado. Y no es invirtiéndolo."
   },
   {
-   "type": "statement",
-   "text": "Cinco cosas, de la que más te conviene a la que menos.",
-   "emphasis": "más te conviene",
+   "type": "list",
+   "theme": "blue",
+   "kicker": "Los cinco escalones",
+   "title": "De la que más te conviene a la que menos",
+   "items": [
+    {
+     "text": "Tu deuda de tarjeta",
+     "cue": "ordenar",
+     "icon": "tarjeta"
+    },
+    {
+     "text": "Tu fondo de emergencia",
+     "cue": "cosas",
+     "icon": "paraguas"
+    },
+    {
+     "text": "El corto plazo",
+     "cue": "conviene",
+     "icon": "moneda"
+    },
+    {
+     "text": "El largo plazo",
+     "cue": "menos",
+     "icon": "billete"
+    },
+    {
+     "text": "Un gusto",
+     "cue": "primera",
+     "icon": "escudo"
+    }
+   ],
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "pos": "br"
+   },
    "say": "En este video te voy a ordenar cinco cosas que puedes hacer con tu aguinaldo, de la que más te conviene a la que menos. Y vas a ver que la primera no es una inversión."
   },
   {
@@ -59,32 +117,50 @@
    "say": "Antes de decidir qué hacer con él, hay que saber cuánto es tuyo de verdad. Porque no todo lo que dice tu recibo llega a tu cuenta."
   },
   {
-   "type": "rows",
+   "type": "metric",
    "kicker": "Lo que dice la ley",
-   "title": "El mínimo y la fecha",
+   "value": 15,
+   "suffix": " días de salario",
+   "decimals": 0,
+   "label": "El mínimo que marca la ley",
+   "explain": "Es el mínimo legal. Tu empresa te puede dar más, nunca menos.",
+   "icon": "billete",
+   "source": "Ley Federal del Trabajo, art. 87",
+   "say": "La ley dice quince días de salario, por lo menos."
+  },
+  {
+   "type": "rows",
+   "kicker": "El mínimo y la fecha",
+   "title": "Lo que la ley te garantiza",
    "rows": [
     {
      "name": "Mínimo legal",
      "sub": "Tu empresa te puede dar más, nunca menos.",
-     "value": "15 días de salario",
-     "cue": "quince"
+     "value": "15 días",
+     "cue": "mínimo"
     },
     {
      "name": "Fecha límite",
      "sub": "Antes del día veinte, por ley.",
      "value": "20 de diciembre",
-     "cue": "mínimo"
+     "cue": "empresa"
     }
    ],
    "value_size": 44,
    "source": "Ley Federal del Trabajo, art. 87",
-   "say": "La ley dice quince días de salario, por lo menos. Eso es el mínimo; tu empresa te puede dar más, nunca menos."
+   "say": "Eso es el mínimo; tu empresa te puede dar más, nunca menos."
   },
   {
    "type": "statement",
    "text": "Si entraste a medio año, te toca la parte proporcional.",
    "emphasis": "parte proporcional",
+   "icon": "reloj",
    "source": "Ley Federal del Trabajo, art. 87, segundo párrafo",
+   "host": {
+    "act": "explica",
+    "mood": "neutral",
+    "pos": "br"
+   },
    "say": "Y si no cumpliste el año completo, te toca la parte proporcional al tiempo que trabajaste, aunque hayas entrado en noviembre."
   },
   {
@@ -95,16 +171,44 @@
    "say": "Y luego viene el impuesto."
   },
   {
-   "type": "bignum",
+   "type": "metric",
    "kicker": "Lo que NO paga impuesto",
    "value": 3519.3,
    "prefix": "$",
    "decimals": 2,
-   "label": "30 días de UMA. La UMA de 2026 es de $117.31 diarios.",
-   "cue_value": "tres mil",
-   "tone": "up",
+   "label": "30 días de UMA",
+   "explain": "La UMA de 2026 es de $117.31 diarios. Treinta días dan esta cifra.",
+   "icon": "escudo",
    "source": "Ley del ISR, art. 93 fr. XIV · UMA 2026, INEGI (DOF 9 ene 2026)",
-   "say": "Una parte de tu aguinaldo está exenta: treinta días de la unidad de medida y actualización, que este año son tres mil quinientos diecinueve pesos con treinta centavos. Lo que recibas por debajo de esa cifra no paga nada de impuesto. Lo que pase de ahí, sí."
+   "say": "Una parte de tu aguinaldo está exenta: treinta días de la unidad de medida y actualización, que este año son tres mil quinientos diecinueve pesos con treinta centavos."
+  },
+  {
+   "type": "cascade",
+   "kicker": "A dónde se va tu aguinaldo · ilustrativo",
+   "title": "Qué parte paga impuesto",
+   "items": [
+    {
+     "label": "Tu aguinaldo",
+     "value": 9000,
+     "kind": "total",
+     "cue": "Lo que recibas"
+    },
+    {
+     "label": "Paga ISR",
+     "value": 5480.7,
+     "cue": "pase de ahí"
+    },
+    {
+     "label": "Libre de impuesto",
+     "value": 3519.3,
+     "kind": "total",
+     "cue": "por debajo"
+    }
+   ],
+   "prefix": "$",
+   "note": "Sueldo de ejemplo · ilustrativo",
+   "source": "Ley del ISR, art. 93 fr. XIV · UMA 2026, INEGI (DOF 9 ene 2026)",
+   "say": "Lo que recibas por debajo de esa cifra no paga nada de impuesto. Lo que pase de ahí, sí."
   },
   {
    "type": "compare",
@@ -139,9 +243,30 @@
    "say": "Escalón uno, y es el que más dinero te hace: la deuda de tu tarjeta de crédito."
   },
   {
-   "type": "statement",
-   "text": "Si pagas tu saldo completo cada mes, no pagas intereses.",
-   "emphasis": "no pagas intereses",
+   "type": "app",
+   "kicker": "Tu estado de cuenta",
+   "title": "Si pagas completo, no pagas intereses",
+   "caption": "Cifras redondas de ejemplo · ilustrativo",
+   "app": "tarjeta",
+   "cuenta": "Saldo de tu tarjeta",
+   "color": "#BB6F58",
+   "saldo": 12000,
+   "saldo_label": "Lo que debes",
+   "tasa": 51.34,
+   "tasa_dec": 2,
+   "movimientos": [
+    {
+     "texto": "Intereses del mes",
+     "fecha": "si no liquidas",
+     "monto": -513.4
+    },
+    {
+     "texto": "Pago total",
+     "fecha": "si liquidas",
+     "monto": 0
+    }
+   ],
+   "source": "Banxico · SIE CF840, bimestre ene-feb 2026",
    "say": "Banco de México publica la tasa que de verdad pagan los tarjetahabientes. Si pagas tu saldo completo cada mes, no pagas intereses."
   },
   {
@@ -169,18 +294,37 @@
    "unidades": 7,
    "note": "Tarjeta: clientes que no liquidan su saldo, sin promoción",
    "source": "Banxico · SIE CF840 (ene-feb 2026) y CF107 (26 nov 2026)",
-   "say": "Pero si no lo pagas completo y no tienes una promoción a meses, la tasa efectiva promedio es 51.34% al año. Ponlo junto a lo que paga un CETE a 28 días hoy: 6.20%. Son ocho veces."
+   "say": "Pero si no lo pagas completo y no tienes una promoción a meses, la tasa efectiva promedio es 51.34% al año."
+  },
+  {
+   "type": "metric",
+   "kicker": "La diferencia, en una cifra",
+   "value": 8,
+   "suffix": "×",
+   "decimals": 0,
+   "label": "más que un CETE",
+   "explain": "51.34% contra 6.20%. Ninguna inversión te ofrece eso sin riesgo.",
+   "icon": "flecha",
+   "source": "Banxico · SIE CF840, bimestre ene-feb 2026",
+   "say": "Ponlo junto a lo que paga un CETE a 28 días hoy: 6.20%. Son ocho veces."
   },
   {
    "type": "statement",
    "text": "51.34% seguro, sin riesgo y sin impuestos.",
    "emphasis": "sin riesgo",
+   "icon": "escudo",
    "say": "Cada peso que uses para bajar esa deuda te está dando 51.34% seguro, sin riesgo y sin impuestos. No hay ninguna inversión que te ofrezca eso."
   },
   {
    "type": "statement",
    "text": "Si traes saldo en la tarjeta, ahí va tu aguinaldo.",
    "emphasis": "ahí va tu aguinaldo",
+   "icon": "tarjeta",
+   "host": {
+    "act": "explica",
+    "mood": "up",
+    "pos": "br"
+   },
    "say": "Por eso la regla es incómoda pero simple: si traes saldo en la tarjeta, ahí va tu aguinaldo. Completo, si alcanza."
   },
   {
@@ -204,9 +348,31 @@
    "say": "Tres meses de tus gastos, guardados en algo de donde puedas sacarlo el mismo día. No es una inversión, es un seguro."
   },
   {
-   "type": "statement",
-   "text": "De un jalón, no a cuentagotas.",
-   "emphasis": "De un jalón",
+   "type": "compare",
+   "kicker": "Dos caminos al mismo fondo · ilustrativo",
+   "title": "De un jalón, no a cuentagotas",
+   "items": [
+    {
+     "label": "A cuentagotas",
+     "value": "12 meses",
+     "sub": "Apartando $750 cada mes, todo el año. · ilustrativo",
+     "cue": "cuentagotas",
+     "icon": "reloj"
+    },
+    {
+     "label": "De un jalón",
+     "value": "Un solo día",
+     "sub": "El aguinaldo entra completo y el fondo arranca hoy. · ilustrativo",
+     "cue": "aguinaldo",
+     "highlight": true,
+     "icon": "billete"
+    }
+   ],
+   "host": {
+    "act": "explica",
+    "mood": "up",
+    "pos": "br"
+   },
    "say": "Y el aguinaldo es la única vez al año en que puedes armarlo de un jalón en vez de a cuentagotas."
   },
   {
@@ -218,27 +384,55 @@
    "say": "Escalón tres: el dinero que vas a necesitar pronto, en menos de dos años."
   },
   {
+   "type": "app",
+   "kicker": "México · cetesdirecto",
+   "title": "Le prestas al Gobierno Federal",
+   "caption": "Desde $100. Cifras redondas de ejemplo · ilustrativo",
+   "logo": "images/logo_cetesdirecto.png",
+   "app": "cetesdirecto",
+   "cuenta": "CETES a 28 días",
+   "color": "#1B6B4A",
+   "saldo": 10000,
+   "saldo_label": "Tu inversión",
+   "tasa": 6.2,
+   "tasa_dec": 2,
+   "movimientos": [
+    {
+     "texto": "Intereses pagados",
+     "fecha": "28 días",
+     "monto": 47.56
+    }
+   ],
+   "source": "Banxico · SIE CF107, colocación del 26 nov 2026",
+   "say": "Ahí va a algo que no se mueva: CETES a 28 días, que hoy pagan 6.20%, o un pagaré a plazo."
+  },
+  {
    "type": "rows",
-   "kicker": "Dónde, si lo necesitas pronto",
+   "kicker": "Y la otra opción",
    "title": "Algo que no se mueva",
    "rows": [
     {
      "name": "CETES a 28 días",
      "sub": "Le prestas al Gobierno Federal. Desde $100 en cetesdirecto.",
      "value": "6.20%",
-     "cue": "CETES",
+     "cue": "expliqué",
      "logo": "images/logo_cetesdirecto.png"
     },
     {
      "name": "Pagaré a plazo",
      "sub": "En un banco o una sofipo regulada. La tasa depende de la institución.",
      "value": "según la institución",
-     "cue": "pagaré"
+     "cue": "plataforma"
     }
    ],
    "value_size": 44,
    "source": "Banxico · SIE CF107, colocación del 26 nov 2026",
-   "say": "Ahí va a algo que no se mueva: CETES a 28 días, que hoy pagan 6.20%, o un pagaré a plazo. Esto lo expliqué completo en el video del domingo pasado, plataforma por plataforma, y te lo dejo en la descripción."
+   "host": {
+    "act": "explica",
+    "mood": "neutral",
+    "pos": "br"
+   },
+   "say": "Esto lo expliqué completo en el video del domingo pasado, plataforma por plataforma, y te lo dejo en la descripción."
   },
   {
    "type": "chapter",
@@ -266,12 +460,38 @@
     "x": 1180,
     "y": 360
    },
-   "say": "Aquí van los ETFs, que son canastas de muchas empresas en una sola compra. También lo vimos completo el domingo pasado."
+   "say": "Aquí van los ETFs, que son canastas de muchas empresas en una sola compra."
+  },
+  {
+   "type": "statement",
+   "text": "Una sola compra, muchas empresas dentro.",
+   "emphasis": "muchas empresas",
+   "prop": {
+    "tipo": "canasta",
+    "logos": [
+     "images/logo_tesla.png",
+     "images/logo_apple.png",
+     "images/logo_google.png",
+     "images/logo_meta.png",
+     "images/logo_nvidia.png",
+     "images/logo_amazon.png"
+    ],
+    "size": 680,
+    "x": 1120,
+    "y": 320
+   },
+   "say": "También lo vimos completo el domingo pasado."
   },
   {
    "type": "statement",
    "text": "El aguinaldo es dinero que no estaba en tu mes.",
    "emphasis": "no estaba en tu mes",
+   "icon": "flecha",
+   "host": {
+    "act": "explica",
+    "mood": "up",
+    "pos": "br"
+   },
    "say": "Lo único que agrego hoy: el aguinaldo es dinero que no estaba en tu presupuesto, así que es el mejor dinero que existe para empezar algo de largo plazo. No le quitas nada a tu mes."
   },
   {
@@ -283,39 +503,72 @@
    "say": "Y escalón cinco: un gusto. En serio."
   },
   {
+   "type": "list",
+   "theme": "blue",
+   "kicker": "Las tres condiciones",
+   "title": "Si ya cumpliste estas tres",
+   "items": [
+    {
+     "text": "Pagaste tu deuda cara",
+     "cue": "pagaste",
+     "icon": "tarjeta"
+    },
+    {
+     "text": "Tienes tu fondo",
+     "cue": "fondo",
+     "icon": "paraguas"
+    },
+    {
+     "text": "Ya guardaste algo",
+     "cue": "guardaste",
+     "icon": "moneda"
+    }
+   ],
+   "say": "Si pagaste tu deuda, tienes tu fondo y ya guardaste algo,"
+  },
+  {
    "type": "statement",
    "text": "Gastarte una parte no es un error financiero.",
    "emphasis": "no es un error",
-   "say": "Si pagaste tu deuda, tienes tu fondo y ya guardaste algo, gastarte una parte en algo que querías no es un error financiero."
+   "icon": "escudo",
+   "say": "gastarte una parte en algo que querías no es un error financiero."
   },
   {
    "type": "statement",
    "text": "Ponle un número antes de salir a gastarlo.",
    "emphasis": "antes de salir",
+   "icon": "reloj",
    "say": "Es lo que hace que el año que viene vuelvas a hacer todo esto. Ponle un número antes de salir a gastarlo: un porcentaje fijo, decidido en frío."
   },
   {
-   "type": "donut",
+   "type": "cascade",
    "kicker": "Un reparto que funciona · ilustrativo",
    "title": "Si traes deuda o te falta fondo",
    "items": [
     {
+     "label": "Tu aguinaldo",
+     "value": 9000,
+     "kind": "total",
+     "cue": "reparto"
+    },
+    {
      "label": "Deuda o fondo",
-     "value": 50,
+     "value": 4500,
      "cue": "mitad"
     },
     {
      "label": "Invertir",
-     "value": 30,
+     "value": 2700,
      "cue": "treinta"
     },
     {
-     "label": "Un gusto",
-     "value": 20,
+     "label": "Te queda de gusto",
+     "value": 1800,
+     "kind": "total",
      "cue": "veinte"
     }
    ],
-   "suffix": "%",
+   "prefix": "$",
    "note": "ilustrativo · es un ejemplo, no una regla",
    "say": "Un reparto que funciona, y es solo un ejemplo: la mitad a la deuda o al fondo, según cuál te falte; treinta por ciento a invertir; veinte por ciento al gusto."
   },
@@ -323,7 +576,7 @@
    "type": "donut",
    "kicker": "Y si ya no traes deuda · ilustrativo",
    "title": "El mismo dinero, otro reparto",
-   "items": [
+   "slices": [
     {
      "label": "Invertir",
      "value": 50,
@@ -340,6 +593,7 @@
      "cue": "invertir"
     }
    ],
+   "center": "100%",
    "suffix": "%",
    "note": "ilustrativo",
    "say": "Si no traes deuda y ya tienes fondo, la mitad se va a invertir."
@@ -376,6 +630,11 @@
      "icon": "escudo"
     }
    ],
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "pos": "br"
+   },
    "say": "Fíjate en el orden, porque es lo único que de verdad importa de este video."
   },
   {
@@ -385,14 +644,32 @@
    "say": "Los cinco escalones están puestos de mayor a menor beneficio seguro, no de mayor a menor emoción."
   },
   {
-   "type": "bignum",
+   "type": "timeline",
    "kicker": "Que no se te pase",
-   "value": 20,
-   "suffix": "",
-   "decimals": 0,
-   "label": "de diciembre. Es la fecha límite que fija la ley.",
-   "cue_value": "20",
-   "tone": "flat",
+   "title": "La fecha la fija la ley",
+   "events": [
+    {
+     "date": "1 dic",
+     "label": "Empieza el mes",
+     "tone": "blue"
+    },
+    {
+     "date": "15 dic",
+     "label": "Muchas empresas ya pagaron",
+     "tone": "blue"
+    },
+    {
+     "date": "20 dic",
+     "label": "Fecha límite por ley",
+     "tone": "down",
+     "cue": "20"
+    },
+    {
+     "date": "24 dic",
+     "label": "Ya debiste recibirlo",
+     "tone": "up"
+    }
+   ],
    "source": "Ley Federal del Trabajo, art. 87",
    "say": "Y no se te pase la fecha: antes del 20 de diciembre."
   },
@@ -400,12 +677,14 @@
    "type": "statement",
    "text": "Es el único dinero del año que llega sin estar comprometido.",
    "emphasis": "sin estar comprometido",
+   "icon": "billete",
    "say": "El aguinaldo es el único dinero del año que llega sin estar comprometido."
   },
   {
    "type": "statement",
    "text": "Lo que decidas en diciembre lo cargas todo el año que entra.",
    "emphasis": "todo el año",
+   "icon": "reloj",
    "say": "Lo que decidas en diciembre es lo que vas a traer cargando todo el año que entra."
   },
   {
