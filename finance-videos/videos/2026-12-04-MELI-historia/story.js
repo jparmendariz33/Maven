@@ -415,16 +415,96 @@ reparto(L) {
   marco[0].position.set(0, 4.75, -3.5); marco[1].position.set(0, 4.75, 3.5); marco[2].position.set(0, 9.5, 0);
   porton.add(merged(marco, clay2('#C9C3B2')));
 
-  // ---------- CUATRO camionetas (JP: "pondría más camiones pasando")
-  w.vans = [0, 1, 2, 3].map(() => camioneta(L));
+  // ---------- UNA SOLA camioneta de Mercado Libre (JP, 5 dic 2026: "que sea un solo camión de
+  // Mercado Libre y a ese es al que vas siguiendo desde el centro de distribución hasta la casa.
+  // Y si quieres en el fondo, que aparezcan más coches chiquitos"). Antes eran cuatro cruzando
+  // en bucle: se pisaban entre sí, una se paraba delante del presentador en la escena final y,
+  // como daban la vuelta DENTRO del cuadro, parecía que desaparecían.
+  w.vans = [camioneta(L)];
   w.vans[0].position.set(23, 0, -5.5); w.vans[0].rotation.y = -.22;
-  // Carriles separados: la camioneta mide 7.5 de largo y 2.1 de ancho, así que dos carriles a
-  // menos de 2.5 de distancia acaban con una van metida dentro de otra (lo cazó choques3d.js).
-  w.vans[1].position.set(27, 0, 3.4);  w.vans[1].rotation.y = .10;
-  w.vans[2].position.set(34, 0, 7.4);  w.vans[2].rotation.y = .04;
-  w.vans[3].position.set(14, 0, 11.2); w.vans[3].rotation.y = .02;
-  w.scene.add(...w.vans);
+  w.scene.add(w.vans[0]);
   w.van = w.vans[0];
+
+  // El tráfico de fondo son coches chicos, en un carril MUY atrás (z −15) y que dan la vuelta en
+  // x −34 / x 104, fuera de cualquier encuadre del video: así nunca se les ve aparecer ni
+  // desaparecer, ni se cruzan por delante de nadie.
+  w.coches = [];
+  const COCHE_COL = ['#7A8A96', '#B4654A', '#5E7A64', '#8A7FA6', '#9AA3AC'];
+  for (let i = 0; i < 5; i++) {
+    const g = new THREE.Group(), l = 3.0;
+    const cu = rbox(l, .62, 1.3, .18, clay2(COCHE_COL[i])); cu.position.y = .52; g.add(cu);
+    const te = rbox(l * .52, .48, 1.16, .16, clay2(COCHE_COL[i])); te.position.set(-.1, 1.04, 0); g.add(te);
+    [-1, 1].forEach(sx => [-1, 1].forEach(u => {
+      const rd = L.mesh(new THREE.CylinderGeometry(.23, .23, .16, 10), clay2('#1E1A17'));
+      rd.rotation.x = Math.PI / 2; rd.position.set(sx * l * .32, .25, u * .62); g.add(rd);
+    }));
+    g.position.set(-34 + i * 28, 0, -15 - i * 1.9);
+    w.scene.add(g); w.coches.push(g);
+  }
+
+  // ---------- LOS CARGADORES: dos operarios suben cajas a la camioneta antes de que arranque
+  // (JP, 5 dic 2026: "en la primera escena pues hay gente subiendo cajas hacia el camión").
+  // Van en el mundo, no en la nave, porque acompañan a la camioneta en el portón.
+  w.cargas = [];
+  // Lo que alguien lleva EN LAS MANOS toca sus brazos a propósito: va en w.enBrazos para que
+  // choques3d.js no lo cuente como interpenetración (ver la nota del detector).
+  w.enBrazos = [];
+  const META = [[17.6, -4.1], [17.6, -7.1]];
+  [[16.8, -2.6], [16.4, -8.2]].forEach(([x, z], i) => {
+    const a = actor(OPERARIO(3 + i)); a.position.set(x, 0, z); a.rotation.y = i ? -1.2 : 1.2;
+    w.scene.add(a);
+    const ch = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); ch.position.set(0, 1.18, 0); a.add(ch);
+    const lg = imgPlane('iso', .44, .30); lg.position.set(0, 1.24, .34); a.add(lg);
+    const caja = new THREE.Group(); caja.add(rbox(.8, .6, .8, .07, clay2('#CBB68E')));
+    const cinta = rbox(.82, .12, .18, .02, clay2(MARCA)); cinta.position.y = .32; caja.add(cinta);
+    w.scene.add(caja);
+    w.enBrazos.push([a, caja]);
+    w.cargas.push({ a, caja, x, z, mx: META[i][0], mz: META[i][1], fase: i * .5 });
+  });
+  // la ronda: agacharse por la caja, llevarla a la puerta trasera de la camioneta y soltarla
+  w.cargando = (t, k = 1) => w.cargas.forEach((c, i) => {
+    const f = (t * .55 + c.fase) % 1;
+    const ida = L.eio(L.clamp(f / .45)), vuelta = L.eio(L.clamp((f - .60) / .40));
+    const px = mix(c.x, c.mx, ida) - (c.mx - c.x) * vuelta;
+    const pz = mix(c.z, c.mz, ida) - (c.mz - c.z) * vuelta;
+    c.a.position.set(px, 0, pz);
+    c.a.rotation.y = Math.atan2(c.mx - c.x, c.mz - c.z) + (f < .55 ? 0 : Math.PI);
+    const lleva = f < .58;                                  // con la caja en las manos
+    L.pose(c.a, { walk: L.on2(t) * 2.6 * k, amp: .34,
+      armR: [lleva ? 1.35 : .25, .25, .35], armL: [lleva ? 1.35 : .25, -.25, .35],
+      head: [lleva ? .12 : .3, 0, 0], lid: .2 });
+    c.caja.visible = lleva;
+    c.caja.position.set(px + 1.2, 1.35, pz);   // 1.2: la caja va por delante de los brazos, sin meterse en el cuerpo
+    c.caja.rotation.y = c.a.rotation.y;
+  });
+
+  // ---------- EL OPERARIO DEL FONDO de la escena final: carga y SUELTA cajas sobre una tarima
+  // (JP, 5 dic 2026: "al que está en el fondo ponle una caja en las manos, que está sosteniendo
+  // cajas y soltando cajas"). Está detrás del presentador y no entra en el primer plano final.
+  const tarima = rbox(1.6, .3, 1.4, .05, clay2('#8A7050')); tarima.position.set(3.0, .15, .6); w.scene.add(tarima);
+  const pilaF = [];
+  [0, 1, 2].forEach(n => { const c = rbox(.82, .6, .82, .07, clay2('#CBB68E')); c.position.set(3.0, .6 + n * .62, .6); pilaF.push(c); });
+  w.scene.add(...pilaF);
+  w.fondo = actor(OPERARIO(2)); w.fondo.position.set(1.4, 0, 2.6); w.scene.add(w.fondo);
+  const chF = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); chF.position.set(0, 1.18, 0); w.fondo.add(chF);
+  const lgF = imgPlane('iso', .44, .30); lgF.position.set(0, 1.24, .34); w.fondo.add(lgF);
+  w.cajaF = new THREE.Group(); w.cajaF.add(rbox(.8, .6, .8, .07, clay2('#CBB68E')));
+  const cintaF = rbox(.82, .12, .18, .02, clay2(MARCA)); cintaF.position.y = .32; w.cajaF.add(cintaF);
+  w.scene.add(w.cajaF);
+  w.enBrazos.push([w.fondo, w.cajaF]);
+  w.cargaFondo = t => {
+    const f = (t * .42) % 1;
+    const ida = L.eio(L.clamp(f / .42)), vuelta = L.eio(L.clamp((f - .58) / .42));
+    const px = mix(1.4, 1.8, ida) - (1.8 - 1.4) * vuelta, pz = mix(2.6, 2.3, ida) - (2.3 - 2.6) * vuelta;
+    w.fondo.position.set(px, 0, pz);
+    w.fondo.rotation.y = f < .5 ? -.5 : 2.4;
+    const lleva = f < .52;
+    L.pose(w.fondo, { walk: L.on2(t) * 2.2, amp: .3,
+      armR: [lleva ? 1.4 : .3, .22, .3], armL: [lleva ? 1.4 : .3, -.22, .3],
+      head: [.12, 0, 0], lid: .2 });
+    w.cajaF.visible = lleva;
+    w.cajaF.position.set(px + Math.sin(w.fondo.rotation.y) * 1.2, 1.35, pz + Math.cos(w.fondo.rotation.y) * 1.2);
+  };
 
   // ---------- la calle de la entrega: fachadas, árboles, coches, peatones y LA CASA
   const calle = new THREE.Group(); calle.position.set(50, 0, 0); w.scene.add(calle); w.calle = calle;
@@ -630,7 +710,11 @@ reparto(L) {
   // Cada operario tiene una RONDA de ida y vuelta: va del estante a la banda, recorre la banda,
   // lleva una caja al carro. Se mueven de verdad, y la zancada crece con la velocidad para que
   // ninguno patine. El del brazo robot es el único que se queda, porque está operándolo.
-  const RONDAS = [[[-8.6, 4.6], [-6.4, 1.3]], [[-3.0, 2.4], [2.6, 2.4]], [[5.8, 4.6], [5.8, 1.1]],
+  // JP, 5 dic 2026: "hay un personaje que está pasando a través de unas cajas". Era el operario 2:
+  // su ronda cruzaba por x 5.8 · z 1.1–4.6 y el carro de las cajas oscila entre x 3.4 y 5.8 a
+  // z 2.8, así que lo atravesaba cada vuelta. Ahora pasa por x 7.2, fuera del carro (que llega a
+  // 6.25 con su caja), y el 1 se para en 1.8 en vez de 2.6, que es donde empieza el carro.
+  const RONDAS = [[[-8.6, 4.6], [-6.4, 1.3]], [[-3.0, 2.4], [1.8, 2.4]], [[7.2, 4.8], [7.2, 1.1]],
                   [[9.8, 3.0], [9.8, 3.0]], [[-14.0, 1.0], [-10.2, 1.0]]];
   w.ronda = t => w.op.forEach((a, i) => {
     const [A, B] = RONDAS[i], f = t * (.42 + i * .05) + i * 1.7;
@@ -655,23 +739,26 @@ reparto(L) {
     w.robotH.rotation.y = Math.sin(ci * Math.PI * 2) * .9;
     w.robotC.rotation.z = -.5 + Math.sin(ci * Math.PI * 2 + 1.2) * .45;
     w.transeuntes.forEach((a, i) => {
-      const dir = i % 2 ? 1 : -1, lar = 26;
-      a.position.x = ((-12 + i * 5.5 + dir * t * 1.8) % lar + lar) % lar - 13;
+      // el bucle mide 44 y va de −22 a 22 (28 a 72 en el mundo): los dos extremos quedan fuera
+      // del cuadro de llegada (57.9 a 67.1), así que no se ve aparecer ni desaparecer a nadie
+      const dir = i % 2 ? 1 : -1, lar = 44;
+      a.position.x = ((-20 + i * 8.5 + dir * t * 1.8) % lar + lar) % lar - 22;
       a.rotation.y = dir * 1.5;
       L.pose(a, { walk: q * 3 + i, amp: .45, head: [.05, dir * 1.2, 0], lid: .2 });
     });
   };
-  // las camionetas pasan por la calle de delante, en bucle (JP: "más camiones pasando")
+  // el tráfico de fondo. El bucle mide 138 y empieza en −34, así que el salto cae en x −34 y en
+  // x 104: los dos fuera de cuadro en todas las escenas de este mundo (la más abierta llega a 67).
   w.pasanVans = t => {
-    const base = [[23, -5.5], [27, 2.0], [34, 7.2], [14, 9.6]];   // la 1 baja a z 2.0: a 2.6 rozaba al presentador de la escena final
-    w.vans.forEach((v, i) => {
-      if (i === 0) return;                                   // la 0 la mueve la escena del gancho
-      v.position.x = ((base[i][0] + t * (4.5 + i * 1.6)) % 78 + 78) % 78 - 16;
-      v.position.z = base[i][1];
+    w.coches.forEach((g, i) => {
+      const dir = i % 2 ? 1 : -1;
+      g.position.x = ((-34 + i * 28 + dir * t * (6 + i % 3)) % 138 + 138) % 138 - 34;
+      g.position.z = -15 - i * 1.9;
+      g.rotation.y = dir > 0 ? 0 : Math.PI;
     });
-    w.vans.forEach(v => v.humo(t));          // el escape echa humo siempre, aunque la van esté parada
+    w.van.humo(t);                           // el escape echa humo siempre, aunque esté parada
   };
-  w.humean = t => w.vans.forEach(v => v.humo(t));
+  w.humean = t => w.van.humo(t);
   w.enciende = k => {
     w.lamparas.forEach(f => f.material.emissiveIntensity = 1.5 * k);
     w.lucernarios.forEach(l => l.material.emissiveIntensity = 1.5 * k);
@@ -762,23 +849,51 @@ baires(L) {
     const neon = rbox(an * .55, 1.0, .2, .06, L.emit(['#FF7A4D', '#5BD2FF', '#FFD24D'][i % 3], 1.5));
     neon.position.set(-55 + i * 11, h + .8, -53.6); manzana.add(neon); w.edificios.push(neon);
   }
+  // una SEGUNDA y una TERCERA hilera de torres más atrás, para que el fondo sea una ciudad y no
+  // una fila (JP, 5 dic 2026: "pon más edificios en el fondo")
+  [[-72, 2.0, '#9FAEB9'], [-84, 1.6, '#AEBCC4']].forEach(([z, esc, col], fila) => {
+    for (let i = 0; i < 14; i++) {
+      const an = 9.5, h = (10 + ((i * 5 + fila * 3) % 5) * 4.5) * esc / 2;
+      const e = rbox(an, h, 9, .08, vestirVentanas(L, clay2(col), an, 2.1, texV));
+      e.position.set(-78 + i * 12 + fila * 6, h / 2, z); manzana.add(e); w.edificios.push(e);
+    }
+  });
+
   // LA CASA por la que sube la cámara. JP, 5 dic 2026: "en la primera escena haces referencia a
   // que el cuarto de Buenos Aires es una casa, pero luego en esta escena a que está en un
   // edificio… no está homogéneo". Era una torre de 22 de alto; ahora es una casa de dos plantas,
   // hermana de la que recibe el paquete en la escena 1: mismo tejado a cuatro aguas y misma cornisa.
-  const casaG = new THREE.Group(); casaG.position.set(7, 0, -6); w.scene.add(casaG); w.edif = casaG;
-  const anE = 9, hE = 8.4;
-  const cuerpo = rbox(anE, hE, 8, .10, clay2('#EFE3C6'));
+  const casaG = new THREE.Group(); casaG.position.set(8, 0, -4); w.scene.add(casaG); w.edif = casaG;
+  // JP, 5 dic 2026: "la casa hazla un poco más pequeña, porque está muy grande, es del tamaño del
+  // edificio, y pues evidentemente el edificio siempre es mucho más grande que una casa". Medía
+  // 9 × 8.4 contra edificios de 13 a 23: ahora mide 6.4 × 5.4, exactamente la misma casa de dos
+  // plantas de la escena 1, y se lee como una casa metida entre torres.
+  const anE = 6.4, hE = 5.4;
+  const cuerpo = rbox(anE, hE, 5, .12, clay2('#EFE3C6'));
   cuerpo.position.y = hE / 2; casaG.add(cuerpo);
-  const zocaloC = rbox(anE + .3, 1.2, 8.3, .1, clay2('#7E93A4')); zocaloC.position.y = .6; casaG.add(zocaloC);
-  const cornisaC = rbox(anE + .5, .34, 8.5, .08, clay2('#FBF6E8')); cornisaC.position.y = hE + .17; casaG.add(cornisaC);
-  const tejadoC = L.mesh(new THREE.ConeGeometry(7.0, 2.8, 4), clay2('#9B4F3C'));
-  tejadoC.rotation.y = Math.PI / 4; tejadoC.position.y = hE + 1.7; casaG.add(tejadoC);
-  const marcoPC = rbox(2.3, 3.5, .2, .06, clay2('#3D6A7A')); marcoPC.position.set(2.6, 1.75, 4.02); casaG.add(marcoPC);
-  const puertaC = rbox(1.7, 3.0, .22, .05, clay2('#2E5260')); puertaC.position.set(2.6, 1.5, 4.1); casaG.add(puertaC);
-  const marcoV = rbox(2.8, 2.5, .16, .06, clay2('#FBF6E8')); marcoV.position.set(-1.2, 6.0, 4.0); casaG.add(marcoV);
-  const vent = rbox(2.2, 1.9, .3, .06, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.2, 6.0, 4.08); casaG.add(vent); w.ventana = vent;
-  const balconC = rbox(3.4, .22, 1.0, .06, clay2('#FBF6E8')); balconC.position.set(-1.2, 4.6, 4.4); casaG.add(balconC);
+  const zocaloC = rbox(anE + .2, 1.1, 5.2, .1, clay2('#7E93A4')); zocaloC.position.y = .55; casaG.add(zocaloC);
+  const cornisaC = rbox(anE + .5, .3, 5.5, .08, clay2('#FBF6E8')); cornisaC.position.y = hE + .1; casaG.add(cornisaC);
+  const tejadoC = L.mesh(new THREE.ConeGeometry(4.9, 2.3, 4), clay2('#9B4F3C'));
+  tejadoC.rotation.y = Math.PI / 4; tejadoC.position.y = hE + 1.1; casaG.add(tejadoC);
+  const marcoPC = rbox(2.1, 3.3, .2, .06, clay2('#3D6A7A')); marcoPC.position.set(0, 1.65, 2.52); casaG.add(marcoPC);
+  const puertaC = rbox(1.5, 2.8, .22, .05, clay2('#2E5260')); puertaC.position.set(0, 1.4, 2.6); casaG.add(puertaC);
+  const marcoV = rbox(2.0, 1.9, .14, .05, clay2('#FBF6E8')); marcoV.position.set(-1.7, 3.9, 2.52); casaG.add(marcoV);
+  const vent = rbox(1.6, 1.5, .3, .05, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.7, 3.9, 2.6); casaG.add(vent); w.ventana = vent;
+  [[1.7, 3.9]].forEach(([x, y]) => {
+    const mv = rbox(1.7, 1.7, .14, .05, clay2('#FBF6E8')); mv.position.set(x, y, 2.52); casaG.add(mv);
+    const v = rbox(1.3, 1.3, .16, .05, clay2('#A9CDE2')); v.position.set(x, y, 2.58); casaG.add(v);
+    const maceta = rbox(1.4, .34, .36, .08, clay2('#A8563C')); maceta.position.set(x, 2.9, 2.72); casaG.add(maceta);
+    casaG.add(L.blobs([[x - .3, 3.22, 2.76, .26], [x, 3.3, 2.78, .3], [x + .32, 3.2, 2.74, .24]], clay2(VERDE)));
+  });
+  const balconC = rbox(3.0, .22, .9, .06, clay2('#FBF6E8')); balconC.position.set(0, 3.4, 2.9); casaG.add(balconC);
+  // los vecinos de la casa: dos edificios que la encajonan, para que la diferencia de tamaño se vea
+  // (la casa mide 6.4 de ancho y 5 de fondo en x 8 · z −4, o sea x 4.8–11.2 y z −6.5–−1.5:
+  //  los vecinos van a z −11.5 y fuera de ese rango en x, para que nada se meta en nada)
+  [[-13.5, 15], [13.5, 19]].forEach(([x, h], i) => {
+    const an2 = 7.5;
+    const e = rbox(an2, h, 8, .08, vestirVentanas(L, clay2(i ? '#C4CBD2' : '#A6B4C0'), an2, 2.1, texV));
+    e.position.set(8 + x, h / 2, -14); w.scene.add(e); w.edificios.push(e);
+  });
 
   // ---------- EL CUARTO: escritorio, monitor de tubo CON LA PÁGINA WEB, mapa de ARGENTINA
   const cuarto = new THREE.Group(); cuarto.position.set(120, 0, 0); w.scene.add(cuarto); w.cuarto = cuarto;
@@ -793,6 +908,15 @@ baires(L) {
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = .02; cuarto.add(suelo);
   const muro = rbox(16, 8, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 4, -5); cuarto.add(muro);
   const muroL = rbox(.4, 8, 12, .04, clay2('#E4D9BE')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
+  // JP, 5 dic 2026: "en el cuarto siento que le hace falta el techo, parece que no hay techo".
+  // Un plafón con su moldura y una lámpara colgando: con eso el cuarto se cierra por arriba.
+  const techo = rbox(16, .3, 12, .04, clay2('#F6F1E2')); techo.position.set(-.2, 7.85, -.4); cuarto.add(techo);
+  const moldura = rbox(16.2, .26, 12.2, .05, clay2('#E6DCC2')); moldura.position.set(-.2, 7.6, -.4); cuarto.add(moldura);
+  const cableL = rbox(.06, 1.1, .06, .02, clay2('#6E6A62')); cableL.position.set(-.5, 7.1, -1.2); cuarto.add(cableL);
+  const panta = L.mesh(new THREE.ConeGeometry(.72, .6, 16, 1, true), clay2('#E8E2CE'));
+  panta.position.set(-.5, 6.3, -1.2); cuarto.add(panta);
+  const focoC = L.mesh(new THREE.SphereGeometry(.22, 12, 10), L.emit('#FFF0CC', 1.4));
+  focoC.position.set(-.5, 6.1, -1.2); cuarto.add(focoC);
   // la ventana del cuarto: por ella se ve CIELO AZUL, no un hueco ocre
   const hueco = rbox(3.4, 2.8, .25, .06, L.emit(CIELO, .85)); hueco.position.set(4.6, 4.2, -4.9); cuarto.add(hueco);
   const cruz = rbox(.12, 2.8, .3, .02, clay2('#FBF6E8')); cruz.position.set(4.6, 4.2, -4.78); cuarto.add(cruz);
@@ -976,6 +1100,14 @@ carretera(L) {
     // JP, 4 dic 2026: "ese letrero está flotando". A z −2.3 la calzada (±1.8) ya se acabó, así
     // que los postes quedaban en el aire. Va una banqueta que empalma con el arcén.
     const base = rbox(2.6, .54, 1.8, .05, clay2('#6E7A62')); base.position.set(0, -.27, 0); g.add(base);
+    // JP, 5 dic 2026: "hay que ser más explícitos en qué significa la subida". Cada año lleva
+    // debajo del cartel una tira que dice qué pasó ahí. En 2000–2002 NO hay cifra pública de
+    // ingresos de la empresa (su primer dato auditado es el prospecto de 2007, que arranca en
+    // 2004), así que la bajada se rotula con el hecho, nunca con un número inventado.
+    const PIE = { '1999': 'nace la empresa', '2001': 'se cortó la inversión',
+                  '2007': 'sale a la bolsa', 'HOY': '18 países' };
+    const tira = label3d(PIE[txt], 3.4, .6, { bg: '#F2EEDC', ink: '#49525A', font: '700 86px Unbounded', pw: 2048, ls: 1 });   // 21 car. × .62 × 86 + 21 = 1,140: con pw 1024 se recortaba
+    tira.position.set(0, 2.55, .1); g.add(tira);
     g.position.set(w.xDe(i), w.supDe(i), -2.25); via.add(g); w.senales[txt] = g;
   });
 
@@ -996,7 +1128,7 @@ carretera(L) {
       const sub = label3d(ano, 1.5, .56, { bg: '#2F6B4A', ink: '#F4F2E6', font: '800 120px Unbounded', pw: 384, ls: 2 });
       sub.position.set(0, 3.6, .12); g.add(sub);
       // 'ingresos': 8×.62×90 + 8 = 454 > 384, también se cortaba
-      const usd = label3d('ingresos', 1.7, .42, { bg: '#F2EEDC', ink: '#49525A', font: '700 90px Unbounded', pw: 640, ls: 1 });
+      const usd = label3d('ingresos al año', 2.4, .42, { bg: '#F2EEDC', ink: '#49525A', font: '700 90px Unbounded', pw: 1024, ls: 1 });
       usd.position.set(0, 5.35, .12); g.add(usd);
       g.position.set(w.xDe(i), w.supDe(i), 3.1); via.add(g); w.hitos.push(g);
     });
@@ -1522,36 +1654,33 @@ const scenes = [
 // 1 ---------------------------------------------------------------- GANCHO, tres tiempos
 // La toma sale de la nave, sigue a una camioneta por la calle y termina en la puerta de una casa.
 // La PANCARTA del techo con el logotipo está en el cuadro 1 y la voz NUNCA dice el nombre.
-{ id: 'gancho', world: 'reparto', d: 9.5, sfx: [[.06, 'ticks', .8, .5]], year: null,
-  cap: 'Lo que Mercado Libre vendía en todo un año, hoy lo vende en dieciséis horas. Y empezó en un cuarto en Buenos Aires.',
+{ id: 'gancho', world: 'reparto', d: 13.0, sfx: [[.06, 'ticks', .8, .5]], year: null,
+  cap: 'Lo que Mercado Libre vendía en todo un año, hoy lo vende en dieciséis horas. Cada caja que sale de aquí es una venta. Y todo empezó en un cuarto en Buenos Aires.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t);
-    // la camioneta 1 se aparca fuera de cuadro durante el gancho: su carril cruza el viaje de la 0
-    w.vans[1].position.set(90, 0, 2.0);
+    w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t); w.cargando(t); w.cargaFondo(t);
     w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
-    // JP, 5 dic 2026: "pasas demasiado rápido… lo importante es que esa transición sea muy lenta,
-    // porque quieres seguir al camión". El viaje pasa de .31 a .50 de la escena (2.2 s → 3.5 s) y
-    // la bodega se queda en .22, que es lo que tarda en leerse la nave con la gente cargando.
-    const k1 = L.seg(p, 0, .22), k2 = L.seg(p, .22, .72), k3 = L.seg(p, .72, 1);
-    // Y la camioneta YA NO SE PARA DELANTE DE LA VECINA: el cuadro final va centrado en x 62.5 con
-    // 9.2 de ancho (57.9 a 67.1), así que estaciona en 53.5 y solo asoma la cola por la izquierda.
-    w.vans[0].position.x = mix(23, 53.5, L.eio(k2));        // 53.5 ± 3.75 = 49.75 a 57.25: fuera
-    w.vans[0].position.z = mix(-5.5, .6, L.eio(k2));
-    w.paquetePos(L.ex(k3));
-    L.pose(w.vecina, { armR: [1.2 * k3 + .2, .3, .7], armL: [1.0 * k3 + .2, -.3, .6],
-      head: [.2, -.1, 0], lid: .2, smile: .2 + .5 * k3 });
-    if (k3 < .02) {
-      encuadra(w, { cx: 1, yBot: 0, yTop: mix(12.5, 11, L.eio(k1)), ancho: mix(15.6, 13.8, L.eio(k1)), cy: 5.6, tilt: 1.2, cz: mix(4, 0, k1) });
-      if (k2 > .01) {
-        const vx = w.vans[0].position.x;
-        encuadra(w, { cx: mix(1, vx + 2.0, L.eio(k2)), yBot: 0, yTop: mix(11, 7.2, L.eio(k2)), ancho: mix(13.8, 9.6, L.eio(k2)), cy: mix(5.6, 3.4, L.eio(k2)), tilt: .6, cz: mix(0, 6, L.eio(k2)) });
-      }
-    } else {
-      const cx = 50 + 12.5;
-      encuadra(w, { cx: mix(cx - 5, cx, L.eio(k3)), yBot: 0, yTop: mix(8.4, 7.4, L.eio(k3)), ancho: mix(10.5, 9.2, L.eio(k3)), cy: 3.2, cz: mix(1, -2.5, L.eio(k3)) });
-    }
-    w.focusOn(k3 > .02 ? w.vecina : w.op[1], 1.2); w.aperture = .00012;
+    // JP, 5 dic 2026: "cuando vas avanzando de la bodega al cuarto de Buenos Aires pasas demasiado
+    // rápido… lo importante es que esa transición sea muy lenta, porque quieres seguir al camión",
+    // y "todo eso manténlo en una sola escena para que se vea fluido". Así que ya no hay corte:
+    // una sola toma que carga (0–.24), viaja detrás de la camioneta (.24–.74) y se asienta en la
+    // casa mientras entregan el paquete (.74–1). La cámara interpola sin saltos entre las tres.
+    const k1 = L.eio(L.seg(p, 0, .24)), k2 = L.eio(L.seg(p, .24, .74)), k3 = L.eio(L.seg(p, .74, 1));
+    // La camioneta arranca cuando los cargadores ya subieron cajas, y estaciona en x 53.5: el
+    // cuadro final va de 57.9 a 67.1, así que no tapa a la vecina (JP, 5 dic 2026).
+    w.vans[0].position.x = mix(23, 53.5, k2);
+    w.vans[0].position.z = mix(-5.5, .6, k2);
+    w.paquetePos(L.ex(L.seg(p, .78, 1)));
+    const ent = L.seg(p, .76, 1);
+    L.pose(w.vecina, { armR: [1.2 * ent + .2, .3, .7], armL: [1.0 * ent + .2, -.3, .6],
+      head: [.2, -.1, 0], lid: .2, smile: .2 + .5 * ent });
+    // una sola cámara: bodega → detrás de la camioneta → casa. Cada valor encadena con el anterior.
+    const vx = w.vans[0].position.x;
+    const cxV = mix(1, vx + 2.0, k2), anV = mix(15.6, 9.6, k2), cyV = mix(5.6, 3.4, k2);
+    const ytV = mix(12.5, 7.2, k2), czV = mix(0, 6, k2);
+    encuadra(w, { cx: mix(cxV, 62.5, k3), yBot: 0, yTop: mix(ytV, 7.4, k3),
+      ancho: mix(anV, 9.2, k3), cy: mix(cyV, 3.2, k3), tilt: mix(1.2, .6, k1), cz: mix(czV, -1.5, k3) });
+    w.focusOn(k3 > .35 ? w.vecina : k2 > .15 ? w.van : w.cargas[0].a, 1.2); w.aperture = .00012;
   },
   overlay(lt, t, L) {
     L.scrim(L.C, 0, 920, .60, '14,28,42');
@@ -1567,7 +1696,7 @@ const scenes = [
 // Tres tiempos: la Plaza de la República con cielo azul y árboles → la cámara sube por la fachada
 // → dentro del cuarto, con la PÁGINA WEB en el monitor y el mapa de ARGENTINA detrás.
 { id: 'baires', world: 'baires', d: 8.3, sfx: [[.72, 'pop']], year: '1999',
-  cap: 'Era 1999, y la idea era que cualquiera pudiera vender cualquier cosa, a cualquiera, por internet.',
+  cap: 'Era 1999, y la idea era que cualquiera pudiera vender cualquier cosa, a cualquiera, desde una computadora.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.circula(t); w.pon(w.extra, .001); w.pon(w.placa, .001); w.pon(w.socio, .001);
@@ -1577,9 +1706,11 @@ const scenes = [
     L.pose(w.fund, { armR: [1.25 * L.seg(p, .66, .84) + .2, .34, .5], armL: [.3, -.2, .3],
       head: [.18, -.3, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .25, smile: .3 });
     if (k3 < .02) {
+      // JP, 5 dic 2026: "le haces zoom a la casa y entonces ya ahí es cuando aparece la escena
+      // del cuarto". El acercamiento termina en la ventana iluminada del primer piso (y 3.9).
       const sube = L.eio(k2);
-      encuadra(w, { cx: mix(0, 6, sube), yBot: 0, yTop: mix(27, 9.6, sube),
-        ancho: mix(24, 12.0, sube), cy: mix(12.5, 6.0, sube), cz: mix(-18, -2, sube), tilt: mix(2.0, .4, sube) });
+      encuadra(w, { cx: mix(0, 7.4, sube), yBot: mix(0, 1.6, sube), yTop: mix(27, 6.6, sube),
+        ancho: mix(24, 6.4, sube), cy: mix(12.5, 4.0, sube), cz: mix(-18, 2.2, sube), tilt: mix(2.0, .2, sube) });
       w.focusOn(sube > .5 ? w.ventana : w.ob, 2); w.aperture = .00007;
     } else {
       encuadra(w, { cx: mix(118.6, 118.2, L.eio(k3)), yBot: 0, yTop: mix(6.8, 6.2, L.eio(k3)), ancho: mix(8.5, 7.8, L.eio(k3)), cz: 1.4 });
@@ -1595,7 +1726,7 @@ const scenes = [
 
 // 3 ---------------------------------------------------------------- EL MUNDO DEJA DE CREER
 { id: 'puntocom', world: 'carretera', d: 7.0, sfx: [[.45, 'fall']], year: null,
-  cap: 'Meses después el mundo dejó de creer en internet. Las empresas se quedaron sin dinero y cerraron.',
+  cap: 'Meses después el mundo dejó de creer en las empresas de la red. Se quedaron sin dinero y cerraron.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.pon(w.hoy, .001); w.pon(w.mapaG, .001); w.pinta(0); w.gira(0);
@@ -1616,7 +1747,7 @@ const scenes = [
   },
   overlay(lt, t, L) {
     L.scrim(L.C, 0, 900, .62, '14,28,42');
-    head(L, 'El dinero para internet se acabó', [], null, lt);
+    head(L, 'Se acabó el dinero', [], null, lt);
     pie(L, 'estallido de las puntocom, 2000–2002 · línea de tiempo, no es la cotización', lt, 1.2);
   } },
 
@@ -1659,7 +1790,7 @@ const scenes = [
 // El MISMO cuarto de la escena 2, ahora con dos escritorios más y tres personas al fondo: el
 // cuarto creció. Plano americano del apretón de manos, con la placa de eBay bajando.
 { id: 'ebay', world: 'baires', d: 7.4, sfx: [[.62, 'vote']], year: null,
-  cap: 'Entonces eBay, el gigante de las subastas, se hizo su socio… y aceptó no competirle en la región.',
+  cap: 'Entonces eBay se hizo su socio… y aceptó no competirle en la región.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.circula(t); w.pon(w.extra, 1); w.pon(w.socio, 1);
@@ -1737,7 +1868,7 @@ const scenes = [
 // Los bloques se vuelven a colocar y la carretera trepa hasta HOY; al llegar, la cámara pasa al
 // MAPA DE AMÉRICA, que gira y se va pintando de amarillo país por país (JP, punto 11).
 { id: 'hoy', world: 'carretera', d: 7.0, sfx: [[.35, 'rise']], year: null,
-  cap: 'Y de ahí para arriba: hoy vende en dieciocho países y le pelea el continente a Amazon.',
+  cap: 'Hoy vende en dieciocho países y le pelea el continente a Amazon.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     Object.values(w.senales).forEach(s => w.pon(s, 1));
@@ -1781,13 +1912,13 @@ const scenes = [
 // El ÚNICO plano detalle del video: el mostrador con la terminal, la tarjeta y EL TELÉFONO con
 // la app de pagos (JP, punto 15). Sin efecto de sonido, a propósito.
 { id: 'pago', world: 'reparto', d: 8.3, sfx: [[.46, 'pop']], year: null,
-  cap: 'No solo vende: también cobra, presta y da tarjetas. Una buena parte de tu dinero va a pasar por ahí.',
+  cap: 'No solo vende: también cobra, presta y da tarjetas. Buena parte de tu dinero pasa por ahí.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .4); w.humean(t);   // sin pasanVans: una cruzaba el plano
+    w.enciende(1); w.corre(t); w.trabaja(t, .4); w.humean(t); w.cargando(t, .6); w.cargaFondo(t);
     w.pon(w.pancarta, .001); w.pon(w.most, 1); w.pon(w.aviso, .001); w.pon(w.per, .001);
     w.pon(w.vende, 1); w.pon(w.cliente, 1);
-    w.vans.forEach((v, i) => v.position.set(23 + i * 11, 0, -5.5 - i * 1.2));   // 11 > 7.5 de largo
+    w.van.position.set(23, 0, -5.5);                 // de vuelta en el portón, fuera de este plano
     w.paquetePos(1);
     // el cliente acerca el teléfono a la terminal; en .46 suena y la terminal aprueba
     const acerca = L.eio(L.seg(p, .12, .46));
@@ -1823,10 +1954,10 @@ const scenes = [
 // extra aparecen una por una: es la escena que vuelve internacional el video.
 // ⚠️ CADA TÉRMINO SE VERIFICA CONTRA LA LEY DE SU PAÍS ANTES DE ROTULARLO.
 { id: 'aviso', world: 'reparto', trans: 'cont', d: 8.3, sfx: [[.32, 'shine']], year: 'EL DOMINGO',
-  cap: 'En diciembre te cae un sueldo extra. Aguinaldo, prima, gratificación, décimo tercero. El domingo te digo qué hacer con él.',
+  cap: 'En diciembre te cae un sueldo extra, y buena parte termina en plataformas como esta. El domingo te digo qué hacer con él.',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .6); w.pasanVans(t);
+    w.enciende(1); w.corre(t); w.trabaja(t, .6); w.pasanVans(t); w.cargando(t, .6); w.cargaFondo(t);
     w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.per, 1);
     const sale = L.back(L.seg(p, .08, .40));
     w.pon(w.aviso, sale); w.aviso.position.y = 5.4 + Math.sin(t * 1.2) * .05;
@@ -1849,10 +1980,10 @@ const scenes = [
 // El ÚNICO primer plano del video, gastado aquí a propósito. Tres opciones de CONDUCTA, no de
 // asignación: describen lo que hace la gente, ninguna dice qué comprar.
 { id: 'cierre', world: 'reparto', trans: 'cont', d: 5.0, sfx: [], year: null,
-  cap: 'Y antes de que se te vaya… ¿en qué se te va?',
+  cap: '¿Y tú ya sabes en qué vas a usar tu aguinaldo, o tu prima de diciembre?',
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
-    w.enciende(1); w.corre(t); w.trabaja(t, .25); w.pasanVans(t);
+    w.enciende(1); w.corre(t); w.trabaja(t, .25); w.pasanVans(t); w.cargando(t, .5); w.cargaFondo(t);
     w.pon(w.pancarta, .001); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001);
     // el pizarrón se queda atrás al cerrar el plano: en primer plano caía sobre el rótulo
     w.pon(w.aviso, Math.max(.001, 1 - L.seg(p, 0, .3))); w.aviso.position.y = 5.4;
@@ -1866,8 +1997,9 @@ const scenes = [
   },
   overlay(lt, t, L) {
     L.scrim(L.C, 0, 900, .64, '14,28,42');
-    L.rise('¿En qué se te va', 540, 430, L.seg(lt, .35, .95), { f: L.F.s, it: 1, s: 96, c: CREMA, al: 'center' });
-    L.rise('a ti?', 540, 548, L.seg(lt, .7, 1.3), { f: L.F.s, it: 1, s: 96, c: MARCA, al: 'center' });
+    // JP, 5 dic 2026: "no me termina de encantar lo de ¿en qué se te va?, no se entiende".
+    L.rise('¿Ya sabes en qué', 540, 430, L.seg(lt, .35, .95), { f: L.F.s, it: 1, s: 92, c: CREMA, al: 'center' });
+    L.rise('vas a usar tu aguinaldo?', 540, 544, L.seg(lt, .7, 1.3), { f: L.F.s, it: 1, s: 72, c: MARCA, al: 'center' });
     ['1 · pagar deudas', '2 · regalos', '3 · lo guardo'].forEach((s, i) =>
       L.rise(s, 540, 1480 + i * 56, L.seg(lt, 1.1 + i * .3, 1.5 + i * .3), { s: 40, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
     L.rise('Desde la costa, todo se ve con claridad.', 540, 1700, L.seg(lt, 2.2, 2.8),

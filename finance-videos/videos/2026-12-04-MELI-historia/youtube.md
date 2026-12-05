@@ -1,5 +1,5 @@
 # Historia 3D · Mercado Libre: de un cuarto en Buenos Aires a 18 países
-**Publicar: VIERNES 4 dic 2026** (puente al largo del domingo sobre el aguinaldo)
+**Publicar: SÁBADO 5 dic 2026** (puente al largo del domingo sobre el aguinaldo)
 
 **Este video YA LLEVA VOZ** (Francisco, vidIQ, una sola toma — 14 créditos). No hay que grabar nada.
 Duración 68.2 s · 10 escenas · 176 palabras · 160 palabras/min · animación original en 3D.
@@ -32,7 +32,7 @@ En 1999, dos socios arrancaron en un cuarto en Buenos Aires con una idea simple:
 
 📅 Este domingo sale el video completo: qué hacer con tu aguinaldo, tu prima, tu gratificación o tu décimo tercer mes.
 
-¿En qué se te va a ti el sueldo extra de diciembre? Te leo 👇
+¿Ya sabes en qué vas a usar tu aguinaldo, o tu prima de diciembre? Te leo 👇
 
 Fuentes: MercadoLibre Inc., prospecto ante la SEC (2007) · MercadoLibre Inc., Formulario 10-K 2025 ante la SEC.
 Animación original en 3D. Los logotipos son de sus respectivos dueños y se usan con fines editoriales; este video no está patrocinado ni asociado con ninguna de las marcas que aparecen.

@@ -74,6 +74,11 @@ const PERMITIDOS = new Set([
         const piezas = [], grupos = [];
         const admite = o => {
           if (!o.visible || o.isLight) return null;
+          // El humo del escape es una esfera TRANSPARENTE que se aleja 5 unidades de la
+          // camioneta: hinchaba su caja y hacía chocar al que cargaba cajas con un vehículo
+          // que tenía a dos metros. Lo que se ve a través no es un objeto sólido.
+          const mt = o.material;
+          if (mt && !Array.isArray(mt) && mt.transparent && mt.opacity < .9) return null;
           const e = new T.Vector3(); o.getWorldScale(e);
           if (Math.max(e.x, e.y, e.z) < .02) return null;        // escondido con scale ~0
           const c = new T.Box3().setFromObject(o);
@@ -99,6 +104,8 @@ const PERMITIDOS = new Set([
           p.o.updateWorldMatrix(true, true);
           p.o.traverse(x => {
             if (!x.isMesh || !x.visible || !x.geometry) return;
+            const mx = x.material;                                   // ver la nota del humo
+            if (mx && !Array.isArray(mx) && mx.transparent && mx.opacity < .9) return;
             const c = new T.Box3().setFromObject(x);
             if (vol(c) > 0 && isFinite(vol(c))) p.m.push(c);
           });
@@ -110,7 +117,12 @@ const PERMITIDOS = new Set([
           const oz = Math.min(A.max.z, B.max.z) - Math.max(A.min.z, B.min.z);
           return [Math.min(ox, oy, oz), ox, oy, oz];
         };
+        // w.enBrazos declara parejas "quien carga ↔ lo que carga": un actor con una caja en las
+        // manos tiene que tocarla, y sin esto salía en la lista en todas las escenas.
+        const brazos = new Set();
+        (w.enBrazos || []).forEach(([a2, b2]) => { if (a2 && b2) brazos.add([a2.uuid, b2.uuid].sort().join('|')); });
         const mide = (pa, pz, pref) => {
+          if (brazos.has([pa.o.uuid, pz.o.uuid].sort().join('|'))) return;
           if (solape(pa.c, pz.c)[0] <= MIN) return;
           let dentro = 0, ox = 0, oy = 0, oz = 0;
           for (const A2 of mallas(pa)) for (const B2 of mallas(pz)) {

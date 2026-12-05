@@ -983,6 +983,24 @@ modo que `position` recorra la línea. La zancada se saca de la VELOCIDAD de esa
 de un `walk` fijo: si la zancada no crece con la velocidad, el personaje **patina**. Y se gira a donde va con
 `rotation.y = atan2(dx, dz)`. Se queda quieto solo quien tiene una razón visible (el que opera una máquina).
 
+## Un bucle que da la vuelta DENTRO del cuadro se ve como una desaparición (JP, 5 dic 2026)
+"Los camiones están desapareciendo." No era un fallo de render: el tráfico de fondo se movía con
+`x = (base + t·v) % largo`, y el punto donde el módulo salta caía dentro del encuadre, así que cada
+vehículo se esfumaba y reaparecía a la vista. **El salto del bucle va fuera del cuadro más abierto
+de todas las escenas de ese mundo**: se calcula el rango de `cx ± ancho/2` de cada una y el bucle se
+estira hasta que sus dos extremos queden fuera. Lo mismo vale para los peatones.
+Y de paso, JP: *"que sea un solo camión de Mercado Libre y a ese es al que vas siguiendo"*. **Cuatro
+vehículos iguales cruzando no dan sensación de actividad: dan ruido**, y uno acaba parándose delante
+de alguien. Uno que la historia sigue, y detrás cochecitos genéricos que no compiten con él.
+
+## Lo que alguien lleva en las manos no es un choque (5 dic 2026)
+Al poner figurantes cargando cajas, `choques3d.js` las marcó en todas las escenas: una caja sujeta
+tiene que tocar los brazos. Ahora el mundo declara `w.enBrazos = [[actor, objeto], …]` y el detector
+salta esas parejas. **Dos falsos positivos más que ya están curados en el detector:** las esferas
+**transparentes** del humo del escape (se ignora todo material con `transparent` y `opacity < .9`:
+lo que se ve a través no es sólido) — hinchaban la caja de la camioneta cinco unidades y hacían
+"chocar" a un cargador que estaba a dos metros.
+
 ## Un camino en cuesta se hace con TRAMOS, no con ladrillos horizontales (JP, 5 dic 2026)
 "Las piezas quedan muy arriba una de otra y se ve como escalones en vez de un camino." Si cada bloque es una caja
 horizontal puesta a la altura de su nodo, en la parte empinada dos nodos seguidos se llevan más que el grosor de la

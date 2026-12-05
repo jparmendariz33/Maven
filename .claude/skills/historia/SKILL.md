@@ -546,6 +546,15 @@ Mover brazos y piernas sin cambiar de `position` se ve peor que no moverse. A ca
 dos puntos: `u = (1 - cos(t·v + desfase)) / 2` para la posición, la velocidad `sin(…)/2·v` para la zancada (si la
 zancada no sigue a la velocidad, patina) y `rotation.y = atan2(dx, dz)` para que mire a donde va.
 
+### El bucle del tráfico salta FUERA del cuadro (JP, 5 dic 2026)
+Un `% largo` que cae dentro del encuadre se ve como que el vehículo desaparece. Estira el bucle hasta
+que sus dos extremos queden fuera del `cx ± ancho/2` más abierto del mundo. Y un solo vehículo
+protagonista: los demás, cochecitos de fondo.
+
+### `w.enBrazos` para lo que alguien carga (5 dic 2026)
+Declara `w.enBrazos = [[actor, objeto], …]` y `choques3d.js` no cuenta como choque lo que va en las
+manos. El detector también ignora ya los materiales transparentes (el humo del escape).
+
 ### Un camino en cuesta se hace con tramos girados (JP, 5 dic 2026)
 Cada pieza une el nodo i con el i+1: `rotation.z = atan2(Δy, largo)`, largo = `hypot(largo, Δy)` + solape, centrada en
 el punto medio. Con ladrillos horizontales por nodo, la cuesta sale en escalones. La rodadura sobre un nodo está a
