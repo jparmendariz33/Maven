@@ -975,6 +975,32 @@ Dos trampas que ya costaron un render: un objeto que cae sobre otro acaba DENTRO
 (usa `getWorldPosition` del grupo, no las coordenadas locales), y lo que baja desde arriba del cuadro pasa por detrás
 del rótulo: que llegue pronto a la zona visible (y_px 800–1650) y se quede ahí, en vez de animar el recorrido completo.
 
+## Moverse no es animar en el sitio (JP, 5 dic 2026)
+"Están haciendo una actividad, pero no se están trasladando… se ve muy raro." Un figurante que mueve los brazos y las
+piernas **sin cambiar de posición** parece una estatua con hipo, y se nota más cuanto más atrás está. A todo figurante
+de fondo se le da una **ronda**: dos puntos A y B y un vaivén `u = (1 - cos(f)) / 2` con `f = t · vel + desfase`, de
+modo que `position` recorra la línea. La zancada se saca de la VELOCIDAD de esa misma ronda (`v = sin(f)/2 · vel`), no
+de un `walk` fijo: si la zancada no crece con la velocidad, el personaje **patina**. Y se gira a donde va con
+`rotation.y = atan2(dx, dz)`. Se queda quieto solo quien tiene una razón visible (el que opera una máquina).
+
+## Un camino en cuesta se hace con TRAMOS, no con ladrillos horizontales (JP, 5 dic 2026)
+"Las piezas quedan muy arriba una de otra y se ve como escalones en vez de un camino." Si cada bloque es una caja
+horizontal puesta a la altura de su nodo, en la parte empinada dos nodos seguidos se llevan más que el grosor de la
+caja y entre ellos queda un escalón de aire. La pieza no es el nodo: es el **tramo que une el nodo i con el i+1**.
+Se gira a la pendiente (`rotation.z = atan2(Δy, largo)`), se le da de largo la **hipotenusa** (`hypot(largo, Δy)`) más
+un solape pequeño, y se centra en el punto medio de los dos nodos. La cara de rodadura sobre un nodo queda entonces a
+`y + grosor/2 / cos(pendiente)`: esa es la altura que usan los letreros, los hitos y el vehículo que circula.
+
+## El mismo sitio se construye igual en todas las escenas (JP, 5 dic 2026)
+En una escena el cuarto de Buenos Aires estaba en una casa y en la siguiente en una torre de departamentos. Nadie lo
+lee como dos tomas: lo lee como un error. Cuando dos escenas enseñan **el mismo lugar desde fuera**, el edificio se
+copia pieza por pieza (mismo tejado, misma cornisa, mismo zócalo), aunque estén en mundos distintos del `story.js`.
+
+## Un vehículo que llega no se para delante del protagonista (JP, 5 dic 2026)
+"El camión tapa a la persona." Al final de un viaje hay que mirar el ENCUADRE de llegada, no la carretera: con
+`ancho` a de frame y centro `cx`, el vehículo tiene que acabar fuera de `cx ± ancho/2` (o asomando solo la cola).
+Y si la cámara sigue al vehículo, el viaje es **lento**: ese traslado es la escena, no un corte entre dos escenas.
+
 ## La ola solo va entre lugares distintos (20 nov 2026)
 La transición `L.tide()` —la ola con espuma— es de marca y está bien para **cambiar de sitio**. Entre dos escenas que
 pasan en el MISMO mundo se siente como un parche en medio de una toma. En esas va **`trans: 'cont'`** en la escena que

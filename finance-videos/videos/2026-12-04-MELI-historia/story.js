@@ -626,24 +626,44 @@ reparto(L) {
 
   // ---------- API del mundo: cada escena fija TODO, aunque sea para apagarlo
   w.corre = t => { w.cajas.forEach((c, i) => { c.position.x = ((-17 + i * 2.2 + t * 2.6) % 37 + 37) % 37 - 18.5; }); };
+  // JP, 5 dic 2026: "están haciendo una actividad, pero no se están trasladando… se ve muy raro".
+  // Cada operario tiene una RONDA de ida y vuelta: va del estante a la banda, recorre la banda,
+  // lleva una caja al carro. Se mueven de verdad, y la zancada crece con la velocidad para que
+  // ninguno patine. El del brazo robot es el único que se queda, porque está operándolo.
+  const RONDAS = [[[-8.6, 4.6], [-6.4, 1.3]], [[-3.0, 2.4], [2.6, 2.4]], [[5.8, 4.6], [5.8, 1.1]],
+                  [[9.8, 3.0], [9.8, 3.0]], [[-14.0, 1.0], [-10.2, 1.0]]];
+  w.ronda = t => w.op.forEach((a, i) => {
+    const [A, B] = RONDAS[i], f = t * (.42 + i * .05) + i * 1.7;
+    const u = (1 - Math.cos(f)) / 2, v = Math.sin(f) / 2 * (.42 + i * .05);   // u posición, v velocidad
+    a.position.set(mix(A[0], B[0], u), 0, mix(A[1], B[1], u));
+    const dx = (B[0] - A[0]) * v, dz = (B[1] - A[1]) * v, vel = Math.hypot(dx, dz);
+    if (vel > .02) a.rotation.y = Math.atan2(dx, dz);
+    return vel;
+  });
   w.trabaja = (t, k = 1) => {
     const q = L.on2(t);
-    L.pose(w.op[0], { armR: [.9 + Math.sin(q * 3.1) * .35, .2, .5], armL: [.3, -.15, .3], head: [.25, -.2, 0], lid: .2, smile: .2 });
+    w.ronda(t);
+    L.pose(w.op[0], { walk: q * 3.0, amp: .42, armR: [.9 + Math.sin(q * 3.1) * .35, .2, .5], armL: [.3, -.15, .3], head: [.25, -.2, 0], lid: .2, smile: .2 });
     L.pose(w.op[1], { walk: q * 3.4, amp: .5, armR: [1.1, .1, .9], armL: [1.1, -.1, .9], head: [.1, .15, 0], lid: .2, smile: .25 });
-    L.pose(w.op[2], { armR: [1.3 + Math.sin(q * 2.2) * .5, .25, .4], armL: [1.1 + Math.cos(q * 2.2) * .4, -.25, .4], head: [.2, .1, 0], lid: .2, smile: .3 });
+    L.pose(w.op[2], { walk: q * 2.8, amp: .40, armR: [1.3 + Math.sin(q * 2.2) * .5, .25, .4], armL: [1.1 + Math.cos(q * 2.2) * .4, -.25, .4], head: [.2, .1, 0], lid: .2, smile: .3 });
     L.pose(w.op[3], { armR: [.8 + Math.sin(q * 2.7 + 1) * .4, .3, .7], armL: [.8 + Math.sin(q * 2.7) * .4, -.3, .7], head: [.3, -.1, 0], lid: .2, smile: .2 });
-    L.pose(w.op[4], { armR: [1.0 + Math.sin(q * 1.9) * .3, .2, .6], armL: [.9, -.2, .5], head: [.15, .35, 0], lid: .2, smile: .25 });
+    L.pose(w.op[4], { walk: q * 3.2, amp: .44, armR: [1.0 + Math.sin(q * 1.9) * .3, .2, .6], armL: [.9, -.2, .5], head: [.15, .35, 0], lid: .2, smile: .25 });
     w.scan.material.emissiveIntensity = (Math.sin(t * 7) > .6 ? 2.4 : .05) * k;
     w.carro.position.x = 4.6 + Math.sin(t * .5) * 1.2;
     // el brazo robot: gira, baja a la banda, sube y deja la caja (un ciclo de 4 s)
     const ci = (t % 4) / 4;
     w.robotH.rotation.y = Math.sin(ci * Math.PI * 2) * .9;
     w.robotC.rotation.z = -.5 + Math.sin(ci * Math.PI * 2 + 1.2) * .45;
-    w.transeuntes.forEach((a, i) => L.pose(a, { walk: q * 3 + i, amp: .45, head: [.05, i % 2 ? 1.2 : -1.2, 0], lid: .2 }));
+    w.transeuntes.forEach((a, i) => {
+      const dir = i % 2 ? 1 : -1, lar = 26;
+      a.position.x = ((-12 + i * 5.5 + dir * t * 1.8) % lar + lar) % lar - 13;
+      a.rotation.y = dir * 1.5;
+      L.pose(a, { walk: q * 3 + i, amp: .45, head: [.05, dir * 1.2, 0], lid: .2 });
+    });
   };
   // las camionetas pasan por la calle de delante, en bucle (JP: "más camiones pasando")
   w.pasanVans = t => {
-    const base = [[23, -5.5], [27, 2.6], [34, 7.2], [14, 9.6]];
+    const base = [[23, -5.5], [27, 2.0], [34, 7.2], [14, 9.6]];   // la 1 baja a z 2.0: a 2.6 rozaba al presentador de la escena final
     w.vans.forEach((v, i) => {
       if (i === 0) return;                                   // la 0 la mueve la escena del gancho
       v.position.x = ((base[i][0] + t * (4.5 + i * 1.6)) % 78 + 78) % 78 - 16;
@@ -742,12 +762,23 @@ baires(L) {
     const neon = rbox(an * .55, 1.0, .2, .06, L.emit(['#FF7A4D', '#5BD2FF', '#FFD24D'][i % 3], 1.5));
     neon.position.set(-55 + i * 11, h + .8, -53.6); manzana.add(neon); w.edificios.push(neon);
   }
-  // el edificio por el que sube la cámara: enfrente, más cerca
+  // LA CASA por la que sube la cámara. JP, 5 dic 2026: "en la primera escena haces referencia a
+  // que el cuarto de Buenos Aires es una casa, pero luego en esta escena a que está en un
+  // edificio… no está homogéneo". Era una torre de 22 de alto; ahora es una casa de dos plantas,
+  // hermana de la que recibe el paquete en la escena 1: mismo tejado a cuatro aguas y misma cornisa.
   const casaG = new THREE.Group(); casaG.position.set(7, 0, -6); w.scene.add(casaG); w.edif = casaG;
-  const anE = 9, hE = 22;
-  const cuerpo = rbox(anE, hE, 8, .08, vestirVentanas(L, clay2('#E2D8BE'), anE, 2.2, texVentana(L, { filas: 8, cols: 5, encendidas: .26, seed: 9 })));
+  const anE = 9, hE = 8.4;
+  const cuerpo = rbox(anE, hE, 8, .10, clay2('#EFE3C6'));
   cuerpo.position.y = hE / 2; casaG.add(cuerpo);
-  const vent = rbox(2.2, 1.9, .3, .06, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.2, 9.4, 4.05); casaG.add(vent); w.ventana = vent;
+  const zocaloC = rbox(anE + .3, 1.2, 8.3, .1, clay2('#7E93A4')); zocaloC.position.y = .6; casaG.add(zocaloC);
+  const cornisaC = rbox(anE + .5, .34, 8.5, .08, clay2('#FBF6E8')); cornisaC.position.y = hE + .17; casaG.add(cornisaC);
+  const tejadoC = L.mesh(new THREE.ConeGeometry(7.0, 2.8, 4), clay2('#9B4F3C'));
+  tejadoC.rotation.y = Math.PI / 4; tejadoC.position.y = hE + 1.7; casaG.add(tejadoC);
+  const marcoPC = rbox(2.3, 3.5, .2, .06, clay2('#3D6A7A')); marcoPC.position.set(2.6, 1.75, 4.02); casaG.add(marcoPC);
+  const puertaC = rbox(1.7, 3.0, .22, .05, clay2('#2E5260')); puertaC.position.set(2.6, 1.5, 4.1); casaG.add(puertaC);
+  const marcoV = rbox(2.8, 2.5, .16, .06, clay2('#FBF6E8')); marcoV.position.set(-1.2, 6.0, 4.0); casaG.add(marcoV);
+  const vent = rbox(2.2, 1.9, .3, .06, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.2, 6.0, 4.08); casaG.add(vent); w.ventana = vent;
+  const balconC = rbox(3.4, .22, 1.0, .06, clay2('#FBF6E8')); balconC.position.set(-1.2, 4.6, 4.4); casaG.add(balconC);
 
   // ---------- EL CUARTO: escritorio, monitor de tubo CON LA PÁGINA WEB, mapa de ARGENTINA
   const cuarto = new THREE.Group(); cuarto.position.set(120, 0, 0); w.scene.add(cuarto); w.cuarto = cuarto;
@@ -907,23 +938,32 @@ carretera(L) {
     if (x < .58) return 1.35 + (x - .44) * 5;              // 2001–2007: se levanta despacio
     return 2.05 + Math.pow((x - .58) / .42, 1.8) * 17;     // 2007 → hoy
   };
+  w.xDe = i => -N * LARGO / 2 + i * LARGO;
+  w.yDe = i => PERFIL(i);
+  // JP, 5 dic 2026: "las piezas quedan muy arriba una de otra y se ve como escalones en vez de un
+  // camino". Antes cada bloque era un ladrillo HORIZONTAL puesto a la altura de su nodo: en la
+  // cuesta final dos nodos seguidos se llevan más de una unidad y entre ellos quedaba un escalón.
+  // Ahora cada pieza es el TRAMO que une el nodo i con el i+1: va girada a la pendiente y mide lo
+  // que mide la hipotenusa, así que las caras se tocan y la carretera es continua.
+  w.pendDe = i => Math.atan2(PERFIL(Math.min(i + 1, N - 1)) - PERFIL(Math.max(i, 0)), LARGO);
+  w.supDe = i => PERFIL(i) + .25 / Math.cos(w.pendDe(i));      // la cara de rodadura sobre el nodo
   w.bloques = [];
   const via = new THREE.Group(); w.scene.add(via); w.via = via;
-  for (let i = 0; i < N; i++) {
+  for (let i = 0; i < N - 1; i++) {
+    const ang = w.pendDe(i), lar = Math.hypot(LARGO, PERFIL(i + 1) - PERFIL(i)) + .06;   // +.06 solapa
     const g = new THREE.Group();
-    const losa = rbox(LARGO, .5, ANCHO, .06, clay2('#55514C'));           // asfalto
-    const arcenA = rbox(LARGO, .54, .34, .04, clay2('#E8E2CE'));           // arcén pintado
-    const arcenB = rbox(LARGO, .54, .34, .04, clay2('#E8E2CE'));
+    const losa = rbox(lar, .5, ANCHO, .06, clay2('#55514C'));             // asfalto
+    const arcenA = rbox(lar, .54, .34, .04, clay2('#E8E2CE'));            // arcén pintado
+    const arcenB = rbox(lar, .54, .34, .04, clay2('#E8E2CE'));
     arcenA.position.z = ANCHO / 2 - .17; arcenB.position.z = -ANCHO / 2 + .17;
     g.add(losa, arcenA, arcenB);
     if (i % 2 === 0) {                                                     // línea discontinua
-      const linea = rbox(LARGO * .55, .06, .2, .02, clay2('#F2EEDC')); linea.position.y = .27; g.add(linea);
+      const linea = rbox(lar * .55, .06, .2, .02, clay2('#F2EEDC')); linea.position.y = .27; g.add(linea);
     }
-    g.position.set(-N * LARGO / 2 + i * LARGO, PERFIL(i), 0);
-    via.add(g); w.bloques.push({ g, y0: PERFIL(i), i });
+    g.position.set((w.xDe(i) + w.xDe(i + 1)) / 2, (PERFIL(i) + PERFIL(i + 1)) / 2, 0);
+    g.rotation.z = ang;
+    via.add(g); w.bloques.push({ g, y0: g.position.y, rz0: ang, i });
   }
-  w.xDe = i => -N * LARGO / 2 + i * LARGO;
-  w.yDe = i => PERFIL(i);
 
   // ---------- CARTELES DE AUTOPISTA con los años, grandes y legibles
   // "1999" son 4 caracteres: 4×.62×150 + 3×4 = 384 ≤ 512. Cabe de sobra.
@@ -936,7 +976,7 @@ carretera(L) {
     // JP, 4 dic 2026: "ese letrero está flotando". A z −2.3 la calzada (±1.8) ya se acabó, así
     // que los postes quedaban en el aire. Va una banqueta que empalma con el arcén.
     const base = rbox(2.6, .54, 1.8, .05, clay2('#6E7A62')); base.position.set(0, -.27, 0); g.add(base);
-    g.position.set(w.xDe(i), PERFIL(i) + .25, -2.25); via.add(g); w.senales[txt] = g;
+    g.position.set(w.xDe(i), w.supDe(i), -2.25); via.add(g); w.senales[txt] = g;
   });
 
   // ---------- CARTELES DE INGRESOS en la cuesta final (JP, 4 dic 2026: "si los edificios los estás
@@ -958,7 +998,7 @@ carretera(L) {
       // 'ingresos': 8×.62×90 + 8 = 454 > 384, también se cortaba
       const usd = label3d('ingresos', 1.7, .42, { bg: '#F2EEDC', ink: '#49525A', font: '700 90px Unbounded', pw: 640, ls: 1 });
       usd.position.set(0, 5.35, .12); g.add(usd);
-      g.position.set(w.xDe(i), PERFIL(i) + .25, 3.1); via.add(g); w.hitos.push(g);
+      g.position.set(w.xDe(i), w.supDe(i), 3.1); via.add(g); w.hitos.push(g);
     });
   // se encienden cuando el carrito llega a ellos, no con el reloj: así siempre están en cuadro
   w.muestraHitos = avance => w.hitos.forEach((h, j) => {
@@ -1060,25 +1100,25 @@ carretera(L) {
   w.pon = (o, v) => o.scale.setScalar(Math.max(.001, v));
   w.derrumbe = (desde, k) => {
     w.bloques.forEach(b => {
-      if (b.i < desde) { b.g.position.y = b.y0; b.g.rotation.z = 0; b.g.visible = true; return; }
+      if (b.i < desde) { b.g.position.y = b.y0; b.g.rotation.z = b.rz0; b.g.visible = true; return; }
       const d = (b.i - desde) / 6, kk = L.clamp((k - d * .12) / .5);
       b.g.position.y = b.y0 - kk * (6 + d * 4);
-      b.g.rotation.z = kk * (.5 + d * .3); b.g.visible = kk < .98;
+      b.g.rotation.z = b.rz0 + kk * (.5 + d * .3); b.g.visible = kk < .98;
     });
   };
   w.rearma = (desde, k) => {
     w.bloques.forEach(b => {
-      if (b.i < desde) { b.g.position.y = b.y0; b.g.rotation.z = 0; b.g.visible = true; return; }
+      if (b.i < desde) { b.g.position.y = b.y0; b.g.rotation.z = b.rz0; b.g.visible = true; return; }
       const d = (b.i - desde) / (N - desde), kk = L.clamp((k - d * .75) / .25);
       b.g.position.y = b.y0 - (1 - L.ex(kk)) * 9;
-      b.g.rotation.z = (1 - kk) * .35; b.g.visible = kk > .02;
+      b.g.rotation.z = b.rz0 + (1 - kk) * .35; b.g.visible = kk > .02;
     });
   };
   w.ponCarro = f => {
     const i = L.clamp(f, 0, N - 1.001), a = Math.floor(i), k = i - a;
     const x = mix(w.xDe(a), w.xDe(a + 1), k), y = mix(PERFIL(a), PERFIL(a + 1), k);
     const pend = Math.atan2(PERFIL(a + 1) - PERFIL(a), LARGO);
-    w.carro.position.set(x, y + .25, 0); w.carro.rotation.z = pend;
+    w.carro.position.set(x, y + .25 / Math.cos(pend), 0); w.carro.rotation.z = pend;
     return { x, y, pend };
   };
   return w;
@@ -1487,11 +1527,17 @@ const scenes = [
   update(w, lt, t, L) {
     const p = P(lt, this), q = L.on2(t);
     w.enciende(1); w.corre(t); w.trabaja(t); w.pasanVans(t);
+    // la camioneta 1 se aparca fuera de cuadro durante el gancho: su carril cruza el viaje de la 0
+    w.vans[1].position.set(90, 0, 2.0);
     w.pon(w.pancarta, 1); w.pon(w.most, .001); w.pon(w.vende, .001); w.pon(w.cliente, .001); w.pon(w.aviso, .001); w.pon(w.per, .001);
-    const k1 = L.seg(p, 0, .37), k2 = L.seg(p, .37, .68), k3 = L.seg(p, .68, 1);
-    w.vans[0].position.x = mix(23, 62, L.eio(k2));
-    w.vans[0].position.z = mix(-5.5, -.6, L.eio(k2));        // por delante de la casa (z −9) y
-    //                                                          fuera del carril de la van 1 (z 3.4)
+    // JP, 5 dic 2026: "pasas demasiado rápido… lo importante es que esa transición sea muy lenta,
+    // porque quieres seguir al camión". El viaje pasa de .31 a .50 de la escena (2.2 s → 3.5 s) y
+    // la bodega se queda en .22, que es lo que tarda en leerse la nave con la gente cargando.
+    const k1 = L.seg(p, 0, .22), k2 = L.seg(p, .22, .72), k3 = L.seg(p, .72, 1);
+    // Y la camioneta YA NO SE PARA DELANTE DE LA VECINA: el cuadro final va centrado en x 62.5 con
+    // 9.2 de ancho (57.9 a 67.1), así que estaciona en 53.5 y solo asoma la cola por la izquierda.
+    w.vans[0].position.x = mix(23, 53.5, L.eio(k2));        // 53.5 ± 3.75 = 49.75 a 57.25: fuera
+    w.vans[0].position.z = mix(-5.5, .6, L.eio(k2));
     w.paquetePos(L.ex(k3));
     L.pose(w.vecina, { armR: [1.2 * k3 + .2, .3, .7], armL: [1.0 * k3 + .2, -.3, .6],
       head: [.2, -.1, 0], lid: .2, smile: .2 + .5 * k3 });
@@ -1499,7 +1545,7 @@ const scenes = [
       encuadra(w, { cx: 1, yBot: 0, yTop: mix(12.5, 11, L.eio(k1)), ancho: mix(15.6, 13.8, L.eio(k1)), cy: 5.6, tilt: 1.2, cz: mix(4, 0, k1) });
       if (k2 > .01) {
         const vx = w.vans[0].position.x;
-        encuadra(w, { cx: mix(1, vx - 1, L.eio(k2)), yBot: 0, yTop: mix(11, 7.2, L.eio(k2)), ancho: mix(13.8, 9, L.eio(k2)), cy: mix(5.6, 3.4, L.eio(k2)), tilt: .6, cz: mix(0, 6, L.eio(k2)) });
+        encuadra(w, { cx: mix(1, vx + 2.0, L.eio(k2)), yBot: 0, yTop: mix(11, 7.2, L.eio(k2)), ancho: mix(13.8, 9.6, L.eio(k2)), cy: mix(5.6, 3.4, L.eio(k2)), tilt: .6, cz: mix(0, 6, L.eio(k2)) });
       }
     } else {
       const cx = 50 + 12.5;
@@ -1532,8 +1578,8 @@ const scenes = [
       head: [.18, -.3, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .25, smile: .3 });
     if (k3 < .02) {
       const sube = L.eio(k2);
-      encuadra(w, { cx: mix(0, 6, sube), yBot: 0, yTop: mix(27, 13, sube),
-        ancho: mix(24, 16.2, sube), cy: mix(12.5, 9, sube), cz: mix(-18, -2, sube), tilt: mix(2.0, .5, sube) });
+      encuadra(w, { cx: mix(0, 6, sube), yBot: 0, yTop: mix(27, 9.6, sube),
+        ancho: mix(24, 12.0, sube), cy: mix(12.5, 6.0, sube), cz: mix(-18, -2, sube), tilt: mix(2.0, .4, sube) });
       w.focusOn(sube > .5 ? w.ventana : w.ob, 2); w.aperture = .00007;
     } else {
       encuadra(w, { cx: mix(118.6, 118.2, L.eio(k3)), yBot: 0, yTop: mix(6.8, 6.2, L.eio(k3)), ancho: mix(8.5, 7.8, L.eio(k3)), cz: 1.4 });

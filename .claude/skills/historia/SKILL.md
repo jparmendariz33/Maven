@@ -541,6 +541,24 @@ Cuatro cosas que aprendimos haciéndolo:
   rad baja .107 y el teléfono a −.75 rad baja .357: puestos "a la altura de la tapa", los dos se
   metían en la mesa. **Calcula la esquina, no el centro.**
 
+### Los figurantes se TRASLADAN, no animan en el sitio (JP, 5 dic 2026)
+Mover brazos y piernas sin cambiar de `position` se ve peor que no moverse. A cada figurante se le da una ronda entre
+dos puntos: `u = (1 - cos(t·v + desfase)) / 2` para la posición, la velocidad `sin(…)/2·v` para la zancada (si la
+zancada no sigue a la velocidad, patina) y `rotation.y = atan2(dx, dz)` para que mire a donde va.
+
+### Un camino en cuesta se hace con tramos girados (JP, 5 dic 2026)
+Cada pieza une el nodo i con el i+1: `rotation.z = atan2(Δy, largo)`, largo = `hypot(largo, Δy)` + solape, centrada en
+el punto medio. Con ladrillos horizontales por nodo, la cuesta sale en escalones. La rodadura sobre un nodo está a
+`y + grosor/2 / cos(pendiente)`: de ahí cuelgan letreros, hitos y el vehículo.
+
+### El mismo sitio, idéntico en todas las escenas (JP, 5 dic 2026)
+Si dos escenas enseñan el mismo edificio desde fuera, se copia pieza por pieza aunque estén en mundos distintos. Una
+casa en la escena 1 y una torre en la 2 se lee como un error, no como otra toma.
+
+### Un vehículo que llega no tapa al protagonista (JP, 5 dic 2026)
+Mira el encuadre de llegada, no la carretera: el vehículo acaba fuera de `cx ± ancho/2`. Y si la cámara lo sigue, el
+viaje es lento: ese traslado ES la escena.
+
 ### Un objeto sobre un suelo que se acaba está flotando (JP, 4 dic 2026)
 
 *"Ese letrero está flotando."* Los carteles de la carretera iban a z −2.3 y la calzada llega a ±1.8:
