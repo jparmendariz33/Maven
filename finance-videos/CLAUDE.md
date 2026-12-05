@@ -1019,6 +1019,29 @@ copia pieza por pieza (mismo tejado, misma cornisa, mismo zócalo), aunque esté
 `ancho` a de frame y centro `cx`, el vehículo tiene que acabar fuera de `cx ± ancho/2` (o asomando solo la cola).
 Y si la cámara sigue al vehículo, el viaje es **lento**: ese traslado es la escena, no un corte entre dos escenas.
 
+## Un rótulo encima de la maqueta no se lee: franja o nada (JP, 5 dic 2026)
+"Hay frases que pones en el texto que se pierden. Por ejemplo, lo que pones hasta el final en la última escena, que
+está en amarillo, como que se pierde en la escena." El amarillo de marca sobre una estantería amarilla, o sobre
+plastilina clara, desaparece. Tres reglas que salieron de esa ronda:
+- **Todo bloque de texto sobre la maqueta lleva su `L.scrim(L.C, y0, y1, a, '14,28,42')`** detrás. No es decoración:
+  es lo único que garantiza contraste cuando el fondo cambia a lo largo de la escena.
+- **La píldora del subtítulo vive alrededor de y 1630.** Cualquier lista o firma propia de la escena va ARRIBA de
+  1560 o abajo de 1700; a y 1540 se monta con la voz y las dos se vuelven ilegibles.
+- **Las fuentes van al pie, no pegadas al subtítulo** (JP: "revisa todas las fuentes que pones, ponlas hasta abajo").
+  Un helper `pie(L, texto, lt)` con franja propia en 1690–1860 las pone siempre en el mismo sitio.
+
+## Un techo plano vence a uno a dos aguas (JP, 5 dic 2026)
+"Se sigue viendo el cielo en la escena del departamento; que ese cielo siga siendo techo." Con la cámara mirando
+hacia arriba, los faldones inclinados fallan dos veces: o cruzan el cuadro como losas diagonales gigantes, o dejan
+pasar cielo por los lados. Lo que hace falta no es un tejado bonito, es que **arriba no haya cielo**: un plafón PLANO
+del tamaño del suelo, con moldura y dos vigas, se lee como habitación cerrada y nunca filtra.
+
+## Figurante = caminar, no un ciclo de agacharse (JP, 5 dic 2026)
+"Hay uno que literal agarra una caja, la suelta, agarra una caja, la suelta. No hace mucho sentido. Ponlos caminando
+con cajas y ya está. No hay que complicarnos mucho." Un ciclo de coger/soltar en bucle se lee como un error, no como
+trabajo. Un figurante solo tiene que **trasladarse con algo en las manos**: ida y vuelta por su recorrido, la caja
+pegada a los brazos (y declarada en `w.enBrazos`). Menos animación, más creíble.
+
 ## La ola solo va entre lugares distintos (20 nov 2026)
 La transición `L.tide()` —la ola con espuma— es de marca y está bien para **cambiar de sitio**. Entre dos escenas que
 pasan en el MISMO mundo se siente como un parche en medio de una toma. En esas va **`trans: 'cont'`** en la escena que

@@ -568,6 +568,26 @@ casa en la escena 1 y una torre en la 2 se lee como un error, no como otra toma.
 Mira el encuadre de llegada, no la carretera: el vehículo acaba fuera de `cx ± ancho/2`. Y si la cámara lo sigue, el
 viaje es lento: ese traslado ES la escena.
 
+### Un rótulo sobre la maqueta lleva franja, o no se lee (JP, 5 dic 2026)
+*"Lo que pones hasta el final, que está en amarillo, se pierde en la escena."* El amarillo de marca sobre plastilina
+clara desaparece. Todo bloque de texto sobre la maqueta lleva su `L.scrim(L.C, y0, y1, a, '14,28,42')` detrás.
+Y **la píldora del subtítulo vive alrededor de y 1630**: cualquier lista propia de la escena va arriba de 1560 o
+debajo de 1700, nunca a 1540.
+
+### Las fuentes van al pie del cuadro (JP, 5 dic 2026)
+*"Revisa todas las fuentes que pones, ponlas hasta abajo."* Un helper `pie(L, texto, lt)` con su franja en 1690–1860:
+siempre en el mismo sitio, debajo del subtítulo, sin competir con el rótulo ni caer sobre la maqueta.
+
+### Un techo PLANO vence a uno a dos aguas (JP, 5 dic 2026)
+*"Se sigue viendo el cielo en la escena del departamento."* Con la cámara mirando hacia arriba, los faldones
+inclinados o cruzan el cuadro como losas diagonales o dejan pasar cielo por los lados. Lo que hace falta es que
+arriba no haya cielo: un plafón plano del tamaño del suelo, con moldura y dos vigas.
+
+### Un figurante CAMINA; no se agacha en bucle (JP, 5 dic 2026)
+*"Hay uno que agarra una caja, la suelta, agarra una caja, la suelta. No hace mucho sentido. Ponlos caminando con
+cajas y ya está."* Un ciclo de coger/soltar se lee como error. Basta con trasladarse con algo en las manos, ida y
+vuelta, la caja declarada en `w.enBrazos`.
+
 ### Un objeto sobre un suelo que se acaba está flotando (JP, 4 dic 2026)
 
 *"Ese letrero está flotando."* Los carteles de la carretera iban a z −2.3 y la calzada llega a ±1.8:

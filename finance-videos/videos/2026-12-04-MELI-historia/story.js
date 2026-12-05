@@ -461,31 +461,28 @@ reparto(L) {
     w.enBrazos.push([a, caja]);
     w.cargas.push({ a, caja, x, z, mx: META[i][0], mz: META[i][1], fase: i * .5 });
   });
-  // la ronda: agacharse por la caja, llevarla a la puerta trasera de la camioneta y soltarla
+  // JP, 5 dic 2026: "hay uno que literal agarra una caja, la suelta, agarra una caja, la suelta…
+  // no hace mucho sentido. Ponlos caminando con cajas y ya está". Así que no hay ciclo de agacharse:
+  // cada uno CAMINA con su caja de un extremo al otro de su recorrido, ida y vuelta, y nada más.
   w.cargando = (t, k = 1) => w.cargas.forEach((c, i) => {
-    const f = (t * .55 + c.fase) % 1;
-    const ida = L.eio(L.clamp(f / .45)), vuelta = L.eio(L.clamp((f - .60) / .40));
-    const px = mix(c.x, c.mx, ida) - (c.mx - c.x) * vuelta;
-    const pz = mix(c.z, c.mz, ida) - (c.mz - c.z) * vuelta;
+    const f = t * .42 + c.fase * 3.1;
+    const u = (1 - Math.cos(f)) / 2, v = Math.sin(f) / 2 * .42;
+    const px = mix(c.x, c.mx, u), pz = mix(c.z, c.mz, u);
     c.a.position.set(px, 0, pz);
-    c.a.rotation.y = Math.atan2(c.mx - c.x, c.mz - c.z) + (f < .55 ? 0 : Math.PI);
-    const lleva = f < .58;                                  // con la caja en las manos
-    L.pose(c.a, { walk: L.on2(t) * 2.6 * k, amp: .34,
-      armR: [lleva ? 1.35 : .25, .25, .35], armL: [lleva ? 1.35 : .25, -.25, .35],
-      head: [lleva ? .12 : .3, 0, 0], lid: .2 });
-    c.caja.visible = lleva;
-    c.caja.position.set(px + 1.2, 1.35, pz);   // 1.2: la caja va por delante de los brazos, sin meterse en el cuerpo
+    const dx = (c.mx - c.x) * v, dz = (c.mz - c.z) * v, vel = Math.hypot(dx, dz);
+    if (vel > .02) c.a.rotation.y = Math.atan2(dx, dz);
+    L.pose(c.a, { walk: L.on2(t) * 2.8 * k, amp: .34 + vel * .5,
+      armR: [1.35, .25, .35], armL: [1.35, -.25, .35], head: [.12, 0, 0], lid: .2 });
+    c.caja.visible = true;
+    c.caja.position.set(px + Math.sin(c.a.rotation.y) * 1.2, 1.35, pz + Math.cos(c.a.rotation.y) * 1.2);
     c.caja.rotation.y = c.a.rotation.y;
   });
 
   // ---------- EL OPERARIO DEL FONDO de la escena final: carga y SUELTA cajas sobre una tarima
   // (JP, 5 dic 2026: "al que está en el fondo ponle una caja en las manos, que está sosteniendo
   // cajas y soltando cajas"). Está detrás del presentador y no entra en el primer plano final.
-  const tarima = rbox(1.6, .3, 1.4, .05, clay2('#8A7050')); tarima.position.set(3.0, .15, .6); w.scene.add(tarima);
-  const pilaF = [];
-  [0, 1, 2].forEach(n => { const c = rbox(.82, .6, .82, .07, clay2('#CBB68E')); c.position.set(3.0, .6 + n * .62, .6); pilaF.push(c); });
-  w.scene.add(...pilaF);
-  w.fondo = actor(OPERARIO(2)); w.fondo.position.set(1.4, 0, 2.6); w.scene.add(w.fondo);
+  // (sin tarima ni pila: ya no deja la caja en ningún sitio, solo pasa cargándola)
+  w.fondo = actor(OPERARIO(2)); w.fondo.position.set(2.3, 0, .2); w.scene.add(w.fondo);
   const chF = rbox(1.0, .9, .62, .14, L.emit('#D8F24A', .22)); chF.position.set(0, 1.18, 0); w.fondo.add(chF);
   const lgF = imgPlane('iso', .44, .30); lgF.position.set(0, 1.24, .34); w.fondo.add(lgF);
   w.cajaF = new THREE.Group(); w.cajaF.add(rbox(.8, .6, .8, .07, clay2('#CBB68E')));
@@ -493,17 +490,18 @@ reparto(L) {
   w.scene.add(w.cajaF);
   w.enBrazos.push([w.fondo, w.cajaF]);
   w.cargaFondo = t => {
-    const f = (t * .42) % 1;
-    const ida = L.eio(L.clamp(f / .42)), vuelta = L.eio(L.clamp((f - .58) / .42));
-    const px = mix(1.4, 1.8, ida) - (1.8 - 1.4) * vuelta, pz = mix(2.6, 2.3, ida) - (2.3 - 2.6) * vuelta;
+    const f = t * .38, u = (1 - Math.cos(f)) / 2, v = Math.sin(f) / 2 * .38;
+    // más atrás y a la derecha: en el primer plano del cierre (x −1.45 a 1.45) queda fuera de
+    // cuadro, y en la escena del aviso se le ve caminando al fondo con su caja
+    const A = [2.3, .2], B = [4.3, .2];
+    const px = mix(A[0], B[0], u), pz = mix(A[1], B[1], u);
     w.fondo.position.set(px, 0, pz);
-    w.fondo.rotation.y = f < .5 ? -.5 : 2.4;
-    const lleva = f < .52;
-    L.pose(w.fondo, { walk: L.on2(t) * 2.2, amp: .3,
-      armR: [lleva ? 1.4 : .3, .22, .3], armL: [lleva ? 1.4 : .3, -.22, .3],
-      head: [.12, 0, 0], lid: .2 });
-    w.cajaF.visible = lleva;
+    const dx = (B[0] - A[0]) * v, dz = (B[1] - A[1]) * v, vel = Math.hypot(dx, dz);
+    if (vel > .015) w.fondo.rotation.y = Math.atan2(dx, dz);
+    L.pose(w.fondo, { walk: L.on2(t) * 2.4, amp: .3 + vel * .5,
+      armR: [1.4, .22, .3], armL: [1.4, -.22, .3], head: [.12, 0, 0], lid: .2 });
     w.cajaF.position.set(px + Math.sin(w.fondo.rotation.y) * 1.2, 1.35, pz + Math.cos(w.fondo.rotation.y) * 1.2);
+    w.cajaF.rotation.y = w.fondo.rotation.y;
   };
 
   // ---------- la calle de la entrega: fachadas, árboles, coches, peatones y LA CASA
@@ -908,18 +906,25 @@ baires(L) {
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = .02; cuarto.add(suelo);
   const muro = rbox(16, 8, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 4, -5); cuarto.add(muro);
   const muroL = rbox(.4, 8, 12, .04, clay2('#E4D9BE')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
-  // JP, 5 dic 2026: "en el cuarto siento que le hace falta el techo, parece que no hay techo".
-  // Un plafón con su moldura y una lámpara colgando: con eso el cuarto se cierra por arriba.
-  const techo = rbox(16, .3, 12, .04, clay2('#F6F1E2')); techo.position.set(-.2, 7.85, -.4); cuarto.add(techo);
-  const moldura = rbox(16.2, .26, 12.2, .05, clay2('#E6DCC2')); moldura.position.set(-.2, 7.6, -.4); cuarto.add(moldura);
+  // JP, 5 dic 2026: "en el cuarto siento que le hace falta el techo", y luego "se sigue viendo
+  // el cielo, que sea como un triángulo o algo así". Un plafón plano dejaba ver el cielo por
+  // encima de los muros en cuanto la cámara subía, así que el cuarto es una BUHARDILLA: dos
+  // faldones inclinados que bajan hasta la altura de los muros y se juntan en una cumbrera, con
+  // sus vigas. Cierra por arriba y por los lados, y se lee como el techo de una casa.
+  // Un plafón PLANO del tamaño del suelo (26 × 22). Los faldones inclinados dejaban ver el cielo
+  // por los lados y se leían como losas flotando: lo que hace falta es que arriba no haya cielo,
+  // y eso lo da un techo que cubra toda la planta, con su moldura y dos vigas.
+  const bu = new THREE.Group(); bu.position.set(0, 0, 0); cuarto.add(bu);
+  const plafon = rbox(26, .36, 22, .04, clay2('#F4EEDE')); plafon.position.y = 8.1; bu.add(plafon);
+  const moldura = rbox(16.4, .34, 12.4, .05, clay2('#E6DCC2')); moldura.position.set(-.2, 7.82, -.4); bu.add(moldura);
+  [-3.4, 2.6].forEach(z => {
+    const viga = rbox(17.6, .3, .42, .04, clay2('#A58A62')); viga.position.set(-.2, 7.72, z); bu.add(viga);
+  });
   const cableL = rbox(.06, 1.1, .06, .02, clay2('#6E6A62')); cableL.position.set(-.5, 7.1, -1.2); cuarto.add(cableL);
   const panta = L.mesh(new THREE.ConeGeometry(.72, .6, 16, 1, true), clay2('#E8E2CE'));
   panta.position.set(-.5, 6.3, -1.2); cuarto.add(panta);
   const focoC = L.mesh(new THREE.SphereGeometry(.22, 12, 10), L.emit('#FFF0CC', 1.4));
   focoC.position.set(-.5, 6.1, -1.2); cuarto.add(focoC);
-  // la ventana del cuarto: por ella se ve CIELO AZUL, no un hueco ocre
-  const hueco = rbox(3.4, 2.8, .25, .06, L.emit(CIELO, .85)); hueco.position.set(4.6, 4.2, -4.9); cuarto.add(hueco);
-  const cruz = rbox(.12, 2.8, .3, .02, clay2('#FBF6E8')); cruz.position.set(4.6, 4.2, -4.78); cuarto.add(cruz);
 
   const escr = new THREE.Group(); escr.position.set(-1.5, 0, -2.4); cuarto.add(escr);
   const tablero = rbox(4.2, .14, 2.0, .04, clay2('#A58A62')); tablero.position.y = 1.5; escr.add(tablero);
@@ -1642,8 +1647,13 @@ function head(L, titulo, subs, kicker, lt, { ink = CREMA, acento = MARCA } = {})
 function dos(L, texto, lt, t0, color) {        // la segunda línea del rótulo en dos tiempos
   L.rise(texto, 90, 572, L.seg(lt, t0, t0 + .6), { s: ajusta(texto, 56, 26), w: 800, f: L.F.d, c: color || MARCA });
 }
+// JP, 5 dic 2026: "revisa todas las fuentes que pones, ponlas hasta abajo". Antes iban pegadas
+// al subtítulo (y 880), donde competían con el rótulo y caían sobre la maqueta. Ahora van en el
+// pie del cuadro, debajo de la píldora del subtítulo, con su propia franja para que siempre lean.
 function pie(L, texto, lt, t0 = 1.4) {
-  L.txt(texto, 90, 880, { s: 24, c: CREMA, a: .72 * L.seg(lt, t0, t0 + .5) });
+  const a = L.seg(lt, t0, t0 + .5);
+  L.scrim(L.C, 1690, 1860, .58 * a, '14,28,42');
+  L.txt(texto, 90, 1796, { s: 23, c: CREMA, a: .78 * a });
 }
 
 // En un vertical el cuadro mide 0.3015·d de ancho y 0.536·d de alto, así que pedir "ancho" grande
@@ -1666,9 +1676,10 @@ const scenes = [
     // una sola toma que carga (0–.24), viaja detrás de la camioneta (.24–.74) y se asienta en la
     // casa mientras entregan el paquete (.74–1). La cámara interpola sin saltos entre las tres.
     const k1 = L.eio(L.seg(p, 0, .24)), k2 = L.eio(L.seg(p, .24, .74)), k3 = L.eio(L.seg(p, .74, 1));
-    // La camioneta arranca cuando los cargadores ya subieron cajas, y estaciona en x 53.5: el
-    // cuadro final va de 57.9 a 67.1, así que no tapa a la vecina (JP, 5 dic 2026).
-    w.vans[0].position.x = mix(23, 53.5, k2);
+    // JP, 5 dic 2026: "el camión que llega a la casa, que avance un poco más, casi literal a la
+    // casa, pero que justo no tape a la persona". Estaciona en 56.2: su morro llega a 59.6, ya
+    // dentro del cuadro de llegada (57.9–67.1), y la vecina está en 62.6, a tres unidades.
+    w.vans[0].position.x = mix(23, 56.2, k2);   // morro en 59.6: dentro del cuadro (57.9–67.1) y a 3 de la vecina
     w.vans[0].position.z = mix(-5.5, .6, k2);
     w.paquetePos(L.ex(L.seg(p, .78, 1)));
     const ent = L.seg(p, .76, 1);
@@ -1901,11 +1912,14 @@ const scenes = [
     L.scrim(L.C, 0, 900, .56, '14,28,42');
     head(L, '18 países', [], 'Hoy', lt);
     dos(L, '3 países, 95% de los ingresos', lt, 1.0);
-    L.txt('10-K 2025 (SEC)', 90, 860, { s: 24, c: CREMA, a: .72 * L.seg(lt, 1.6, 2.1) });
+    // las tres líneas de fuente, abajo del todo como las demás (JP, 5 dic 2026)
+    const aF = L.seg(lt, 1.6, 2.1);
+    L.scrim(L.C, 1660, 1868, .58 * aF, '14,28,42');
+    L.txt('10-K 2025 (SEC)', 90, 1742, { s: 23, c: CREMA, a: .78 * aF });
     // la línea de 110 caracteres se salía del cuadro a 21 px: se parte en dos
-    L.txt('en México, competencia analizó juntos a Amazon y a Mercado Libre', 90, 890,
-      { s: 21, c: CREMA, a: .66 * L.seg(lt, 1.9, 2.4) });
-    L.txt('y cerró el caso sin sanción', 90, 916, { s: 21, c: CREMA, a: .66 * L.seg(lt, 2.0, 2.5) });
+    L.txt('en México, competencia analizó juntos a Amazon y a Mercado Libre', 90, 1778,
+      { s: 21, c: CREMA, a: .72 * L.seg(lt, 1.9, 2.4) });
+    L.txt('y cerró el caso sin sanción', 90, 1806, { s: 21, c: CREMA, a: .72 * L.seg(lt, 2.0, 2.5) });
   } },
 
 // 8 ---------------------------------------------------------------- NO SOLO VENDE (DETALLE)
@@ -1969,10 +1983,12 @@ const scenes = [
   },
   overlay(lt, t, L) {
     L.kicker('Lo que sigue', 300, L.seg(lt, .12, .5), MARCA);
-    // franja oscura detras: sin ella las cuatro palabras caian sobre los personajes
-    L.scrim(L.C, 1430, 1920, .62 * L.seg(lt, 1.85, 2.3), '14,28,42');
+    // franja oscura detras: sin ella las cuatro palabras caian sobre los personajes. Y SUBEN:
+    // a 1540 la primera caía justo encima de la píldora del subtítulo (JP, 5 dic 2026: "hay
+    // frases que se pierden"), que vive alrededor de y 1630.
+    L.scrim(L.C, 1240, 1530, .62 * L.seg(lt, 1.85, 2.3), '14,28,42');
     const pal = ['AGUINALDO', 'PRIMA', 'GRATIFICACIÓN', 'DÉCIMO TERCERO'];
-    pal.forEach((s, i) => L.rise(s, 540, 1540 + i * 56, L.seg(lt, 2.0 + i * .42, 2.4 + i * .42),
+    pal.forEach((s, i) => L.rise(s, 540, 1300 + i * 56, L.seg(lt, 2.0 + i * .42, 2.4 + i * .42),
       { s: 38, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
   } },
 
@@ -2000,9 +2016,12 @@ const scenes = [
     // JP, 5 dic 2026: "no me termina de encantar lo de ¿en qué se te va?, no se entiende".
     L.rise('¿Ya sabes en qué', 540, 430, L.seg(lt, .35, .95), { f: L.F.s, it: 1, s: 92, c: CREMA, al: 'center' });
     L.rise('vas a usar tu aguinaldo?', 540, 544, L.seg(lt, .7, 1.3), { f: L.F.s, it: 1, s: 72, c: MARCA, al: 'center' });
+    // JP, 5 dic 2026: "lo que pones hasta el final, que está en amarillo, se pierde en la escena".
+    // Amarillo sobre una estantería amarilla no lee: va su franja, como en la escena del aviso.
+    L.scrim(L.C, 1180, 1560, .66 * L.seg(lt, 1.0, 1.4), '14,28,42');
     ['1 · pagar deudas', '2 · regalos', '3 · lo guardo'].forEach((s, i) =>
-      L.rise(s, 540, 1480 + i * 56, L.seg(lt, 1.1 + i * .3, 1.5 + i * .3), { s: 40, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
-    L.rise('Desde la costa, todo se ve con claridad.', 540, 1700, L.seg(lt, 2.2, 2.8),
+      L.rise(s, 540, 1270 + i * 56, L.seg(lt, 1.1 + i * .3, 1.5 + i * .3), { s: 40, w: 700, f: L.F.d, c: MARCA, al: 'center' }));
+    L.rise('Desde la costa, todo se ve con claridad.', 540, 1470, L.seg(lt, 2.2, 2.8),
       { f: L.F.s, it: 1, s: 40, c: CREMA, al: 'center', a: .85 });
     L.scrim(L.C, 1790, 1920, .55, '10,18,28');
     L.txt('Contenido educativo · No es asesoría financiera', 540, 1862,
