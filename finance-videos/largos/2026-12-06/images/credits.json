@@ -1,0 +1,38 @@
+{
+ "images/logo_tesla.png": {
+  "title": "tesla",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=tesla",
+  "kind": "logo"
+ },
+ "images/logo_apple.png": {
+  "title": "apple",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=apple",
+  "kind": "logo"
+ },
+ "images/logo_meta.png": {
+  "title": "meta",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=meta",
+  "kind": "logo"
+ },
+ "images/logo_nvidia.png": {
+  "title": "nvidia",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=nvidia",
+  "kind": "logo"
+ },
+ "images/logo_google.png": {
+  "title": "google",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=google",
+  "kind": "logo"
+ },
+ "images/logo_amazon.png": {
+  "title": "amazon",
+  "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
+  "source_url": "https://simpleicons.org/?q=amazon",
+  "kind": "logo"
+ }
+}
