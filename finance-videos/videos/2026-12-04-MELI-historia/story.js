@@ -866,17 +866,32 @@ baires(L) {
   // edificio, y pues evidentemente el edificio siempre es mucho más grande que una casa". Medía
   // 9 × 8.4 contra edificios de 13 a 23: ahora mide 6.4 × 5.4, exactamente la misma casa de dos
   // plantas de la escena 1, y se lee como una casa metida entre torres.
-  const anE = 6.4, hE = 5.4;
-  const cuerpo = rbox(anE, hE, 5, .12, clay2('#EFE3C6'));
-  cuerpo.position.y = hE / 2; casaG.add(cuerpo);
+  const anE = 6.4, hE = 5.4, feE = 5, TM = .35;
+  // JP, 5 dic 2026: "que entre por la ventana y que a través de la ventana ya se vea el personaje en
+  // la computadora". Para eso la casa no puede ser un bloque macizo: es un CASCARÓN (fondo, costados
+  // y una fachada partida en cuatro losas alrededor del hueco de la ventana), y el cuarto vive dentro.
+  const mu = (an, al, fo, x, y, z) => { const m = rbox(an, al, fo, .06, clay2('#EFE3C6')); m.position.set(x, y, z); casaG.add(m); return m; };
+  mu(anE, hE, TM, 0, hE / 2, -feE / 2 + TM / 2);
+  mu(TM, hE, feE, -anE / 2 + TM / 2, hE / 2, 0);
+  mu(TM, hE, feE, anE / 2 - TM / 2, hE / 2, 0);
+  // la fachada, con el hueco de la ventana (x −2.5…−0.9, y 3.15…4.65)
+  const zF = feE / 2 - TM / 2;
+  mu(.7, hE, TM, -2.85, hE / 2, zF);
+  mu(4.1, hE, TM, 1.15, hE / 2, zF);
+  mu(1.6, 3.15, TM, -1.7, 1.575, zF);
+  mu(1.6, .75, TM, -1.7, 5.025, zF);
   const zocaloC = rbox(anE + .2, 1.1, 5.2, .1, clay2('#7E93A4')); zocaloC.position.y = .55; casaG.add(zocaloC);
   const cornisaC = rbox(anE + .5, .3, 5.5, .08, clay2('#FBF6E8')); cornisaC.position.y = hE + .1; casaG.add(cornisaC);
   const tejadoC = L.mesh(new THREE.ConeGeometry(4.9, 2.3, 4), clay2('#9B4F3C'));
   tejadoC.rotation.y = Math.PI / 4; tejadoC.position.y = hE + 1.1; casaG.add(tejadoC);
   const marcoPC = rbox(2.1, 3.3, .2, .06, clay2('#3D6A7A')); marcoPC.position.set(0, 1.65, 2.52); casaG.add(marcoPC);
   const puertaC = rbox(1.5, 2.8, .22, .05, clay2('#2E5260')); puertaC.position.set(0, 1.4, 2.6); casaG.add(puertaC);
-  const marcoV = rbox(2.0, 1.9, .14, .05, clay2('#FBF6E8')); marcoV.position.set(-1.7, 3.9, 2.52); casaG.add(marcoV);
-  const vent = rbox(1.6, 1.5, .3, .05, L.emit('#FFE6B2', 1.1)); vent.position.set(-1.7, 3.9, 2.6); casaG.add(vent); w.ventana = vent;
+  // el marco es un MARCO (cuatro tiras), no una placa: una placa tapaba el hueco por el que se entra
+  [[2.0, .2, -1.7, 4.85], [2.0, .2, -1.7, 2.95], [.2, 1.9, -2.6, 3.9], [.2, 1.9, -.8, 3.9]]
+    .forEach(([an, al, x, y]) => { const m = rbox(an, al, .14, .05, clay2('#FBF6E8')); m.position.set(x, y, 2.52); casaG.add(m); });
+  // el vidrio: casi transparente, para que por el hueco se vea el cuarto y el personaje
+  const matV = L.emit('#FFE6B2', .35); matV.transparent = true; matV.opacity = .14;
+  const vent = rbox(1.6, 1.5, .06, .03, matV); vent.position.set(-1.7, 3.9, 2.52); casaG.add(vent); w.ventana = vent;
   [[1.7, 3.9]].forEach(([x, y]) => {
     const mv = rbox(1.7, 1.7, .14, .05, clay2('#FBF6E8')); mv.position.set(x, y, 2.52); casaG.add(mv);
     const v = rbox(1.3, 1.3, .16, .05, clay2('#A9CDE2')); v.position.set(x, y, 2.58); casaG.add(v);
@@ -1716,32 +1731,29 @@ const scenes = [
     w.alfileres.forEach((a, i) => w.pon(a, i === 0 ? L.back(L.seg(p, .70, .80)) : i < 4 ? L.back(L.seg(p, .80 + i * .04, .90 + i * .04)) : .001));
     L.pose(w.fund, { armR: [1.25 * L.seg(p, .66, .84) + .2, .34, .5], armL: [.3, -.2, .3],
       head: [.18, -.3, 0], lid: Math.max(.15, L.blink(q, 2)), brow: .25, smile: .3 });
-    // JP, 5 dic 2026: "que sea una sola escena: ves la ciudad, haces zoom en la casa, y ya en la
-    // casa se ve al personaje en la computadora. Se veía muy poco orgánico". Antes la cámara
-    // saltaba de la fachada al cuarto (que vive en x 120): un corte disfrazado. Ahora el cuarto se
-    // MUEVE dentro de la casa, a escala .2, justo detrás de la ventana iluminada, y la cámara hace
-    // un solo movimiento hacia delante: ciudad → ventana → dentro del cuarto, sin cortar.
-    const S = .2, VENT = [6.3, 3.9, -1.4];          // la ventana del primer piso, en coordenadas de mundo
-    w.cuarto.scale.setScalar(S);
-    w.cuarto.position.set(6.3 - S * -2.6, 3.25, -3.0 - S * -.4);   // el fundador cae justo detrás de la ventana
+    // JP, 5 dic 2026: "que entre por la ventana y que a través de la ventana ya se vea el personaje
+    // en la computadora, y que ya pases la ventana y se vea bien la escena". Una sola toma:
+    //   · el cuarto se muda DENTRO de la casa a escala .2 (la fachada tiene el hueco de la ventana),
+    //     así que desde fuera se ve al fundador por el vidrio mientras la cámara se acerca;
+    //   · al cruzar el marco, el cuarto vuelve a su sitio a escala 1 y la cámara salta al encuadre
+    //     EQUIVALENTE: mismo punto del cuarto, ancho ÷ .2. En pantalla no cambia nada, así que no hay
+    //     corte: lo que sigue es el mismo empuje hacia el escritorio, ya a tamaño real.
+    const S = .2, CP = [6.82, 3.25, -3.82], LT = [-1.8, 3.1, 1.4], AN = 6.5;
     const dentro = k3 > .001;
-    w.pon(w.edif, dentro ? .001 : 1);               // la fachada se quita cuando la ventana ya llena el cuadro
+    w.cuarto.scale.setScalar(dentro ? 1 : S);
+    if (dentro) w.cuarto.position.set(120, 0, 0); else w.cuarto.position.set(CP[0], CP[1], CP[2]);
     if (!dentro) {
-      // ciudad → ventana: el cuadro se cierra hasta ser más chico que el vidrio (1.6 × 1.5), así que
-      // el último instante es luz cálida pura y el cambio de la fachada no se ve.
+      // ciudad → por el hueco de la ventana. El cuadro acaba más angosto que el vano (1.6), así que
+      // al final solo se ve el interior y el marco pasa rozando por el borde: se siente que entras.
       const sube = L.eio(k2);
-      // encuadra reserva el 49% de arriba para el rótulo, así que apunta MÁS ALTO que el `cy` que
-      // le das: al final hay que bajarlo .34 o el cuadro acaba en la pared de encima de la ventana.
-      const an = mix(24, .78, sube), cy = mix(12.5, VENT[1] - .34, sube), h = an * .75;
-      encuadra(w, { cx: mix(0, VENT[0], sube), yBot: cy - h / 2, yTop: cy + h / 2,
-        ancho: an, cy, cz: mix(-18, VENT[2], sube), tilt: mix(2.0, .1, sube) });
-      w.focusOn(sube > .5 ? w.ventana : w.ob, 2); w.aperture = .00007;
+      const tx = CP[0] + S * LT[0], ty = CP[1] + S * LT[1], tz = CP[2] + S * LT[2], an = mix(24, S * AN, sube);
+      encuadra(w, { cx: mix(0, tx, sube), yBot: mix(0, ty - .4, sube), yTop: mix(27, ty + .4, sube),
+        ancho: an, cy: mix(12.5, ty, sube), cz: mix(-18, tz, sube), tilt: mix(2.0, 0, sube) });
+      w.focusOn(sube > .45 ? w.fund : w.ob, 2); w.aperture = .00007;
     } else {
-      // y sigue avanzando hacia dentro: el objetivo pasa de la ventana al escritorio del fundador.
       const e = L.eio(k3);
-      const an = mix(.78, 1.06, e), cy = mix(VENT[1] - .34, 3.6, e);
-      encuadra(w, { cx: VENT[0], yBot: 3.34, yTop: cy + .42, ancho: an, cy,
-        cz: mix(VENT[2], -2.92, e) });
+      encuadra(w, { cx: 120 + LT[0], yBot: mix(LT[1] - 3.1, 0, e), yTop: mix(LT[1] + 3.1, 6.2, e),
+        ancho: mix(AN, 7.8, e), cy: LT[1], cz: LT[2] });
       w.focusOn(w.fund, 1.3); w.aperture = .00014;
     }
   },

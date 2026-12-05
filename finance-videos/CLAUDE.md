@@ -1049,6 +1049,13 @@ vive en otro rincón del mundo— se lee como un corte disfrazado. Lo que lo vue
 - **El interior se muda a donde está la fachada**, a escala, justo detrás de la ventana (`cuarto.scale.setScalar(.2)`
   y `position` calculada para que el protagonista caiga detrás del vidrio). La escena siguiente que use ese interior
   lo devuelve a su sitio: el mundo persiste.
+- **Para que se vea DENTRO desde fuera, el edificio tiene que ser un cascarón con el hueco de verdad.**
+  Una casa maciza no deja entrar: la fachada se parte en cuatro losas alrededor del vano, el marco de la ventana se
+  hace con cuatro tiras (una placa entera tapa el hueco y parece una pared gris: me costó un render) y el vidrio va
+  transparente. Entonces el espectador ve al personaje mientras la cámara se acerca, y el cruce es real.
+- **El salto de escala se hace con un encuadre EQUIVALENTE, no con un fundido:** al cruzar el marco, el interior
+  vuelve a su sitio a escala 1 y la cámara pasa al mismo punto del cuarto con el ancho dividido entre la escala
+  (`ancho ÷ .2`). En pantalla no cambia un solo píxel, así que no hay corte que disimular.
 - **El cambio se tapa con la luz:** el acercamiento termina con el cuadro MÁS CHICO que el vidrio iluminado
   (ancho .78 contra una ventana de 1.6), así que el último instante es luz cálida pura y nadie ve desaparecer la
   fachada (`w.pon(w.edif, .001)`).
