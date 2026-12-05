@@ -904,28 +904,28 @@ baires(L) {
   const matSuelo = clay2('#8FA4AE', .9); matSuelo.map = damero;
   const suelo = L.mesh(new THREE.PlaneGeometry(26, 22), matSuelo, false);
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = .02; cuarto.add(suelo);
-  const muro = rbox(16, 8, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 4, -5); cuarto.add(muro);
-  const muroL = rbox(.4, 8, 12, .04, clay2('#E4D9BE')); muroL.position.set(-8, 4, 1); cuarto.add(muroL);
-  // JP, 5 dic 2026: "en el cuarto siento que le hace falta el techo", y luego "se sigue viendo
-  // el cielo, que sea como un triángulo o algo así". Un plafón plano dejaba ver el cielo por
-  // encima de los muros en cuanto la cámara subía, así que el cuarto es una BUHARDILLA: dos
-  // faldones inclinados que bajan hasta la altura de los muros y se juntan en una cumbrera, con
-  // sus vigas. Cierra por arriba y por los lados, y se lee como el techo de una casa.
-  // Un plafón PLANO del tamaño del suelo (26 × 22). Los faldones inclinados dejaban ver el cielo
-  // por los lados y se leían como losas flotando: lo que hace falta es que arriba no haya cielo,
-  // y eso lo da un techo que cubra toda la planta, con su moldura y dos vigas.
+  // muros ALTOS (11) y anchos: el encuadre de estas escenas deja ver hasta y ~11, y con muros de 8
+  // asomaba el cielo del mundo por encima. Un cuarto se lee cerrado cuando arriba hay pared, no cielo.
+  const muro = rbox(30, 11, .4, .04, clay2('#EFE6CE')); muro.position.set(0, 5.5, -5); cuarto.add(muro);
+  const muroL = rbox(.4, 11, 24, .04, clay2('#E4D9BE')); muroL.position.set(-8, 5.5, 1); cuarto.add(muroL);
+  const muroR = rbox(.4, 11, 24, .04, clay2('#E4D9BE')); muroR.position.set(9.5, 5.5, 1); cuarto.add(muroR);
+  // JP, 5 dic 2026: "en el cuarto siento que le hace falta el techo", luego "se sigue viendo el
+  // cielo" y luego "el techo se ve mal". Tres intentos: faldones a dos aguas (losas diagonales
+  // cruzando el cuadro), un plafón a y 8.1 a ras de los muros (se veía DE CANTO, como una repisa,
+  // con el cielo por encima) y por fin este: un techo BAJO, a 6.2, más grande que la planta
+  // (34 × 30) a y 10.6, con los muros subidos a 11: el encuadre llega a y ~11, así que arriba hay
+  // pared y techo, nunca cielo, y el plafón se ve SIEMPRE por debajo.
   const bu = new THREE.Group(); bu.position.set(0, 0, 0); cuarto.add(bu);
-  const plafon = rbox(26, .36, 22, .04, clay2('#F4EEDE')); plafon.position.y = 8.1; bu.add(plafon);
-  const moldura = rbox(16.4, .34, 12.4, .05, clay2('#E6DCC2')); moldura.position.set(-.2, 7.82, -.4); bu.add(moldura);
+  const plafon = rbox(34, .6, 30, .04, clay2('#EFE7D4')); plafon.position.y = 10.6; bu.add(plafon);
+  const moldura = rbox(18.4, .3, 13.4, .05, clay2('#E0D5B8')); moldura.position.set(-.2, 10.2, -.4); bu.add(moldura);
   [-3.4, 2.6].forEach(z => {
-    const viga = rbox(17.6, .3, .42, .04, clay2('#A58A62')); viga.position.set(-.2, 7.72, z); bu.add(viga);
+    const viga = rbox(18.4, .3, .44, .04, clay2('#A58A62')); viga.position.set(-.2, 10.1, z); bu.add(viga);
   });
-  const cableL = rbox(.06, 1.1, .06, .02, clay2('#6E6A62')); cableL.position.set(-.5, 7.1, -1.2); cuarto.add(cableL);
+  const cableL = rbox(.06, 3.4, .06, .02, clay2('#6E6A62')); cableL.position.set(-.5, 8.1, -1.2); cuarto.add(cableL);
   const panta = L.mesh(new THREE.ConeGeometry(.72, .6, 16, 1, true), clay2('#E8E2CE'));
-  panta.position.set(-.5, 6.3, -1.2); cuarto.add(panta);
+  panta.position.set(-.5, 6.1, -1.2); cuarto.add(panta);
   const focoC = L.mesh(new THREE.SphereGeometry(.22, 12, 10), L.emit('#FFF0CC', 1.4));
-  focoC.position.set(-.5, 6.1, -1.2); cuarto.add(focoC);
-
+  focoC.position.set(-.5, 5.9, -1.2); cuarto.add(focoC);
   const escr = new THREE.Group(); escr.position.set(-1.5, 0, -2.4); cuarto.add(escr);
   const tablero = rbox(4.2, .14, 2.0, .04, clay2('#A58A62')); tablero.position.y = 1.5; escr.add(tablero);
   [[-1.9, -.85], [-1.9, .85], [1.9, -.85], [1.9, .85]].forEach(([x, z]) => {
