@@ -20,8 +20,8 @@
  "scenes": [
   {
    "type": "hook",
-   "bg_image": "images/foto_dinero.jpg",
-   "bg_alpha": 0.3,
+   "bg_image": "images/foto_entrega.jpg",
+   "bg_alpha": 0.46,
    "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
    "title": "Todo lo que debes saber de tu aguinaldo",
    "sub": "Cuánto te toca, cuánto te quita el SAT y qué hacer con él",

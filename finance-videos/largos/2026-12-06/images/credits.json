@@ -35,14 +35,6 @@
   "source_url": "https://simpleicons.org/?q=amazon",
   "kind": "logo"
  },
- "images/foto_dinero.jpg": {
-  "title": "Hand holding US dollar tree",
-  "creator": null,
-  "license": "CC0 1.0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_url": "https://www.rawpixel.com/image/3284945/free-photo-image-money-cash-ticket",
-  "provider": "rawpixel"
- },
  "images/foto_regalos.jpg": {
   "title": "Gift Box",
   "creator": "George Dolgikh",
@@ -98,5 +90,13 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://stocksnap.io/photo/stocks-graph-MEDIALY3UV",
   "provider": "stocksnap"
+ },
+ "images/foto_entrega.jpg": {
+  "title": "Hand holding wrapped gift ribbon",
+  "creator": "Markus Spiske",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://www.rawpixel.com/image/564011/christmas-present",
+  "provider": "rawpixel"
  }
 }

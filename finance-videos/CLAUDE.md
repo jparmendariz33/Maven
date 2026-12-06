@@ -414,6 +414,37 @@ se ve solo.
 Ocho logos cada uno en su cajita blanca se leen como un collage mal recortado. Si un logo no contrasta
 con el fondo de la escena, **se cura la lista** —se usan los que sí leen— antes que meterle una caja.
 
+## Las fotos SÍ existen: a Openverse hay que pedirle `size=large` (6 dic 2026)
+
+Durante tres videos le dije a JP que no había fotografía con licencia libre utilizable, y que
+Wikimedia y Openverse solo devolvían miniaturas. **Era falso, y la culpa era de un parámetro que yo
+nunca mandaba.** La API de Openverse acepta `size` (`small|medium|large`) y sin él devuelve de todo,
+casi siempre chico. Con `size=large` y `license_type=commercial` aparecen fotos de banco de imágenes
+—rawpixel, stocksnap— en **CC0 y de hasta 7952×5304**.
+
+```
+https://api.openverse.org/v1/images/?q=<tema>&license_type=commercial&size=large&page_size=20
+```
+- **Prefiere `cc0` y `pdm`** sobre `by`/`by-sa`: no obligan a atribuir y evitan el crédito en pantalla.
+- **Limita a ~1 petición cada 9 s.** Anónimo, Openverse responde 429 muy rápido; con esa pausa bajé
+  quince fotos seguidas sin un solo corte.
+- **Wikimedia Commons no es una fototeca:** es un archivo enciclopédico. Para "regalos de Navidad"
+  devuelve cero resultados usables, y lo que trae son cosas como un niño en un centro comercial de
+  Tiumén. Sirve para banderas, logos y lugares reales; no para fotografía de gente.
+- El crédito de cada foto (autor, licencia, liga) va en `images/credits.json` y en `creditos.md`.
+
+**La lección de fondo, que es la que duele:** di por imposible algo que solo estaba mal consultado, y
+lo repetí como un hecho tres veces. Antes de decirle a JP que algo no se puede, hay que agotar los
+parámetros de la herramienta, no solo las consultas.
+
+## `bg_alpha` es la opacidad del VELO, no la de la foto (6 dic 2026)
+
+Para que una foto se viera MENOS le bajé el `bg_alpha` y conseguí lo contrario: el velo es lo que se
+dibuja encima, así que **menos alpha = menos velo = más foto**. Un billete de veinte dólares que
+quería esconder en el gancho de un video sobre el SAT mexicano quedó perfectamente legible.
+Y la cura de fondo no era la opacidad: **si una foto dice algo equivocado, se cambia la foto**. No
+hay alpha que arregle una moneda extranjera en un video sobre impuestos de otro país.
+
 ## Una barra con signo necesita LÍNEA DE CERO (30 nov 2026)
 
 La lámina que comparaba el rendimiento de noviembre dibujó el **+3.09% de la BMV y el (3.10%) del
