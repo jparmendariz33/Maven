@@ -52,7 +52,10 @@ Costa Studio Finance, by JP Armendáriz.
 ```
 
 ## Miniatura
-`miniatura.jpg` · **Falta ponerle el logo del SAT**: sat.gob.mx bloquea descargas automáticas (403) y Wikimedia me limitó (429).
+`miniatura.jpg` — la pregunta en tres líneas, la ficha de **$3,519 NO PAGAN ISR** y foto de
+fondo (alcancía y calculadora, CC0).
+**Si quieres el logo del SAT encima, se lo pones tú:** sat.gob.mx bloquea descargas automáticas
+(403) y Wikimedia me limita (429). La miniatura funciona sin él.
 
 ## Ficha de YouTube
 - **¿Contenido alterado o sintético?** → **NO.** El video es animación propia; no hay voz de IA ni imágenes generadas de personas o marcas reales.
@@ -66,6 +69,6 @@ Costa Studio Finance, by JP Armendáriz.
 4. Logo del SAT para la miniatura.
 
 ## Lo que no alcanzó
-- **Fotos de personas** (no hay llave de Pexels).
+- ~~Fotos de personas~~ — **resuelto**: ocho fotos con licencia comercial (siete CC0) vía Openverse con `size=large`. Créditos en `images/creditos.md`.
 - **El carrito en 3D que se desfonda**: quedó como gráfica pictórica de 20% contra 80%.
 - **Logo de Microsoft**: simple-icons lo retiró; las siete grandes salen con seis logos.
