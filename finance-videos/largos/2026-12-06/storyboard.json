@@ -266,27 +266,44 @@
    "say": "Debajo de esa cifra no te retienen nada. Lo que la pase, sí paga impuesto."
   },
   {
-   "type": "compare",
-   "kicker": "En la práctica",
-   "title": "Depende de cuánto ganes",
-   "items": [
+   "type": "rows",
+   "kicker": "Sobre cuánto te cobran, según tu sueldo",
+   "title": "Lo que pasa del límite exento",
+   "rows": [
     {
-     "label": "Ganas $7,000 al mes",
-     "value": "No te retienen nada",
-     "sub": "Tus 15 días caen completos en la parte exenta. · ilustrativo",
-     "cue": "siete mil",
-     "highlight": true,
-     "icon": "moneda"
+     "name": "$7,000 al mes",
+     "sub": "Tu aguinaldo de 15 días cabe completo en lo exento.",
+     "value": "nada",
+     "cue": "siete mil"
     },
     {
-     "label": "Ganas más",
-     "value": "Pagas ISR por la diferencia",
-     "sub": "Lo que pasa el umbral es ingreso gravable. · ilustrativo",
-     "cue": "Si ganas más",
-     "icon": "billete"
+     "name": "$10,000",
+     "sub": "Aguinaldo de $5,000, menos los $3,519.30 exentos.",
+     "value": "$1,480.70",
+     "cue": "Si ganas más"
+    },
+    {
+     "name": "$15,000",
+     "sub": "Aguinaldo de $7,500.",
+     "value": "$3,980.70",
+     "cue": "diferencia"
+    },
+    {
+     "name": "$20,000",
+     "sub": "Aguinaldo de $10,000.",
+     "value": "$6,480.70",
+     "cue": "gravable"
+    },
+    {
+     "name": "$30,000",
+     "sub": "Aguinaldo de $15,000.",
+     "value": "$11,480.70",
+     "cue": "calculaste"
     }
    ],
-   "source": "Ley del ISR, art. 93 fr. XIV · UMA 2026, INEGI (DOF 9 ene 2026)",
+   "value_size": 40,
+   "show_names": true,
+   "source": "Aritmética sobre el límite exento de la Ley del ISR, art. 93 fr. XIV",
    "say": "En la práctica: si ganas alrededor de siete mil al mes, tus quince días caen completos en la parte exenta. Si ganas más, la diferencia es ingreso gravable, y por eso el aguinaldo que te llega siempre es menor al que calculaste."
   },
   {
@@ -352,7 +369,7 @@
      "label": "CETES a 28 días",
      "value": 6.2,
      "cue": "CETE",
-     "icon": "moneda",
+     "icon": "escudo",
      "tone": "up"
     }
    ],
@@ -384,20 +401,20 @@
   },
   {
    "type": "compare",
-   "kicker": "Dos caminos al mismo fondo · ilustrativo",
+   "kicker": "Dos caminos al mismo fondo",
    "title": "De golpe, no a cuentagotas",
    "items": [
     {
      "label": "A cuentagotas",
      "value": "12 meses",
-     "sub": "Apartando un poco cada mes, todo el año. · ilustrativo",
+     "sub": "Apartando un poco cada mes, todo el año.",
      "cue": "cuentagotas",
      "icon": "reloj"
     },
     {
      "label": "De golpe",
      "value": "Un solo día",
-     "sub": "El aguinaldo entra completo y el fondo arranca hoy. · ilustrativo",
+     "sub": "El aguinaldo entra completo y el fondo arranca hoy.",
      "cue": "golpe",
      "highlight": true,
      "icon": "billete"
@@ -451,26 +468,29 @@
   },
   {
    "type": "rows",
-   "kicker": "Escalón 1 · lo más repartido",
-   "title": "Todo el mundo, o toda una región",
+   "kicker": "ETF · escalón 1, lo más repartido",
+   "title": "Un ETF de todo el mundo, o de una región",
    "rows": [
     {
      "name": "VT",
-     "sub": "Miles de empresas de todo el mundo, en una sola compra.",
+     "sub": "Vanguard. Miles de empresas de todo el mundo, en una sola compra.",
      "value": "Todo el mundo",
-     "cue": "VT"
+     "cue": "VT",
+     "logo": "images/logo_vanguard.png"
     },
     {
      "name": "VTI",
-     "sub": "Todo el mercado de Estados Unidos.",
+     "sub": "Vanguard. Todo el mercado de Estados Unidos.",
      "value": "EE.UU. completo",
-     "cue": "VTI"
+     "cue": "VTI",
+     "logo": "images/logo_vanguard.png"
     },
     {
      "name": "VXUS",
-     "sub": "Todo lo que no es Estados Unidos.",
+     "sub": "Vanguard. Todo lo que no es Estados Unidos.",
      "value": "Fuera de EE.UU.",
-     "cue": "VXUS"
+     "cue": "VXUS",
+     "logo": "images/logo_vanguard.png"
     }
    ],
    "value_size": 38,
@@ -480,32 +500,35 @@
   },
   {
    "type": "rows",
-   "kicker": "Escalón 2 · te pegas a un índice",
-   "title": "Un índice, o un estilo",
+   "kicker": "ETF · escalón 2, te pegas a un índice",
+   "title": "Un ETF de un índice, o de un estilo",
    "rows": [
     {
      "name": "VOO",
-     "sub": "Las 500 empresas más grandes de Estados Unidos.",
+     "sub": "Vanguard. Las 500 empresas más grandes de Estados Unidos.",
      "value": "S&P 500",
-     "cue": "VOO"
+     "cue": "VOO",
+     "logo": "images/logo_vanguard.png"
     },
     {
      "name": "QQQ",
-     "sub": "Las 100 del Nasdaq. Muy cargado a tecnología.",
+     "sub": "Invesco. Las 100 del Nasdaq, muy cargado a tecnología.",
      "value": "Nasdaq 100",
      "cue": "QQQ"
     },
     {
      "name": "VOOG",
-     "sub": "Solo las de crecimiento dentro del S&P 500.",
+     "sub": "Vanguard. Solo las de crecimiento del S&P 500.",
      "value": "Crecimiento",
-     "cue": "VOOG"
+     "cue": "VOOG",
+     "logo": "images/logo_vanguard.png"
     },
     {
      "name": "VWO",
-     "sub": "Mercados emergentes.",
+     "sub": "Vanguard. Mercados emergentes.",
      "value": "Emergentes",
-     "cue": "VWO"
+     "cue": "VWO",
+     "logo": "images/logo_vanguard.png"
     }
    ],
    "value_size": 36,
@@ -514,31 +537,31 @@
   },
   {
    "type": "rows",
-   "kicker": "Escalón 3 · aquí ya te concentras",
-   "title": "Un sector, o un solo país",
+   "kicker": "ETF · escalón 3, aquí ya te concentras",
+   "title": "Un ETF de un sector, o de un solo país",
    "rows": [
     {
      "name": "SMH",
-     "sub": "Un solo sector: semiconductores.",
+     "sub": "VanEck. Un solo sector: semiconductores.",
      "value": "Semiconductores",
      "cue": "SMH"
     },
     {
      "name": "NAFTRAC",
-     "sub": "La bolsa mexicana. Se compra en pesos, en la BMV.",
+     "sub": "iShares. La bolsa mexicana, en pesos y en la BMV.",
      "value": "México",
      "cue": "NAFTRAC",
      "logo": "images/flag_mx.png"
     },
     {
      "name": "MCHI",
-     "sub": "La bolsa de China.",
+     "sub": "iShares. La bolsa de China.",
      "value": "China",
      "cue": "MCHI"
     },
     {
      "name": "EWZ",
-     "sub": "La bolsa de Brasil.",
+     "sub": "iShares. La bolsa de Brasil.",
      "value": "Brasil",
      "cue": "EWZ",
      "logo": "images/flag_br.png"
@@ -550,6 +573,7 @@
   },
   {
    "type": "statement",
+   "theme": "arena",
    "text": "Y hasta arriba: acciones de una sola empresa.",
    "emphasis": "una sola empresa",
    "logos": [
@@ -560,7 +584,6 @@
     "images/logo_meta.png",
     "images/logo_tesla.png"
    ],
-   "logo_layout": "bloque",
    "say": "Y hasta arriba, lo más concentrado que existe: comprar acciones de una sola empresa. Las siete grandes de tecnología son el ejemplo que todo el mundo conoce."
   },
   {
@@ -683,14 +706,14 @@
      "label": "Lo que ibas a gastar",
      "value": 20,
      "cue": "veinte",
-     "icon": "moneda",
+     "icon": "regalo",
      "tone": "up"
     },
     {
      "label": "Lo que gastaste",
      "value": 80,
      "cue": "ochenta",
-     "icon": "tarjeta",
+     "icon": "regalo",
      "tone": "down"
     }
    ],
@@ -746,18 +769,15 @@
    "slices": [
     {
      "label": "Invertir",
-     "value": 50,
-     "cue": "mitad"
+     "value": 50
     },
     {
      "label": "Corto plazo",
-     "value": 30,
-     "cue": "fondo"
+     "value": 30
     },
     {
      "label": "Un gusto",
-     "value": 20,
-     "cue": "invertir"
+     "value": 20
     }
    ],
    "center": "100%",
@@ -842,16 +862,29 @@
    "say": "Y no se te pase la fecha: antes del 20 de diciembre."
   },
   {
+   "type": "metric",
+   "kicker": "Lo que lo hace distinto",
+   "text": "El único dinero del año que llega sin estar comprometido",
+   "label": "Todavía no le debes nada a nadie. Por eso pesa tanto lo que decidas ahora.",
+   "icon": "billete",
+   "host": {
+    "act": "explica",
+    "mood": "up",
+    "pos": "br"
+   },
+   "say": "El aguinaldo es el único dinero del año que llega sin estar comprometido. Lo que decidas en diciembre lo vas a traer cargando todo el año que entra."
+  },
+  {
    "type": "outro",
    "question_a": "¿Ya sabes qué vas a hacer con el tuyo?",
    "question_b": "¿Cuál de los cinco pasos te falta?",
-   "cue_a": "Nos vemos",
-   "cue_b": "domingo",
+   "cue_a": "vemos",
+   "cue_b": "próximo",
    "host": {
     "act": "cierre"
    },
    "sources": "LFT art. 87 · Ley del ISR art. 93 · INEGI (UMA 2026, DOF) · Banxico (CF840 y CF107) · Profedet (STPS)",
-   "say": "El aguinaldo es el único dinero del año que llega sin estar comprometido. Lo que decidas en diciembre lo vas a traer cargando todo el año que entra. Nos vemos el próximo domingo."
+   "say": "Nos vemos el próximo domingo."
   }
  ]
 }

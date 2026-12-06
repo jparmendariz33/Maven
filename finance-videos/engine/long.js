@@ -144,6 +144,24 @@ function credit(s, key, x, y, col, al = 'left', a = .75) {
 // Cada icono se dibuja dentro de una caja (x, y, w, h) y declara su proporción, para que una pila
 // de iconos tenga unidades del mismo alto sin importar el dato.
 const ICON = {
+  // Regalo envuelto (JP, 6 dic 2026): para la gráfica del gasto de diciembre, donde una moneda o
+  // una tarjeta no dicen nada. La caja respira y el moño se mece, nunca queda quieta.
+  regalo: { ar: 1.0, draw(x, y, w, h, c, ink, ph = 0) {
+    const resp = 1 + Math.sin(ph * 1.6) * .035, tapa = h * .22, cw = w * .18;
+    C.save(); C.translate(x + w / 2, y + h); C.scale(resp, resp); C.translate(-x - w / 2, -y - h);
+    rr(x, y + tapa * .8, w, h - tapa * .8, h * .06); C.fillStyle = c; C.fill();          // caja
+    rr(x - w * .04, y + tapa * .1, w * 1.08, tapa, h * .05); C.fillStyle = c; C.fill();  // tapa
+    C.fillStyle = 'rgba(255,255,255,.72)';                                               // listón
+    C.fillRect(x + (w - cw) / 2, y + tapa * .1, cw, h - tapa * .1);
+    C.fillRect(x - w * .04, y + tapa * .45, w * 1.08, tapa * .34);
+    C.save();                                                                            // moño
+    C.translate(x + w / 2, y + tapa * .14); C.rotate(Math.sin(ph * 1.9) * .10);
+    C.fillStyle = 'rgba(255,255,255,.90)';
+    for (const sg of [-1, 1]) { C.beginPath();
+      C.ellipse(sg * w * .15, -h * .05, w * .15, h * .11, sg * .5, 0, 7); C.fill(); }
+    C.beginPath(); C.arc(0, -h * .03, w * .055, 0, 7); C.fill();
+    C.restore(); C.restore();
+  } },
   tarjeta: { ar: 1.58, draw(x, y, w, h, c, ink, ph = 0) {
     C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.4) * .035); C.translate(-x - w / 2, -y - h / 2);
     rr(x, y, w, h, h * .12); C.fillStyle = c; C.fill();
@@ -298,7 +316,12 @@ function logoLight(k, im) {   // ¿el logo es casi del color de la arena? (lumin
 // logo blanco (Actinver, Klar, GBM) desaparecía del todo. La placa tiene que CONTRASTAR con el logo,
 // no acompañarlo: oscura para un logo claro, blanca para un logo oscuro sobre fondo oscuro, y nada
 // cuando el logo ya se ve solo. Devuelve el color de la placa, o null si no hace falta.
+// Una BANDERA nunca lleva placa (6 dic 2026). La de Argentina es celeste y blanca, así que
+// logoLight() la dio por clara y le puso placa oscura: en pantalla se veía un recuadro negro
+// detrás de la bandera, y solo detrás de ésa. Una bandera se resuelve con un filete, no con fondo.
+function esBandera(k) { return /(^|\/)flag_/.test(k || ''); }
 function logoPlate(k, im, dk) {
+  if (esBandera(k)) return null;
   if (!im) return null;
   if (logoLight(k, im)) return dk ? null : '#101820';   // logo claro: sobre fondo oscuro ya se ve
   return dk ? '#FFFFFF' : null;                          // logo oscuro: placa solo si el fondo es oscuro
@@ -459,6 +482,12 @@ R.list = (s, t) => {
   const ink = inkOf(s); let y = header(s, t) + 30;
   const items = s.items || [], n = items.length, cols = n > 4 ? 2 : 1, rows = Math.ceil(n / cols);
   const rh = Math.min(130, (860 - y) / rows), cw = CW / cols;
+  // UN solo tamaño para todas las filas (6 dic 2026). fit() se llamaba por item, así que una lista
+  // de cinco puntos salía con cinco tamaños de letra distintos y se leía descuidada.
+  const anchoDe = o => (o.icon && ICON[o.icon]) ? ((s.icon_x ?? (L + cw - 330)) - 120 - (L + 84)) : (cw - 110);
+  const norm = it => (typeof it === 'string' ? { text: it } : it);
+  const TS = items.length ? Math.min(...items.map(it => { const o = norm(it); return fit(o.text, F.b, 700, 54, anchoDe(o), 30); })) : 54;
+  const TSS = items.length ? Math.min(...items.map(it => { const o = norm(it); return o.sub ? fit(o.sub, F.b, 400, 34, anchoDe(o), 22) : 34; })) : 34;
   items.forEach((it, i) => {
     const o = typeof it === 'string' ? { text: it } : it, tc = cueOf(o, s.t0 + 1 + i * 1.1), k = seg(t, tc, tc + .5); if (k <= 0) return;
     const cx = L + Math.floor(i / rows) * cw, cy = y + (i % rows) * rh;
@@ -477,8 +506,8 @@ R.list = (s, t) => {
     if (hayIc) { const ic = ICON[o.icon], ih = ICH, iw2 = ih * ic.ar;
       ic.draw(icx - iw2 / 2, cy + 20 - ih / 2, iw2, ih, o.tone ? toneC(o.tone) : (dkL ? B.azulClaro : B.azul), ink, t - s.t0); }
     const anchoTx = (hayIc ? icx - 120 - (cx + 84) : cw - 110);
-    txt(o.text, cx + 84, cy + 36, { f: F.b, w: 700, s: fit(o.text, F.b, 700, 54, anchoTx, 30), c: ink });
-    if (o.sub) txt(o.sub, cx + 84, cy + 82, { f: F.b, w: 400, s: fit(o.sub, F.b, 400, 34, anchoTx, 22), c: sub2(s), a: seg(t, tc + .3, tc + .8) });
+    txt(o.text, cx + 84, cy + 36, { f: F.b, w: 700, s: TS, c: ink });
+    if (o.sub) txt(o.sub, cx + 84, cy + 82, { f: F.b, w: 400, s: TSS, c: sub2(s), a: seg(t, tc + .3, tc + .8) });
     C.restore();
   });
 };
@@ -649,7 +678,7 @@ R.donut = (s, t) => {
   sl.forEach((x, i) => { const a1 = a0 + x.value / tot * Math.PI * 2 * k; C.beginPath(); C.arc(cx, cy, r, a0, a1); C.arc(cx, cy, r * .58, a1, a0, true); C.closePath();
     C.fillStyle = x.tone ? toneC(x.tone) : pal[i % pal.length]; C.fill(); a0 = a1 + .0; });
   if (s.center) txt(s.center, cx, cy + 22, { f: F.d, w: 800, s: fit(s.center, F.d, 800, 64, r * 1.05), al: 'center', c: ink, a: seg(t, s.t0 + 1.4, s.t0 + 2) });
-  sl.forEach((x, i) => { const tc = cueOf(x, s.t0 + 1 + i * .5), kk = seg(t, tc, tc + .4); if (kk <= 0) return; const y = cy - 170 + i * (360 / Math.max(1, sl.length - 1 || 1));
+  sl.forEach((x, i) => { const tc = cueOf(x, s.t0 + 1 + i * .5), kk = seg(t, tc, tc + .4); if (kk <= 0) return; const RH = 92, y = cy - (sl.length - 1) * RH / 2 + i * RH;   // alto de fila fijo (6 dic 2026): con 2 gajos quedaban a 360 px, un hueco enorme
     C.save(); C.globalAlpha *= kk; C.fillStyle = x.tone ? toneC(x.tone) : pal[i % pal.length]; rr(L + 720, y - 30, 36, 36, 9); C.fill();
     txt(x.label, L + 780, y, { f: F.b, w: 700, s: 40, c: ink }); txt(x.display || (Math.round(x.value / tot * 100) + '%'), RX, y, { f: F.d, w: 800, s: 44, al: 'right', c: ink });
     C.restore(); });
@@ -660,7 +689,10 @@ R.metric = (s, t) => {
   rise(s.label, L, 360, seg(t, s.t0 + .2, s.t0 + .8), { f: F.d, w: 800, s: fit(s.label, F.d, 800, 110, 760) });
   if (s.fullname) rise(s.fullname, L, 420, seg(t, s.t0 + .35, s.t0 + .9), { f: F.b, w: 500, s: 36, c: '#3a3a3a' });
   const tv = cueT(s, 'cue_value', .7), k = eo(seg(t, tv, tv + 1.1));
-  txt((s.prefix || '') + fmtNum((s.value || 0) * k, s.decimals ?? 1) + (s.suffix || ''), L, 640, { f: F.d, w: 800, s: 190, c: B.azul, a: seg(t, tv - .1, tv + .25) });
+  // Sin `value` NO se dibuja número (6 dic 2026). Antes caía a 0 y pintaba un "0.0" gigante sin
+  // sentido en una lámina que solo llevaba texto: me pasó dos veces, así que se corrige aquí y no
+  // escena por escena.
+  if (s.value != null) txt((s.prefix || '') + fmtNum(s.value * k, s.decimals ?? 1) + (s.suffix || ''), L, 640, { f: F.d, w: 800, s: 190, c: B.azul, a: seg(t, tv - .1, tv + .25) });
   if (s.explain) { const te = cueT(s, 'cue_explain', 1.6); riseLines(wrap(s.explain, F.b, 500, 42, 760), L, 730, 54, te, t, { f: F.b, w: 500, s: 42 }); }
   const sc = s.scale; if (!sc) return;
   const gx0 = 1020, gx1 = RX - 20, gy = 560, X_ = v => gx0 + (gx1 - gx0) * cl((v - sc.min) / (sc.max - sc.min));
@@ -760,6 +792,12 @@ R.rows = (s, t) => {
       const plate = r.logo_card ? '#FFFFFF' : logoPlate(r.logo, im, dk);
       if (plate) { rr(L - 8, cy - LOGO / 2 - 10, LOGOW + 16, LOGO + 20, 14); C.fillStyle = plate; C.fill(); }
       contain(im, L, cy - LOGO / 2, LOGOW, LOGO);
+      if (esBandera(r.logo)) {                       // filete, para que una bandera clara no se funda con el fondo
+        const es = Math.min(LOGOW / im.naturalWidth, LOGO / im.naturalHeight);
+        const fw = im.naturalWidth * es, fh = im.naturalHeight * es;
+        C.strokeStyle = dk ? 'rgba(235,230,186,.45)' : 'rgba(10,10,10,.28)'; C.lineWidth = 2;
+        C.strokeRect(L + (LOGOW - fw) / 2, cy - fh / 2, fw, fh);
+      }
     } else {
       // Sin logo: placa con la etiqueta. Si no se declara `badge`, NO se inventa una con las dos
       // primeras letras del nombre: junto a 'SMH' una placa que dice 'SM' se lee como un error.
@@ -903,8 +941,12 @@ R.app = (s, t) => {
   if (s.tasa != null) {                                                        // la ficha de la tasa
     const kt = seg(t, tv + .5, tv + 1.1);
     C.save(); C.globalAlpha *= kt;
-    rr(ix + 22, iy + 272, 176, 44, 22); C.fillStyle = 'rgba(27,107,74,.13)'; C.fill();
-    txt(fmtNum(s.tasa, s.tasa_dec ?? 2) + '% anual', ix + 40, iy + 301, { f: F.d, w: 800, s: 22, c: marca });
+    // La píldora se mide DEL TEXTO (6 dic 2026). Tenía 176 px fijos y "51.34% anual" medía más:
+    // el número se salía del subrayado. Nada de anchos fijos cuando el contenido varía.
+    const et = fmtNum(s.tasa, s.tasa_dec ?? 2) + '% anual', ef = { f: F.d, w: 800, s: 22 };
+    const ew = Math.min(iw - 44, tw(et, ef) + 36);
+    rr(ix + 22, iy + 272, ew, 44, 22); C.fillStyle = 'rgba(27,107,74,.13)'; C.fill();
+    txt(et, ix + 22 + 18, iy + 301, { ...ef, c: marca });
     C.restore();
   }
 
