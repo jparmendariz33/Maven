@@ -5,14 +5,23 @@
  "title": "Todo lo que debes saber de tu aguinaldo: cuánto te toca, cuánto te quita el SAT y qué hacer con él",
  "intro_title": "Todo lo que debes saber de tu aguinaldo",
  "thumbnail": {
-  "title": "¿CUÁNTO TE QUITA EL SAT?",
-  "sub": "Todo lo que debes saber de tu aguinaldo"
+  "lines": [
+   "¿CUÁNTO TE QUITA",
+   "EL SAT DE TU",
+   "AGUINALDO?"
+  ],
+  "big": "$3,519",
+  "big_sub": "NO PAGAN ISR",
+  "big_tone": "up",
+  "bg_image": "images/foto_alcancia.jpg",
+  "bg_alpha": 0.62,
+  "size": 120
  },
  "scenes": [
   {
    "type": "hook",
    "bg_image": "images/foto_dinero.jpg",
-   "bg_alpha": 0.42,
+   "bg_alpha": 0.3,
    "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
    "title": "Todo lo que debes saber de tu aguinaldo",
    "sub": "Cuánto te toca, cuánto te quita el SAT y qué hacer con él",

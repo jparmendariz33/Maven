@@ -1108,7 +1108,7 @@ function teleprompter(t) {
 function renderThumb() {
   const T = V.thumbnail || {}; C = X; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
   const th = T.theme || 'blue', ink = th === 'blue' ? B.arena : B.negro, em = th === 'blue' ? B.mostaza : B.azul;
-  bg({ type: 'thumb', theme: th, t0: 0, t1: 1, bg_image: T.bg_image, focus: T.focus }, 0);
+  bg({ type: 'thumb', theme: th, t0: 0, t1: 1, bg_image: T.bg_image, focus: T.focus, bg_alpha: T.bg_alpha }, 0);
   const lg = logoTint(ink); if (lg) X.drawImage(lg, 90, 70, 130, 114);
   txt('FINANCE', 240, 128, { f: F.d, w: 800, s: 34, ls: 8, c: ink }); txt(V.brand.byline || '', 240, 168, { f: F.b, w: 500, s: 30, c: ink, a: .75 });
   const lines = (T.lines || [T.text || '']).slice(0, 3), emw = (T.emphasis || '').toLowerCase();
