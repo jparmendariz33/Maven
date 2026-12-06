@@ -11,6 +11,8 @@
  "scenes": [
   {
    "type": "hook",
+   "bg_image": "images/foto_dinero.jpg",
+   "bg_alpha": 0.42,
    "kicker": "COSTA STUDIO FINANCE · GUÍA COMPLETA",
    "title": "Todo lo que debes saber de tu aguinaldo",
    "sub": "Cuánto te toca, cuánto te quita el SAT y qué hacer con él",
@@ -59,6 +61,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_regalos.jpg",
+   "bg_alpha": 0.5,
    "number": 1,
    "title": "Qué es",
    "sub": "No es un regalo de la empresa",
@@ -67,6 +71,8 @@
   },
   {
    "type": "timeline",
+   "bg_image": "images/foto_1970.jpg",
+   "bg_alpha": 0.78,
    "kicker": "De dónde salió",
    "title": "Antes era un regalo. Literalmente.",
    "events": [
@@ -107,6 +113,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_alcancia.jpg",
+   "bg_alpha": 0.5,
    "number": 2,
    "title": "Cuánto te toca",
    "sub": "El mínimo, la fecha y la parte proporcional",
@@ -219,6 +227,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_alcancia.jpg",
+   "bg_alpha": 0.52,
    "number": 3,
    "title": "Cuánto te quita el SAT",
    "sub": "La pregunta que todos hacen",
@@ -321,6 +331,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_tarjeta.jpg",
+   "bg_alpha": 0.5,
    "title": "Paso 1 · Tu deuda de tarjeta",
    "sub": "No es un consejo, es una cuenta",
    "chapter_name": "Deuda cara",
@@ -394,6 +406,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_alcancia.jpg",
+   "bg_alpha": 0.5,
    "title": "Paso 2 · Tu fondo de emergencia",
    "sub": "No es una inversión, es un seguro",
    "chapter_name": "Fondo",
@@ -454,6 +468,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_graficas.jpg",
+   "bg_alpha": 0.52,
    "title": "Paso 4 · El largo plazo",
    "sub": "Más de dos años",
    "chapter_name": "Largo plazo",
@@ -660,6 +676,8 @@
   },
   {
    "type": "chapter",
+   "bg_image": "images/foto_regalos.jpg",
+   "bg_alpha": 0.46,
    "number": 5,
    "title": "Un gusto",
    "sub": "En serio, y con presupuesto",
@@ -692,6 +710,8 @@
   },
   {
    "type": "statement",
+   "bg_image": "images/foto_carrito.jpg",
+   "bg_alpha": 0.52,
    "text": "Ponle un número antes de salir a gastarlo.",
    "emphasis": "antes de salir",
    "icon": "reloj",
@@ -876,6 +896,8 @@
   },
   {
    "type": "outro",
+   "bg_image": "images/foto_navidad.jpg",
+   "bg_alpha": 0.55,
    "question_a": "¿Ya sabes qué vas a hacer con el tuyo?",
    "question_b": "¿Cuál de los cinco pasos te falta?",
    "cue_a": "vemos",

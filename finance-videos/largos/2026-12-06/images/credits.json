@@ -34,5 +34,69 @@
   "credit": "Logo: marca registrada de su titular · ícono de Simple Icons (CC0)",
   "source_url": "https://simpleicons.org/?q=amazon",
   "kind": "logo"
+ },
+ "images/foto_dinero.jpg": {
+  "title": "Hand holding US dollar tree",
+  "creator": null,
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://www.rawpixel.com/image/3284945/free-photo-image-money-cash-ticket",
+  "provider": "rawpixel"
+ },
+ "images/foto_regalos.jpg": {
+  "title": "Gift Box",
+  "creator": "George Dolgikh",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/gift-box-KBGJKIUPDH",
+  "provider": "stocksnap"
+ },
+ "images/foto_carrito.jpg": {
+  "title": "Shopping trolleys red wall",
+  "creator": null,
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://www.rawpixel.com/image/4021587/photo-image-background-shopping",
+  "provider": "rawpixel"
+ },
+ "images/foto_alcancia.jpg": {
+  "title": "Piggy Bank",
+  "creator": "Artsy Crafty",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/piggy-bank-ZLEVSWFWZC",
+  "provider": "stocksnap"
+ },
+ "images/foto_tarjeta.jpg": {
+  "title": "Paying with a Credit Card (28886645201)",
+  "creator": "Hloom Templates",
+  "license": "BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source_url": "https://commons.wikimedia.org/w/index.php?curid=67030803",
+  "provider": "wikimedia"
+ },
+ "images/foto_navidad.jpg": {
+  "title": "Grandmother Christmas",
+  "creator": "Family Moments",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/grandmother-christmas-OC4CTZYSNH",
+  "provider": "stocksnap"
+ },
+ "images/foto_1970.jpg": {
+  "title": "Vintage Typewriter",
+  "creator": "Ian Livesey",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/vintage-typewriter-MOGHVUSJIE",
+  "provider": "stocksnap"
+ },
+ "images/foto_graficas.jpg": {
+  "title": "Stocks Graph",
+  "creator": "50Fish",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/stocks-graph-MEDIALY3UV",
+  "provider": "stocksnap"
  }
 }

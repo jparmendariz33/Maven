@@ -331,8 +331,19 @@ function bg(s, t) {
   const th = themeOf(s), lt = t - s.t0;
   C.fillStyle = th === 'blue' ? B.azul : th === 'white' ? B.gris : B.arena; C.fillRect(0, 0, W, H);
   const bi = img(s.bg_image);
-  if (bi) { const [fx, fy] = focus(s); C.save(); C.filter = 'grayscale(1) contrast(1.15)'; cover(bi, 0, 0, W, H, kb(s, t), fx, fy); C.restore();
-    C.fillStyle = th === 'blue' ? 'rgba(65,115,209,.80)' : th === 'white' ? 'rgba(245,245,245,.88)' : 'rgba(235,230,186,.87)'; C.fillRect(0, 0, W, H); }
+  // El velo sobre la foto es del 87% por defecto: la deja como textura. Con `bg_alpha` una escena
+  // puede pedir que la foto SE VEA (6 dic 2026), y entonces conserva su color en vez de ir a gris.
+  if (bi) { const [fx, fy] = focus(s); const av = s.bg_alpha, verla = av != null;
+    C.save(); C.filter = verla ? 'contrast(1.06) saturate(.92)' : 'grayscale(1) contrast(1.15)';
+    cover(bi, 0, 0, W, H, kb(s, t), fx, fy); C.restore();
+    const a = verla ? av : (th === 'white' ? .88 : th === 'blue' ? .80 : .87);
+    C.fillStyle = th === 'blue' ? `rgba(65,115,209,${a})` : th === 'white' ? `rgba(245,245,245,${a})` : `rgba(235,230,186,${a})`;
+    C.fillRect(0, 0, W, H);
+    if (verla) {                                   // degradado abajo, para que el rótulo no se pierda
+      const g = C.createLinearGradient(0, H * .52, 0, H);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, th === 'blue' ? 'rgba(20,45,100,.55)' : 'rgba(60,55,20,.45)');
+      C.fillStyle = g; C.fillRect(0, H * .52, W, H * .48);
+    } }
   C.save(); C.strokeStyle = th === 'blue' ? 'rgba(235,230,186,.26)' : 'rgba(65,115,209,.2)'; C.lineWidth = 2;
   for (let k = 0; k < 2; k++) { C.beginPath();
     for (let x = 0; x <= W; x += 14) { const y = 884 + k * 18 + Math.sin(x / 170 + t * .9 + k) * 8; x ? C.lineTo(x, y) : C.moveTo(x, y); }
