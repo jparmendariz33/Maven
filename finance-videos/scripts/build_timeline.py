@@ -94,6 +94,23 @@ def main(vdir):
             for v in o: walk(v, si)
     for si, s in enumerate(scenes): walk(s, si)
     for m in missing: print('⚠️  cue no encontrado (se usa tiempo por defecto):', m)
+    # Un ancla no puede caer tan pegada al corte que el elemento no alcance a aparecer (6 dic 2026).
+    # El ultimo punto de una lista suele anclarse a la ULTIMA palabra de la escena: con el teleprompter
+    # sobraba aire, con la voz de IA —que lee ~25% mas rapido— no. En el largo del aguinaldo la fila de
+    # $30,000 entraba a 0.3 s de que cortara, o sea que no se veia nunca. Se adelanta lo justo.
+    AIRE = 1.2
+    def tope(o, t1, aj):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if (k == 'cue' or k.startswith('cue_')) and isinstance(v, (int, float)):
+                    if t1 - v < AIRE: aj.append((o.get('_' + k, k), round(t1 - v, 2))); o[k] = round(t1 - AIRE, 3)
+                else: tope(v, t1, aj)
+        elif isinstance(o, list):
+            for v in o: tope(v, t1, aj)
+    for si, s in enumerate(scenes):
+        aj = []; tope(s, s['t1'], aj)
+        for nombre, tenia in aj:
+            print(f'   ancla adelantada en escena {si} ({s["type"]}): "{nombre}" tenia {tenia}s de aire → {AIRE}s')
     # subtítulos
     caps, cur = [], []
     MAXW = 12 if LONG else 4   # largo: frases de teleprompter de hasta 12 palabras
