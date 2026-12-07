@@ -188,7 +188,11 @@ def main(vdir, MUS=None):
         voice = np.zeros(n); add(voice, v, tl['offset'])
         e = np.convolve(np.abs(voice), np.ones(int(.15 * SR)) / int(.15 * SR), 'same'); e /= e.max() + 1e-9
         duck = 1 - .6 * np.clip(e * 4, 0, 1)
-    mus = mus / (np.abs(mus).max() + 1e-9) * (.13 if LONG else .20) * duck
+    # `--musica` tambien manda en shorts y largos (6 dic 2026). Antes solo multiplicaba la partitura de las
+    # historias 3D, asi que la cama de un largo CON voz no se podia subir: quedaba al 5% de la voz y JP ya
+    # habia dicho que al 8% no la oia. Sin voz se queda como estaba, que ahi la cama es lo unico que suena.
+    cama_mul = 1. if (MUS is None or STORY) else MUS
+    mus = mus / (np.abs(mus).max() + 1e-9) * (.13 if LONG else .20) * cama_mul * duck
     st = np.zeros((2, n))
     if STORY:   # historias 3D: partitura de órgano y piano en estéreo, en lugar de la cama cálida
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import music3d
@@ -202,10 +206,14 @@ def main(vdir, MUS=None):
     fx = fx / (np.abs(fx).max() + 1e-9) * (.22 if not voice.any() else .34)
     voice = voice / (np.abs(voice).max() + 1e-9) * .92
     mix = np.tanh((voice + mus + fx + st) * 1.02); mix /= np.abs(mix).max() * 1.06      # (2, n): la partitura conserva su estéreo
-    if STORY and voice.any():                                                          # balance medido, no a ojo
+    if voice.any():                                                                    # balance medido, no a ojo
+        # Cableado para TODOS los formatos (6 dic 2026). Estaba bajo `if STORY`, asi que en los largos
+        # la linea no salia nunca y la comprobacion de diez segundos de CLAUDE.md -"si esa linea no sale,
+        # el video va a salir sin narracion"- no servia justo donde mas cuesta un render.
         hab = np.abs(voice) > np.abs(voice).max() * .06                                # tramos donde de verdad habla
         db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
-        vdb, mdb = db(voice[hab]), db(st.mean(0)[hab])
+        cama = st.mean(0) if STORY else mus                                            # partitura en historias, cama en largos
+        vdb, mdb = db(voice[hab]), db(cama[hab])
         print(f'  balance hablando: voz {vdb:+.1f} dB · música {mdb:+.1f} dB · música a {10 ** ((mdb - vdb) / 20) * 100:.0f}% de la voz')
     pcm = (mix.T * 32767).astype('<i2')
     o = wave.open(os.path.join(vdir, 'audio', 'mix.wav'), 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes(pcm.tobytes()); o.close()

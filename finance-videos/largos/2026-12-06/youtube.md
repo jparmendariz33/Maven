@@ -11,16 +11,16 @@ El 20 de diciembre, a más tardar, tienes que tener tu aguinaldo. Antes de que s
 
 ⏱️ CAPÍTULOS
 0:00 Lo que vas a saber al final
-0:28 Qué es (y por qué antes de 1970 sí era un regalo)
-1:07 Cuánto te toca
-1:31 Cómo se paga en el resto de Latinoamérica
-1:59 Cuánto te quita el SAT
-2:44 Qué hacer con él
-2:54 Paso 1 · Tu deuda de tarjeta
-3:44 Paso 2 · Tu fondo de emergencia
-4:07 Paso 3 · El corto plazo
-4:27 Paso 4 · El largo plazo
-6:20 Paso 5 · Un gusto, con tope
+0:19 Qué es (y por qué antes de 1970 sí era un regalo)
+0:46 Cuánto te toca
+1:03 Cómo se paga en el resto de Latinoamérica
+1:22 Cuánto te quita el SAT
+1:54 Qué hacer con él
+2:01 Paso 1 · Tu deuda de tarjeta
+2:37 Paso 2 · Tu fondo de emergencia
+2:52 Paso 3 · El corto plazo
+3:06 Paso 4 · El largo plazo
+4:33 Paso 5 · Un gusto, con tope
 
 📌 LO QUE VAS A ENCONTRAR
 • El aguinaldo no es un regalo: es parte de tu sueldo. Antes de 1970 sí lo era, y la reforma a la Ley Federal del Trabajo de ese año lo volvió obligatorio.
@@ -58,12 +58,14 @@ fondo (alcancía y calculadora, CC0).
 (403) y Wikimedia me limita (429). La miniatura funciona sin él.
 
 ## Ficha de YouTube
-- **¿Contenido alterado o sintético?** → **NO.** El video es animación propia; no hay voz de IA ni imágenes generadas de personas o marcas reales.
+- **¿Contenido alterado o sintético?** → **SÍ, por la voz.** La narración es una voz de IA (Francisco, vidIQ),
+  así que hay que declarar **voz sintética**. Lo que NO hay: ninguna imagen generada de personas o marcas reales,
+  ninguna voz que imite a una persona real, ningún hecho recreado. La animación es propia.
+  *(El 6 de diciembre esta casilla decía NO porque el plan era que JP grabara; cambió al generar la voz.)*
 - **Video relacionado / comentario fijado** → el largo del 29 de noviembre ("Así invertiría hoy en México y en Latinoamérica si empezara desde cero"), que se menciona en el video.
 - **Publicar:** domingo 6 de diciembre, 10:00 CDMX.
 
 ## Pendientes antes de publicar
-1. **Grabar la voz** (modo sin voz: el video trae teleprompter y cama musical).
 2. **Verificar las leyes de los otros cinco países** de la comparación regional (minuto 1:31). Hoy vienen de comparativos, no de fuente primaria. Si alguna no cuadra, esa escena se puede recortar sin tocar el resto.
 3. **Verificar el catálogo vigente** de GBM, Kuspit y Nu (minuto 6:05).
 4. Logo del SAT para la miniatura.
