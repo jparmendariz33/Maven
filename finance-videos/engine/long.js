@@ -599,6 +599,44 @@ R.line = (s, t) => {
   });
 };
 
+// ESCALERA (JP, 6 dic 2026). Su idea, y es de las mejores que ha dado: "imagina una escalera" y que
+// la escalera APAREZCA, con una persona subiéndola. Cada escalón entra con su ancla y JP se va subiendo
+// de uno en uno, interpolado, así que camina en vez de teletransportarse.
+// El renderer ESCRIBE s.host.x / s.host.y antes de que drawScene llame a drawHost, que corre después.
+R.escalera = (s, t) => {
+  const ink = inkOf(s), top = header(s, t), pasos = (s.pasos || []).slice(0, 6), n = pasos.length;
+  if (!n) return;
+  const x0 = L, x1 = RX - 40, baseY = 892, topY = Math.max(top + 70, 430);
+  const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 18;
+  let avance = 0;
+  pasos.forEach((p, i) => {
+    const tc = cueOf(p, cueT(s, 'cue_pasos', 1) + i * 1.1), k = eo(seg(t, tc, tc + .55));
+    avance += k; if (k <= 0) return;
+    const px = x0 + i * sw, pyTop = baseY - (i + 1) * sh, alto = (i + 1) * sh;
+    C.save(); C.globalAlpha *= Math.min(1, k * 1.4);
+    // el escalón crece desde su propia base, así que se construye hacia arriba
+    const h = alto * k;
+    C.fillStyle = p.tone ? toneC(p.tone) : (i === n - 1 ? B.mostaza : B.azul);
+    rr(px + 6, baseY - h, sw - 12, h, 10); C.fill();
+    C.fillStyle = themeOf(s) === 'blue' ? 'rgba(235,230,186,.22)' : 'rgba(255,255,255,.34)';
+    rr(px + 6, baseY - h, sw - 12, Math.min(HUELLA, h), 6); C.fill();       // la huella, que da relieve
+    const lt = fitLines(p.label || '', F.d, 800, 34, sw - 34, 2, 22);
+    lt.lines.forEach((l, j) => txt(l, px + sw / 2, pyTop - 54 + j * Math.round(lt.size * 1.16),
+      { f: F.d, w: 800, s: lt.size, al: 'center', c: ink, a: seg(t, tc + .2, tc + .6) }));
+    if (p.value) txt(p.value, px + sw / 2, pyTop + 44, { f: F.d, w: 800, s: 30, al: 'center',
+      c: themeOf(s) === 'blue' ? B.negro : B.arena, a: seg(t, tc + .35, tc + .75) });
+    C.restore();
+  });
+  // JP sube: posición interpolada sobre el escalón que va apareciendo
+  if (s.host) {
+    const o = typeof s.host === 'object' ? s.host : (s.host = {});
+    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = o.size || 300;
+    o.x = x0 + pr * sw + sw / 2 - size / 2;
+    o.y = baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 10;
+    o.size = size;
+  }
+};
+
 R.bars = (s, t) => {
   const ink = inkOf(s); const top = header(s, t);
   let items = s.items;
