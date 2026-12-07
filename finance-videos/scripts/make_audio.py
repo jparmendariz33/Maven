@@ -114,7 +114,7 @@ SFX = {'pop': sfx_pop, 'whoosh': sfx_whoosh, 'door': sfx_door, 'steps': sfx_step
        'shine': sfx_shine, 'ticks': sfx_ticks, 'applause': sfx_applause, 'vote': sfx_vote, 'thud': lambda g=1, d=0: thud(.8 * g), 'wave': lambda g=1, d=0: wave_sfx(.9, g)}
 
 
-def main(vdir, MUS=None):
+def main(vdir, MUS=None, OLA='capitulo', PLUCKS=2):
     tl = json.load(open(os.path.join(vdir, 'build', 'timeline.json')))
     LONG = tl.get('format') == 'long'
     T = tl['duration']; n = int(T * SR); fx = np.zeros(n, np.float32); mus = np.zeros(n, np.float32)
@@ -141,10 +141,19 @@ def main(vdir, MUS=None):
     if os.path.exists(_sp):
         for _i, _sc in enumerate(json.load(open(_sp)).get('scenes', [])):
             if _sc.get('trans') == 'cont': CONT.add(_i)
+    # OLA (JP, 7 dic 2026): "en todos los videos, cuando hay un cambio de escena, hay un sonido como de
+    # cambio de pagina. Lo odio, se nota que esta hecho con Claude y suena muy fuerte, te despista."
+    # Tenia razon y el numero lo prueba: en el largo del aguinaldo eran 45 olas + 60 plucks = 105 efectos
+    # en 5:48, uno cada 3.3 s, contra el tope de la casa de 6-8 en TODA la pieza. El arreglo del 27 nov
+    # —"la ola solo en cortes de verdad"— leia build/sfx.json, que SOLO existe en historias 3D, asi que
+    # en shorts y largos nunca corrio. OLA: 'no' (nada), 'capitulo' (solo en tarjetas de capitulo) o
+    # 'escena' (lo viejo). PLUCKS es el tope por escena; los cues sobrantes van mudos.
     for i, s in enumerate(tl['scenes']):
-        if i > 0 and i not in CONT: add(fx, wave_sfx(.9), s['t0'] - .2, .55)
+        corte = i > 0 and i not in CONT
+        if corte and OLA == 'escena': add(fx, wave_sfx(.9), s['t0'] - .2, .55)
+        elif corte and OLA == 'capitulo' and s['type'] == 'chapter': add(fx, wave_sfx(1.5), s['t0'] - .35, .30)
         cues.clear(); collect(s)
-        for j, c in enumerate(sorted(cues)): add(fx, pluck(scale[(i + j) % len(scale)], .45, .32), c)
+        for j, c in enumerate(sorted(cues)[:PLUCKS]): add(fx, pluck(scale[(i + j) % len(scale)], .45, .32), c)
         if s['type'] == 'hook' and 'cue_value' in s: add(fx, thud(.7), s['cue_value'] + 1.35)
         if s['type'] == 'zoom':
             for e in s.get('events', []):
@@ -223,4 +232,6 @@ def main(vdir, MUS=None):
 if __name__ == '__main__':
     av = sys.argv[1:]
     mu = float(av[av.index('--musica') + 1]) if '--musica' in av else None   # None = 2.50 en historias (60%)
-    main(av[0], mu)
+    ola = av[av.index('--ola') + 1] if '--ola' in av else 'capitulo'         # no | capitulo | escena
+    pk = int(av[av.index('--plucks') + 1]) if '--plucks' in av else 2        # tope de plucks por escena
+    main(av[0], mu, ola, pk)
