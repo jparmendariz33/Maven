@@ -614,6 +614,54 @@ R.bars = (s, t) => {
     if (s.note_sub) rise(s.note_sub, 90, 1400, seg(t, tc + .2, tc + .8), { f: F.b, w: 500, s: fit(s.note_sub, F.b, 500, 36, 900, 24), c: B.g4 }); }
 };
 
+// ESCALERA vertical (7 dic 2026). Puerto del renderer que estrené en engine/long.js el 6 de diciembre,
+// para que "La cuenta" pueda usarlo en un short. Misma idea: cada escalon entra con su ancla, crece
+// desde su base, y JP sube interpolado entre escalones en vez de teletransportarse. Aqui el cuadro es
+// 1080x1920, asi que caben 4-5 escalones comodos, no 6.
+R.escalera = (s, t) => {
+  const dk = isDarkBg(themeOf(s)), ink = dk ? B.arena : B.negro;
+  kicker(s.kicker || '', 90, 360, s.t0 + .1, t, ink);
+  const bt = s.title || '';
+  if (bt) rise(bt, 90, 470, seg(t, s.t0 + .2, s.t0 + .8), { f: F.d, w: 800, s: fit(bt, F.d, 800, 70, 900), c: ink });
+  const pasos = (s.pasos || []).slice(0, 5), n = pasos.length;
+  if (!n) return;
+  const x0 = 90, x1 = 990, baseY = 1420, topY = 840;
+  const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
+  const ks = pasos.map((p, i) => {
+    const tc = cueT(s, 'cue_pasos', .8) + (typeof p.cue === 'number' ? p.cue - cueT(s, 'cue_pasos', .8) : i * 1.0);
+    return [tc, eo(seg(t, tc, tc + .55))];
+  });
+  const avance = ks.reduce((a, [, k]) => a + k, 0);
+  // el escalon donde esta JP: su numero va DENTRO de la barra, porque el personaje se dibuja encima
+  const pisado = s.host ? Math.round(Math.max(0, Math.min(n - 1, avance - 1))) : -1;
+  pasos.forEach((p, i) => {
+    const [tc, k] = ks[i]; if (k <= 0) return;
+    const px = x0 + i * sw, pyTop = baseY - (i + 1) * sh, h = (i + 1) * sh * k;
+    C.save(); C.globalAlpha *= Math.min(1, k * 1.4);
+    C.fillStyle = p.tone ? toneC(p.tone) : (i === n - 1 ? B.mostaza : B.azul);
+    rr(px + 5, baseY - h, sw - 10, h, 10); C.fill();
+    C.fillStyle = dk ? 'rgba(235,230,186,.22)' : 'rgba(255,255,255,.34)';
+    rr(px + 5, baseY - h, sw - 10, Math.min(HUELLA, h), 6); C.fill();        // la huella, que da relieve
+    if (p.value) txt(p.value, px + sw / 2, i === pisado ? pyTop + 72 : pyTop - 22,
+      { f: F.d, w: 800, s: fit(p.value, F.d, 800, 46, sw - 16, 28), al: 'center',
+        c: i === pisado ? (dk ? B.negro : B.arena) : ink, a: seg(t, tc + .2, tc + .6) });
+    if (p.label) {
+      const lt = fitLines(p.label, F.b, 600, 30, sw - 12, 2, 20);
+      lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 46 + j * Math.round(lt.size * 1.2),
+        { f: F.b, w: 600, s: lt.size, al: 'center', c: dk ? B.g2 : B.g4, a: seg(t, tc + .3, tc + .7) }));
+    }
+    C.restore();
+  });
+  C.fillStyle = ink; C.fillRect(x0 - 10, baseY, x1 - x0 + 20, 3);            // el suelo: sin el, la escalera flota
+  if (s.host) {                                                              // JP sube; drawHost corre despues
+    const o = typeof s.host === 'object' ? s.host : (s.host = {});
+    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = o.size || 260;
+    o.x = x0 + pr * sw + sw / 2 - size / 2;
+    o.y = Math.max(560 + size, baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 8);   // nunca sobre el titulo
+    o.size = size;
+  }
+};
+
 R.metric = (s, t) => {
   const dkM = isDarkBg(themeOf(s)), inkM = dkM ? B.arena : B.negro, numM = dkM ? B.mostaza : B.azul;
   kicker(s.kicker || 'Valuación', 90, 360, s.t0 + .1, t, inkM);
