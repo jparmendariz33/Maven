@@ -1048,6 +1048,30 @@ sobre un MP4 —que cuesta créditos y media hora de máquina.
 cosas distintas; si JP pide el contenido, lo que se entrega es el `guion.md`, no el video. La luz verde es
 explícita y sobre lo que ya vio.
 
+## El archivo final NUNCA viaja solo (JP, 8 dic 2026)
+
+*"Siempre que me mandes el archivo ya final, ya sea el video short o la publicación o lo que sea,
+mándamelo con la descripción y con el título, porque pues no lo puedo subir así sin nada."*
+
+Tenía razón y era un fallo mío repetido: yo entregaba el MP4 y dejaba el título y la descripción en
+`youtube.md`, dentro del repo, que es donde JP no está cuando va a subir el video desde el teléfono.
+**El mensaje que acompaña al archivo final lleva, pegados y listos para copiar: el TÍTULO, la
+DESCRIPCIÓN completa y las etiquetas.** No una ruta a un archivo, no un resumen: el texto.
+`youtube.md` se sigue guardando, pero es el respaldo, no la entrega.
+
+## Entregar tarde es entregar mal (JP, 8 dic 2026)
+
+*"Te estás tardando mucho en mandarme las cosas. Ayer, por ejemplo, ya no me dio tiempo de subir el
+short."* El canal publica a diario; una pieza que llega cuando JP ya no puede subirla **no se
+publicó**, por buena que esté.
+- **La hora de entrega es parte del encargo**, igual que el dato o el encuadre. Si una pieza no va a
+  llegar a tiempo, se avisa en cuanto se sabe, no al final.
+- **Se entrega en cuanto está lista, pieza por pieza**, nunca las dos juntas al terminar la segunda.
+- **Lo que se puede adelantar, se adelanta** (regla del borrador anticipado): de lo que depende del
+  cierre solo esperan los números.
+- **Antes de pulir, pregúntate si lo que falta cambia la decisión de JP.** Una tercera vuelta de QA
+  que retrasa la entrega una hora cuesta más de lo que arregla.
+
 ## Regla de la aprobación visual antes de producir (JP, 19 nov 2026 — aplica a TODO formato)
 **Antes de renderizar cualquier pieza —y SIEMPRE antes de generar voz— JP tiene que ver capturas de las escenas.**
 No es un trámite: los créditos de voz son el recurso escaso del canal y un render son ~30 min de máquina. Una
