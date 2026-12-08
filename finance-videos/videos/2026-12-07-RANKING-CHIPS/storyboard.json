@@ -1,0 +1,146 @@
+{
+ "slug": "2026-12-07-RANKING-CHIPS",
+ "format": "short",
+ "scenes": [
+  {
+   "type": "hook",
+   "host": {
+    "act": "piensa",
+    "mood": "down",
+    "outfit": "blazer",
+    "accessory": "ninguno"
+   },
+   "kicker": "SEMICONDUCTORES · CIERRE DEL LUNES 7",
+   "title": "Las 14 cayeron. Otra vez.",
+   "value": 14,
+   "prefix": "",
+   "decimals": 0,
+   "unit": " de 14",
+   "tone": "down",
+   "signed": false,
+   "caption": "Ninguna cerró en verde el lunes.",
+   "cue_value": "catorce",
+   "say": "Catorce empresas de chips cayeron el viernes. El lunes volvieron a caer las catorce."
+  },
+  {
+   "type": "statement",
+   "kicker": "EL DATO",
+   "text": "Ninguna subió. Ni una.",
+   "emphasis": "Ni",
+   "sub": "Dos sesiones seguidas con el sector entero en rojo.",
+   "say": "Ninguna subió. Ni una."
+  },
+  {
+   "type": "ranking",
+   "theme": "arena",
+   "kicker": "LAS MENOS GOLPEADAS DEL LUNES",
+   "title": "El ranking de hoy no tiene ganador",
+   "sub": "Variación contra el cierre del viernes 4 de diciembre.",
+   "suffix": "%",
+   "rows": [
+    {
+     "name": "Broadcom",
+     "value": -2.19,
+     "text": "(2.19%)",
+     "cue": "Broadcom"
+    },
+    {
+     "name": "Texas Instruments",
+     "value": -2.79,
+     "text": "(2.79%)",
+     "cue": "Texas"
+    },
+    {
+     "name": "Applied Materials",
+     "value": -2.97,
+     "text": "(2.97%)",
+     "cue": "Applied"
+    },
+    {
+     "name": "Analog Devices",
+     "value": -3.09,
+     "text": "(3.09%)",
+     "cue": "Analog"
+    },
+    {
+     "name": "Lam Research",
+     "value": -3.09,
+     "text": "(3.09%)"
+    }
+   ],
+   "note": "Yahoo Finance · cierre del 7 de diciembre de 2026",
+   "say": "La menos golpeada fue Broadcom: dos punto dos por ciento. Texas Instruments, dos punto ocho. Applied Materials, tres. Analog Devices y Lam Research, tres punto uno las dos."
+  },
+  {
+   "type": "statement",
+   "kicker": "Y AHORA LO QUE IMPORTA",
+   "text": "Hasta aquí el ranking.",
+   "emphasis": "aquí",
+   "sub": "La parte interesante está hasta abajo de la tabla.",
+   "say": "Hasta aquí el ranking. Ahora la parte que importa."
+  },
+  {
+   "type": "metric",
+   "theme": "arena",
+   "kicker": "LA PEOR DEL LUNES",
+   "label": "Micron",
+   "fullname": "Cerró en $678.12",
+   "value": -6.73,
+   "prefix": "",
+   "decimals": 2,
+   "suffix": "%",
+   "cue_value": "seis punto siete",
+   "explain": "La caída más grande de las catorce.",
+   "cue_explain": "abajo",
+   "say": "La peor del lunes fue Micron: seis punto siete por ciento abajo."
+  },
+  {
+   "type": "ranking",
+   "theme": "arena",
+   "kicker": "MICRON, DOS SEMANAS",
+   "title": "La mejor de la semana pasada fue la peor del lunes",
+   "sub": "Cierres de Yahoo Finance. La semana va del 27 de noviembre al 4 de diciembre.",
+   "rows": [
+    {
+     "name": "La semana pasada",
+     "value": 12.39,
+     "text": "+12.39%"
+    },
+    {
+     "name": "El lunes",
+     "value": -6.73,
+     "text": "(6.73%)"
+    }
+   ],
+   "say": "Y Micron había sido la mejor de la semana pasada, doce por ciento arriba."
+  },
+  {
+   "type": "metric",
+   "theme": "arena",
+   "kicker": "NVIDIA",
+   "label": "$130.87",
+   "fullname": "Cierre del lunes 7 de diciembre",
+   "value": -13.08,
+   "prefix": "",
+   "decimals": 2,
+   "suffix": "%",
+   "cue_value": "perdió",
+   "explain": "Lo que perdió entre el viernes y el lunes.",
+   "say": "Nvidia cayó cinco punto siete y cerró en 130 dólares. Entre el viernes y el lunes perdió 13 por ciento."
+  },
+  {
+   "type": "outro",
+   "host": {
+    "act": "cierre",
+    "outfit": "blazer",
+    "accessory": "ninguno"
+   },
+   "question_a": "¿Tú qué ves?",
+   "question_b": "",
+   "cue_a": "del sector",
+   "cue_b": "del sector",
+   "sources": "Yahoo Finance · cierres del 4 y 7 de diciembre de 2026 · 14 empresas de semiconductores de EE.UU.",
+   "say": "Cuando cae el sector entero, no está pasando nada en una empresa. Está pasando algo en el precio del sector."
+  }
+ ]
+}

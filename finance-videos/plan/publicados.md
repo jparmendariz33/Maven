@@ -38,6 +38,8 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 | sáb 5 dic 2026 ≈17:00 | Las 14 empresas de chips cayeron el viernes 4 y aun así la mayoría cerró la semana arriba; ninguna cerca de su máximo | `videos/2026-12-05-POST-CHIPS/` |
 | mar 1 dic 2026 ≈17:00 | Diciembre arrancó al revés: Wall Street subió y la BMV fue la única que cerró abajo (0.41%) | `videos/2026-12-01-POST-DICIEMBRE/` |
 | lun 30 nov 2026 ≈17:00 | Noviembre cerró y la BMV fue el único índice grande que ganó (+3.09%); en dólares cerró 1.3% abajo | `videos/2026-11-30-POST-NOVIEMBRE/` |
+| lun 7 dic 2026 | 🧮 La cuenta #1 · Los primeros $100,000 tardan 10 años; los cuartos, dos y medio (escalera vertical, estreno del renderer) | `videos/2026-12-07-CUENTA-100K/` |
+| lun 7 dic 2026 | 🏆 Ranking · Las 14 de chips cayeron el viernes y el lunes volvieron a caer las 14 (ninguna subió; Micron pasó de mejor de la semana a peor del lunes) | `videos/2026-12-07-RANKING-CHIPS/` |
 | sáb 28 nov 2026 ≈17:00 | El dato de la semana: el dólar cerró en 19.70 pesos, su nivel más alto en un año (+3.2% en la semana, +9.6% en 2026) | `videos/2026-11-28-POST-PESO/` |
 | lun 16 nov 2026 | La IA cayó un día antes de que Nvidia reporte (Nasdaq −2.49%, chips −5.28%) | `videos/2026-11-16-POST-IA/` |
 | mar 17 nov 2026 · 19:00 | Short de contexto · Nvidia vendió el doble y su acción sigue 35% abajo (primer video con voz de IA) | `videos/2026-11-17-NVDA/` |

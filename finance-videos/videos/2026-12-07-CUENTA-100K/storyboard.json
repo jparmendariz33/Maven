@@ -1,0 +1,98 @@
+{
+ "slug": "2026-12-07-CUENTA-100K",
+ "format": "short",
+ "scenes": [
+  {
+   "type": "hook",
+   "host": { "act": "piensa", "mood": "neutral", "outfit": "blazer", "accessory": "ninguno" },
+   "kicker": "LA CUENTA · INTERÉS COMPUESTO",
+   "title": "Los primeros 100 mil tardan 10 años",
+   "value": 10.1,
+   "prefix": "",
+   "decimals": 1,
+   "unit": " años",
+   "tone": "neutral",
+   "signed": false,
+   "caption": "Los cuartos 100 mil tardan dos y medio.",
+   "cue_value": "diez años",
+   "say": "Llegar a tus primeros cien mil te va a tomar diez años. Los segundos cien mil, cinco. Y los cuartos, dos años y medio."
+  },
+  {
+   "type": "statement",
+   "kicker": "LO RARO",
+   "text": "Es la misma cantidad cada vez.",
+   "emphasis": "misma",
+   "sub": "Y cada vez tarda menos.",
+   "say": "Es la misma cantidad cada vez. Y cada vez tarda menos."
+  },
+  {
+   "type": "escalera",
+   "theme": "arena",
+   "kicker": "500 AL MES · SUPONE 10% ANUAL · ILUSTRATIVO",
+   "title": "Cada tramo tarda menos",
+   "cue_pasos": "diez punto uno",
+   "host": { "act": "camina", "mood": "neutral", "outfit": "blazer", "accessory": "ninguno", "size": 260 },
+   "pasos": [
+    { "value": "10.1", "label": "años · primeros 100 mil" },
+    { "value": "5.0",  "label": "años · segundos 100 mil", "cue": "cinco años más" },
+    { "value": "3.3",  "label": "años · terceros 100 mil", "cue": "tres años y medio" },
+    { "value": "2.6",  "label": "años · cuartos 100 mil", "tone": "accent", "cue": "dos años y medio" }
+   ],
+   "say": "La cuenta, con quinientos al mes y diez por ciento anual: diez punto uno años para los primeros cien mil. Cinco años más para los doscientos mil. Tres años y medio para los trescientos mil. Dos años y medio para los cuatrocientos mil."
+  },
+  {
+   "type": "metric",
+   "theme": "arena",
+   "kicker": "LA DIFERENCIA",
+   "label": "El primer tramo",
+   "fullname": "contra el cuarto tramo",
+   "value": 3.9,
+   "prefix": "×",
+   "decimals": 1,
+   "suffix": " más lento",
+   "cue_value": "cuatro veces",
+   "explain": "10.1 años para los primeros cien mil · 2.6 años para los cuartos.",
+   "cue_explain": "más lento",
+   "say": "El primer tramo es casi cuatro veces más lento que el cuarto."
+  },
+  {
+   "type": "statement",
+   "kicker": "POR QUÉ",
+   "text": "Al principio casi todo lo pones tú.",
+   "emphasis": "tú.",
+   "sub": "Al final, casi todo lo pone el interés.",
+   "say": "¿Por qué? Porque al principio casi todo lo pones tú. Al final, casi todo lo pone el interés."
+  },
+  {
+   "type": "waterfall",
+   "theme": "arena",
+   "kicker": "AL LLEGAR A LOS 400 MIL · ILUSTRATIVO",
+   "title": "Quién puso qué",
+   "subtitle": "21 años de 500 al mes, suponiendo 10% anual.",
+   "steps": [
+    { "label": "Lo pusiste tú", "value": 126000, "cue": "ciento veintiséis mil" },
+    { "label": "Lo puso el interés", "value": 275313, "cue": "doscientos setenta y cinco mil" },
+    { "label": "Total", "value": 401313, "kind": "result", "cue": "setenta y cinco mil" }
+   ],
+   "say": "Cuando llegas a los cuatrocientos mil, tú pusiste ciento veintiséis mil. El interés puso doscientos setenta y cinco mil."
+  },
+  {
+   "type": "statement",
+   "kicker": "LO QUE NADIE TE DICE",
+   "text": "Los primeros cien mil son los únicos que haces casi solo.",
+   "emphasis": "solo.",
+   "sub": "Por eso se sienten imposibles.",
+   "say": "Por eso los primeros cien mil se sienten imposibles: son los únicos que haces casi solo."
+  },
+  {
+   "type": "outro",
+   "host": { "act": "cierre", "outfit": "blazer", "accessory": "ninguno" },
+   "question_a": "¿En qué tramo vas tú?",
+   "question_b": "",
+   "cue_a": "esa parte",
+   "cue_b": "esa parte",
+   "sources": "Aritmética de interés compuesto · 500 al mes, 10% anual, aportación mensual · Ilustrativo, no es el rendimiento de ningún producto",
+   "say": "No es que lo estés haciendo mal. Es que esa parte es así."
+  }
+ ]
+}
