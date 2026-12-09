@@ -32,8 +32,12 @@ const mix = (a, b, k) => a + (b - a) * k;
 const cam = (w, pos, tgt) => { w.cam.position.set(...pos); w.cam.lookAt(...tgt); };
 
 // ---------------------------------------------------------------- la aritmética, en el código
-const U = 50000;                 // 1 unidad de mundo = $50,000 de alto
-const EX = .52;                  // 1 año = 0.52 unidades de ancho  → el ancho ES el tiempo
+// JP, 9 dic 2026: "en vez de que el ancho sea el tiempo, que el VOLUMEN del cubo sea el tiempo".
+// Cada escalón es un CUBO que vale $100,000, y su volumen son los años que cuesta conseguirlos.
+// Lado = raíz cúbica del tiempo: el primero tarda 4.00 veces lo que el último, así que tiene
+// 4 veces su volumen y 1.59 veces su lado. Y como cada cubo vale lo mismo, el cubo que se encoge
+// dice "el mismo dinero, menos tiempo" sin una sola palabra.
+const K_CUBO = 1.2;
 const TRAMOS = [
   { v: 100000, t: 9.85, ap: 59095,  et: '9 años y 10 meses' },
   { v: 200000, t: 4.88, ap: 88346,  et: '4 años y 11 meses' },
@@ -41,11 +45,13 @@ const TRAMOS = [
   { v: 400000, t: 2.46, ap: 122721, et: '2 años y medio'    },
 ];
 const N = TRAMOS.length;
-const ALT = i => TRAMOS[i].v / U;                      // alto del escalón i (2, 4, 6, 8)
-const VRDE = i => TRAMOS[i].ap / U;                    // la parte que pusiste tú
-const ANCHO = i => TRAMOS[i].t * EX;                   // su ancho = los años que cuesta
-const X0 = i => TRAMOS.slice(0, i).reduce((a, s) => a + s.t * EX, 0);   // borde izquierdo
-const CX = i => X0(i) + ANCHO(i) / 2;                  // centro del escalón i
+const LADO = i => K_CUBO * Math.cbrt(TRAMOS[i].t);     // 2.57 · 2.04 · 1.78 · 1.62
+const ALT = i => TRAMOS.slice(0, i + 1).reduce((a, s, j) => a + LADO(j), 0);  // la cima del escalón i
+const PISO = i => i === 0 ? 0 : ALT(i - 1);            // dónde apoya el cubo
+const VRDE = i => ALT(i) * TRAMOS[i].ap / TRAMOS[i].v; // lo que pusiste tú: 59% → 31%
+const ANCHO = i => LADO(i);
+const X0 = i => TRAMOS.slice(0, i).reduce((a, s, j) => a + LADO(j), 0);
+const CX = i => X0(i) + ANCHO(i) / 2;
 const ANIOS = i => TRAMOS.slice(0, i + 1).reduce((a, s) => a + s.t, 0); // años acumulados
 const DER = X0(N);                                     // borde derecho de la escalera
 const MEDIO = DER / 2;
@@ -53,8 +59,11 @@ const MONTO = n => '$' + Math.round(n).toLocaleString('en-US');
 
 // profundidades: dos niveles, como enseñó la historia del interés compuesto. Atrás la escalera y
 // los objetos, enrasados; adelante la huella que sobresale, por donde camina el personaje.
-const Z_ESC = 1.3, FONDO_ESC = 4.4, D_PASO = 2.0, Z_PASO = 4.5;
-const FRENTE_TODO = 5.5, Z_CAMINA = Z_PASO;
+// la cara frontal de TODA la escalera se enrasa aquí; el fondo de cada columna es su propio lado,
+// así que el bloque de arriba es un cubo de verdad (ancho = fondo = alto del tramo).
+const FRENTE_ESC = 3.5, D_PASO = 1.5, Z_PASO = 4.4;
+const FRENTE_TODO = 5.15, Z_CAMINA = Z_PASO;
+const MINI = 4;                 // los mini-escalones de cada cubo, para que la subida sea fluida
 
 // ---------------------------------------------------------------- zona segura del texto
 const TEXTO = .49;
@@ -65,7 +74,9 @@ function encuadra(w, { cx, yBot, yTop, ancho, aire = 1.15, texto = TEXTO, tilt =
   return d;
 }
 
-const MIRA_CAMARA = -.12, MIRA_SUBIENDO = -.30, CUERPO_SUBE = .55;
+// JP, 9 dic: "tiene que subir viendo hacia su frente, o sea, hacia subir las escaleras".
+// El cuerpo gira hacia donde camina y la cabeza casi no lo contradice (a 60 grados la cara se rompe).
+const MIRA_CAMARA = -.12, MIRA_SUBIENDO = -.10, CUERPO_SUBE = .62;
 const ALTO_PERSONA = 2.35;          // medido: cuello 1.62 + radio de cabeza .62 + pelo
 const AHORRADOR = { shirt: '#3E7A5E', pants: '#2E3A47', shoes: '#E8E3D8', hair: '#2A1D14', hairStyle: 'short', seed: 31 };
 
@@ -74,7 +85,7 @@ const worlds = {
   // "dónde empiezas", y así la paleta no salta ni una vez.
   camino(L) {
     const { THREE, clay2, rbox } = L;
-    const w = L.cineWorld({ bg: '#17233F', bg2: '#0E1526', floor: '#24355A', fog: [60, 440],
+    const w = L.cineWorld({ bg: '#17233F', bg2: '#0E1526', floor: '#1B3A24', fog: [60, 440],
       hemi: .42, key: 2.6, keyPos: [-16, 22, 18], keyCol: '#FFE9C4', rim: 1.8, rimPos: [14, 12, -8], rimCol: '#8FB6E8', fill: .32 });
 
     // ---- los billetes (JP, 27 nov: "al final simboliza el dinero, valdría la pena poner el símbolo")
@@ -101,14 +112,21 @@ const worlds = {
     w.pasos = [];
     for (let i = 0; i < N; i++) {
       const an = ANCHO(i), g = new THREE.Group();
+      const zc = FRENTE_ESC - an / 2;          // enrasada al frente: el fondo de la columna es su lado
       const mv = vestir(clay2('#4E9E6A', .62), an), mo = vestir(clay2('#E0B24B', .42), an);
-      const verde = rbox(an, 1, FONDO_ESC, .04, mv); verde.position.set(0, .5, Z_ESC); g.add(verde);
-      const oro = rbox(an, 1, FONDO_ESC, .04, mo); oro.position.set(0, .5, Z_ESC); g.add(oro);
-      // la huella que sobresale: la pasarela por donde camina el personaje, delante de TODO
-      const hue = rbox(an + .08, .4, D_PASO, .06, clay2('#D4A94A', .5));
-      hue.position.set(0, -.2, Z_PASO); g.add(hue);
+      const verde = rbox(an, 1, an, .04, mv); verde.position.set(0, .5, zc); g.add(verde);
+      const oro = rbox(an, 1, an, .04, mo); oro.position.set(0, .5, zc); g.add(oro);
+      // LOS MINI-ESCALONES (JP, 9 dic: "para que se vea más fluido cuando suba"). Van por delante
+      // de la columna, en la pasarela, y son por donde camina de verdad el personaje.
+      const minis = [];
+      for (let j = 0; j < MINI; j++) {
+        const h = (j + 1) * LADO(i) / MINI;
+        const m = rbox(an / MINI + .04, .26, D_PASO, .05, clay2('#D4A94A', .5));
+        m.position.set(-an / 2 + (j + .5) * an / MINI, PISO(i) + h - .13, Z_PASO);
+        g.add(m); minis.push(m);
+      }
       g.position.set(CX(i), 0, 0); g.visible = false; w.scene.add(g);
-      w.pasos.push({ g, verde, oro, hue, mv, mo, i });
+      w.pasos.push({ g, verde, oro, minis, mv, mo, i });
     }
     // k 0..N: cuántos escalones están construidos (con decimales, el que está creciendo)
     w.construye = (k) => {
@@ -119,7 +137,9 @@ const worlds = {
         const tot = ALT(i) * q, vrd = Math.min(VRDE(i) * q, tot), oro = Math.max(.001, tot - vrd);
         b.verde.scale.y = Math.max(.001, vrd); b.verde.position.y = vrd / 2;
         b.oro.scale.y = oro; b.oro.position.y = vrd + oro / 2;
-        b.hue.position.y = tot - .2;
+        // los mini-escalones aparecen conforme el cubo se construye: nunca uno colgando en el aire
+        b.minis.forEach((m, j) => { const v = Math.max(0, Math.min(1, q * MINI - j));
+          m.visible = v > .02; m.scale.set(v, 1, 1); });
         b.mv.map.repeat.y = Math.max(.08, vrd) / ALTO_BILLETE; b.mv.map.offset.y = b.mv.map.repeat.y / 2;
         b.mo.map.repeat.y = oro / ALTO_BILLETE; b.mo.map.offset.y = b.mo.map.repeat.y / 2;
       });
@@ -130,7 +150,7 @@ const worlds = {
     // recorta: caracteres × 0.62 × tamaño + ls × caracteres ≤ pw. "$400,000" son 8 → 8×.62×200+8×2 = 1,008.
     w.montos = TRAMOS.map((s, i) => {
       const m = L.label3d(MONTO(s.v), 2.3, .52, { bg: '#0E1A24', ink: '#F2C84B', font: '800 200px Unbounded', ls: 2, pw: 2048 });
-      m.position.set(CX(i), ALT(i) + .52, FRENTE_TODO - .3);   // pegado al escalón, no flotando
+      m.position.set(CX(i), ALT(i) + .5, FRENTE_TODO - .2);   // pegado al escalón, no flotando
       m.visible = false; w.scene.add(m); return m;
     });
     w.monto = (i, v) => { w.montos[i].visible = v > .02; w.montos[i].scale.setScalar(Math.max(.001, v)); };
@@ -140,7 +160,7 @@ const worlds = {
     // pixel adivinadas apunta al aire (pasó en la primera maqueta).
     const rotulo = (txt, col, y) => {
       const m = L.label3d(txt, 4.0, .5, { bg: '#0E1A24', ink: col, font: '800 110px Unbounded', ls: 2, pw: 3072 });
-      m.position.set(CX(N - 1) - 2.5, y, FRENTE_TODO - .2);
+      m.position.set(CX(N - 1) - 2.4, y, FRENTE_TODO - .1);
       m.visible = false; w.scene.add(m); return m;
     };
     w.rotVerde = rotulo(MONTO(TRAMOS[N - 1].ap) + ' · lo que pusiste tú', '#6FD093', VRDE(N - 1) / 2);
@@ -162,16 +182,21 @@ const worlds = {
     const libreta = rbox(.6, .04, .44, .02, clay2('#EFE7D4', .8));
     libreta.position.set(-.45, 1.02, .05); w.banco.add(libreta);
     // la lámpara BRILLA sola: iluminada solo por la escena queda como un cartel apagado
-    const brazo = rbox(.07, 1.0, .07, .02, clay2('#2E3A47', .5)); brazo.position.set(.85, 1.5, -.2); w.banco.add(brazo);
-    const pantalla = new THREE.Mesh(new THREE.ConeGeometry(.34, .4, 18, 1, true), clay2('#C94F3C', .5));
-    pantalla.position.set(.72, 1.94, -.2); pantalla.rotation.z = .5; w.banco.add(pantalla);
+    const base = rbox(.34, .07, .3, .03, clay2('#2E3A47', .55)); base.position.set(.9, 1.03, -.18); w.banco.add(base);
+    const brazo = rbox(.06, .62, .06, .02, clay2('#2E3A47', .5)); brazo.position.set(.9, 1.35, -.18); brazo.rotation.z = .22; w.banco.add(brazo);
+    const pantalla = new THREE.Mesh(new THREE.ConeGeometry(.3, .4, 20, 1, true), clay2('#C94F3C', .5));
+    pantalla.material.side = THREE.DoubleSide;
+    pantalla.position.set(.72, 1.66, -.18); pantalla.rotation.z = 2.75;   // volcada hacia la libreta
+    w.banco.add(pantalla);
     const foco = new THREE.Mesh(new THREE.SphereGeometry(.13, 14, 12), clay2('#FFF3D0', .3));
     foco.material = foco.material.clone();
     foco.material.emissive = new THREE.Color('#FFD9A0'); foco.material.emissiveIntensity = 1.8;
-    foco.position.set(.62, 1.80, -.2); w.banco.add(foco);
+    foco.position.set(.6, 1.5, -.18); w.banco.add(foco);
     w.luzBanco = new THREE.PointLight('#FFD9A0', 0, 9, 2);
-    w.luzBanco.position.set(.62, 1.7, .3); w.banco.add(w.luzBanco);
-    w.banco.position.set(-2.6, 0, FRENTE_TODO - .9); w.scene.add(w.banco);
+    w.luzBanco.position.set(.5, 1.42, .1); w.banco.add(w.luzBanco);
+    // JP, 9 dic: el personaje se transponía con la mesa. La mesa mide 2.4 de ancho centrada aquí,
+    // así que ocupa de -5.4 a -3.0 y el personaje (en -2.1) ya no la toca. Son objetos sólidos.
+    w.banco.position.set(-4.2, 0, Z_CAMINA + .1); w.scene.add(w.banco);
     w.enciende = (k) => { w.luzBanco.intensity = 7 * k; foco.material.emissiveIntensity = .3 + 1.6 * k; };
 
     // ---- LA CASA, hito al pie del escalón 2. Un hito, una vez puesto, NO se vuelve a esconder.
@@ -226,14 +251,72 @@ const worlds = {
       });
     };
 
+    // ---- EL PASTO (JP, 9 dic: "un verde medio fuerte, como si fuera pasto... pero como es de
+    // noche, bastante oscuro"). Una alfombra propia justo encima del suelo del mundo, con textura
+    // de briznas, para no depender del color plano de cineWorld.
+    const texPasto = L.canvasTex((g, cw, ch) => {
+      g.fillStyle = '#16301F'; g.fillRect(0, 0, cw, ch);
+      const r = L.rng(19);
+      for (let i = 0; i < 900; i++) {
+        const x = r() * cw, y = r() * ch, h = 4 + r() * 9, t = r();
+        g.strokeStyle = t > .82 ? '#2F5C39' : t > .45 ? '#1F4428' : '#112A1A';
+        g.lineWidth = 1 + r() * 1.4;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 5, y - h); g.stroke();
+      }
+    }, 256, 256);
+    texPasto.wrapS = texPasto.wrapT = THREE.RepeatWrapping; texPasto.repeat.set(26, 26);
+    const pasto = new THREE.Mesh(new THREE.PlaneGeometry(220, 220),
+      new THREE.MeshStandardMaterial({ map: texPasto, color: '#6E8E63', roughness: .95 }));
+    pasto.rotation.x = -Math.PI / 2; pasto.position.y = .012; pasto.receiveShadow = true;
+    w.scene.add(pasto);
+
+    // ---- LAS ESTRELLAS. Se apagan al amanecer, con la misma luz que enciende la ciudad.
+    const est = new THREE.BufferGeometry(), pts = [];
+    const re = L.rng(23);
+    for (let i = 0; i < 420; i++) {
+      const a = (re() - .5) * 260, b = 16 + re() * 120, c = -120 - re() * 120;
+      pts.push(a, b, c);
+    }
+    est.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    w.estrellas = new THREE.Points(est, new THREE.PointsMaterial({ color: '#EAF2FF', size: .9, sizeAttenuation: true, transparent: true, opacity: .9 }));
+    w.scene.add(w.estrellas);
+
+    // ---- LOS AVIONES. Dos, cruzando el cielo a distinta altura y velocidad, con su luz que
+    // parpadea. Un objeto que no hace nada es decoración; este cruza y por eso es una escena.
+    const avion = (col) => {
+      const a = new THREE.Group();
+      const cuerpoA = rbox(1.5, .26, .26, .12, clay2(col, .5)); a.add(cuerpoA);
+      const alas = rbox(.3, .06, 1.9, .04, clay2(col, .5)); alas.position.x = -.05; a.add(alas);
+      const cola = rbox(.22, .5, .06, .04, clay2(col, .5)); cola.position.set(-.62, .3, 0); a.add(cola);
+      const luz = rbox(.12, .12, .12, .05, clay2('#FF7A5C', .3));
+      luz.material = luz.material.clone();
+      luz.material.emissive = new THREE.Color('#FF5B3A'); luz.material.emissiveIntensity = 2;
+      luz.position.set(-.1, -.12, .95); a.add(luz); a.userData.luz = luz;
+      w.scene.add(a); return a;
+    };
+    w.aviones = [avion('#C9CFD8'), avion('#AEB7C4')];
+    w.aviones[0].userData.cfg = { y: 24, z: -52, v: .055, esc: 2.4, fase: .15 };
+    w.aviones[1].userData.cfg = { y: 40, z: -78, v: .034, esc: 3.2, fase: .62 };
+    w.cielo = (t, luz) => {
+      w.estrellas.material.opacity = Math.max(0, .9 * (1 - luz));
+      w.aviones.forEach(a => {
+        const c = a.userData.cfg, k = ((t * c.v + c.fase) % 1);
+        a.position.set(-140 + k * 280, c.y, c.z);
+        a.scale.setScalar(c.esc);
+        a.userData.luz.material.emissiveIntensity = (Math.sin(t * 7) > .3 ? 2.4 : .15) * (1 - luz * .7);
+      });
+    };
+
     // ---- el personaje
     w.per = L.actor(AHORRADOR); w.per.position.set(-2.1, 0, Z_CAMINA); w.scene.add(w.per);
-    // lo pone EN el escalón i (con decimales entre escalones), siempre sobre la huella
-    w.sube = (k) => {
-      const i = Math.max(0, Math.min(N - 1, Math.floor(k)));
-      const f = Math.max(0, Math.min(1, k - i));
-      const x = mix(CX(i), CX(Math.min(N - 1, i + 1)), f);
-      const y = mix(ALT(i), ALT(Math.min(N - 1, i + 1)), f);
+    // u 0..N = cuántos escalones lleva subidos. Sube por los MINI-escalones, uno a uno, así que
+    // el movimiento es a pasos cortos y no un salto de dos metros y medio por cubo.
+    w.sube = (u) => {
+      const uu = Math.max(0, Math.min(N - .0001, u));
+      const i = Math.floor(uu), f = uu - i;
+      const j = Math.min(MINI - 1, Math.floor(f * MINI));
+      const x = X0(i) + (j + .5) * LADO(i) / MINI;
+      const y = PISO(i) + (j + 1) * LADO(i) / MINI;
       w.per.position.set(x, y, Z_CAMINA);
     };
     return w;
@@ -242,7 +325,7 @@ const worlds = {
   // el cierre: la pregunta, en un plano aparte y ya con luz de día
   cierre(L) {
     const { clay2, rbox } = L;
-    const w = L.cineWorld({ bg: '#5A86DA', bg2: '#2B4068', floor: '#6B93DE', fog: [30, 160],
+    const w = L.cineWorld({ bg: '#5A86DA', bg2: '#2B4068', floor: '#3E6B46', fog: [30, 160],
       hemi: .68, key: 3.0, keyPos: [-10, 13, 11], keyCol: '#FFEDD0', rim: 2.0, rimPos: [9, 9, -5], rimCol: '#BBD6F2', fill: .5 });
     const pared = rbox(36, 32, .4, .1, clay2('#2B4068', .9)); pared.position.set(0, 11, -7); w.scene.add(pared);
     w.per = L.actor(AHORRADOR); w.per.position.set(0, 0, 1.0); w.scene.add(w.per);
@@ -317,15 +400,15 @@ const scenes = [
       w.construye(uno + dos);
       w.monto(0, L.back(L.seg(p, .34, .48))); [1, 2, 3].forEach(i => w.monto(i, 0));
       w.rotula(0, 0);
-      w.sale(w.casa, 0); w.fondo(.06, .04); w.enciende(1);
+      w.sale(w.casa, 0); w.fondo(.06, .04); w.enciende(1); w.cielo(t, 0);
       // de pie junto al banco, mirando crecer el escalón: gira la cabeza hacia él cuando sube
       w.per.position.set(-2.1, 0, Z_CAMINA); w.per.rotation.y = .28;
       L.pose(w.per, { armR: [.34, .22, .3], armL: [.30, -.2, .3],
         head: [mix(.12, -.16, uno), MIRA_CAMARA - .18 * uno, 0],
         lid: Math.max(.15, L.blink(q, 4)), brow: .2 + uno * .35, smile: .18 + uno * .2 });
-      encuadra(w, { cx: mix(-1.8, .4, uno), yBot: 0,
-        yTop: mix(ALTO_PERSONA + .3, ALT(0) + 1.6, uno),
-        ancho: mix(3.2, 5.4, uno), cz: FRENTE_TODO - 1.2, tilt: .4 });
+      encuadra(w, { cx: mix(-2.9, -.5, uno), yBot: 0,
+        yTop: mix(ALTO_PERSONA + .3, ALT(0) + 1.4, uno),
+        ancho: mix(4.2, 6.4, uno), cz: FRENTE_TODO - 1.2, tilt: .4 });
       w.focusOn(w.per, 1.3); w.aperture = .00018;
     },
     overlay(lt, t, L) {
@@ -344,8 +427,8 @@ const scenes = [
       const k = 1 + 3 * L.eio(L.seg(p, .08, .94));      // de 1 a 4 escalones
       w.construye(k);
       TRAMOS.forEach((s, i) => w.monto(i, L.back(L.seg(k, i + .55, i + .95))));
-      w.sale(w.casa, 0); w.fondo(.3, .12); w.enciende(.25); w.rotula(0, 0);
-      w.sube(k - 1);
+      w.sale(w.casa, 0); w.fondo(.3, .12); w.enciende(.25); w.rotula(0, 0); w.cielo(t, .06);
+      w.sube(k - .05);                     // termina arriba del cubo que acaba de construirse
       // mientras TREPA va de perfil, hacia donde camina. Con medida: yaw -.30, no -1.05.
       w.per.rotation.y = CUERPO_SUBE;
       const paso = Math.sin(t * 5.4) * .5;
@@ -364,8 +447,9 @@ const scenes = [
       L.scrim(L.C, 0, 860, .62, '8,14,20');
       head(L, 'Cada escalón vale lo mismo', ['Pero cada uno', 'cuesta menos tiempo'], null, TINTA, lt, ORO);
       fichas(L, ANIOS(Math.min(N - 1, Math.floor(k - .001))), TRAMOS[Math.min(N - 1, Math.floor(k - .001))].v);
-      // el ancho de cada escalón ES su tiempo: hay que decirlo, no dejarlo adivinar
-      apunta(L, 'el ancho es el tiempo que cuesta', 540, 1120, 360, 1480, ORO, L.seg(lt, 2.2, 2.9));
+      // el tamaño del cubo ES su tiempo: hay que decirlo, no dejarlo adivinar
+      apunta(L, 'cada cubo vale $100,000', 470, 1090, 330, 1430, ORO, L.seg(lt, 1.6, 2.2));
+      apunta(L, 'y su tamaño es el tiempo que cuesta', 600, 1300, 760, 1560, VRD, L.seg(lt, 5.0, 5.6));
     } },
 
   // 3 · CUATRO VECES · plano medio sobre el primer escalón y el último. El dato exacto del video.
@@ -375,9 +459,9 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       w.construye(N);
       TRAMOS.forEach((s, i) => w.monto(i, 1));
-      w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.15); w.rotula(0, 0);
+      w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.15); w.rotula(0, 0); w.cielo(t, .12);
       // ya arriba: AQUÍ sí mira a cámara, porque llegó
-      w.sube(N - 1); w.per.rotation.y = .1;
+      w.sube(N); w.per.rotation.y = .1;
       L.pose(w.per, { armR: [.9, .3, .34], armL: [.34, -.22, .3],
         head: [-.08, MIRA_CAMARA, 0], lid: Math.max(.15, L.blink(q, 4)), brow: .4, smile: .3 });
       encuadra(w, { cx: MEDIO, yBot: 0, yTop: ALT(N - 1) + ALTO_PERSONA * .5, ancho: DER + 1.2, cz: 2.4, tilt: .8 });
@@ -400,7 +484,7 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       w.construye(N);
       TRAMOS.forEach((s, i) => w.monto(i, 0));   // en el primer plano el monto caía sobre el rótulo
-      w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.1);
+      w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.1); w.cielo(t, .12);
       w.rotula(L.back(L.seg(p, .16, .34)), L.back(L.seg(p, .50, .68)));
       // se queda al pie, mirando la columna: arriba del escalón 4 le colgaba la cabeza en el rótulo
       w.per.position.set(CX(0), ALT(0), Z_CAMINA); w.per.rotation.y = .34;
@@ -431,8 +515,8 @@ const scenes = [
       w.sale(w.casa, L.back(L.seg(p, .48, .78)));        // el hito entra cuando la voz lo nombra
       w.rotula(0, 0);
       w.fondo(mix(.5, 1, e), mix(.22, .95, e));          // la ciudad crece y enciende: amanece
-      w.enciende(Math.max(0, .1 - e));
-      w.sube(N - 1); w.per.rotation.y = .1;
+      w.enciende(Math.max(0, .1 - e)); w.cielo(t, mix(.12, .95, e));   // y las estrellas se apagan
+      w.sube(N); w.per.rotation.y = .1;
       L.pose(w.per, { armR: [1.2 * e + .3, .4, .4], armL: [.34, -.24, .3],
         head: [-.12, MIRA_CAMARA, 0], lid: Math.max(.15, L.blink(q, 4)), brow: .45, smile: .4 });
       encuadra(w, { cx: MEDIO, yBot: 0, yTop: ALT(N - 1) + ALTO_PERSONA + 3.0,
@@ -454,9 +538,11 @@ const scenes = [
       w.construye(N - 2 * cae);
       TRAMOS.forEach((s, i) => w.monto(i, i >= N - 2 ? 1 - cae : 1));
       w.sale(w.casa, 1); w.fondo(mix(1, .55, cae), mix(.95, .3, cae)); w.enciende(0); w.rotula(0, 0);
+      w.cielo(t, mix(.95, .35, cae));
       // baja con los escalones que se van: nadie flota
-      w.sube(Math.max(0, N - 1 - 2 * cae));
-      w.per.position.x += cae * 1.15;        // la casa ocupa el escalón 2: no se aterriza dentro de ella
+      // baja del cubo 4 al cubo 1 conforme se desvanecen los de arriba. La casa se queda en el
+      // cubo 2, así que él acaba un escalón más abajo: nadie aterriza dentro de una casa.
+      w.sube(mix(N - .001, .999, cae));
       w.per.rotation.y = .1;
       L.pose(w.per, { armR: [.3, .2, .3], armL: [.3, -.2, .3], lean: cae * .14, bob: -cae * .1,
         head: [.2 * cae, MIRA_CAMARA, 0], lid: Math.max(.15, L.blink(q, 3)), brow: -.2 * cae, smile: .3 - cae * .4 });
