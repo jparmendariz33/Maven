@@ -1,0 +1,50 @@
+{
+ "title": "Nvidia no falseó sus cuentas. Falló quien las vigila",
+ "host": {
+  "outfit": "hoodie"
+ },
+ "sources": "NVIDIA Corporation, Form NT 10-Q ante la SEC, 4 de diciembre de 2026 · Form 8-K del 17 de noviembre de 2026, exhibit 99.1 · Yahoo Finance, cierre del 9 de diciembre de 2026",
+ "slides": [
+  {
+   "type": "portada",
+   "kicker": "Miércoles 9 de diciembre de 2026",
+   "title": "Nvidia no falseó sus cuentas",
+   "sub": "Lo que reconoció ante la SEC es otra cosa, y casi nadie lo está explicando bien.",
+   "host": {
+    "act": "senala",
+    "mood": "neutral"
+   }
+  },
+  {
+   "type": "dato",
+   "kicker": "Lo que casi nadie está explicando bien",
+   "title": "No es un error en las cuentas",
+   "bullets": [
+    "Una debilidad material es un hueco por donde un error PODRÍA pasar sin que nadie lo vea",
+    "La propia empresa escribió que estas fallas NO causaron un error en sus estados financieros",
+    "Lo que sí cambió: su conclusión de que los controles funcionaban, y el dictamen de su auditor sobre ese punto, ya no deben usarse"
+   ]
+  },
+  {
+   "type": "dato",
+   "kicker": "Mientras tanto, el negocio",
+   "title": "Ingresos de 115,844 millones, el doble que hace un año",
+   "bullets": [
+    "Centro de datos: 107,600 millones de dólares, 110% más que hace un año",
+    "Utilidad neta del trimestre: 65,287 millones de dólares",
+    "La acción cerró hoy en 132.82 dólares: 44% abajo de su máximo del año"
+   ]
+  },
+  {
+   "type": "pregunta",
+   "kicker": "Tu turno",
+   "question": "¿Qué pesa más: lo que una empresa vende o quién revisa sus cuentas?",
+   "cta": "Te leo en los comentarios 👇",
+   "host": {
+    "act": "cierre",
+    "mood": "neutral"
+   }
+  }
+ ],
+ "text": "El 4 de diciembre Nvidia avisó a la SEC que su reporte trimestral llegaría tarde, y explicó por qué: identificó debilidades materiales en su control interno sobre la información financiera.\n\nEso NO significa que haya falseado sus cuentas, y conviene decirlo con las palabras del propio documento: estas debilidades no causaron un error en los estados financieros que ya había publicado.\n\nLo que sí cambió: el 3 de diciembre la empresa determinó que su conclusión de que esos controles funcionaban, y el dictamen de su auditor PricewaterhouseCoopers sobre ese mismo punto, ya no deben usarse.\n\n¿Y qué es una debilidad material? No es un error en los números. Es un hueco por donde un error podría pasar sin que nadie lo detecte a tiempo. Nvidia reconoció dos: cierta información sobre relaciones no llegaba a quienes preparan los estados financieros, y los reportes hechos a su línea ética no se escalaron a quien debía recibirlos.\n\nTodo esto viene de una investigación independiente que el Consejo abrió el 8 de noviembre. Sigue abierta y nadie ha sido declarado culpable de nada.\n\nMientras tanto, el negocio: en el trimestre terminado el 25 de octubre vendió 115,844 millones de dólares, el doble que un año antes, con 65,287 millones de utilidad neta. La acción cerró hoy en 132.82 dólares, 44% abajo de su máximo de los últimos doce meses.\n\n¿Qué pesa más: lo que una empresa vende o quién revisa sus cuentas?\n\nFuentes: NVIDIA Corporation, Form NT 10-Q ante la SEC del 4 de diciembre de 2026; Form 8-K del 17 de noviembre de 2026; Yahoo Finance, cierre del 9 de diciembre de 2026.\n\nContenido educativo. No es asesoría financiera ni una recomendación de compra o venta.\n\n#nvidia #bolsa #inversiones #mercados #educacionfinanciera"
+}
