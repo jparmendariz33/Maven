@@ -53,7 +53,7 @@ esas palabras, dos veces. No se insinúa un resultado.
 3. **Qué pasó, en orden.** Línea de tiempo: 8 nov se abre la investigación → 3 dic la empresa decide → 4 dic lo informa a la SEC.
 4. **Los dos huecos.** Uno: la información sobre ciertas relaciones no llegaba a quienes hacen los estados financieros. Dos: la línea ética reportó y **el reporte no subió**.
 5. **Lo que NO pasó** (la escena que evita el malentendido). Los estados financieros anteriores **no están mal**, según el propio documento. Lo que deja de servir es el **sello de que los controles funcionaban** — el de la empresa y el de su auditor.
-6. **¿Está cara?** Veces ganancias contra su propia historia. *(pendiente: cierre de hoy)*
+6. **¿Está cara?** Cotiza a **14.4 veces** sus ganancias, **44% abajo** de su máximo, tras duplicar ingresos. La escena NO dice que esté barata: dice que **el mercado le está poniendo precio a la duda**, y que de eso trata la segunda mitad del video.
 
 **Mitad potencial a 5 años (7–12)**
 7. **El motor:** centros de datos. Vendió **$107,600 millones** en un trimestre, **+110%** en un año. El negocio no se detuvo: esa es justo la tensión del video.
@@ -86,10 +86,33 @@ Dos notas de honestidad que van en pantalla:
 - **El centro de datos es el 92.9% de la venta** (107,600 / 115,844). Ese cociente lo calculamos
   nosotros con las dos cifras reportadas; va rotulado como cálculo propio, no como dato de la empresa.
 
-### Pendiente del cierre de hoy
-| Dato | Fuente | Estado |
-|---|---|---|
-| Precio, caída de la semana, veces ganancias, valor de mercado | Cierre de hoy (Nasdaq) | ⏳ |
+### El cierre de hoy — YA BAJADO (Yahoo Finance, 9 dic 2026, sesión cerrada)
+
+| Dato | Cifra |
+|---|---|
+| Cierre | **$132.82** · **+2.28% HOY** |
+| La caída que cuenta la prensa | **4 dic −7.81%** y **7 dic −5.72%** = **−13.1% en dos sesiones** (cálculo propio, encadenado) |
+| En el año | **−29.7%** · **−44.5%** desde su máximo de cierre de 12 meses ($239.24, 6 oct 2026) |
+| Valor de mercado | **$3.21 billones** (de los nuestros, 10¹²) |
+| Veces ganancias (P/E) | **14.4** |
+| Margen neto | **62.5%** · ROE 117.4% |
+
+**Esto cambia la escena 6, y para bien.** La empresa que acaba de duplicar sus ingresos cotiza a
+**14 veces sus ganancias** y está **44% abajo de su máximo**. O sea: el mercado no está poniéndole
+precio a lo que vende, está poniéndole precio **al riesgo**.
+
+⚠️ **Cómo se dice esto sin romper la regla de oro.** "Está barata" es una recomendación disfrazada y
+está prohibida. La frase que sí podemos decir, porque es descriptiva: *"un múltiplo bajo no significa
+que esté barata; significa que el mercado duda de algo. Nuestro trabajo es saber de qué duda."*
+Y el cierre del video lo remata: un múltiplo mide expectativas, no certezas.
+
+**Y el dato que casi nadie va a contar:** hoy, con todo esto encima, **subió 2.28%**. No se usa para
+decir que ya pasó lo malo — se usa para enseñar que el precio de un día no es la historia.
+
+### Lo que NO se publica de los datos bajados
+Yahoo trajo titulares semilla (*"Fed Hikes Rates"*, *"Cathie Wood cambia de Nvidia a AMD"*, predicciones
+de precio de Motley Fool para 2027). **Ninguno entra:** las predicciones de precio están prohibidas por
+la regla del canal, y lo de la Fed es otro tema. Los dejo anotados solo como pistas.
 
 **Ninguna cifra entra sin fuente primaria.** Las cifras en las que los medios no coinciden se omiten.
 
