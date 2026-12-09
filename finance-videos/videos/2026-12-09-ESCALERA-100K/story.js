@@ -201,7 +201,11 @@ const worlds = {
     vent.position.set(.5, .85, .82); w.casa.add(vent);
     // la casa mide 1.6 de fondo: su cara frontal queda en z + 0.8. Se enrasa al frente de la huella
     // para que ningún escalón la cruce, y el personaje pasa por delante (z_objeto + fondo/2 < z_persona).
-    w.casa.scale.setScalar(1.2); premio(w.casa, 1, FRENTE_TODO - .8 * 1.2);
+    w.casa.scale.setScalar(.8);
+    const terraza = rbox(1.94, .22, 1.94, .06, clay2('#C79A3E', .5));
+    terraza.position.set(0, .11, 0); w.casa.add(terraza);      // hijo: coordenadas LOCALES
+    w.casa.position.z = 0;
+    premio(w.casa, 1, FRENTE_ESC - LADO(1) / 2);               // centrada en la cara de arriba del cubo
 
     // ---- LA CIUDAD que crece y enciende (de la historia de Bimbo). Y crece con la historia, porque
     // con la cámara a nivel el horizonte cae siempre en el 50% del cuadro: un edificio más alto que
@@ -231,7 +235,51 @@ const worlds = {
       v.position.set(0, 0, an / 2 + .05); b.add(v); b.userData.vent = mv;
       w.ciudad.add(b);
     }
+    // ---- LAS CALLES Y LOS COCHES. La ciudad era un bosque de torres sin suelo entre ellas; con
+    // tres avenidas y faros cruzando, se lee como una ciudad de verdad y además se MUEVE.
+    const texCalle = L.canvasTex((g, cw, ch) => {
+      g.fillStyle = '#20242B'; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = '#2A2F38'; g.fillRect(0, 0, cw, ch * .06); g.fillRect(0, ch * .94, cw, ch * .06);
+      g.fillStyle = '#C9B870';
+      for (let i = 0; i < 8; i++) g.fillRect(i * cw / 8 + cw * .02, ch * .47, cw * .085, ch * .06);
+    }, 256, 64);
+    texCalle.wrapS = texCalle.wrapT = THREE.RepeatWrapping; texCalle.repeat.set(9, 1);
+    w.calles = new THREE.Group(); w.scene.add(w.calles);
+    const Z_CALLE = [-40, -58, -76];
+    Z_CALLE.forEach(z => {
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(96, 4.4),
+        new THREE.MeshStandardMaterial({ map: texCalle.clone(), roughness: .85 }));
+      c.material.map.wrapS = c.material.map.wrapT = THREE.RepeatWrapping;
+      c.material.map.repeat.set(9, 1);
+      c.rotation.x = -Math.PI / 2; c.position.set(8, .06, z); w.calles.add(c);
+    });
+    w.coches = [];
+    const rc = L.rng(61);
+    for (let i = 0; i < 9; i++) {
+      const g = new THREE.Group();
+      const col = ['#C94F3C', '#D9B14F', '#5B7FB8', '#C9C3B5', '#7E8C54'][i % 5];
+      const cuerpoC = rbox(1.5, .42, .74, .14, clay2(col, .5)); cuerpoC.position.y = .3; g.add(cuerpoC);
+      const techoC = rbox(.8, .3, .66, .12, clay2(col, .45)); techoC.position.set(-.08, .66, 0); g.add(techoC);
+      const faro = rbox(.14, .12, .5, .05, clay2('#FFF3D0', .3));
+      faro.material = faro.material.clone();
+      faro.material.emissive = new THREE.Color('#FFE39A'); faro.material.emissiveIntensity = 1.8;
+      faro.position.set(.74, .3, 0); g.add(faro); g.userData.faro = faro;
+      const dir = i % 2 ? 1 : -1;
+      g.userData.cfg = { z: Z_CALLE[i % 3] + (i % 2 ? 1.0 : -1.0), dir,
+        v: .018 + rc() * .022, fase: rc(), esc: 1.5 };
+      g.scale.setScalar(1.5); g.rotation.y = dir > 0 ? 0 : Math.PI;
+      w.calles.add(g); w.coches.push(g);
+    }
+    w.trafico = (t, luz) => {
+      w.coches.forEach(c => {
+        const q = c.userData.cfg, k = ((t * q.v + q.fase) % 1);
+        c.position.set(-40 + (q.dir > 0 ? k : 1 - k) * 96, 0, q.z);
+        c.userData.faro.material.emissiveIntensity = 1.8 * (1 - luz * .75);
+      });
+    };
+
     w.fondo = (k, luz) => {
+      w.calles.visible = k > .25;              // la ciudad y su tráfico entran juntos
       w.ciudad.children.forEach(b => {
         const q = L.eio(L.seg(k, b.userData.orden * .8, b.userData.orden * .8 + .25));
         b.scale.y = Math.max(.001, q * (.2 + .8 * k));
@@ -284,7 +332,6 @@ const worlds = {
       w.scene.add(a); return a;
     };
     w.luna = astro('#E8EEF6', '#CFE0F2', 4.2);
-    w.sol = astro('#FFD79A', '#FFB457', 5.0);
 
     // ---- LOS ÁRBOLES. El video anterior era ciudad y nada más; este pasa en un prado, y unos
     // árboles dan profundidad y escala sin competir con la escalera. Se quedan FUERA del pasillo
@@ -329,14 +376,12 @@ const worlds = {
     w.aviones[0].userData.cfg = { y: 24, z: -52, v: .055, esc: 2.4, fase: .15 };
     w.aviones[1].userData.cfg = { y: 40, z: -78, v: .034, esc: 3.2, fase: .62 };
     w.cielo = (t, luz, astros = 1) => {
+      w.trafico(t, luz);                       // el tráfico va con el cielo: un solo mando por escena
       w.estrellas.material.opacity = Math.max(0, .9 * (1 - luz));
       // la luna baja y el sol sube con la misma luz que enciende la ciudad: un solo mando
       w.luna.position.set(-13, mix(7.5, .5, luz), -96);
       w.luna.material.emissiveIntensity = 1.6 * (1 - luz);
       w.luna.visible = astros > .5 && luz < .96;
-      w.sol.position.set(19, mix(-6, 7, luz), -104);
-      w.sol.material.emissiveIntensity = 2.0 * luz;
-      w.sol.visible = astros > .5 && luz > .12;
       // las luciérnagas parpadean cada una a su ritmo y se apagan al amanecer
       w.luci.material.opacity = Math.max(0, .95 * (1 - luz)) * (.55 + .45 * Math.sin(t * 2.1));
       w.aviones.forEach(a => {
