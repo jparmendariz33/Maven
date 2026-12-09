@@ -56,10 +56,10 @@ esas palabras, dos veces. No se insinúa un resultado.
 6. **¿Está cara?** Veces ganancias contra su propia historia. *(pendiente: cierre de hoy)*
 
 **Mitad potencial a 5 años (7–12)**
-7. **El motor:** centros de datos. *(cifras pendientes: reporte del 17 nov)*
+7. **El motor:** centros de datos. Vendió **$107,600 millones** en un trimestre, **+110%** en un año. El negocio no se detuvo: esa es justo la tensión del video.
 8. **La ventaja:** no es el chip, es el **software** que lleva veinte años instalado en cada laboratorio del mundo. Cambiar de proveedor significa reescribir.
 9. **Riesgo 1 — gobierno corporativo y exportaciones.** El que acaba de aparecer: la investigación sigue abierta y hay una revisión de embarques controlados en Taiwán.
-10. **Riesgo 2 — de quién depende.** Un puñado de clientes gigantes concentra buena parte de la venta, y varios están diseñando su propio chip.
+10. **Riesgo 2 — de quién depende.** El **92.9%** de lo que vende sale de un solo negocio, el centro de datos *(cálculo propio sobre las cifras reportadas)*, y la propia empresa ya no cuenta con ingresos de cómputo de China en su expectativa.
 11. **Qué vigilar, concreto:** (a) que el 10-Q llegue dentro del plazo de prórroga; (b) que el próximo reporte anual vuelva a declarar los controles **efectivos**; (c) qué dice el Consejo cuando cierre la investigación.
 12. **Cierre, principio general:** *"Un control interno no mide si la empresa gana dinero. Mide si podemos creerle cuando lo dice."*
 
@@ -67,10 +67,29 @@ Riesgos y virtudes, **el mismo tiempo en pantalla**.
 
 ## Pendiente de llenar tras el cierre
 
+### Resultados del trimestre — YA VERIFICADOS
+**Fuente:** 8-K del 17 nov 2026, exhibit 99.1, *"NVIDIA Announces Financial Results for Third Quarter
+Fiscal 2027"*. Trimestre terminado el **25 de octubre de 2026** — el mismo que el reporte que llegó tarde.
+
+| Dato | Cifra reportada |
+|---|---|
+| Ingresos totales | **$115,844 millones** · **+103%** contra el año anterior |
+| Centro de datos | **$107,600 millones** · **+110%** anual, +21% contra el trimestre previo |
+| Utilidad de operación (GAAP) | **$77,520 millones** |
+| Utilidad neta (GAAP) | **$65,287 millones** |
+| Ganancia por acción diluida (GAAP) | **$2.70** |
+| Margen bruto (GAAP) | **74.8%** |
+| Expectativa para el trimestre siguiente | **$130,000 millones ±3%**, **sin suponer ningún ingreso de cómputo de centro de datos proveniente de China**. Margen bruto esperado 71–72%. |
+
+Dos notas de honestidad que van en pantalla:
+- El trimestre siguiente **tiene una semana extra**, según la propia empresa. No es comparable tal cual.
+- **El centro de datos es el 92.9% de la venta** (107,600 / 115,844). Ese cociente lo calculamos
+  nosotros con las dos cifras reportadas; va rotulado como cálculo propio, no como dato de la empresa.
+
+### Pendiente del cierre de hoy
 | Dato | Fuente | Estado |
 |---|---|---|
-| Ingresos, centro de datos, margen, utilidad del trimestre al 25 oct 2026 | 8-K del 17 nov 2026 (exhibit 99.1) | ⏳ bajando |
-| Precio, caída de la semana, veces ganancias, valor de mercado | Cierre de hoy | ⏳ 15:00 CDMX |
+| Precio, caída de la semana, veces ganancias, valor de mercado | Cierre de hoy (Nasdaq) | ⏳ |
 
 **Ninguna cifra entra sin fuente primaria.** Las cifras en las que los medios no coinciden se omiten.
 
