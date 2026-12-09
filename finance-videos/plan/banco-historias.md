@@ -97,3 +97,41 @@ justo donde más fácil se resbala uno, porque suena a consejo útil.
 | (primera, 9 nov 2026) | SpaceX: de casi quebrar a la IPO más grande de la historia (SPCX) | `videos/2026-11-09-SPCX-historia/` (animatic y versión con música) |
 | sáb 14 nov 2026 · 12:00 | Steve Jobs: lo sacaron de su propia empresa (Apple, AAPL) | `videos/2026-11-14-JOBS-historia/` |
 | sáb 21 nov 2026 · 12:00 | Kahneman y Tversky: perder duele el doble (finanzas conductuales) | `videos/2026-11-21-KAHNEMAN-historia/` |
+
+## Las DOS siguientes, pedidas por JP (9 dic 2026)
+
+JP: *"los próximos 2 videos en 3D que hagamos, quiero que sean uno acerca de esto… y para otro video
+me gustaría que hiciéramos un video acerca de la bolsa que ya está operando 23 horas al día."*
+Aprobó también el orden y el formato que le propuse. **No se construye ninguna sin su OK del `guion.md`.**
+
+### 1 · Jueves 10 dic 2026 — "El dinero no es el destino, es el vehículo" (historia 3D)
+Nace de una publicación de *Mis Propias Finanzas* que trajo JP. **Se toma la idea, no el texto**: es
+publicidad de su clase y copiar su estructura ("yo invierto porque…") se notaría.
+- **Motor narrativo:** el desmontaje — ahorrar por ahorrar suena a virtud y no lleva a ningún lado.
+- **El mecanismo, que es lo que lo salva de ser un sermón:** la misma cantidad mensual, dos veces. A la
+  izquierda, sin meta: una columna que crece y no llega a nada. A la derecha, con **número y fecha**: la
+  meta dibujada en el mundo (una puerta, la fecha en el suelo) y el momento exacto en que la toca.
+- **El remate honesto:** poner número y fecha no hace que rinda más; hace que sepas si vas o no vas, y
+  eso es lo que te deja corregir a tiempo.
+- **Por qué va aquí:** los últimos videos (interés compuesto, la escalera de los $100,000) dicen *cuánto
+  tarda* juntar dinero y ninguno dice *para qué*. Leídos en fila, el canal parece enseñar a acumular por
+  acumular. Esta pieza cierra el arco, y contrasta visualmente con la escalera: ahí subía, aquí camina
+  hacia algo.
+- Toda cifra va rotulada `ilustrativo` con su supuesto nombrado.
+
+### 2 · La bolsa de 23 horas — **la premisa del titular es falsa, y por eso el video es mejor**
+Verificado en la página de la propia NYSE: la sesión nocturna es de **NYSE Arca**, de domingo a jueves
+por la noche, y **la sesión principal y la subasta de cierre no cambian**. O sea que "la bolsa ya opera
+23 horas al día" es el resumen de prensa, no el hecho.
+- **Motor narrativo:** el desmontaje. *"Te dijeron que la bolsa ya abre casi todo el día. No es
+  exactamente así — y lo que sí cambió sí te afecta."*
+- **El cuerpo:** que el precio se siga moviendo cuando ya cerró la sesión principal; qué es una subasta
+  de cierre y por qué el "precio de cierre" sigue siendo uno solo; y por qué de madrugada hay mucha menos
+  gente comprando y vendiendo, que es el riesgo real para quien opere a esa hora.
+- **Formato:** tiene tres o cuatro conceptos que explicar y en 80 segundos no caben → va como **largo**,
+  2D con objetos 3D (tubería `prop`, que ya existe), no como historia.
+- **Ojo:** la publicación del 8 dic ya tocó el cambio de horario. El largo tiene que ir mucho más hondo,
+  no repetirlo.
+- **Hueco de calendario pendiente de decidir con JP:** el 13 dic es la burbuja puntocom (ya en borrador),
+  así que el domingo libre más cercano es el **20 dic**, hoy asignado a "Interés compuesto: la regla del
+  72", que se solapa con los dos últimos videos de interés compuesto. Candidato natural al cambio.

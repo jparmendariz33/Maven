@@ -17,6 +17,7 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 | 4 | 6 dic 26 | 🛡️ Patrimonio en México | Qué hacer con tu aguinaldo: 5 opciones ordenadas por riesgo · 📅 aguinaldo |
 | 5 | 13 dic 26 | 🎯 Historia y criterio | La burbuja puntocom: ¿se parece a la inteligencia artificial de hoy? |
 | 6 | 20 dic 26 | 🛡️ Empezar desde cero | Interés compuesto: la regla del 72 y empezar a los 25 vs. a los 35 |
+| 6b | ⚠️ *candidato a sustituir el #6 (JP, 9 dic 26)* | 🎯 Historia y criterio | **La bolsa de 23 horas: lo que de verdad cambió** — desmontaje; la sesión nocturna es de NYSE Arca, dom–jue, y la subasta de cierre no cambió. Pedido por JP el 9 dic; el #6 se solapa con los dos videos de interés compuesto ya publicados. Ficha completa en `plan/banco-historias.md`. |
 | 7 | 27 dic 26 | ⚔️ Leer empresas | Las acciones que más subieron y bajaron en 2026 (y qué nos enseñan) · 📅 cierre de año |
 | 8 | 3 ene 27 | 🧠 Psicología del dinero | Cómo hacer un plan financiero personal 2027 (y por qué abandonamos los propósitos) · 📅 año nuevo |
 | 9 | 10 ene 27 | 🛡️ Patrimonio en México | CETES vs. bolsa vs. inflación: ¿dónde crece de verdad tu dinero? |
