@@ -143,6 +143,20 @@ const worlds = {
     });
     w.monto = (i, v) => { w.montos[i].visible = v > .02; w.montos[i].scale.setScalar(Math.max(.001, v)); };
 
+    // ---- CUÁNTO TIEMPO COSTÓ ESE CUBO, escrito en la cara del cubo (JP, 9 dic 2026: "pon en texto
+    // que se tarda diez años, y cuando aparezca la de 200,000 pon cuánto tiempo te tardaste, porque
+    // no se está entendiendo"). Va en la cara FRONTAL del bloque de arriba —que es el cubo cuyo
+    // volumen ES el tiempo—, no flotando: así el número y el tamaño dicen lo mismo en el mismo sitio.
+    // Y como el personaje camina por ENCIMA del cubo (y ≥ ALT(i)), nunca lo tapa.
+    w.tiempos = TRAMOS.map((s, i) => {
+      const an = LADO(i) * .94;
+      const m = L.label3d(s.et, an, an * .24, { bg: '#0E1A24', ink: '#EFE7D4', font: '800 150px Unbounded', ls: 2, pw: 2048 });
+      m.position.set(CX(i), PISO(i) + LADO(i) * .5, FRENTE_ESC + .04);
+      m.visible = false; w.scene.add(m); return m;
+    });
+    w.tiempo = (i, v) => { w.tiempos[i].visible = v > .02; w.tiempos[i].scale.setScalar(Math.max(.001, v)); };
+    w.tiempoTodos = (v) => TRAMOS.forEach((s, i) => w.tiempo(i, v));
+
     // ---- los dos rotulos del ultimo escalon: cuanto pusiste tu y cuanto pago el interes. Van
     // PEGADOS a la columna, a la z de su cara frontal, porque una etiqueta 2D con coordenadas de
     // pixel adivinadas apunta al aire (pasó en la primera maqueta).
@@ -224,9 +238,9 @@ const worlds = {
     w.ciudad = new THREE.Group(); w.scene.add(w.ciudad);
     const rng = L.rng(7);
     for (let i = 0; i < 46; i++) {
-      const an = 1.4 + rng() * 2.6, al = 2.4 + rng() * 9.6;
+      const an = 1.4 + rng() * 2.6, al = 2.2 + rng() * 6.2;   // tope 8.4: por debajo de la franja del rotulo
       const b = rbox(an, al, an, .05, clay2(['#24365A', '#1C2A47', '#2B4068', '#17213A'][i % 4], .85));
-      b.position.set(-16 + rng() * 48, al / 2, -34 - rng() * 46);
+      b.position.set(-20 + rng() * 60, al / 2, -54 - rng() * 62);
       b.userData.orden = rng(); b.scale.y = .001;
       const t = texVentana.clone(); t.needsUpdate = true;
       t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / VENT_X, 1 / VENT_Y);
@@ -245,7 +259,7 @@ const worlds = {
     }, 256, 64);
     texCalle.wrapS = texCalle.wrapT = THREE.RepeatWrapping; texCalle.repeat.set(9, 1);
     w.calles = new THREE.Group(); w.scene.add(w.calles);
-    const Z_CALLE = [-40, -58, -76];
+    const Z_CALLE = [-46, -64, -84];
     Z_CALLE.forEach(z => {
       const c = new THREE.Mesh(new THREE.PlaneGeometry(96, 4.4),
         new THREE.MeshStandardMaterial({ map: texCalle.clone(), roughness: .85 }));
@@ -278,13 +292,15 @@ const worlds = {
       });
     };
 
+    // JP, 9 dic 2026: "de la nada los edificios se empiezan a aparecer, pero ya deberían de estar
+    // desde antes ahí. Igual todas las demás figuras." Tenía razón: la ciudad crecía con `scale.y`
+    // y las calles se encendían a mitad del video. Ahora el decorado está COMPLETO desde el cuadro
+    // uno y lo único que cambia es la LUZ, que es lo que cuenta la historia (de noche a amanecer).
+    // La trampa del horizonte se resolvió por el otro lado: ningún edificio pasa de 8.4 de alto.
+    w.ciudad.children.forEach(b => { b.scale.y = 1; });
+    w.calles.visible = true;
     w.fondo = (k, luz) => {
-      w.calles.visible = k > .25;              // la ciudad y su tráfico entran juntos
-      w.ciudad.children.forEach(b => {
-        const q = L.eio(L.seg(k, b.userData.orden * .8, b.userData.orden * .8 + .25));
-        b.scale.y = Math.max(.001, q * (.2 + .8 * k));
-        b.userData.vent.emissiveIntensity = luz * q * 1.25;
-      });
+      w.ciudad.children.forEach(b => { b.userData.vent.emissiveIntensity = luz * 1.25; });
     };
 
     // ---- EL PASTO (JP, 9 dic: "un verde medio fuerte, como si fuera pasto... pero como es de
@@ -465,6 +481,61 @@ function apunta(L, texto, px, py, destX, destY, color, k) {
   C.restore();
 }
 
+// chip de texto FIJO (JP, 9 dic 2026: las pildoras con linea punteada "se salen o se tapan, no
+// quedan bien fijadas con los cubos"). La causa era de fondo: `apunta` dibuja en pixeles fijos
+// mientras la camara se aleja durante la escena, asi que la punta se despega del cubo que nombra.
+// Lo que de verdad va pegado a un cubo ahora se dibuja EN 3D (w.tiempos); lo que es una nota del
+// narrador se queda quieto aqui, en su carril, sin linea que apuntar y sin nada que tapar.
+function chip(L, texto, x, y, col, k) {
+  if (k <= 0) return;
+  const C = L.C;
+  C.save(); C.globalAlpha *= k;
+  let s = 36; while (s > 24 && L.tw(texto, { f: L.F.b, w: 700, s }) + 56 > 880) s -= 1;
+  const an = L.tw(texto, { f: L.F.b, w: 700, s }) + 56;
+  C.fillStyle = 'rgba(12,20,28,.88)';
+  if (C.roundRect) { C.beginPath(); C.roundRect(x, y - 34, an, 64, 32); C.fill();
+    C.strokeStyle = col; C.lineWidth = 3; C.beginPath(); C.roundRect(x, y - 34, an, 64, 32); C.stroke(); }
+  L.txt(texto, x + 28, y + 8, { f: L.F.b, w: 700, s, c: '#EFE7D4' });
+  C.restore();
+}
+
+// LAS CUATRO VECES, con eje de tiempo (JP, 9 dic 2026: "cuando digas que te costo 4 veces menos
+// que el primero, ponlo tambien en texto visual, que se vea con la grafica representado; hasta pon
+// ejes, eje X, eje Y"). Dos barras sobre un MISMO eje de anios: la de arriba mide 9.85 anios y la
+// de abajo 2.46. La de arriba es exactamente cuatro veces la de abajo, y eso se ve sin leer nada.
+function compara4(L, k) {
+  if (k <= 0) return;
+  const C = L.C, X = 96, W = 752, ESC = W / 10.4, Y = 1152;
+  C.save(); C.globalAlpha *= k;
+  C.fillStyle = 'rgba(12,20,28,.93)';
+  if (C.roundRect) { C.beginPath(); C.roundRect(X - 26, Y - 86, W + 76, 300, 28); C.fill(); }
+  L.txt('LO QUE CUESTA CADA CIEN MIL', X, Y - 46, { s: 24, c: TINTA, a: .72, ls: 3 });
+  [[0, 'El primero', TRAMOS[0].t, TRAMOS[0].et, ORO],
+   [96, 'El último', TRAMOS[N - 1].t, TRAMOS[N - 1].et, VRD]].forEach(([dy, et, anios, txt, col]) => {
+    const an = anios * ESC, y = Y + dy;
+    C.fillStyle = 'rgba(239,231,212,.14)';
+    if (C.roundRect) { C.beginPath(); C.roundRect(X, y, W, 56, 12); C.fill(); }
+    C.fillStyle = col;
+    if (C.roundRect) { C.beginPath(); C.roundRect(X, y, an, 56, 12); C.fill(); }
+    L.txt(et, X + 14, y + 38, { f: L.F.b, w: 700, s: 30, c: '#0E1A24' });
+    // si la barra es larga, el plazo va DENTRO: fuera se salía del panel (la de 9 años llegaba al borde)
+    const cabe = X + an + 18 + L.tw(txt, { f: L.F.b, w: 700, s: 30 }) < X + W;
+    if (cabe) L.txt(txt, X + an + 18, y + 38, { f: L.F.b, w: 700, s: 30, c: col });
+    else L.txt(txt, X + an - 14, y + 38, { f: L.F.b, w: 700, s: 30, c: '#0E1A24', al: 'right' });
+  });
+  // el eje X: anios, con sus marcas. Es el eje que hace que las dos barras se puedan comparar.
+  const yE = Y + 186;
+  C.strokeStyle = 'rgba(239,231,212,.55)'; C.lineWidth = 3;
+  C.beginPath(); C.moveTo(X, yE); C.lineTo(X + W, yE); C.stroke();
+  for (let a = 0; a <= 10; a += 2) {
+    const x = X + a * ESC;
+    C.beginPath(); C.moveTo(x, yE); C.lineTo(x, yE + 12); C.stroke();
+    L.txt(a === 0 ? '0' : a + '', x, yE + 42, { s: 24, c: TINTA, a: .7, al: 'center' });
+  }
+  L.txt('años', X + W + 10, yE + 42, { s: 24, c: TINTA, a: .7 });
+  C.restore();
+}
+
 const ORO = '#F2C84B', VRD = '#6FD093', TINTA = '#EFE7D4';
 
 function linea2(L, txt, y, k, col) {
@@ -486,6 +557,8 @@ const scenes = [
       const dos = L.eio(L.seg(p, .74, 1));             // asoma el 2, más corto
       w.construye(uno + dos);
       w.monto(0, L.back(L.seg(p, .34, .48))); [1, 2, 3].forEach(i => w.monto(i, 0));
+      // el tiempo del primer cubo entra con la voz que lo dice
+      w.tiempo(0, L.back(L.seg(p, .52, .68))); [1, 2, 3].forEach(i => w.tiempo(i, 0));
       w.rotula(0, 0);
       w.sale(w.casa, 0); w.fondo(.06, .04); w.enciende(1); w.cielo(t, 0, 0);   // plano cerrado: sin luna
       // de pie junto al banco, mirando crecer el escalón: gira la cabeza hacia él cuando sube
@@ -501,7 +574,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 890, .66, '8,14,20');
       head(L, 'Interés compuesto', ['Los primeros', 'cien mil dólares'], null, TINTA, lt, ORO);
-      linea2(L, 'tardan diez años', 790, L.seg(lt, 3.4, 4.1), ORO);
+      linea2(L, 'tardan 9 años y 10 meses', 790, L.seg(lt, 3.4, 4.1), ORO);
       fichas(L, TRAMOS[0].t * L.eio(L.seg(P(lt, this), .30, .62)), TRAMOS[0].v * L.eio(L.seg(P(lt, this), .30, .62)));
     } },
 
@@ -514,6 +587,8 @@ const scenes = [
       const k = 1 + 3 * L.eio(L.seg(p, .08, .94));      // de 1 a 4 escalones
       w.construye(k);
       TRAMOS.forEach((s, i) => w.monto(i, L.back(L.seg(k, i + .55, i + .95))));
+      // JP, 9 dic: el plazo de CADA tramo, en texto, en cuanto el cubo termina de construirse
+      TRAMOS.forEach((s, i) => w.tiempo(i, L.back(L.seg(k, i + .70, i + 1.0))));
       w.sale(w.casa, 0); w.fondo(.3, .12); w.enciende(.25); w.rotula(0, 0); w.cielo(t, .06);
       w.sube(k - 1);                       // arriba del cubo que acaba de construirse, nunca del que falta
       // mientras TREPA va de perfil, hacia donde camina. Con medida: yaw -.30, no -1.05.
@@ -534,9 +609,10 @@ const scenes = [
       L.scrim(L.C, 0, 860, .62, '8,14,20');
       head(L, 'Cada escalón vale lo mismo', ['Pero cada uno', 'cuesta menos tiempo'], null, TINTA, lt, ORO);
       fichas(L, ANIOS(Math.min(N - 1, Math.floor(k - .001))), TRAMOS[Math.min(N - 1, Math.floor(k - .001))].v);
-      // el tamaño del cubo ES su tiempo: hay que decirlo, no dejarlo adivinar
-      apunta(L, 'cada cubo vale $100,000', 470, 1090, 330, 1430, ORO, L.seg(lt, 1.6, 2.2));
-      apunta(L, 'y su tamaño es el tiempo que cuesta', 600, 1300, 760, 1560, VRD, L.seg(lt, 5.0, 5.6));
+      // las dos notas van FIJAS en su carril, una debajo de la otra, sin linea punteada: el dato
+      // que pertenece a un cubo ya está escrito sobre el cubo, en 3D, y ese sí viaja con la cámara.
+      chip(L, 'Cada cubo vale $100,000', 96, 1086, ORO, L.seg(lt, 1.6, 2.2));
+      chip(L, 'Su tamaño es el tiempo que cuesta', 96, 1176, VRD, L.seg(lt, 5.0, 5.6));
     } },
 
   // 3 · CUATRO VECES · plano medio sobre el primer escalón y el último. El dato exacto del video.
@@ -546,6 +622,7 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       w.construye(N);
       TRAMOS.forEach((s, i) => w.monto(i, 1));
+      w.tiempoTodos(1);                    // los cuatro plazos, a la vista, mientras se compara
       w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.15); w.rotula(0, 0); w.cielo(t, .12);
       // ya arriba: AQUÍ sí mira a cámara, porque llegó
       w.sube(N - 1); w.per.rotation.y = .1;
@@ -561,6 +638,7 @@ const scenes = [
       linea2(L, 'más lento el', 688, L.seg(lt, 1.1, 1.7), ORO);
       linea2(L, 'primer tramo', 790, L.seg(lt, 1.5, 2.1), ORO);
       fichas(L, ANIOS(N - 1), TRAMOS[N - 1].v);
+      compara4(L, L.seg(lt, 2.2, 3.0));    // las cuatro veces, medidas sobre un eje de años
     } },
 
   // 4 · QUIÉN PUSO EL DINERO · PRIMER PLANO del escalón 4, que ya trae dentro los dos montos.
@@ -571,6 +649,7 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       w.construye(N);
       TRAMOS.forEach((s, i) => w.monto(i, 0));   // en el primer plano el monto caía sobre el rótulo
+      w.tiempoTodos(0);                          // y el plazo compite con los dos rótulos de color
       w.sale(w.casa, 0); w.fondo(.42, .2); w.enciende(.1); w.cielo(t, .12, 0);   // primer plano: sin luna
       w.rotula(L.back(L.seg(p, .16, .34)), L.back(L.seg(p, .50, .68)));
       // se queda al pie, mirando la columna: arriba del escalón 4 le colgaba la cabeza en el rótulo
@@ -599,6 +678,7 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t), e = L.eio(p);
       w.construye(N);
       TRAMOS.forEach((s, i) => w.monto(i, 1));
+      w.tiempoTodos(1);
       w.sale(w.casa, L.back(L.seg(p, .48, .78)));        // el hito entra cuando la voz lo nombra
       w.rotula(0, 0);
       w.fondo(mix(.5, 1, e), mix(.22, .95, e));          // la ciudad crece y enciende: amanece
@@ -624,6 +704,7 @@ const scenes = [
       const cae = L.eio(L.seg(p, .34, .80));             // se desvanecen el 4 y el 3
       w.construye(N - 2 * cae);
       TRAMOS.forEach((s, i) => w.monto(i, i >= N - 2 ? 1 - cae : 1));
+      TRAMOS.forEach((s, i) => w.tiempo(i, i >= N - 2 ? 1 - cae : 1));
       w.sale(w.casa, 1); w.fondo(mix(1, .55, cae), mix(.95, .3, cae)); w.enciende(0); w.rotula(0, 0);
       w.cielo(t, mix(.95, .35, cae));
       // baja con los escalones que se van: nadie flota
@@ -641,6 +722,8 @@ const scenes = [
       L.scrim(L.C, 0, 900, .66, '8,14,20');
       head(L, 'Arrancar diez años tarde', ['No pierdes', 'diez años'], null, TINTA, lt);
       linea2(L, 'pierdes ' + MONTO(289970), 790, L.seg(lt, 2.6, 3.3), '#E08A6A');
+      // la voz dice los dos totales: los dos se ven (regla del rótulo)
+      chip(L, MONTO(109867) + ', no ' + MONTO(399836), 96, 920, '#E08A6A', L.seg(lt, 5.2, 5.9));
       fichas(L, mix(ANIOS(N - 1), ANIOS(N - 1) - 10, cae), mix(TRAMOS[N - 1].v, 109867, cae));
     } },
 
@@ -649,9 +732,24 @@ const scenes = [
     cap: '¿En qué escalón vas tú?',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
-      w.per.rotation.y = 0;
-      L.pose(w.per, { armR: [.32, .2, .3], armL: [.32, -.2, .3],
-        head: [0, MIRA_CAMARA, 0], lid: Math.max(.15, L.blink(q, 4)), brow: .25, smile: .3 });
+      // JP, 9 dic 2026: "en la última escena, que el personaje esté haciendo algo, porque se queda
+      // viendo fijo a la pantalla y no está haciendo absolutamente nada." Hace dos cosas, en orden:
+      // primero SEÑALA hacia arriba, hacia la escalera que acaba de subir —que es de lo que trata la
+      // pregunta— y después se gira a cámara y SALUDA. El cuerpo acompaña: peso de un pie al otro,
+      // respiración y un balanceo que no para (regla del dinamismo: nadie se queda quieto).
+      const señala = L.eio(L.seg(p, .08, .30));          // levanta el brazo y apunta arriba
+      const gira = L.eio(L.seg(p, .32, .48));            // baja el brazo y voltea a cámara
+      const saluda = L.eio(L.seg(p, .48, .60));          // y saluda hasta el final
+      const vaiven = Math.sin(t * 4.6), resp = Math.sin(t * 1.9);
+      w.per.rotation.y = mix(.30, 0, gira);              // estaba de medio lado; se abre a cámara
+      L.pose(w.per, {
+        armR: [mix(.32, 2.35, señala) + saluda * (-.55 + .35 * vaiven),
+               mix(.2, .5, señala) + saluda * .25 * vaiven, mix(.3, .1, señala)],
+        armL: [.32 + resp * .05, -.2, .3],
+        legR: [vaiven * .05, 0, 0], legL: [-vaiven * .05, 0, 0],
+        lean: (1 - gira) * .06, bob: resp * .035,
+        head: [mix(-.34, -.02, gira), mix(.22, MIRA_CAMARA, gira), vaiven * .012],
+        lid: Math.max(.15, L.blink(q, 4)), brow: .25 + señala * .25, smile: .3 + saluda * .25 });
       encuadra(w, { cx: 0, yBot: 0, yTop: ALTO_PERSONA + .25, ancho: mix(3.6, 2.8, L.eio(p)), cz: 1.0 });
       w.focusOn(w.per, 1.3); w.aperture = .00020;
     },
