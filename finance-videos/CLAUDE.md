@@ -73,6 +73,34 @@ videos como en publicaciones. *"Creo que nosotros podemos aprovechar eso, pero h
 entretenido en cuanto a visibilidad 3D."* O sea: **el ángulo y el gancho se aprenden de ellos; la
 ejecución visual es lo nuestro y ahí hay que ganarles.** Nunca copiar texto ni estructura literal.
 
+## El mundo se escribe con detalle, no se nombra (JP, 10 dic 2026 — para todos los videos)
+
+*"Siempre debe de ser mucho más detallado el mundo. Tienes que narrar si está en un comercio, si sí,
+qué va a incluir cada comercio, qué elementos van a haber, va a haber gente pasando o no. Y entre más
+elementos podamos incluir, mejor. Entre más interactivo, más dinámico sea cada escena y cada mundo,
+mucho mejor."*
+
+**En el `guion.md`, un mundo no es una etiqueta ("una tienda", "un pasillo"): es una lista de lo que
+hay dentro y de lo que se mueve.** Cada mundo lleva dos párrafos:
+- **Lo que se ve**, de atrás hacia adelante: fondo, media distancia, primer plano. Los objetos
+  concretos, no la categoría. "Una tienda" no se puede construir; "una pared de seis televisiones,
+  dos perchas de ropa, letreros de precio colgando y un mostrador con la terminal" sí.
+- **Lo que se mueve**, y es obligatorio: **gente que cruza el cuadro de verdad**, no figurantes
+  plantados; un carrito que avanza; pantallas que cambian; la ropa que se mece cuando alguien pasa.
+  Un mundo con elementos quietos es una foto, y se nota.
+
+Esto no pelea con *primero la historia, después la técnica*: el detalle va en el **mundo**, que es el
+escenario, no en los recursos narrativos, que siguen limitados a uno más dos.
+
+**Y los mundos son lo que SÍ pasa, no la ausencia (JP, 10 dic 2026):** en el video de las tarjetas yo
+puse un frasco vacío por donde la tarjeta de débito pasaba sin que cayera nada, y JP lo tumbó: *"como
+que no me hace mucho sentido."* Tenía razón — **una escena que enseña lo que NO ocurre no enseña
+nada.** El error se muestra una vez, en el gancho; los demás mundos muestran el beneficio sucediendo.
+
+**Reusar un mundo es la forma barata de cerrar.** El cierre del video de las tarjetas vuelve a la misma
+caja de la escena 1, con el mismo plano, y ahora paga con crédito y donde cayó la tache sale una
+palomita. Cierra el círculo, contesta por imagen y **no cuesta un mundo nuevo de máquina**.
+
 ## Lo narrado se ve, y lo que se ve tiene un porqué (JP, 10 dic 2026 — "eso es de ley")
 
 *"Todo lo que se esté narrando, y eso es de ley, debe estar incluido en la narración y en lo que se ve
