@@ -88,3 +88,21 @@ con **61 s de duración media y 106.37% del video visto**.
 La lección, que vale más allá de esto: **una campaña pagada no solo gasta dinero, inutiliza el
 tablero.** Mientras corre, la retención media del canal mide la calidad del anuncio, no la del video,
 y las decisiones editoriales que se tomen con ese número van a estar mal.
+
+---
+
+## 9 dic 2026 — la campaña no se apagó, y el daño ya es estructural
+
+Ventana de 28 días (11 nov → 9 dic): **102,776 vistas, de las cuales 99,419 (96.7%) son ADVERTISING**,
+con 18 s de duración media y 18.36% del video visto. El feed orgánico de Shorts dio 2,067 vistas con
+**41 s y 58.08%**.
+
+Lo nuevo, y es lo grave: **`SUBSCRIBER` = 29 vistas** en 28 días, con 3,690 suscriptores y **5,079
+ganados en la misma ventana**. Los suscriptores que entran por anuncio no vuelven. 12 comentarios en
+102,776 vistas (0.012%) lo confirma.
+
+**La referencia buena sigue siendo el orgánico, y bajó:** del 21–30 nov daba 61 s / 106.37%; ahora da
+41 s / 58.08%. No es comparable del todo (son ventanas distintas y la de noviembre eran 234 vistas),
+pero es lo único que mide contenido.
+
+Reporte completo: `plan/checkups/2026-12-09-revision.md`.
