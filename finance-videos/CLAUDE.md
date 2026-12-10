@@ -73,6 +73,31 @@ videos como en publicaciones. *"Creo que nosotros podemos aprovechar eso, pero h
 entretenido en cuanto a visibilidad 3D."* O sea: **el ángulo y el gancho se aprenden de ellos; la
 ejecución visual es lo nuestro y ahí hay que ganarles.** Nunca copiar texto ni estructura literal.
 
+## La narración y la imagen tienen que COINCIDIR, no solo coexistir (JP, 10 dic 2026)
+
+Ya estaba escrito que todo lo narrado se ve. **Faltaba lo que de verdad se rompe:** que las dos cosas
+estén y aun así se contradigan en el mismo instante.
+
+JP, sobre mi gancho: *"estás diciendo 'deja de pagar con tu tarjeta de débito', pero en esa primera
+escena se va a ver cómo alguien paga con su tarjeta de débito. No está haciendo match lo visual con la
+narración."* Tenía razón: **una orden de dejar de hacer algo, encima de la imagen de alguien
+haciéndolo, se lee como un error de montaje.**
+
+**La causa, que es mía y se repetía en todo el guion:** escribía la narración completa, luego la
+columna visual, y las pegaba. Cada escena cuadraba *en promedio* y ninguna cuadraba *instante por
+instante*.
+
+**La cura, y es obligatoria en el `guion.md` de cualquier formato:** cada escena se escribe **partida
+en trozos de frase**, y cada trozo lleva al lado lo que aparece justo ahí. No una columna "se ve" por
+escena: una fila por trozo.
+- **Si un trozo de frase no tiene nada que poner al lado, esa frase sobra.** Es el detector más barato
+  de relleno que tenemos.
+- **El verbo manda.** "Insertas" va donde la mano inserta; "deja de hacerlo" va donde la mano **saca**
+  la tarjeta y guarda; "mientras pagas" exige que el pago **se esté viendo** en ese cuadro, no que se
+  haya visto antes.
+- **Una frase sobre lo que NO pasa no tiene imagen posible.** "La de débito no te da puntos" sobre una
+  calle vacía no es una escena. Se reescribe en positivo y se muestra lo que sí ocurre.
+
 ## El mundo se escribe con detalle, no se nombra (JP, 10 dic 2026 — para todos los videos)
 
 *"Siempre debe de ser mucho más detallado el mundo. Tienes que narrar si está en un comercio, si sí,
