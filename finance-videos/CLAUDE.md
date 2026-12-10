@@ -56,6 +56,23 @@ Por eso el borrador del largo empieza el lunes anterior (ver "Regla del borrador
 Los videos con datos del día se hacen DESPUÉS del cierre de la bolsa (ver "Regla del cierre"). Música: partitura de órgano y piano en las
 historias; cama cálida en shorts y largos.
 
+## El tema del día se PREGUNTA antes, siempre (JP, 10 dic 2026)
+
+*"Tú recomiéndame los temas de cada día según el calendario que tenemos, pero la realidad es que hay
+unos que no están tan actualizados, hay unos que podemos mejorarlos. Entonces, siempre antes
+pregúntame."*
+
+El calendario deja de ser una orden y pasa a ser **una propuesta**. Cuando una tarea programada
+dispare, el primer mensaje a JP es: **qué toca según el calendario, qué alternativa veo mejor y por
+qué**, y se espera su respuesta antes de escribir el `guion.md`. No es una puerta más: es la puerta
+cero, y es más barata que todas, porque evita escribir un guion del tema equivocado.
+
+**Referencias que JP quiere que estudiemos (10 dic 2026):** **Pepe Nieves** (*Invierte con Pepe*) y
+**Eduardo Rosas**. Los dos son buenos en finanzas, con ganchos fuertes y audiencia grande, tanto en
+videos como en publicaciones. *"Creo que nosotros podemos aprovechar eso, pero hacerlo mucho más
+entretenido en cuanto a visibilidad 3D."* O sea: **el ángulo y el gancho se aprenden de ellos; la
+ejecución visual es lo nuestro y ahí hay que ganarles.** Nunca copiar texto ni estructura literal.
+
 **Antes de construir cualquier pieza (JP, 27 nov 2026):** el `guion.md` con el formato de
 [`plan/guion-de-rodaje.md`](plan/guion-de-rodaje.md) va **primero** y necesita el OK de JP; y antes de
 renderizar se corre el **CHECKLIST ANTES DE RENDERIZAR** de
