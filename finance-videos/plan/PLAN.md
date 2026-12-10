@@ -52,7 +52,7 @@ botella ya no son los créditos de vidIQ: es el tiempo de sesión de Claude. As�
 | **Lunes 19:00** | 🏆 **Ranking · cómo arranca la semana** | 75–85 s | medio | `/short` §1d · borrador el domingo |
 | **Martes ≈17:00** | 📌 Publicación del día | — | ligero | Lo que pasó + pregunta (`/publicacion`) |
 | **Miércoles 19:00** | Short **Análisis + Potencial** | 75–85 s | medio | Empresa de la semana o [`banco-tesis.md`](banco-tesis.md) |
-| **Jueves 12:00** | 🎬 **Historia 3D PUENTE** | 60–90 s | **caro** | Del largo de ESE domingo; lo **anuncia con el pizarrón** |
+| **Jueves 19:00** | 🎬 **Historia 3D PUENTE** | 60–90 s | **caro** | Del largo de ESE domingo; lo **anuncia con el pizarrón** |
 | **Viernes 19:00** | 🏆 **Ranking · cómo cierra la semana** | 75–85 s | medio | La semana ya cerró: el contexto está completo |
 | **Sábado ≈17:00** | 📌 Publicación · el dato de la semana | — | ligero | La pieza más prescindible: **es la primera que se cae** |
 | **Domingo 10:00** | **Video largo** (16:9) | **6–7 min** | **el más caro** | [`calendario-largos.md`](calendario-largos.md) · borrador desde el lunes |

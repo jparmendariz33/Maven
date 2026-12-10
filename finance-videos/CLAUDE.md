@@ -38,7 +38,7 @@ piezas, una por día, y **solo dos caras por semana**.
 | Lunes 19:00 | 🏆 **Ranking** — cómo arranca la semana | medio |
 | Martes ≈17:00 | 📌 Publicación del día | ligero |
 | Miércoles 19:00 | **Análisis + Potencial** | medio |
-| **Jueves 12:00** | 🎬 **Historia 3D puente** — anuncia el largo del domingo | **caro** |
+| **Jueves 19:00** | 🎬 **Historia 3D puente** — anuncia el largo del domingo | **caro** |
 | Viernes 19:00 | 🏆 **Ranking** — cómo cierra la semana | medio |
 | Sábado ≈17:00 | 📌 Publicación — el dato de la semana (**la primera que se cae** si no alcanza) | ligero |
 | **Domingo 10:00** | **Largo** (16:9, 6–7 min) | **el más caro** |

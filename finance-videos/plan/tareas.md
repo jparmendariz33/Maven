@@ -53,7 +53,7 @@ UNA noticia en 3 o 4 imágenes (qué pasó → por qué → dato o gráfica → 
 imágenes. Manda las imágenes en orden y **la descripción lista para copiar** (YouTube solo pide eso). Encuesta: máximo una por semana, como
 publicación aparte. Si hay otra tarea de video en curso o en cola, termina primero esa.
 
-## Historia 3D PUENTE (miércoles 6:41 → se publica MAÑANA jueves 12:00) · calendario nuevo del 20 nov 2026
+## Historia 3D PUENTE (miércoles 6:41 → se publica MAÑANA jueves 19:00 (JP, 10 dic 2026: no es mediodía, es tarde-noche)) · calendario nuevo del 20 nov 2026
 Skill `/historia`. **El tema NO se elige:** es la empresa o el personaje del largo de ESE domingo (`plan/calendario-largos.md`); si el
 largo es educativo y no tiene empresa, la que use de ejemplo. Es el **puente a los largos**: en `youtube.md` deja "Video relacionado" →
 ese largo y el comentario fijado con la liga. Usa el cierre del lunes para la escena "Hoy" (un día de desfase no importa en una historia).
