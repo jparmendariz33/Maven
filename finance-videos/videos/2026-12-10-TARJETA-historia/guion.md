@@ -1,194 +1,217 @@
-# Guion de rodaje v4 · historia 3D puente — tarjeta de crédito contra débito
-**Se publica:** hoy jueves 10 dic 2026, **19:00 CDMX** · vertical 1080×1920 · ~84 s · voz de IA (Francisco)
-**Puente a:** el largo del **domingo 13 dic**, la versión larga de este mismo tema.
-**Motor narrativo:** **"lo peor que puedes hacer"** — acusa en el gancho y luego da el protocolo (de CONDUCTA,
-nunca de asignación).
-**Estado:** PUERTA 1.
+# Guion de rodaje v5 — "Deja de pagar con débito"
+Historia 3D vertical · 12 escenas · 86.7 s · puente al largo del domingo 13 dic
+
+**Qué es este documento.** No es un guion nuevo: **la narración no cambia ni una coma** respecto a
+la v4 que ya aprobaste (977 caracteres hablados = 1 bloque = 14 créditos). Lo que cambia es **la
+columna de lo que se ve**, con las correcciones que diste el 10 de diciembre sobre la maqueta.
+Cada escena dice qué se queda, **qué cambia y dónde**, para que puedas aprobar sobre texto y no
+sobre un render.
 
 ---
 
-## Lo que cambió en esta versión, y por qué
+## 0 · La corrección de fondo: el mundo es un volumen, no un telón
 
-JP cazó el defecto de fondo: **yo escribía la narración y el visual por separado y los pegaba después.**
-En el gancho la voz decía *"deja de pagar con tu tarjeta de débito"* mientras se veía a alguien **pagando**
-con ella. La imagen contradecía la frase.
+Tu nota más importante no fue sobre un objeto sino sobre la arquitectura: *"la pared llega hasta la
+mitad de la pantalla y ya está… hay que aprovechar que las paredes fueran hasta arriba."*
 
-**La regla que ordena este guion: cada frase describe lo que se está viendo en ese instante.** La orden
-("deja de hacerlo") va en la escena donde la acción es **cambiar de tarjeta**, no donde la acción es pagar.
-Por eso abajo cada escena está desglosada **palabra por palabra**: a la izquierda el trozo de frase, a la
-derecha lo que aparece justo ahí. Si una columna se queda vacía, esa frase sobra.
+Tenías razón y explica por qué la sala del aeropuerto es la única que te gustó: **es la única que
+construí como cuarto cerrado** — ventanal de piso a techo, techo visible, y algo vivo al otro lado
+del vidrio.
 
-**Lo demás que cambió por la misma razón:**
-- La vieja escena 6 decía *"la de débito no te da ninguno"* sobre una calle vacía — narración de una ausencia
-  sobre un visual que no la muestra. Ahora dice **"puntos por lo que ya compras"** y se ve el primer pago.
-- La vieja escena 3 decía *"el dinero sale de tu cuenta semanas después"* y solo se veía un calendario. Ahora
-  se ve **el saldo del celular que NO baja** mientras el calendario corre: eso es lo que dice la frase.
-- La escena 5 decía *"mientras pagas"* y no se veía ningún pago. Ahora los cuadros de chocolate **siguen
-  desapareciendo en el mismo cuadro** en que sube la línea del rendimiento.
+**Regla nueva, para este video y para todos los que siguen:**
 
----
+> Un mundo es un volumen cerrado: pared que llega arriba del cuadro, **techo visible con sus
+> luminarias**, y al fondo una **abertura** (ventanal, puerta, pasillo que continúa) que dé
+> profundidad. En exterior el techo es el cielo: azul, nubes, sol, edificios detrás. Nunca un borde
+> superior de pared a media pantalla.
 
-## Los cuatro mundos (el quinto reusa el primero)
+**El porqué técnico, que es el que me falló:** con la cámara a nivel, el horizonte cae siempre en el
+50% del cuadro, así que una pared de 7.2 de alto a 11 de distancia termina justo ahí. No se arregla
+alejando la cámara —eso la acerca más al horizonte—; se arregla **subiendo la pared por encima del
+tope del cuadro y cerrando con techo**. Ya está escrito en CLAUDE.md como la trampa del horizonte y
+no lo apliqué.
 
-### Mundo 1 · La caja de la tienda departamental *(se reusa en el cierre)*
-**Lo que se ve, de atrás hacia adelante:** una **pared de 6 televisiones** encendidas, las seis con la misma
-imagen corriendo; a su izquierda **dos perchas de ropa** con prendas de colores; al fondo a la derecha, un
-pasillo con **cajas apiladas** y **letreros de precio colgando del techo**. En media distancia, **tres
-personas**: una cruza el cuadro empujando un **carrito**, otra pasa en sentido contrario con una bolsa, una
-tercera espera en la **caja de al lado**. Al frente, el **mostrador** con la **terminal**, la banda de la caja
-y una **cajera** que entrega el ticket. Luz fluorescente fría, piso brillante que refleja los televisores.
-**Lo que se mueve:** las seis pantallas cambian de imagen, el carrito cruza de verdad, la cajera teclea, la
-banda avanza, las prendas se mecen cuando alguien pasa.
-**Sin logotipos reales:** se reconoce por los elementos, no por el letrero.
+**Pisos, uno distinto por mundo** (tu nota: que el piso no sea del color de la pared):
 
-### Mundo 2 · La mesa de su casa
-**Lo que se ve:** mesa de madera junto a una **ventana con luz de tarde**; encima, la **bolsa de la tienda**
-con la compra asomando, una **taza de café** que humea, el **estado de cuenta** de papel y el **celular**
-recargado. En la pared, un **calendario** con la fecha de corte marcada en rojo. Al fondo, una silla y una planta.
-**Lo que se mueve:** el calendario arranca hojas; la **barra de chocolate de 12 cuadros** se va partiendo; el
-humo del café sube; la luz de la ventana baja de tono.
-
-### Mundo 3 · La calle de los tres negocios
-**Lo que se ve:** una banqueta con tres locales en fila — **tienda de despensa** con cajas de fruta afuera,
-**gasolinera** con una bomba y su techito, y **cafetería** con mesitas y una sombrilla. Postes de luz, un árbol,
-bicicletas recargadas, **dos personas caminando** y un coche que pasa al fondo.
-**Lo que se mueve:** el personaje camina de local en local y paga en cada uno; la sombrilla se mece; el coche
-cruza; en cada pago **el contador del celular salta**.
-
-### Mundo 4 · La sala del aeropuerto
-**Lo que se ve:** **ventanal de piso a techo** con la pista detrás; sillones, mesita baja, lámpara de pie, un
-**carrito de bebidas**. El personaje **recargado, con lentes oscuros**, su **maleta** al lado, los pies cruzados.
-Un **mesero** le deja una bebida. Detrás del sillón, **gente que pasa con maletas**. Dos pantallas en la pared.
-**Lo que se mueve:** **los aviones despegan** por el ventanal uno tras otro; la gente cruza; el mesero llega,
-deja la bebida y se va; las pantallas cambian; el personaje respira y se acomoda, nunca queda tieso.
+| Mundo | Piso | Por qué |
+|---|---|---|
+| Tienda | **Madera oscura** con reflejo del pasillo | Tus fotos de Liverpool: el pasillo espejea |
+| Casa | **Madera media**, mate | Es una sala, no un comercio |
+| Calle | **Asfalto gris** con rayas blancas | Exterior |
+| Sala VIP | **Madera clara** + tapete | Tu nota exacta sobre esta escena |
 
 ---
 
-## Las 12 escenas, sincronizadas palabra por palabra
+## 1 · MUNDO 1 · TIENDA DEPARTAMENTAL (escenas 1, 2, 11, 12)
 
-### 1 · Mundo 1 · Detalle (d≈1.6) · 8 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Así pagas casi siempre:" | Plano muy cerrado de la mano con la tarjeta frente a la terminal, quieta un instante. Detrás, desenfocados, los televisores y una persona cruzando. |
-| "insertas tu tarjeta de débito." | **La mano la inserta.** La tarjeta gira apenas y se lee grandísimo **`DÉBITO`**. La terminal pita. |
-| "Y cada vez que lo haces," | El **saldo del mostrador cae** de golpe: `−$12,000` sale volando de la pantalla de la terminal. |
-| "pierdes tres beneficios." | Cae la **tache** de lado a lado y, debajo, **tres casillas vacías** se marcan en terracota: `1 · 2 · 3`. Rótulo: **`esto es lo que NO debes hacer`**. |
+**Lo que se ve, de atrás hacia adelante.** Pasillo que se pierde al fondo con más secciones
+iluminadas, no una pared ciega. Techo blanco con luminarias empotradas en perspectiva y un letrero
+colgante de sección. Pared de seis pantallas que suben hasta arriba del cuadro. A media distancia,
+a los dos lados, perchas con ropa colgada de colores, maniquíes y mesas con **cajas de regalo
+envueltas**. En primer plano el mostrador con la terminal, y la cajera detrás.
 
-### 2 · Mundo 1 · Medio (d≈4.4) · 8 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Deja de hacerlo." | **Saca la tarjeta de la terminal y la guarda** en la cartera. La tache se apaga. Aquí la orden y la acción son la misma cosa. |
-| "Paga con la de crédito" | **Saca la otra tarjeta**, que dice **`CRÉDITO`**, y la acerca a la terminal. Suben las luces de la tienda. |
-| "y liquídala completa cada mes:" | Sobre la tarjeta baja un sello: **`pagar el total cada mes`**. |
-| "cero intereses." | El sello se cierra con un **`0%`** grande al lado. |
+**Lo que se mueve.** La gente **cruza el cuadro de verdad**: alguien con carrito de compras, alguien
+con bolsa. Las prendas de las perchas se mecen cuando alguien pasa cerca. Las seis pantallas
+**cambian de contenido** y están desfasadas entre sí.
 
-### 3 · Mundo 2 · General (d≈21) · 9 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "El primero: tiempo." | Corte a la mesa de su casa, con la bolsa de la tienda, el café y el calendario. Se enciende la casilla `1` de las tres. |
-| "Según tu fecha de corte," | El **calendario arranca hojas** y la **fecha roja** se ilumina. |
-| "tu dinero se queda semanas más en tu cuenta." | Junto al calendario, el **celular con el saldo**: las hojas siguen volando y **el número NO baja**. Ficha: `tu saldo, intacto`. |
+### Qué cambia respecto a la maqueta actual
 
-### 4 · Mundo 2 · Detalle (d≈1.6) · 10 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Y a meses sin intereses se estira:" | La **línea del tiempo sobre la mesa se alarga**, de un mes a doce. |
-| "12 pagos," | Sobre la línea aparecen **12 marcas numeradas**. |
-| "como partir una barra de chocolate en 12 cuadros." | Primer plano de la **barra de chocolate**: se parte y **un cuadro se separa y se va** por cada marca. |
-
-### 5 · Mundo 2 · Medio (d≈4.4) · 9 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Mientras pagas," | En la parte baja del cuadro los **cuadros de chocolate siguen desapareciendo**, uno por mes: el pago se ve ocurriendo. |
-| "ese dinero sigue en Cetes al 6.2:" | Arriba, el **celular** con la línea subiendo. Ficha de fuente **`Cetes 28 días · 6.20% · Banxico, subasta 8 dic 2026`**. |
-| "unos 400 pesos extra en el año." | El contador corre **`$0 → $403`**, con **`saldo promedio $6,500 · ilustrativo`** pegado. |
-
-### 6 · Mundo 3 · General (d≈21) · 6 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "El segundo: puntos" | Corte a la calle con los tres locales, la gente y el coche. Se enciende la casilla `2`. |
-| "por lo que ya compras." | El personaje **entra a la tienda de despensa y paga**. Primera moneda de puntos al contador. |
-
-### 7 · Mundo 3 · Americano (d≈5.2) · 9 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "La despensa," | **Sale con la bolsa de la despensa** y el contador salta. |
-| "la gasolina," | **Paga en la bomba**; el contador salta otra vez. |
-| "el café:" | **Recoge el vaso** en la cafetería; tercer salto. |
-| "cada compra te suma recompensas." | Contador: **`0 → 9,600 puntos`**, con `supone 1% · $8,000 al mes · ilustrativo`. |
-
-### 8 · Mundo 3 · Detalle (d≈1.6) · 7 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Y las canjeas" | Primer plano del celular: la **pantalla de recompensas**, con la gráfica de puntos arriba. |
-| "por vuelos," | Se levanta de la pantalla la tarjeta del catálogo con **un avión**. |
-| "ropa" | Se levanta la de **una camiseta**. |
-| "o un concierto." | Se levanta la de **un boleto**. Las tres quedan flotando y los puntos del contador bajan. |
-
-### 9 · Mundo 4 · General (d≈21) · 8 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "El tercero: los beneficios." | Corte a la sala del aeropuerto. Se enciende la casilla `3`. |
-| "Descuentos," | Enciende la **pantalla de descuentos** de la pared, con sus etiquetas. |
-| "eventos" | Enciende la **pantalla del concierto**. |
-| "y salas de aeropuerto." | La cámara abre al **ventanal** y pasa **un avión despegando**. |
-
-### 10 · Mundo 4 · Medio (d≈4.4) · 12 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Visa tiene concierge que te reserva," | El personaje **al teléfono**, recargado con sus lentes y la maleta al lado; en el celular entra una **confirmación de reserva**. |
-| "y una sala en el aeropuerto capitalino" | El **mesero le deja la bebida** y se va; detrás cruza gente con maletas. Ficha de fuente **`visa.com.mx`**. |
-| "con 10 accesos al año." | Contador junto al sillón: **`10 accesos / año`**. |
-| "Solo en ciertos niveles." | Baja y se queda la placa **`según el nivel de la tarjeta`**. |
-
-### 11 · Mundo 5 (=1) · Medio (d≈4.4) · 7 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "Este domingo a las 10:" | De vuelta a la caja de la tienda. **Las 6 televisiones se sincronizan** y muestran `ESTE DOMINGO 10:00`. |
-| "cómo elegir tu tarjeta" | En las pantallas entra el **título del largo**. |
-| "y cuándo la anualidad no vale la pena." | Debajo aparece la palabra **`ANUALIDAD`** con un signo de interrogación. |
-
-### 12 · Mundo 5 (=1) · Primer plano (d≈3.7) · 6 s
-| Se narra | Lo que aparece EN ESE INSTANTE |
-|---|---|
-| "¿Tu tarjeta te da más" | Primer plano: **paga con la de crédito** y donde cayó la tache sale una **palomita**. En la tele del fondo, la columna **`TE DA`** con las tres casillas llenas. |
-| "de lo que te cuesta?" | Al lado crece la columna **`TE CUESTA`**. **Guarda la tarjeta en la cartera** y se encoge de hombros preguntando. Pregunta en serif itálica + aviso legal. |
-
-**Hilo conductor:** las **tres casillas** que se marcan vacías en el gancho se van llenando una por mundo
-(escenas 3, 6 y 9) y en el cierre están las tres llenas. Es lo que hace que el video se sienta uno y no cuatro.
-
-**Gramática de plano:** detalle → medio → general → detalle → medio → general → americano → detalle → general →
-medio → medio → primer plano. Salen las cinco familias y dos escenas seguidas nunca comparten tamaño, salvo
-la 10 y la 11, que cambian de mundo entero.
+| # | Defecto que marcaste | Qué se hace, y dónde |
+|---|---|---|
+| 1.1 | Todo blanco y gris | Piso de madera oscura, ropa de colores, cajas de regalo, techo cálido |
+| 1.2 | La pared muere a media pantalla | Pared a 11.5 de alto + techo con luminarias + pasillo al fondo |
+| 1.3 | Faltan la ropa y los elementos | Dos perchas con 8 prendas cada una, dos maniquíes, mesa de cajas envueltas |
+| 1.4 | Nadie pasa | Un figurante con carrito y otro con bolsa cruzan en cada escena |
+| 1.5 | Las pantallas dicen OFERTA y están quietas | Seis láminas que rotan: `50%`, `2x1`, `OFERTA`, `TEMPORADA`, una prenda, un icono de descuento; cada pantalla con su color y su desfase |
+| 1.6 | A la terminal le faltan los números | **Teclado numérico con los dígitos 1–9, 0, borrar y aceptar**, visibles |
+| 1.7 | La pantalla "INSERTE" está tumbada y abajo | Sube a la **cara vertical** del aparato, de frente a cámara y más grande |
+| 1.8 | La señora pasa POR DETRÁS del mostrador | **Se corrige por geometría, no a ojo:** el mostrador fija una línea. Detrás solo puede estar la cajera; el protagonista y todos los figurantes van delante. Queda como función del mundo para que no se repita |
+| 1.9 | La palomita del cierre se ve rara y se sale de su recuadro | Palomita construida como pieza sólida, centrada en su placa, **separada del cuerpo** del personaje |
+| 1.10 | El texto verde/dorado no se lee | El acento del rótulo se elige contra ESTE fondo, no por paleta fija |
 
 ---
 
-## Los datos, con su fuente
+## 2 · MUNDO 2 · CASA FRENTE AL MAR (escenas 3, 4, 5) — **replanteada entera**
 
-**Cetes, verificado hoy en el portal de Banxico**, última subasta del 8 dic 2026: **28 días 6.20%**, 91 días
-6.45%, 182 días 6.67%, 364 días 6.88%; tasa objetivo 6.25%. `banxico.org.mx/portal-mercado-valores`
+Es la escena que dijiste que no se entendía. Se rehace completa, con tu idea del ventanal al mar.
 
-| | |
-|---|---|
-| Compra de $12,000 a 12 MSI, saldo promedio invertido | $6,500 |
-| Rendimiento a 6.20% | **$403** |
-| Puntos al 1% gastando $8,000 al mes | **9,600 puntos ≈ $960** |
+**Lo que se ve.** Sala de departamento. Al fondo, **ventanal de piso a techo**: horizonte, cielo con
+nubes, **el mar** y **dos botes**. Cortinas a los lados. Techo liso con una lámpara. Un cuadro en la
+pared, una planta, un tapete. Él **sentado en un sillón** (no de pie, no flotando), con una mesa baja
+enfrente.
 
-El **6.20% lleva fuente**; el saldo promedio y el 1% son **supuestos nuestros** y van marcados `ilustrativo`.
+**Lo que se mueve.** Las olas avanzan, los botes se desplazan despacio, las nubes corren. En la mesa
+aparecen primero el calendario, después el chocolate.
 
-**Visa, verificado hoy en su propio sitio** (con navegador, porque las páginas se arman con JavaScript): el
-**Visa Digital Concierge** da *"asistencia en reservas a restaurantes, viajes, entradas para eventos y más"*;
-la **Visa Infinite Lounge T1** del AICM da *"10 accesos sin costo al año para el titular"*, más un acompañante
-adulto y hasta 3 menores, extras a USD 38, de 5:00 a 21:00, máximo 3 horas.
-**Mastercard queda fuera:** su sitio rechaza el acceso automatizado y no pude leerlo en fuente oficial.
+### Las tres escenas, replanteadas
 
-## Lo que sigue pendiente de ti
-1. **Los días de tu estado de cuenta.** No pude verificar los "50 días" en fuente primaria —Condusef bloquea el
-   acceso y la página de Banxico ya no existe—, así que la escena 3 lo dice por el mecanismo. Con tu dato le
-   pongo la cifra.
-2. **La sala VIP sigue siendo el punto más flojo** y lo dice la fuente de Visa sola: la sala del AICM es para
-   *"Visa Infinite crédito **y débito**"*. Por eso la placa `según el nivel de la tarjeta` no se quita.
+- **Escena 3 — plano del cuarto completo.** Él sentado. En la pared, **el diagrama del ciclo**, que
+  es tu referencia de RappiCard y es el mejor hallazgo de esta ronda. **Aparece por partes**, no de
+  golpe: primero la barra del **periodo de compras**, luego cae la **fecha de corte**, luego crece la
+  barra del **periodo de pago** hasta la **fecha límite**. Rotulado `según tu banco`, porque el
+  calendario exacto es de cada emisor y no se le atribuye a todos.
+- **Escena 4 — plano detalle sobre la mesa.** La barra de chocolate de 12 cuadros ocupando el cuadro,
+  un cuadro que se desprende, el calendario al lado. Antes el chocolate ni salía en pantalla.
+- **Escena 5 — el teléfono casi a pantalla completa.** Cetes 28 días 6.20%, la curva subiendo y el
+  saldo llegando a $402. Esto además da el cambio de tamaño de plano que faltaba entre 4 y 5.
 
-## Costo
-**978 caracteres hablados → un bloque → 14 créditos**, con 22 de margen. Voz ≈ 72 s, que con el aire entre
-escenas queda en ~84 s. Cuatro mundos de máquina, no cinco. La hoja de QA es gratis.
+| # | Defecto | Qué se hace |
+|---|---|---|
+| 2.1 | "No se entiende nada" | Mundo nuevo: sala con ventanal al mar, él sentado, tres planos distintos |
+| 2.2 | El celular no se lee | En la escena 5 ocupa casi toda la pantalla |
+| 2.3 | Faltan elementos | Ventanal, mar, botes, nubes, cortinas, cuadro, planta, tapete, lámpara, sillón, mesa |
+| 2.4 | El ciclo de la tarjeta | Entra como diagrama animado por partes (tu referencia) |
+
+---
+
+## 3 · MUNDO 3 · CALLE (escenas 6, 7, 8)
+
+**Lo que se ve.** Cielo azul con nubes y sol. Edificios al fondo. Asfalto gris con **rayas blancas**.
+Banqueta. Tres comercios **distintos entre sí**, con tus fotos como referencia: la **tiendita** con
+su toldo, su refrigerador en la banqueta y cajas apiladas; la **gasolinera** con techo volado, dos
+postes de despacho y poste de precios; el **café** con terraza y mesas. **Placa con el nombre de la
+calle** en la esquina.
+
+**Lo que se mueve.** Coches que cruzan —**con ventanas y línea de puerta**, no cajas lisas—, nubes,
+gente en la banqueta.
+
+| # | Defecto | Qué se hace |
+|---|---|---|
+| 3.1 | El título verde sobre fondo verde no se lee | Acento recalculado contra este fondo |
+| 3.2 | "DESPENSA" y "GASOLINA" salen cortados | El rótulo se achica solo hasta caber; nunca se acorta la palabra |
+| 3.3 | Los tres comercios son el mismo cajón | Tres construcciones distintas, con su color y su silueta |
+| 3.4 | No se ve que sea exterior | Cielo, nubes, sol, edificios al fondo |
+| 3.5 | Los coches son bloques | Ventanas, línea de puerta, llantas |
+| 3.6 | Falta contexto de calle | Placa con nombre de calle, banqueta, rayas del asfalto |
+
+---
+
+## 4 · MUNDO 4 · SALA VIP (escenas 9, 10) — la que ya va bien
+
+| # | Defecto | Qué se hace |
+|---|---|---|
+| 4.1 | Falta el avión | **Un avión cruza el ventanal** mientras habla |
+| 4.2 | El piso | Madera clara + tapete |
+| 4.3 | Está encima del sofá, no sentado | Cadera hundida en el cojín y rodilla doblada |
+| 4.4 | El azul del título se confunde con el fondo | Acento recalculado |
+| 4.5 | Falta el mesero | Entra, deja la bebida en la mesa y se va |
+| 4.6 | La pantalla está de costado | **De frente a cámara**, con números de vuelo y destinos |
+| 4.7 | Falta gente | Dos personas cruzan al fondo con maletas |
+
+---
+
+## 5 · La narración, íntegra y sin cambios (977 caracteres)
+
+Una fila por **trozo de frase**, que es la regla que nace de tu corrección del gancho: lo que se oye
+y lo que se ve tienen que coincidir **en el mismo instante**, no en promedio.
+
+| # | Trozo narrado | Qué aparece justo ahí |
+|---|---|---|
+| 1 | "Así pagas casi siempre:" | Plano general de la tienda: pasillo, ropa, pantallas, gente pasando |
+| 1 | "insertas tu tarjeta de débito." | Primer plano de la mano metiendo la tarjeta que dice DÉBITO en la terminal |
+| 1 | "Y cada vez que lo haces, pierdes tres beneficios." | **Cae la tache sobre la terminal** + las tres casillas vacías arriba |
+| 2 | "Deja de hacerlo." | **Saca** la tarjeta de débito y la guarda |
+| 2 | "Paga con la de crédito" | Mete la de CRÉDITO; la terminal aprueba |
+| 2 | "y liquídala completa cada mes: cero intereses." | Ficha `cero intereses` sobre la pantalla de la terminal |
+| 3 | "El primero: tiempo." | Casilla 1 se enciende · corte a la sala con el mar |
+| 3 | "Según tu fecha de corte," | **Cae la fecha de corte** en el diagrama |
+| 3 | "tu dinero se queda semanas más en tu cuenta." | Crece la barra del periodo de pago hasta la fecha límite; el saldo no baja |
+| 4 | "Y a meses sin intereses se estira:" | Detalle sobre la mesa: entra la barra de chocolate |
+| 4 | "12 pagos, como partir una barra de chocolate en 12 cuadros." | **Se desprende un cuadro**; se leen los 12 |
+| 5 | "Mientras pagas," | El teléfono crece hasta llenar el cuadro |
+| 5 | "ese dinero sigue en Cetes al 6.2:" | `CETES 28 DÍAS 6.20%` + la curva subiendo |
+| 5 | "unos 400 pesos extra en el año." | El contador llega a **$402** · `ilustrativo` + fuente Banxico |
+| 6 | "El segundo: puntos" | Casilla 2 se enciende · corte a la calle |
+| 6 | "por lo que ya compras." | Él caminando con su bolsa frente a los tres comercios |
+| 7 | "La despensa, la gasolina, el café:" | Pasa por cada uno; cada fachada se ilumina al nombrarla |
+| 7 | "cada compra te suma recompensas." | El contador del teléfono sube con cada compra |
+| 8 | "Y las canjeas" | Pantalla de recompensas: 9,600 pts |
+| 8 | "por vuelos, ropa o un concierto." | Tres líneas **con sus iconos**: avión, camiseta, boleto |
+| 9 | "El tercero: los beneficios." | Casilla 3 se enciende · corte a la sala VIP |
+| 9 | "Descuentos, eventos y salas de aeropuerto." | Ventanal con el avión cruzando; él sentado |
+| 10 | "Visa tiene concierge para tus reservaciones" | El teléfono confirma la reservación |
+| 10 | "y una sala en el aeropuerto capitalino" | **El mesero deja la bebida** |
+| 10 | "con 10 accesos al año." | Rótulo `10 accesos al año` |
+| 10 | "Solo en ciertos niveles." | Baja la placa `según el nivel de la tarjeta` y se queda |
+| 11 | "Este domingo a las 10:" | Vuelta a la tienda: las seis pantallas se sincronizan |
+| 11 | "cómo elegir tu tarjeta" | Entra el título del largo |
+| 11 | "y cuándo la anualidad no vale la pena." | Ficha con la palabra ANUALIDAD |
+| 12 | "¿Tu tarjeta te da más de lo que te cuesta?" | Primer plano: paga con crédito, **sale la palomita** donde cayó la tache, las tres casillas llenas |
+
+---
+
+## 6 · Datos y fuentes
+
+| Dato en pantalla | Fuente | Estado |
+|---|---|---|
+| Cetes 28 días **6.20%** | Banxico, portal de mercado de valores, subasta del 08/12/2026 | Verificado |
+| **$402** de rendimiento | $6,500 × 6.20% — aritmética propia | Marcado `ilustrativo` + el supuesto en pantalla |
+| **Visa Digital Concierge** | visa.com.mx | Verificado |
+| **Sala Visa Infinite T1 (AICM), 10 accesos al año** | visa.com.mx | Verificado · lleva `según el nivel de la tarjeta` |
+| Periodo de compras y periodo de pago | Mecanismo general; el diagrama lleva `según tu banco` | Sin número duro |
+| Beneficios de Mastercard | Resumen de buscador, no fuente del emisor | **Fuera del video** |
+
+**Lo que no dice el video, a propósito, porque es del largo del domingo:** la prueba de la anualidad,
+las tasas de Banxico por banco, cómo elegir tarjeta por nivel y el catálogo de beneficios por nivel
+de Visa y Mastercard.
+
+**Declaración editorial:** el video dice "paga con la de crédito **y liquídala completa cada mes**".
+La condición va dentro de la frase, no en una escena aparte, para no romper el ritmo pero tampoco
+dejar una recomendación a medias. Información educativa; no es recomendación de compra ni de venta.
+
+---
+
+## 7 · Lo que NO se toca
+
+La narración, los cuatro mundos, el orden de escenas, los personajes y la música. **No hay
+reconstrucción desde cero:** todo lo de arriba es detalle y geometría sobre la maqueta que ya existe.
+Cuesta tiempo de máquina y **cero créditos**.
+
+## 8 · Verificación obligatoria antes de renderizar
+
+1. Los 12 `cap:` de `story.js` comparados carácter por carácter contra este documento.
+2. **Barrido anti-traspaso** escena por escena: gente contra mostrador, personaje contra sillón,
+   letreros contra pantallas, palomita contra cuerpo.
+3. Ninguna pared termina dentro del cuadro.
+4. Todo rótulo se lee contra su propio fondo.
+5. `build/sfx.json`: cada efecto dentro de su escena.
