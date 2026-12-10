@@ -1,18 +1,24 @@
-# Publicación · Nvidia no falseó sus cuentas. Falló quien las vigila
+# Publicación · Nvidia no entregó sus números a tiempo
 
 ## ✅ Texto para copiar y pegar
 ```
-El 4 de diciembre Nvidia avisó a la SEC que su reporte trimestral llegaría tarde, y explicó por qué: identificó debilidades materiales en su control interno sobre la información financiera.
+Nvidia no entregó sus números a tiempo.
 
-Eso NO significa que haya falseado sus cuentas, y conviene decirlo con las palabras del propio documento: estas debilidades no causaron un error en los estados financieros que ya había publicado.
+Las empresas que cotizan en bolsa tienen que reportar sus resultados cada tres meses ante la SEC, que es la autoridad que vigila la bolsa en Estados Unidos. El 4 de diciembre Nvidia avisó que el suyo llegaría tarde, y explicó por qué: encontró fallas en la forma en que se vigila a sí misma. En dos días la acción cayó 13%.
 
-Lo que sí cambió: el 3 de diciembre la empresa determinó que su conclusión de que esos controles funcionaban, y el dictamen de su auditor PricewaterhouseCoopers sobre ese mismo punto, ya no deben usarse.
+Qué pasó, en orden:
 
-¿Y qué es una debilidad material? No es un error en los números. Es un hueco por donde un error podría pasar sin que nadie lo detecte a tiempo. Nvidia reconoció dos: cierta información sobre relaciones no llegaba a quienes preparan los estados financieros, y los reportes hechos a su línea ética no se escalaron a quien debía recibirlos.
+El 8 de noviembre el Consejo de la empresa abrió una investigación interna. Sigue abierta y nadie ha sido declarado culpable de nada.
 
-Todo esto viene de una investigación independiente que el Consejo abrió el 8 de noviembre. Sigue abierta y nadie ha sido declarado culpable de nada.
+El 3 de diciembre la empresa concluyó que su propia revisión de controles, y el dictamen de su auditor PricewaterhouseCoopers sobre ese punto, ya no deben usarse.
 
-Mientras tanto, el negocio: en el trimestre terminado el 25 de octubre vendió 115,844 millones de dólares, el doble que un año antes, con 65,287 millones de utilidad neta. La acción cerró hoy en 132.82 dólares, 44% abajo de su máximo de los últimos doce meses.
+El 4 de diciembre avisó a la autoridad que el reporte llegaría tarde.
+
+¿Y esto qué significa? Esta es la parte que se está contando mal. NO significa que sus cuentas estén mal. La propia empresa escribió que estas fallas no causaron ningún error en los números que ya había publicado. Lo que se cayó es el sello de que alguien los estaba vigilando bien.
+
+Las dos fallas que reconoció: cierta información sobre relaciones personales no llegaba a quienes preparan los estados financieros, y los reportes que la gente hizo a su línea ética interna no se escalaron a quien debía recibirlos.
+
+Mientras tanto, el negocio no se frenó: en el trimestre terminado el 25 de octubre vendió 115,844 millones de dólares, el doble que un año antes, con 65,287 millones de utilidad neta. La acción cerró el miércoles 9 de diciembre en 132.82 dólares, 44% abajo de su máximo de los últimos doce meses.
 
 ¿Qué pesa más: lo que una empresa vende o quién revisa sus cuentas?
 
