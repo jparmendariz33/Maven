@@ -910,3 +910,22 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 **Short derivado (miércoles 24 nov 2027):** Lo que aprendí en un año  
 **Datos a verificar al escribir:** analíticas reales del canal  
 *Producción automática: lunes 22 nov 2027 · Publica: domingo 28 nov 2027 10:00 · Carpeta: `largos/2027-11-28/`*
+
+## Cambio del largo del 13 dic (JP, 10 dic 2026)
+
+**Ya NO es "La burbuja puntocom: ¿se parece a la IA de hoy?".** JP: *"el video largo, yo creo que ya no
+va a ser lo de la IA y el puntocom, sino que me gustaría hacer este short mucho más largo, pero de por
+qué debes nunca usar tu tarjeta de débito y más bien usar tu tarjeta de crédito."*
+
+El largo del domingo 13 es **la versión larga de la historia 3D del jueves 10**, y eso le da al corto
+algo concreto que prometer. Lo que el short deja fuera a propósito y el largo tiene que cubrir:
+- **La prueba de la anualidad**: $585 de rendimiento + $960 de puntos = $1,545 al año contra lo que
+  cuesta la tarjeta. Era el remate del short y en 84 s con cinco mundos no cabía.
+- **Las tasas de Banxico (tabla CF840)**: 22.82% todos los clientes · 36.29% no totaleros · 51.34% no
+  totaleros sin promociones, y la definición de "totalero" con tasa efectiva cero. Es el costo del lado
+  malo de la conducta y en el largo sí hay espacio para tratarlo con justicia.
+- **Cómo elegir la tarjeta** por nivel, que es lo que el short promete en el pizarrón.
+- **Los beneficios por nivel de Visa**, verificados el 10 dic en visa.com.mx. Mastercard sigue pendiente:
+  su sitio rechaza el acceso automatizado.
+
+El guion viejo del puntocom se queda en `largos/2026-12-13/guion.md` como banco de ideas para otro domingo.

@@ -73,6 +73,25 @@ videos como en publicaciones. *"Creo que nosotros podemos aprovechar eso, pero h
 entretenido en cuanto a visibilidad 3D."* O sea: **el ángulo y el gancho se aprenden de ellos; la
 ejecución visual es lo nuestro y ahí hay que ganarles.** Nunca copiar texto ni estructura literal.
 
+## Lo narrado se ve, y lo que se ve tiene un porqué (JP, 10 dic 2026 — "eso es de ley")
+
+*"Todo lo que se esté narrando, y eso es de ley, debe estar incluido en la narración y en lo que se ve
+visualmente. No debe haber algo que estés narrando que no se pueda ver. Ya sea con una gráfica, ya sea
+si mencionas un avión, que aparezca un avión."*
+
+La primera mitad ya estaba escrita (regla del rótulo, 14 nov). **La segunda mitad es nueva y es la que
+faltaba:**
+
+*"Pero obviamente todo en una historia. O sea, que no pongas cosas al azar nada más porque lo estamos
+narrando. Tiene que haber un porqué y un contexto y un mundo."*
+
+O sea: **que el avión aparezca no basta; tiene que aparecer porque alguien canjeó sus puntos.** Un
+objeto que ilustra una palabra y nada más es una pegatina sobre la escena, y se nota. El filtro, antes
+de meter cualquier objeto: *¿qué lo trajo aquí, y qué mundo lo contiene?* Si la respuesta es "lo dice la
+voz", está mal puesto.
+De aquí sale la estructura por **mundos**: cada idea del guion vive en un lugar propio con su luz y su
+causa, y los objetos de esa idea nacen ahí. No un mundo por escena: **un mundo por idea.**
+
 **Antes de construir cualquier pieza (JP, 27 nov 2026):** el `guion.md` con el formato de
 [`plan/guion-de-rodaje.md`](plan/guion-de-rodaje.md) va **primero** y necesita el OK de JP; y antes de
 renderizar se corre el **CHECKLIST ANTES DE RENDERIZAR** de
