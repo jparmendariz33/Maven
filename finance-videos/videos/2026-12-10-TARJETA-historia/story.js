@@ -94,13 +94,51 @@ function tarjeta(L, texto, col, ink) {
 // ---------------------------------------------------------------- MUNDO 1 · la tienda
 const worlds = {
   tienda(L) {
-    const w = L.cineWorld({ bg: '#C9D4DC', bg2: '#E3E9EC', floor: '#BFC8CE', hemi: .78,
-      key: 2.5, keyPos: [-7, 16, 11], keyCol: '#F2F6FA', rim: 1.9, rimPos: [10, 8, -12], rimCol: '#DCE6F2',
-      fill: .5, fillCol: '#CFE0F2', fog: [34, 96], shadow: 24 });
+    const w = L.cineWorld({ bg: '#C9D4DC', bg2: '#E3E9EC', floor: '#6B5240', hemi: 1.08,
+      key: 3.2, keyPos: [-7, 16, 11], keyCol: '#FFF8EC', rim: 2.3, rimPos: [10, 8, -12], rimCol: '#DCE6F2',
+      fill: .78, fillCol: '#E2EAF2', fog: [38, 110], shadow: 24 });
 
-    // --- pared de 6 televisiones (fondo)
-    const pared = L.mesh(new L.THREE.BoxGeometry(13, 7.2, .5), L.clay2('#AEB8C0', .92)); // z atrás
-    pared.position.set(0, 3.6, -11); w.scene.add(pared);
+    // --- EL VOLUMEN (JP, 10 dic 2026): la pared sube por encima del cuadro, hay techo con
+    // luminarias y al fondo el pasillo CONTINÚA. Un mundo es un cuarto, no un telón.
+    const pared = L.mesh(new L.THREE.BoxGeometry(13, 18, .5), L.clay2('#AEB8C0', .92));
+    pared.position.set(0, 9, -11); w.scene.add(pared);
+    // la pared no es una plancha lisa: lleva pilastras verticales como las de tu referencia
+    for (let i = -4; i <= 4; i++) {
+      const pil = L.mesh(new L.THREE.BoxGeometry(.5, 18, .22), L.clay2('#BCC5CC', .9));
+      pil.position.set(i * 1.55, 9, -10.72); w.scene.add(pil);
+    }
+    const cornisa = L.mesh(new L.THREE.BoxGeometry(13.4, .5, .55), L.clay2('#D4DAE0', .9));
+    cornisa.position.set(0, 7.3, -10.6); w.scene.add(cornisa);
+    // el pasillo sigue a los dos lados: pared más lejos y más clara = profundidad
+    [-11.6, 11.6].forEach(x => {
+      const f = L.mesh(new L.THREE.BoxGeometry(10.5, 18, .5), L.clay2('#C6CED4', .95));
+      f.position.set(x, 9, -19); w.scene.add(f);
+      // estantes iluminados de la sección de allá
+      for (let i = 0; i < 3; i++) {
+        const e = L.rbox(8.6, .22, 1.1, .05, L.clay2('#D9D2BE', .9));
+        e.position.set(x, 1.5 + i * 1.5, -18.2); w.scene.add(e);
+        for (let j = 0; j < 7; j++) {
+          const c = ['#BB6F58', '#4173D1', '#7E8C54', '#C7A317', '#E8CDB0'][(i * 7 + j) % 5];
+          const b = L.rbox(.55, .8, .5, .06, L.clay2(c, .95));
+          b.position.set(x - 3.6 + j * 1.2, 2.0 + i * 1.5, -18.2); w.scene.add(b);
+        }
+      }
+    });
+    // paredes laterales, para que el cuarto cierre
+    [-17, 17].forEach(x => {
+      const m = L.mesh(new L.THREE.BoxGeometry(.5, 18, 30), L.clay2('#B8C1C8', .95));
+      m.position.set(x, 9, -5); w.scene.add(m);
+    });
+    // techo + luminarias empotradas en perspectiva
+    const techo = L.mesh(new L.THREE.BoxGeometry(34, .5, 32),
+      new L.THREE.MeshStandardMaterial({ color: '#F2F4F6', emissive: '#FFFFFF', emissiveIntensity: .16, roughness: .95 }));
+    techo.position.set(0, 12.6, -5); w.scene.add(techo);
+    for (let i = 0; i < 9; i++) for (const lx of [-8.5, 0, 8.5]) {
+      const lu = L.mesh(new L.THREE.BoxGeometry(2.4, .12, .5),
+        new L.THREE.MeshStandardMaterial({ color: '#FFFFFF', emissive: '#FFF6E2', emissiveIntensity: 2.6, roughness: .9 }));
+      lu.position.set(lx, 12.3, -18 + i * 3.1); w.scene.add(lu);
+    }
+    // (el letrero de sección se quitó: caía justo detrás del rótulo, que manda en el 49% de arriba)
     w.tv = []; w.tvAviso = [];
     for (let i = 0; i < 6; i++) {
       const x = -3.5 + (i % 3) * 3.5, y = 4.5 - Math.floor(i / 3) * 2.1;
@@ -111,7 +149,7 @@ const worlds = {
 
     // --- dos perchas de ropa (media distancia izquierda)
     w.ropa = [];
-    [[-7.2, -5.6], [-7.2, -2.4]].forEach(([x, z]) => {
+    [[-4.9, -7.4], [-5.4, -4.6], [5.1, -7.0]].forEach(([x, z]) => {
       const poste = L.mesh(new L.THREE.CylinderGeometry(.07, .07, 2.4, 10), L.clay2('#9AA3AA', .5));
       poste.position.set(x, 1.2, z); w.scene.add(poste);
       const barra = L.mesh(new L.THREE.CylinderGeometry(.055, .055, 3.1, 10), L.clay2('#9AA3AA', .5));
@@ -122,6 +160,24 @@ const worlds = {
         pr.position.set(x, 1.62, z - 1.4 + i * .33); w.scene.add(pr); w.ropa.push(pr);
       }
     });
+
+    // --- mesa de cajas de regalo envueltas (temporada)
+    const mesaR = L.rbox(3.2, .16, 1.8, .05, L.clay2('#C9B089', .9));
+    mesaR.position.set(4.7, .92, -3.4); w.scene.add(mesaR);
+    [[-.26, .95], [.3, .96], [.92, .95], [-.95, .96]].forEach(([px, py], i) => {
+      const pata = L.mesh(new L.THREE.CylinderGeometry(.06, .06, .92, 8), L.clay2('#8C7A5E', .7));
+      pata.position.set(4.7 + px * 2.6, .46, -3.4 + (i % 2 ? .62 : -.62)); w.scene.add(pata);
+    });
+    [['#BB6F58', '#E8CDB0', -1.0, .55], ['#4173D1', '#C7A317', -.1, .7], ['#7E8C54', '#E8E3D2', .95, .48]]
+      .forEach(([cc, lazo, dx, lado], i) => {
+        const caja = L.rbox(lado, lado * .8, lado, .05, L.clay2(cc, .95));
+        caja.position.set(4.7 + dx, 1.0 + lado * .4, -3.4 + (i - 1) * .25); w.scene.add(caja);
+        const cinta = L.rbox(lado * 1.02, lado * .82, lado * .16, .03, L.clay2(lazo, .9));
+        cinta.position.copy(caja.position); w.scene.add(cinta);
+        const moño = L.mesh(new L.THREE.TorusGeometry(lado * .17, lado * .055, 8, 14), L.clay2(lazo, .9));
+        moño.rotation.x = Math.PI / 2; moño.position.set(caja.position.x, caja.position.y + lado * .42, caja.position.z);
+        w.scene.add(moño);
+      });
 
     // --- letreros de precio colgando del techo
     w.letreros = [];
@@ -148,8 +204,20 @@ const worlds = {
     // la terminal: cuerpo inclinado, pantallita y ranura
     const term = new L.THREE.Group(); term.position.set(2.1, 1.06, 1.9); term.rotation.y = -.35; w.scene.add(term);
     const cuerpo = L.rbox(.62, .18, .92, .05, L.clay2('#303840', .55)); cuerpo.position.y = .09; term.add(cuerpo);
-    const alza = L.rbox(.62, .5, .36, .05, L.clay2('#394149', .55)); alza.position.set(0, .3, -.26); alza.rotation.x = -.26; term.add(alza);
-    w.termPant = viva(L, .5, .3, 384, 1.2); w.termPant.position.set(0, .32, -.07); w.termPant.rotation.x = -.26 - Math.PI / 2 + 1.35; term.add(w.termPant);
+    // el alza sube y la pantalla va de FRENTE, no tumbada (JP, 10 dic 2026)
+    const alza = L.rbox(.62, .74, .18, .05, L.clay2('#394149', .55));
+    alza.position.set(0, .46, -.33); alza.rotation.x = -.16; term.add(alza);
+    w.termPant = viva(L, .5, .5, 384, 1.25);
+    w.termPant.position.set(0, .5, -.235); w.termPant.rotation.x = -.16; term.add(w.termPant);
+    // TECLADO NUMÉRICO: a la terminal le faltaban los números (JP, 10 dic 2026)
+    const TEC = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['←', '0', '✓']];
+    TEC.forEach((fila, r) => fila.forEach((num, c) => {
+      const esOk = num === '✓', esDel = num === '←';
+      const tecla = L.label3d(num, .14, .1, { bg: esOk ? '#4E7A3A' : esDel ? '#8A4232' : '#D8D2C0',
+        ink: esOk || esDel ? '#F2EEDF' : '#20282E', font: '800 110px Unbounded', pw: 256 });
+      tecla.rotation.x = -Math.PI / 2 + .06;
+      tecla.position.set(-.17 + c * .17, .19, -.06 + r * .15); term.add(tecla);
+    }));
     const ranura = L.mesh(new L.THREE.BoxGeometry(.3, .02, .05), L.clay2('#15191D', .4)); ranura.position.set(0, .185, .3); term.add(ranura);
     w.term = term;
 
@@ -167,18 +235,26 @@ const worlds = {
     w.cero.visible = false; w.scene.add(w.cero);
 
     // --- la tache y la palomita (dos barras cada una, sobre el mostrador)
-    const marca = (col, angs) => { const g = new L.THREE.Group();
-      angs.forEach(([a, lx, ox, oy]) => { const b = L.rbox(lx, .3, .14, .07, L.clay2(col, .5, .3));
-        b.rotation.z = a; b.position.set(ox, oy, 0); g.add(b); }); return g; };
-    w.tache = marca(ROJO, [[.78, 1.5, 0, 0], [-.78, 1.5, 0, 0]]);
-    w.palo = marca(VERDE, [[-.9, .62, -.26, -.17], [.62, 1.3, .24, .1]]);
-    [w.tache, w.palo].forEach(g => { g.position.set(2.12, 1.95, 2.62); g.visible = false; w.scene.add(g); });
+    // el sello de aprobado/rechazado: una INSIGNIA, no dos palos sueltos. La cruz y la palomita
+    // viven DENTRO de su placa (JP, 10 dic 2026: "la palomita se sale del rectángulo") y son
+    // chicas, porque el cierre es un primer plano y aquí cualquier barra larga cruza la cara.
+    const marca = (col, fondo, angs) => {
+      const g = new L.THREE.Group();
+      const placa = L.rbox(.92, .92, .12, .22, L.clay2(fondo, .55)); g.add(placa);
+      const aro = L.rbox(1.04, 1.04, .07, .26, L.clay2(col, .5, .25)); aro.position.z = -.04; g.add(aro);
+      angs.forEach(([a, lx, ox, oy]) => { const b = L.rbox(lx, .15, .1, .05, L.clay2('#F6F2E4', .4, .18));
+        b.rotation.z = a; b.position.set(ox, oy, .09); g.add(b); });
+      return g;
+    };
+    w.tache = marca(ROJO, '#8C3A24', [[.78, .62, 0, 0], [-.78, .62, 0, 0]]);
+    w.palo = marca(VERDE, '#3E5230', [[-.9, .3, -.14, -.08], [.62, .5, .09, .06]]);
+    [w.tache, w.palo].forEach(g => { g.position.set(2.5, 2.3, 2.66); g.visible = false; w.scene.add(g); });
 
     // --- la gente: el comprador, la cajera y tres que pasan
     w.per = L.actor({ shirt: '#2F5CB4', pants: '#3A4450', shoes: '#E8E3D2', hair: '#2A1C14', hairStyle: 'short', collar: 'tee', seed: 7 });
     w.per.position.set(1.3, 0, 3.1); w.scene.add(w.per);
     w.caja = L.actor({ shirt: '#7E8C54', pants: '#39414A', shoes: '#2A2A2A', hair: '#1E1510', hairStyle: 'side', collar: 'suit', seed: 23 });
-    w.caja.position.set(.2, 0, .45); w.caja.rotation.y = Math.PI; w.scene.add(w.caja);
+    w.caja.position.set(.2, 0, .2); w.caja.rotation.y = Math.PI; w.scene.add(w.caja);
     w.extras = [
       L.actor({ shirt: '#BB6F58', pants: '#2F3842', shoes: '#D8D2C0', hair: '#3B2A1E', hairStyle: 'mop', seed: 41 }),
       L.actor({ shirt: '#C7A317', pants: '#44505C', shoes: '#E8E3D2', hair: '#17110C', hairStyle: 'short', seed: 52 }),
@@ -207,10 +283,20 @@ const worlds = {
             pinta(g, W2, H2, '#16222C', [['ESTE DOMINGO', .26, H2 * .125, ORO],
               ['10:00', .56, H2 * .26, TINTA], ['tarjeta de crédito', .85, H2 * .095, '#A9BCCB', 500]]);
           } else {
-            // contenido de tienda que CAMBIA: tres láminas que rotan, desfasadas por pantalla
-            const f = Math.floor(t * .7 + i * .13) % 3;
-            const fondo = ['#8FA7B8', '#A8B5A0', '#C2A882'][f];
-            pinta(g, W2, H2, fondo, [[['OFERTA', 'TEMPORADA', 'NUEVO'][f], .5, H2 * .26, '#1B242B']]);
+            // seis láminas distintas que rotan y van desfasadas pantalla por pantalla (JP, 10 dic):
+            // "que no estén estáticas, que aparezcan diferentes imágenes… 50%, promoción, oferta"
+            const LAM = [
+              ['50%', 'DE DESCUENTO', '#C9603F', '#FFF1E2'],
+              ['2x1', 'EN SELECCIÓN', '#2F5CB4', '#E7EFFA'],
+              ['OFERTA', 'SOLO HOY', '#7E8C54', '#F1F4E6'],
+              ['TEMPORADA', 'NUEVA COLECCIÓN', '#C7A317', '#2A2112'],
+              ['-30%', 'SEGUNDA PRENDA', '#43566B', '#E8EFF4'],
+              ['MSI', 'HASTA 12 MESES', '#8A5B3C', '#FBEEE0'],
+            ];
+            const f = Math.floor(t * .55 + i * .77) % 6, [t1, t2, fondo, tinta] = LAM[f];
+            pinta(g, W2, H2, fondo, [[t1, .38, H2 * .3, tinta], [t2, .72, H2 * .11, tinta, 600]]);
+            // una barra de color abajo, para que la lámina no sea solo texto
+            g.fillStyle = tinta; g.globalAlpha = .22; g.fillRect(0, H2 * .86, W2, H2 * .14); g.globalAlpha = 1;
           }
         });
       });
@@ -232,7 +318,7 @@ const worlds = {
     };
     w.marca = (kT, kP) => {
       w.tache.visible = kT > .01; w.palo.visible = kP > .01;
-      w.tache.scale.setScalar(Math.max(.001, kT)); w.palo.scale.setScalar(Math.max(.001, kP));
+      w.tache.scale.setScalar(Math.max(.001, kT) * .66); w.palo.scale.setScalar(Math.max(.001, kP) * .66);
       w.tache.rotation.z = (1 - kT) * .5; w.palo.rotation.z = (1 - kP) * -.4;
     };
     w.estampa = (kS, kC) => {
@@ -241,18 +327,24 @@ const worlds = {
       w.sello.material.opacity = kS; w.sello.material.transparent = true;
       w.cero.position.set(3.25, 2.42, 2.5); w.cero.scale.setScalar(Math.max(.001, L.back(kC)));
     };
-    // la gente cruza DE VERDAD: cada uno su carril, su velocidad y su desfase
+    // NADIE PASA POR DETRÁS DEL MOSTRADOR (JP, 10 dic 2026). No se acomoda a ojo: el mostrador
+    // fija una línea y la geometría la respeta. Detrás solo cabe la cajera; el comprador y TODOS
+    // los que cruzan van delante. Mostrador en z 1.6, fondo 1.9 → su cara frontal está en 2.55.
+    const Z_MOSTRADOR = 1.6, FONDO_MOSTRADOR = 1.9;
+    w.zCliente = Z_MOSTRADOR + FONDO_MOSTRADOR / 2 + .6;   // 3.15 · de aquí para acá, todo el mundo
+    // y los que SOLO pasan van aún más al frente, para no encimarse con quien está pagando
+    w.zCajera = Z_MOSTRADOR - FONDO_MOSTRADOR / 2 - .45;   // 0.20 · solo ella
     w.mueve = (t, q) => {
       const a = w.extras[0], b = w.extras[1], c = w.extras[2];
-      const xa = ((t * 1.25 + 1.2) % 16) - 8;
-      a.position.set(xa, 0, -1.2); a.rotation.y = Math.PI / 2;
+      const xa = -11.5 + ((t * 1.25 + 1.2) % 9);      // carril izquierdo
+      a.position.set(xa, 0, w.zCliente + 3.4); a.rotation.y = Math.PI / 2;
       L.pose(a, { walk: q * 7.2, amp: .5, lid: Math.max(.12, L.blink(q, 1)), head: [0, -.2, 0], smile: .3 });
-      w.carrito.position.set(xa - .75, 0, -1.2); w.carrito.rotation.y = Math.PI / 2;
-      const xb = 7.5 - ((t * 1.05 + 5.4) % 16);
-      b.position.set(xb, 0, -3.4); b.rotation.y = -Math.PI / 2;
+      w.carrito.position.set(xa - .75, 0, w.zCliente + 3.4); w.carrito.rotation.y = Math.PI / 2;
+      const xb = 12 - ((t * 1.05 + 5.4) % 9);         // carril derecho
+      b.position.set(xb, 0, w.zCliente + 5.1); b.rotation.y = -Math.PI / 2;
       L.pose(b, { walk: q * 6.6, amp: .46, lid: Math.max(.12, L.blink(q, 2)), head: [0, .18, 0], armR: [.2, .15, .9, 1], smile: .2 });
-      w.bolsa.position.set(xb + .5, .62, -3.4);
-      c.position.set(-3.5, 0, .5); c.rotation.y = Math.PI - .5;
+      w.bolsa.position.set(xb + .5, .62, w.zCliente + 5.1);
+      c.position.set(-3.9, 0, w.zCliente + 1.4); c.rotation.y = Math.PI - .5;
       L.pose(c, { walk: null, lid: Math.max(.12, L.blink(q, 3)), head: [.06, .3, 0], armL: [.15, .1, .5], bob: Math.sin(t * 1.7) * .02, smile: .25 });
       w.ropa.forEach((p, i) => { p.rotation.z = Math.sin(t * 1.6 + i * .5) * .045; });
       w.letreros.forEach((l, i) => { l.rotation.z = Math.sin(t * 1.1 + i) * .05; });
@@ -268,47 +360,94 @@ const worlds = {
 
   // ---------------------------------------------------------------- MUNDO 2 · la mesa de su casa
   casa(L) {
-    const w = L.cineWorld({ bg: '#E7DEC6', bg2: '#F2EBD8', floor: '#D6CBB0', hemi: .62,
-      key: 3.1, keyPos: [-10, 9, 8], keyCol: '#FFE6BE', rim: 2.2, rimPos: [9, 7, -9], rimCol: '#FFD7A4',
-      fill: .42, fillCol: '#CFE0F2', fog: [30, 80], shadow: 18 });
+    const w = L.cineWorld({ bg: '#E7DEC6', bg2: '#F2EBD8', floor: '#9C7549', hemi: .92,
+      key: 3.4, keyPos: [-10, 11, 8], keyCol: '#FFEFD2', rim: 2.4, rimPos: [9, 8, -9], rimCol: '#FFE2BC',
+      fill: .62, fillCol: '#CFE0F2', fog: [34, 92], shadow: 18 });
 
-    // --- la pared y la ventana con luz de tarde
-    const muro = L.mesh(new L.THREE.BoxGeometry(16, 9, .4), L.clay2('#DED3B8', .95));
-    muro.position.set(0, 4.5, -5.2); w.scene.add(muro);
-    const vent = viva(L, 3.6, 4.2, 384, .8); vent.position.set(-3.4, 3.5, -4.97); w.scene.add(vent);
-    w.vent = vent;
-    const marcoV = L.mesh(new L.THREE.BoxGeometry(3.9, 4.5, .16), L.clay2('#C0B393', .8));
-    marcoV.position.set(-3.4, 3.5, -5.04); w.scene.add(marcoV);
-    const luzV = new L.THREE.PointLight('#FFD9A0', 26, 22); luzV.position.set(-3.1, 3.4, -3.6); w.scene.add(luzV);
+    // --- EL DEPARTAMENTO FRENTE AL MAR (JP, 10 dic 2026: "ponle un ventanal, que se vea el mar
+    // de fondo, el cielo, y que se vea el mar moviéndose o unos botes").
+    // El cuarto CIERRA: ventanal de piso a techo, muro a la derecha, techo con su lámpara.
+    const ALTO_CUARTO = 9.6, Z_FONDO = -6.2;
+    // el ventanal: un lienzo vivo con cielo, nubes, mar y botes que se mueven
+    const vent = viva(L, 10.4, 8.4, 1024, .62);
+    vent.position.set(-2.8, 4.3, Z_FONDO); w.scene.add(vent); w.vent = vent;
+    // los parteluces del ventanal, por delante del vidrio
+    [-8, -5.4, -2.8, -.2, 2.4].forEach(x => {
+      const b = L.mesh(new L.THREE.BoxGeometry(.16, 8.6, .14), L.clay2('#E6E0CE', .7));
+      b.position.set(x, 4.3, Z_FONDO + .12); w.scene.add(b);
+    });
+    [1.1, 6.6].forEach(y => {
+      const b = L.mesh(new L.THREE.BoxGeometry(10.6, .14, .14), L.clay2('#E6E0CE', .7));
+      b.position.set(-2.8, y, Z_FONDO + .12); w.scene.add(b);
+    });
+    // muro a la derecha, cortinas a la izquierda, paredes laterales y techo
+    const muroD = L.mesh(new L.THREE.BoxGeometry(6.6, ALTO_CUARTO, .4), L.clay2('#E4DAC2', .95));
+    muroD.position.set(6.9, ALTO_CUARTO / 2, Z_FONDO); w.scene.add(muroD);
+    const cort = L.mesh(new L.THREE.BoxGeometry(1.5, 8.6, .3), L.clay2('#D9CFB6', .96));
+    cort.position.set(-8.6, 4.3, Z_FONDO + .3); w.scene.add(cort);
+    [-9.4, 9.2].forEach(x => {
+      const m = L.mesh(new L.THREE.BoxGeometry(.4, ALTO_CUARTO, 14), L.clay2('#DED3B8', .96));
+      m.position.set(x, ALTO_CUARTO / 2, -1); w.scene.add(m);
+    });
+    const techoC = L.mesh(new L.THREE.BoxGeometry(19, .4, 15), L.clay2('#F0EADA', .96));
+    techoC.position.set(0, ALTO_CUARTO, -1); w.scene.add(techoC);
+    // lámpara colgante sobre la mesa
+    const cable = L.mesh(new L.THREE.CylinderGeometry(.02, .02, 2.6, 6), L.clay2('#8C8470', .7), false);
+    cable.position.set(0, 8.4, -1.2); w.scene.add(cable);
+    const pantL = L.mesh(new L.THREE.ConeGeometry(.78, .62, 18, 1, true), L.clay2('#C9B089', .6));
+    pantL.position.set(0, 6.9, -1.2); w.scene.add(pantL);
+    const foco = L.mesh(new L.THREE.SphereGeometry(.17, 12, 10),
+      new L.THREE.MeshStandardMaterial({ color: '#FFF4DC', emissive: '#FFEBC4', emissiveIntensity: 2.4, roughness: .9 }));
+    foco.position.set(0, 6.72, -1.2); w.scene.add(foco);
+    const luzV = new L.THREE.PointLight('#FFE6BE', 22, 20); luzV.position.set(-2.4, 4.4, -2.6); w.scene.add(luzV);
     w.luzV = luzV;
+    // cuadro en el muro
+    const cuad = L.label3d('', 1.9, 2.4, { bg: '#B7C6CE', ink: '#B7C6CE', font: '400 20px Unbounded', pw: 256 });
+    cuad.position.set(3.9, 5.6, Z_FONDO + .30); w.scene.add(cuad);
+    const marcoC = L.mesh(new L.THREE.BoxGeometry(2.14, 2.64, .1), L.clay2('#8E6540', .7));
+    marcoC.position.set(5.2, 5.6, Z_FONDO + .18); w.scene.add(marcoC);
 
-    // --- el calendario, con hojas que se arrancan
-    const calBase = L.mesh(new L.THREE.BoxGeometry(2.3, 2.7, .08), L.clay2('#C2B596', .9));
-    calBase.position.set(2.6, 4.1, -4.98); w.scene.add(calBase);
-    w.hojas = [];
-    for (let i = 0; i < 7; i++) {
-      const h = viva(L, 2.05, 2.4, 384, .18);
-      h.position.set(2.6, 4.1, -4.9 + i * .012); w.scene.add(h); w.hojas.push(h);
-    }
-    w.roja = L.label3d('15', .62, .52, { bg: ROJO, ink: '#FFF4E2', font: '900 230px Unbounded', pw: 384 });
-    w.roja.position.set(3.18, 3.42, -4.82); w.roja.visible = false; w.scene.add(w.roja);
+    // --- EL CICLO DE LA TARJETA (la referencia que mandó JP el 10 dic 2026): un diagrama colgado
+    // en el muro que APARECE POR PARTES — periodo de compras, fecha de corte, periodo de pago.
+    w.ciclo = viva(L, 5.2, 3.0, 1024, .5);
+    w.ciclo.position.set(5.2, 2.6, Z_FONDO + .30); w.scene.add(w.ciclo);
+    const marcoD = L.mesh(new L.THREE.BoxGeometry(5.44, 3.24, .1), L.clay2('#8E6540', .7));
+    marcoD.position.set(3.9, 2.6, Z_FONDO + .18); w.scene.add(marcoD);
 
     // --- la mesa
-    const mesa = L.rbox(6.4, .22, 3.1, .05, L.clay2('#A8794E', .72));
-    mesa.position.set(0, 1.18, -1.2); w.scene.add(mesa);
-    [[-2.7, -2.4], [2.7, -2.4], [-2.7, .0], [2.7, .0]].forEach(([x, z]) => {
-      const p = L.mesh(new L.THREE.CylinderGeometry(.11, .11, 1.18, 10), L.clay2('#8E6540', .78));
-      p.position.set(x, .59, z); w.scene.add(p); });
-    // la silla al fondo y la planta
-    const sil = L.rbox(1.1, .12, 1.1, .05, L.clay2('#8E6540', .8)); sil.position.set(0, .82, -3.3); w.scene.add(sil);
-    const resp = L.rbox(1.1, 1.3, .12, .05, L.clay2('#8E6540', .8)); resp.position.set(0, 1.5, -3.8); w.scene.add(resp);
+    // mesa de centro (antes era de comedor y le llegaba al pecho estando sentado)
+    const mesa = L.rbox(5.2, .18, 2.3, .05, L.clay2('#A8794E', .72));
+    mesa.position.set(0, .66, -1.5); w.scene.add(mesa);
+    [[-2.2, -2.1], [2.2, -2.1], [-2.2, -.9], [2.2, -.9]].forEach(([x, z]) => {
+      const p = L.mesh(new L.THREE.CylinderGeometry(.09, .09, .66, 10), L.clay2('#8E6540', .78));
+      p.position.set(x, .33, z); w.scene.add(p); });
+    // --- el sofá (él va SENTADO, no de pie) y el tapete
+    const Z_SOFA = -3.5, Y_COJIN = 1.02;
+    const base = L.rbox(3.4, .5, 1.5, .12, L.clay2('#D8CFBC', .95));
+    base.position.set(0, .72, Z_SOFA); w.scene.add(base);
+    const cojin = L.rbox(3.1, .34, 1.3, .14, L.clay2('#E4DCCB', .97));
+    cojin.position.set(0, Y_COJIN, Z_SOFA); w.scene.add(cojin);
+    const respaldo = L.rbox(3.4, 1.35, .42, .14, L.clay2('#D8CFBC', .95));
+    respaldo.position.set(0, 1.48, Z_SOFA - .54); w.scene.add(respaldo);
+    [-1.6, 1.6].forEach(x => {
+      const br = L.rbox(.42, .95, 1.5, .14, L.clay2('#D0C6B2', .95));
+      br.position.set(x, 1.1, Z_SOFA); w.scene.add(br);
+    });
+    [[-1.0, '#BB6F58'], [1.05, '#7E8C54']].forEach(([x, c]) => {
+      const al = L.rbox(.62, .6, .2, .12, L.clay2(c, .96));
+      al.position.set(x, 1.4, Z_SOFA - .3); al.rotation.z = x < 0 ? .18 : -.18; w.scene.add(al);
+    });
+    w.yCojin = Y_COJIN + .17;
+    const tapete = L.rbox(5.4, .04, 3.0, .02, L.clay2('#C9BFA6', .98));
+    tapete.position.set(0, .03, -1.9); w.scene.add(tapete);
+    // la planta, junto al ventanal
     const maceta = L.mesh(new L.THREE.CylinderGeometry(.42, .32, .6, 14), L.clay2('#BB6F58', .9));
-    maceta.position.set(5.6, .3, -3.4); w.scene.add(maceta);
+    maceta.position.set(-7.2, .3, -4.2); w.scene.add(maceta);
     for (let i = 0; i < 5; i++) { const h = L.mesh(new L.THREE.SphereGeometry(.42 - i * .05, 14, 10), L.clay2(VERDE, .95));
-      h.position.set(5.6 + Math.sin(i * 2.1) * .3, .8 + i * .3, -3.4 + Math.cos(i * 2.1) * .25); w.scene.add(h); }
+      h.position.set(-7.2 + Math.sin(i * 2.1) * .3, .8 + i * .3, -4.2 + Math.cos(i * 2.1) * .25); w.scene.add(h); }
 
     // --- la bolsa de la tienda, con la compra asomando
-    w.bolsaC = new L.THREE.Group(); w.bolsaC.position.set(-2.1, 1.29, -1.5); w.scene.add(w.bolsaC);
+    w.bolsaC = new L.THREE.Group(); w.bolsaC.position.set(-2.3, .76, -2.1); w.scene.add(w.bolsaC);
     const bc = L.rbox(1.15, 1.3, .62, .05, L.clay2('#C2A882', .95)); bc.position.y = .65; w.bolsaC.add(bc);
     [[-.22, '#BB6F58'], [.2, '#4173D1']].forEach(([x, c], i) => {
       const pr = L.rbox(.4, .5, .14, .05, L.clay2(c, .95)); pr.position.set(x, 1.42, 0); w.bolsaC.add(pr); });
@@ -317,23 +456,24 @@ const worlds = {
 
     // --- la taza con humo
     const taza = L.mesh(new L.THREE.CylinderGeometry(.26, .2, .34, 18), L.clay2('#F2EEDF', .5));
-    taza.position.set(2.3, 1.46, -.4); w.scene.add(taza);
+    taza.position.set(1.9, .93, -1.0); w.scene.add(taza);
     const oreja = L.mesh(new L.THREE.TorusGeometry(.13, .035, 8, 16), L.clay2('#F2EEDF', .5), false);
-    oreja.position.set(2.58, 1.47, -.4); oreja.rotation.y = Math.PI / 2; w.scene.add(oreja);
+    oreja.position.set(2.18, .94, -1.0); oreja.rotation.y = Math.PI / 2; w.scene.add(oreja);
     w.humo = L.puffs(9, .22, .12, 17, '#F6F2E6');
-    w.humo.position.set(2.3, 1.68, -.4); w.scene.add(w.humo);
+    w.humo.position.set(1.9, 1.15, -1.0); w.scene.add(w.humo);
 
     // --- el estado de cuenta
     const edo = L.label3d('ESTADO DE CUENTA', 1.5, .95, { bg: '#F4F1E6', ink: '#6B6552', font: '700 86px Unbounded', pw: 512 });
-    edo.rotation.x = -Math.PI / 2; edo.position.set(-.1, 1.3, -2.3); edo.rotation.z = -.22; w.scene.add(edo);
+    edo.rotation.x = -Math.PI / 2; edo.position.set(-1.3, .77, -1.9); edo.rotation.z = -.22; w.scene.add(edo);
 
     // --- el celular, de pie contra la bolsa (la pantalla mira a cámara)
-    w.cel = new L.THREE.Group(); w.cel.position.set(1.1, 1.29, -1.1); w.cel.rotation.x = -.26; w.scene.add(w.cel);
+    w.cel = new L.THREE.Group(); w.cel.position.set(1.35, .76, -1.3); w.cel.rotation.x = -.26;
+    w.cel.scale.setScalar(.52); w.scene.add(w.cel);
     const car = L.rbox(1.12, 2.2, .08, .1, L.clay2('#20262C', .5)); car.position.y = 1.1; w.cel.add(car);
     w.pant = viva(L, 1.0, 2.0, 384, 1.15); w.pant.position.set(0, 1.1, .05); w.cel.add(w.pant);
 
     // --- la línea del tiempo sobre la mesa, con sus 12 marcas
-    w.linea = new L.THREE.Group(); w.linea.position.set(-.2, 1.3, -.55); w.scene.add(w.linea);
+    w.linea = new L.THREE.Group(); w.linea.position.set(-.2, .77, -1.15); w.scene.add(w.linea);
     const riel = L.mesh(new L.THREE.BoxGeometry(1, .02, .06), L.clay2('#6B6552', .8), false);
     riel.position.set(.5, 0, 0); w.linea.add(riel); w.riel = riel;
     w.marcas = [];
@@ -343,7 +483,7 @@ const worlds = {
     }
 
     // --- la barra de chocolate: 12 cuadros que se van
-    w.choco = new L.THREE.Group(); w.choco.position.set(-.2, 1.32, -1.85); w.scene.add(w.choco);
+    w.choco = new L.THREE.Group(); w.choco.position.set(-.75, .79, -1.55); w.scene.add(w.choco);
     const papel = L.rbox(3.1, .07, .95, .03, L.clay2('#4A3220', .8)); papel.position.set(1.35, -.03, 0); w.choco.add(papel);
     w.cuadros = [];
     for (let i = 0; i < 12; i++) {
@@ -359,33 +499,104 @@ const worlds = {
     // --- el personaje, sentado al fondo de la mesa
     w.per = L.actor({ shirt: '#2F5CB4', pants: '#3A4450', shoes: '#E8E3D2', hair: '#2A1C14', hairStyle: 'short', collar: 'tee', seed: 7 });
     w.per.position.set(0, 0, -3.1); w.scene.add(w.per);
+    // sentado de verdad: la cadera se hunde en el cojín, no flota encima
+    w.sienta = () => { w.per.position.set(-.1, w.yCojin - 1.34, -3.3); w.per.rotation.y = .06; };
 
     // ---------- API
-    w.ventana = (k) => {           // la luz de la tarde baja de tono
+    // EL MAR, VIVO: cielo con nubes que corren, horizonte, olas que avanzan y dos botes que
+    // se desplazan despacio. Es lo que pidió JP y es lo que da profundidad al cuarto.
+    w.ventana = (k, t = 0) => {
       w.vent.userData.pinta((g, W2, H2) => {
-        const gr = g.createLinearGradient(0, 0, 0, H2);
-        gr.addColorStop(0, k > .5 ? '#FFE3B0' : '#F0C79A'); gr.addColorStop(1, k > .5 ? '#FFD094' : '#D9A478');
-        g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
-        g.fillStyle = 'rgba(120,96,70,.35)'; g.fillRect(W2 / 2 - 6, 0, 12, H2); g.fillRect(0, H2 * .48 - 6, W2, 12);
+        const HOR = H2 * .54;
+        const cielo = g.createLinearGradient(0, 0, 0, HOR);
+        cielo.addColorStop(0, '#5E9BC9'); cielo.addColorStop(.7, '#A8CFE4'); cielo.addColorStop(1, '#DCEAF0');
+        g.fillStyle = cielo; g.fillRect(0, 0, W2, HOR);
+        // el sol
+        g.fillStyle = 'rgba(255,245,214,.95)';
+        g.beginPath(); g.arc(W2 * .74, HOR * .3, H2 * .055, 0, 7); g.fill();
+        // nubes que corren
+        g.fillStyle = 'rgba(255,255,255,.88)';
+        for (let i = 0; i < 5; i++) {
+          const cx = ((t * 7 + i * 260) % (W2 + 300)) - 150, cy = HOR * (.18 + (i % 3) * .17), r = H2 * (.028 + (i % 2) * .012);
+          for (let j = 0; j < 4; j++) { g.beginPath(); g.arc(cx + j * r * 1.15, cy - (j === 1 || j === 2 ? r * .45 : 0), r, 0, 7); g.fill(); }
+        }
+        // el mar
+        const mar = g.createLinearGradient(0, HOR, 0, H2);
+        mar.addColorStop(0, '#3E7FA8'); mar.addColorStop(1, '#1F4C6B');
+        g.fillStyle = mar; g.fillRect(0, HOR, W2, H2 - HOR);
+        // olas que avanzan hacia la orilla
+        g.strokeStyle = 'rgba(226,240,246,.55)';
+        for (let i = 0; i < 14; i++) {
+          const u = ((t * .055 + i / 14) % 1), y = HOR + (H2 - HOR) * u * u;
+          g.lineWidth = 2 + u * 7; g.beginPath();
+          for (let x = 0; x <= W2; x += 26) g.lineTo(x, y + Math.sin(x * .013 + t * 1.3 + i) * (3 + u * 9));
+          g.stroke();
+        }
+        // dos botes, uno de ida y otro de vuelta
+        const bote = (bx, by, esc, col) => {
+          const bob = Math.sin(t * .9 + bx) * esc * .1;
+          g.fillStyle = col;
+          g.beginPath(); g.moveTo(bx - esc, by + bob); g.lineTo(bx + esc, by + bob);
+          g.lineTo(bx + esc * .62, by + esc * .42 + bob); g.lineTo(bx - esc * .62, by + esc * .42 + bob); g.closePath(); g.fill();
+          g.fillStyle = '#F4F1E6';
+          g.beginPath(); g.moveTo(bx, by + bob); g.lineTo(bx, by - esc * 1.5 + bob); g.lineTo(bx + esc * .95, by + bob); g.closePath(); g.fill();
+        };
+        bote(((t * 9 + 200) % (W2 + 240)) - 120, HOR + (H2 - HOR) * .16, H2 * .022, '#28506B');
+        bote(W2 - (((t * 6 + 620) % (W2 + 240)) - 120), HOR + (H2 - HOR) * .33, H2 * .033, '#7A3F2E');
       });
-      w.vent.material.emissiveIntensity = mix(.5, .95, k); w.luzV.intensity = mix(14, 30, k);
+      w.vent.material.emissiveIntensity = mix(.5, .82, k); w.luzV.intensity = mix(14, 26, k);
     };
-    // el calendario arranca hojas: k 0..1 → cuántas se han ido
-    w.calendario = (k, kRojo) => {
-      const N = w.hojas.length;
-      w.hojas.forEach((h, i) => {
-        const idos = k * N, vol = L.clamp(idos - i);
-        h.visible = vol < .999;
-        h.rotation.z = vol * 1.5; h.position.x = 2.6 - vol * 2.1; h.position.y = 4.1 - vol * 2.4;
-        h.material.opacity = 1 - vol; h.material.transparent = true;
-        h.userData.pinta((g, W2, H2) => {
-          pinta(g, W2, H2, '#F4F1E6', [[['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'][i], .2, H2 * .1, '#8C8470', 700],
-            [String(8 + i), .56, H2 * .42, '#20282E']]);
-        });
+    // EL DIAGRAMA DEL CICLO, que aparece por partes (la referencia de JP del 10 dic 2026):
+    // k    → crece la barra del PERIODO DE COMPRAS y cae la FECHA DE CORTE
+    // kPago → crece la barra del PERIODO DE PAGO hasta la FECHA LÍMITE DE PAGO
+    w.calendario = (k, kPago) => {
+      w.ciclo.userData.pinta((g, W2, H2) => {
+        pinta(g, W2, H2, '#F7F3E7', [['CICLO DE TU TARJETA', .12, H2 * .095, '#20282E']]);
+        const x0 = W2 * .07, xc = W2 * .58, x1 = W2 * .93, yB = H2 * .52, hB = H2 * .17;
+        // barra 1 · periodo de compras
+        if (k > .01) {
+          const an = (xc - x0) * L.clamp(k);
+          g.fillStyle = '#D8D4EC'; g.beginPath(); g.roundRect(x0, yB, an, hB, hB * .45); g.fill();
+          if (k > .45) {
+            g.fillStyle = '#4A3F8F'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            let sz = Math.round(H2 * .082);
+            g.font = `800 ${sz}px Unbounded`;
+            while (sz > 10 && g.measureText('PERIODO DE COMPRAS').width > (xc - x0) * .9) {
+              sz -= 2; g.font = `800 ${sz}px Unbounded`; }
+            g.fillText('PERIODO DE COMPRAS', x0 + (xc - x0) / 2, yB + hB / 2);
+          }
+        }
+        // la fecha de corte: línea punteada que CAE sobre el final de la barra 1
+        if (k > .55) {
+          const cae = L.clamp((k - .55) / .3);
+          g.strokeStyle = '#4A3F8F'; g.lineWidth = 4; g.setLineDash([12, 10]);
+          g.beginPath(); g.moveTo(xc, yB - H2 * .2 * cae); g.lineTo(xc, yB + hB + H2 * .06); g.stroke();
+          g.setLineDash([]);
+          g.fillStyle = '#4A3F8F'; g.font = `800 ${Math.round(H2 * .075)}px Unbounded`;
+          g.textAlign = 'center'; g.textBaseline = 'bottom';
+          g.globalAlpha = cae; g.fillText('FECHA DE CORTE', xc, yB - H2 * .23); g.globalAlpha = 1;
+        }
+        // barra 2 · periodo de pago, hasta la fecha límite
+        if (kPago > .01) {
+          const an = (x1 - xc) * L.clamp(kPago);
+          g.fillStyle = '#F6E0B8'; g.beginPath(); g.roundRect(xc, yB, an, hB, hB * .45); g.fill();
+          if (kPago > .5) {
+            g.fillStyle = '#9A6A14'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            let sz = Math.round(H2 * .072);
+            g.font = `800 ${sz}px Unbounded`;
+            while (sz > 10 && g.measureText('PERIODO DE PAGO').width > (x1 - xc) * .88) {
+              sz -= 2; g.font = `800 ${sz}px Unbounded`; }
+            g.fillText('PERIODO DE PAGO', xc + (x1 - xc) / 2, yB + hB / 2);
+            g.font = `800 ${Math.round(H2 * .062)}px Unbounded`; g.textBaseline = 'top'; g.textAlign = 'right';
+            g.fillText('FECHA LÍMITE', x1, yB + hB + H2 * .04);
+          }
+        }
+        // el pie: el calendario exacto es de cada banco
+        g.fillStyle = '#8C8470'; g.font = `600 ${Math.round(H2 * .055)}px Unbounded`;
+        g.textAlign = 'left'; g.textBaseline = 'bottom';
+        g.fillText('según tu banco', W2 * .07, H2 * .95);
       });
-      w.roja.visible = kRojo > .01;
-      w.roja.scale.setScalar(Math.max(.001, mix(.7, 1.1, kRojo)));
-      w.roja.material.emissive = new L.THREE.Color(ROJO); w.roja.material.emissiveIntensity = kRojo * .7;
+      w.ciclo.material.emissiveIntensity = mix(.28, .55, Math.max(k, kPago));
     };
     // la pantalla del celular: 'saldo' (el número que NO baja) o 'rendimiento' (la línea que sube)
     w.celular = (modo, valor, k) => {
@@ -447,9 +658,39 @@ const worlds = {
       key: 3.3, keyPos: [-8, 18, 10], keyCol: '#FFF6E2', rim: 2.1, rimPos: [11, 9, -11], rimCol: '#FFE9C6',
       fill: .5, fillCol: '#CFE0F2', fog: [40, 110], shadow: 26 });
 
-    // --- la banqueta
-    const banq = L.rbox(34, .3, 4.4, .04, L.clay2('#D2CDB2', .95));
+    // --- EL CIELO (JP, 10 dic 2026: "si estás en el exterior se tiene que ver el cielo azul,
+    // nubes, edificios en el fondo, el sol"). Un telón vivo detrás de todo.
+    const cielo = viva(L, 76, 30, 1024, .66);
+    cielo.position.set(0, 12, -26); w.scene.add(cielo); w.cielo = cielo;
+    // edificios al fondo, escalonados
+    for (let i = 0; i < 11; i++) {
+      const r = L.rng(90 + i), alt = 5 + ((i * 37) % 9);
+      const ed = L.rbox(3.6, alt, 3, .06, L.clay2(['#B9C3CB', '#C7CBC2', '#AFB8C0'][i % 3], .95));
+      ed.position.set(-20 + i * 4.1, alt / 2, -19 - (i % 3) * 2.5); w.scene.add(ed);
+      for (let j = 0; j < 10; j++) {
+        const vt = L.mesh(new L.THREE.BoxGeometry(.5, .6, .04),
+          new L.THREE.MeshStandardMaterial({ color: '#8FA7B8', emissive: '#C9DCEA', emissiveIntensity: (i + j) % 3 ? .18 : .5, roughness: .9 }));
+        vt.position.set(-20 + i * 4.1 - .9 + (j % 3) * .9, 1.2 + Math.floor(j / 3) * 1.25, -19 - (i % 3) * 2.5 + 1.53);
+        if (vt.position.y < alt - .6) w.scene.add(vt);
+      }
+    }
+    // --- el asfalto con sus rayas blancas, y la banqueta encima
+    const asfalto = L.rbox(76, .22, 11, .02, L.clay2('#55585C', .97));
+    asfalto.position.set(0, .11, 7.4); w.scene.add(asfalto);
+    for (let i = 0; i < 20; i++) {
+      const ry = L.rbox(2.2, .04, .3, .02, L.clay2('#E6E3D8', .9));
+      ry.position.set(-36 + i * 3.8, .23, 7.4); w.scene.add(ry);
+    }
+    const banq = L.rbox(76, .3, 4.4, .04, L.clay2('#D2CDB2', .95));
     banq.position.set(0, .15, 1.2); w.scene.add(banq);
+    const bordillo = L.rbox(76, .42, .3, .03, L.clay2('#C0BBA2', .9));
+    bordillo.position.set(0, .21, 3.35); w.scene.add(bordillo);
+
+    // --- la placa con el nombre de la calle (JP, 10 dic 2026)
+    const posteP = L.mesh(new L.THREE.CylinderGeometry(.07, .07, 3.4, 8), L.clay2('#8C949A', .7));
+    posteP.position.set(-6.2, 1.7, 2.9); w.scene.add(posteP);
+    const placa = L.label3d('AV. DEL FARO', 2.3, .46, { bg: '#2F5CB4', ink: '#F2EEDF', font: '800 150px Unbounded', pw: 1024, ls: 3 });
+    placa.position.set(-6.2, 3.4, 2.9); w.scene.add(placa);
 
     // --- los tres locales, en fila al fondo
     const LOC = [
@@ -494,7 +735,7 @@ const worlds = {
       const p = L.mesh(new L.THREE.CylinderGeometry(.07, .07, .9, 8), L.clay2('#9AA3AA', .6)); p.position.set(x, .5, z); w.scene.add(p);
     });
     // postes, árbol y bicicletas
-    [[-5.5, 2.6], [5.5, 2.6]].forEach(([x, z]) => {
+    [[-5.5, 2.6], [2.9, 2.6]].forEach(([x, z]) => {
       const p = L.mesh(new L.THREE.CylinderGeometry(.1, .13, 5.2, 10), L.clay2('#8C949A', .7)); p.position.set(x, 2.6, z); w.scene.add(p);
       const l = L.mesh(new L.THREE.SphereGeometry(.3, 14, 10), L.emit('#FFF0C8', .5)); l.position.set(x, 5.3, z); w.scene.add(l);
     });
@@ -544,11 +785,41 @@ const worlds = {
     w.coche = new L.THREE.Group(); w.scene.add(w.coche);
     const cch = L.rbox(3.4, .8, 1.5, .18, L.clay2('#7E8C54', .6)); cch.position.y = .62; w.coche.add(cch);
     const cab = L.rbox(1.8, .62, 1.38, .16, L.clay2('#6D7A49', .6)); cab.position.set(-.2, 1.26, 0); w.coche.add(cab);
+    // ventanas y línea de puerta
+    [-.71, .71].forEach(z => {
+      [[-.72, .72], [.42, .56]].forEach(([vx, va]) => {
+        const vn = L.rbox(va, .42, .04, .04,
+          new L.THREE.MeshStandardMaterial({ color: '#2A3B49', emissive: '#7FA8C4', emissiveIntensity: .25, roughness: .4 }));
+        vn.position.set(-.2 + vx, 1.3, z); w.coche.add(vn);
+      });
+      const par = L.rbox(1.72, .04, .04, .02, L.clay2('#5B663D', .5));
+      par.position.set(-.2, .95, z * 1.01); w.coche.add(par);
+      const pu = L.rbox(.04, .62, .04, .02, L.clay2('#5B663D', .5));
+      pu.position.set(-.1, .66, z * 1.01); w.coche.add(pu);
+    });
+    const faro = L.mesh(new L.THREE.SphereGeometry(.14, 10, 8), L.emit('#FFF0C8', .6));
+    faro.position.set(1.62, .72, .48); w.coche.add(faro);
+    const faro2 = faro.clone(); faro2.position.z = -.48; w.coche.add(faro2);
     [[-1.1, .66], [1.1, .66], [-1.1, -.66], [1.1, -.66]].forEach(([x, z]) => {
       const r = L.mesh(new L.THREE.CylinderGeometry(.33, .33, .22, 14), L.clay2('#23282D', .5));
       r.rotation.x = Math.PI / 2; r.position.set(x, .33, z); w.coche.add(r); });
 
     // ---------- API
+    // el cielo: nubes que corren de verdad
+    w.firmamento = (t) => {
+      w.cielo.userData.pinta((g, W2, H2) => {
+        const gr = g.createLinearGradient(0, 0, 0, H2);
+        gr.addColorStop(0, '#4E90C4'); gr.addColorStop(.55, '#9CCAE2'); gr.addColorStop(1, '#E4EEF2');
+        g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
+        g.fillStyle = 'rgba(255,250,228,.95)';
+        g.beginPath(); g.arc(W2 * .22, H2 * .2, H2 * .055, 0, 7); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.9)';
+        for (let i = 0; i < 9; i++) {
+          const cx = ((t * 5 + i * 190) % (W2 + 420)) - 210, cy = H2 * (.12 + (i % 4) * .13), r = H2 * (.03 + (i % 3) * .012);
+          for (let j = 0; j < 5; j++) { g.beginPath(); g.arc(cx + j * r * 1.1, cy - (j === 1 || j === 3 ? r * .5 : 0), r, 0, 7); g.fill(); }
+        }
+      });
+    };
     w.bomba_pant = () => w.bpant.userData.pinta((g, W2, H2) => pinta(g, W2, H2, '#101A22', [['$ 1,240', .5, H2 * .3, '#9DBE7A']]));
     // el celular: contador de puntos que SALTA en cada compra, o el catálogo
     w.celular = (modo, puntos, k, saca = [0, 0, 0]) => {
@@ -570,10 +841,37 @@ const worlds = {
           pinta(g, W2, H2, '#121B22', [['RECOMPENSAS', .09, H2 * .048, '#7FA8C4', 600],
             [Math.round(puntos).toLocaleString('en-US') + ' pts', .17, H2 * .062, ORO]]);
           ['VUELOS', 'ROPA', 'EVENTOS'].forEach((t, i) => {
-            const y = H2 * (.3 + i * .22);
-            g.fillStyle = saca[i] > .02 ? '#1A2A20' : '#1C2A35'; g.fillRect(W2 * .1, y, W2 * .8, H2 * .17);
-            g.fillStyle = saca[i] > .02 ? '#9DBE7A' : '#6E8294'; g.font = `800 ${Math.round(H2 * .05)}px Unbounded`;
-            g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, W2 * .16, y + H2 * .085);
+            const y = H2 * (.3 + i * .22), on = saca[i] > .02, col = on ? '#9DBE7A' : '#6E8294';
+            g.fillStyle = on ? '#1A2A20' : '#1C2A35'; g.fillRect(W2 * .1, y, W2 * .8, H2 * .17);
+            // el icono de lo que se canjea, a la izquierda de cada fila
+            const ix = W2 * .19, iy = y + H2 * .085, r = H2 * .055;
+            g.fillStyle = col; g.strokeStyle = col; g.lineWidth = Math.max(3, r * .16);
+            g.save(); g.translate(ix, iy);
+            if (i === 0) {                                  // avión
+              g.beginPath(); g.moveTo(-r * .9, r * .1); g.lineTo(r * .95, -r * .1); g.lineTo(r * .95, r * .14);
+              g.lineTo(-r * .55, r * .5); g.closePath(); g.fill();
+              g.beginPath(); g.moveTo(-r * .1, r * .1); g.lineTo(-r * .55, -r * .8); g.lineTo(-r * .2, -r * .75);
+              g.lineTo(r * .3, r * .02); g.closePath(); g.fill();
+              g.beginPath(); g.moveTo(-r * .1, r * .22); g.lineTo(-r * .5, r * .95); g.lineTo(-r * .18, r * .9);
+              g.lineTo(r * .28, r * .16); g.closePath(); g.fill();
+            } else if (i === 1) {                           // camiseta
+              g.beginPath(); g.moveTo(-r * .45, -r * .7); g.lineTo(-r * .95, -r * .3); g.lineTo(-r * .62, r * .02);
+              g.lineTo(-r * .55, r * .85); g.lineTo(r * .55, r * .85); g.lineTo(r * .62, r * .02);
+              g.lineTo(r * .95, -r * .3); g.lineTo(r * .45, -r * .7); g.closePath(); g.fill();
+              g.fillStyle = on ? '#1A2A20' : '#1C2A35';
+              g.beginPath(); g.moveTo(-r * .3, -r * .68); g.lineTo(0, -r * .3); g.lineTo(r * .3, -r * .68); g.closePath(); g.fill();
+            } else {                                        // boleto
+              g.beginPath(); g.moveTo(-r * .95, -r * .6); g.lineTo(r * .95, -r * .6); g.lineTo(r * .95, r * .6);
+              g.lineTo(-r * .95, r * .6); g.closePath(); g.fill();
+              g.fillStyle = on ? '#1A2A20' : '#1C2A35';
+              g.beginPath(); g.arc(r * .2, -r * .6, r * .2, 0, 7); g.fill();
+              g.beginPath(); g.arc(r * .2, r * .6, r * .2, 0, 7); g.fill();
+              g.fillRect(-r * .7, -r * .2, r * .55, r * .08);
+              g.fillRect(-r * .7, r * .05, r * .35, r * .08);
+            }
+            g.restore();
+            g.fillStyle = col; g.font = `800 ${Math.round(H2 * .045)}px Unbounded`;
+            g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, W2 * .28, iy);
           });
         }
       });
@@ -606,15 +904,26 @@ const worlds = {
 
   // ---------------------------------------------------------------- MUNDO 4 · la sala del aeropuerto
   sala(L) {
-    const w = L.cineWorld({ bg: '#EDE8D4', bg2: '#F6F2E4', floor: '#CFC9B0', hemi: .85,
+    const w = L.cineWorld({ bg: '#EDE8D4', bg2: '#F6F2E4', floor: '#C8A271', hemi: .85,
       key: 3.0, keyPos: [-9, 13, 10], keyCol: '#FFF8EC', rim: 2.3, rimPos: [10, 8, -12], rimCol: '#DCEAF8',
-      fill: .55, fillCol: '#CFE0F2', fog: [36, 100], shadow: 22 });
+      fill: .55, fillCol: '#CFE0F2', fog: [70, 170], shadow: 22 });
 
     // --- el ventanal de piso a techo, con la pista detrás
-    const cielo = viva(L, 20, 7.6, 512, .55); cielo.position.set(0, 3.8, -9.4); w.scene.add(cielo); w.cielo = cielo;
+    const cielo = viva(L, 34, 10, 512, .62); cielo.position.set(0, 3.4, -12.6); w.scene.add(cielo); w.cielo = cielo;
     [-6.6, -2.2, 2.2, 6.6].forEach(x => {
       const m = L.mesh(new L.THREE.BoxGeometry(.18, 7.8, .2), L.clay2('#B7B19A', .7)); m.position.set(x, 3.9, -9.2); w.scene.add(m); });
-    const pista = L.rbox(26, .12, 5, .02, L.clay2('#9A958A', .95)); pista.position.set(0, .06, -14); w.scene.add(pista);
+    const pista = L.rbox(26, .12, 5, .02, L.clay2('#9A958A', .95)); pista.position.set(0, .06, -11.6); w.scene.add(pista);
+    // el volumen de la sala: techo, muro izquierdo y alfombra (las paredes salen por arriba del cuadro)
+    const techo = L.mesh(new L.THREE.BoxGeometry(26, .5, 22), L.emit('#F6F2E4', .16)); techo.position.set(0, 8.4, -2); w.scene.add(techo);
+    for (let i = 0; i < 8; i++) { const lu = L.mesh(new L.THREE.BoxGeometry(2.2, .12, .5), L.emit('#FFF4DC', 2.2));
+      lu.position.set(-7 + (i % 4) * 4.6, 8.1, -5.4 + Math.floor(i / 4) * 5.2); w.scene.add(lu); }
+    const muroI = L.mesh(new L.THREE.BoxGeometry(.4, 16, 22), L.clay2('#DCD6BE', .95)); muroI.position.set(-9.6, 8, -2); w.scene.add(muroI);
+    const tapete = L.rbox(6.4, .04, 4.2, .1, L.clay2('#8E6540', .92)); tapete.position.set(-1.6, .03, -1.0); w.scene.add(tapete);
+    // --- el tablero de vuelos, DE FRENTE a la cámara, en el muro izquierdo
+    const marcoT = L.mesh(new L.THREE.BoxGeometry(3.4, 2.1, .18), L.clay2('#2B3238', .6)); marcoT.position.set(3.3, 5.4, -8.5); w.scene.add(marcoT);
+    w.tablero = viva(L, 3.1, 1.9, 1024, 1.15); w.tablero.position.set(3.3, 5.4, -8.39); w.scene.add(w.tablero);
+    [[3.3, -.9], [3.3, .9]].forEach(([x, dz]) => { const t = L.mesh(new L.THREE.CylinderGeometry(.05, .05, 2.1, 8), L.clay2('#8C949A', .5));
+      t.position.set(x + dz, 7.4, -8.5); w.scene.add(t); });
     // dos aviones que despegan de verdad
     w.aviones = [];
     for (let i = 0; i < 2; i++) {
@@ -636,16 +945,18 @@ const worlds = {
       const p = L.mesh(new L.THREE.CylinderGeometry(.08, .08, .4, 8), L.clay2('#2E3640', .5)); p.position.set(x, .2, z); w.scene.add(p); });
     const mesita = L.mesh(new L.THREE.CylinderGeometry(.7, .7, .1, 20), L.clay2('#A8794E', .7)); mesita.position.set(1.6, .72, -.9); w.scene.add(mesita);
     const mp = L.mesh(new L.THREE.CylinderGeometry(.09, .09, .68, 10), L.clay2('#8E6540', .75)); mp.position.set(1.6, .36, -.9); w.scene.add(mp);
-    const lamPie = L.mesh(new L.THREE.CylinderGeometry(.05, .09, 2.6, 10), L.clay2('#8C949A', .6)); lamPie.position.set(3.3, 1.3, -1.8); w.scene.add(lamPie);
-    const lamCopa = L.mesh(new L.THREE.ConeGeometry(.52, .6, 16, 1, true), L.clay2('#E8CDB0', .8)); lamCopa.position.set(3.3, 2.8, -1.8); w.scene.add(lamCopa);
-    const lamLuz = new L.THREE.PointLight('#FFE0A8', 16, 10); lamLuz.position.set(3.3, 2.5, -1.8); w.scene.add(lamLuz);
+    const lamPie = L.mesh(new L.THREE.CylinderGeometry(.05, .09, 2.6, 10), L.clay2('#8C949A', .6)); lamPie.position.set(4.6, 1.3, -1.8); w.scene.add(lamPie);
+    const lamCopa = L.mesh(new L.THREE.ConeGeometry(.52, .6, 16, 1, true), L.clay2('#E8CDB0', .8)); lamCopa.position.set(4.6, 2.8, -1.8); w.scene.add(lamCopa);
+    const lamLuz = new L.THREE.PointLight('#FFE0A8', 16, 10); lamLuz.position.set(4.6, 2.5, -1.8); w.scene.add(lamLuz);
 
     // --- las dos pantallas de la pared
-    const muroD = L.mesh(new L.THREE.BoxGeometry(.4, 8, 9), L.clay2('#DCD6BE', .95)); muroD.position.set(7.4, 4, -4); w.scene.add(muroD);
+    const muroD = L.mesh(new L.THREE.BoxGeometry(.4, 16, 22), L.clay2('#DCD6BE', .95)); muroD.position.set(9.6, 8, -2); w.scene.add(muroD);
     w.pant = [];
-    [[-1.4, 3.5], [-5.2, 3.5]].forEach(([z, y], i) => {
-      const marco = L.mesh(new L.THREE.BoxGeometry(.14, 2.1, 3.3), L.clay2('#2B3238', .6)); marco.position.set(7.18, y, z); w.scene.add(marco);
-      const p = viva(L, 3.1, 1.9, 512, 1.1); p.rotation.y = -Math.PI / 2; p.position.set(7.08, y, z); w.scene.add(p); w.pant.push(p);
+    [-3.6, -.2].forEach((x, i) => {
+      const marco = L.mesh(new L.THREE.BoxGeometry(3.4, 2.1, .18), L.clay2('#2B3238', .6)); marco.position.set(x, 5.4, -8.5); w.scene.add(marco);
+      const p = viva(L, 3.1, 1.9, 512, 1.1); p.position.set(x, 5.4, -8.39); w.scene.add(p); p.userData.marco = marco; w.pant.push(p);
+      [-.9, .9].forEach(dz => { const t = L.mesh(new L.THREE.CylinderGeometry(.05, .05, 2.1, 8), L.clay2('#8C949A', .5));
+        t.position.set(x + dz, 7.4, -8.5); w.scene.add(t); });
     });
 
     // --- el personaje, sentado con lentes, y su maleta
@@ -703,9 +1014,29 @@ const worlds = {
       w.aviones.forEach((a, i) => {
         const ph = ((t + i * 3.5) % 7) / 7;
         a.visible = true;
-        a.position.set(mix(-16, 15, ph), .7 + Math.max(0, ph - .45) * 11, -13.6);
+        a.position.set(mix(-16, 15, ph), .9 + Math.max(0, ph - .45) * 5, -11.4);
         a.rotation.z = Math.max(0, ph - .45) * .5;
       });
+    };
+    // el tablero de salidas: las filas suben una cada 3 s, como un tablero de verdad
+    w.vuelos = (t) => {
+      const DEST = ['CANCUN', 'MONTERREY', 'MADRID', 'BOGOTA', 'TIJUANA', 'LIMA', 'TOKIO'];
+      const off = Math.floor(t / 3) % DEST.length;
+      w.tablero.userData.pinta((g, W2, H2) => {
+        g.fillStyle = '#10161C'; g.fillRect(0, 0, W2, H2);
+        g.fillStyle = '#E0B33C'; g.font = `800 ${Math.round(H2 * .11)}px Unbounded`;
+        g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('SALIDAS', W2 * .06, H2 * .13);
+        for (let i = 0; i < 4; i++) {
+          const d = DEST[(off + i) % DEST.length], y = H2 * (.33 + i * .18);
+          g.fillStyle = i % 2 ? '#141D25' : '#18222B'; g.fillRect(W2 * .04, y - H2 * .075, W2 * .92, H2 * .15);
+          g.fillStyle = '#CFE0F2'; g.font = `700 ${Math.round(H2 * .09)}px Unbounded`;
+          g.fillText(d, W2 * .07, y);
+          g.fillStyle = '#9DBE7A'; g.textAlign = 'right';
+          g.fillText(String(7 + ((off + i) % 12)).padStart(2, '0') + ':' + (i % 2 ? '45' : '15'), W2 * .95, y);
+          g.textAlign = 'left';
+        }
+      });
+      w.tablero.material.emissiveIntensity = 1.15;
     };
     w.pantallas = (k1, k2) => {
       w.pant[0].userData.pinta((g, W2, H2) => {
@@ -727,7 +1058,8 @@ const worlds = {
       });
       w.pant[0].material.emissiveIntensity = 1.1 * k1;
       w.pant[1].material.emissiveIntensity = 1.1 * k2;
-      w.pant[0].visible = k1 > .01; w.pant[1].visible = k2 > .01;
+      w.pant[0].visible = w.pant[0].userData.marco.visible = k1 > .01;
+      w.pant[1].visible = w.pant[1].userData.marco.visible = k2 > .01;
     };
     // el mesero llega, deja la bebida y se va
     w.servicio = (k, t, q) => {
@@ -743,7 +1075,7 @@ const worlds = {
     };
     w.transeuntes = (t, q) => {
       w.pasa.forEach(([a, m], i) => {
-        const x = 11 - ((t * 1.45 + i * 9.5) % 30);
+        const x = 9 - ((t * 1.45 + i * 7.4) % 22);
         a.position.set(x, 0, -4.2 - i * .9); a.rotation.y = -Math.PI / 2;
         L.pose(a, { walk: q * 6.9, amp: .48, lid: Math.max(.12, L.blink(q, i + 1)), head: [0, .12, 0], armR: [.18, .12, .85, 1], smile: .25 });
         m.position.set(x + .62, .4, -4.2 - i * .9);
@@ -763,8 +1095,8 @@ const worlds = {
     };
     w.rotulos = (kA, kP) => {
       w.accesos.visible = kA > .01; w.placa.visible = kP > .01;
-      w.accesos.position.set(1.7, 2.3, -.7); w.accesos.scale.setScalar(Math.max(.001, L.back(kA)));
-      w.placa.position.set(-.4, mix(5.6, 1.05, L.eio(kP)), 1.3); w.placa.scale.setScalar(1);
+      w.accesos.position.set(.3, 2.55, -.7); w.accesos.scale.setScalar(Math.max(.001, L.back(kA)));
+      w.placa.position.set(-1.0, mix(5.6, 1.15, L.eio(kP)), 1.3); w.placa.scale.setScalar(1);
     };
     return w;
   },
@@ -838,7 +1170,7 @@ const scenes = [
         armR: [.9 + mete * .2, .3, 1.5], armL: [.2, -.16, .4], lean: .08, bob: Math.sin(t * 1.8) * .02,
         brow: mix(.1, -.5, tache), smile: mix(.3, -.4, tache) });
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.5;
-      encuadra(w, { cx: 2.15, yBot: 1.25, yTop: 2.05, ancho: mix(1.1, 1.9, tache), cz: 2.4, tilt: .1 });
+      encuadra(w, { cx: 2.12, yBot: 1.08, yTop: 2.08, ancho: mix(1.7, 2.5, tache), cz: 2.3, tilt: .1 });
       w.focusOn(w.mano, 0); w.aperture = .00042;   // el fondo desenfocado: las tele y la gente
     },
     overlay(lt, t, L) {
@@ -898,17 +1230,17 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       const corte = L.seg(p, .26, .54);     // "según tu fecha de corte"
       const queda = L.seg(p, .58, 1);       // "tu dinero se queda semanas más en tu cuenta"
-      w.cel.position.set(1.1, 1.29, -1.1);
-      w.ventana(.85);
+      w.cel.position.set(1.35, .76, -1.3);
+      w.ventana(.85, t);
       w.calendario(L.eio(corte), corte);
       w.celular('saldo', 12000, Math.max(.25, queda));   // el número no se mueve: es el punto
       w.plazo(0); w.chocolate(0, 0);
-      w.vapor(t);
+      w.vapor(t); w.humo.visible = true;
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)),
         head: [.1, mix(.4, -.1, corte), 0], armR: [.5, .2, 1.0], armL: [.42, -.2, .9],
         bob: Math.sin(t * 1.6) * .02, brow: .15, smile: .35 });
-      w.per.position.set(0, 0, -3.1);
-      encuadra(w, { cx: .4, yBot: 0, yTop: 6.1, ancho: 9.4, cz: -2.6, tilt: .6 });
+      w.sienta();
+      encuadra(w, { cx: .9, yBot: .3, yTop: 6.3, ancho: 11.6, cz: -2.6, tilt: .6 });
       w.focusOn(w.cel, .6); w.aperture = .00014;
     },
     overlay(lt, t, L) {
@@ -929,16 +1261,17 @@ const scenes = [
       const estira = L.eio(L.seg(p, .04, .34));   // "se estira"
       const doce = L.seg(p, .32, .52);            // "12 pagos"
       const parte = L.seg(p, .56, 1);             // "como partir una barra de chocolate"
-      w.ventana(.8);
+      w.ventana(.8, t);
       w.calendario(1, .35);
       w.celular('saldo', 12000, .5);
       w.plazo(Math.max(estira, doce));
       w.chocolate(L.seg(p, .52, .66), parte * 3.4);
-      w.vapor(t);
+      w.vapor(t); w.humo.visible = true;
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.3, .05, 0],
         armR: [.72, .24, 1.3], armL: [.46, -.2, 1.0], bob: Math.sin(t * 1.7) * .02, brow: .2, smile: .45 });
-      w.cel.position.set(2.9, 1.29, -2.6);          // el celular se aparta: aquí manda el chocolate
-      encuadra(w, { cx: 1.15, yBot: 1.3, yTop: 1.72, ancho: 3.5, cz: -1.85, tilt: .34 });
+      w.sienta();
+      w.cel.position.set(3.0, .76, -2.5);          // el celular se aparta: aquí manda el chocolate
+      encuadra(w, { cx: .7, yBot: .78, yTop: 1.2, ancho: 3.5, cz: -1.55, tilt: .34 });
       w.focusOn(w.choco, .2); w.aperture = .00034;
     },
     overlay(lt, t, L) {
@@ -959,16 +1292,18 @@ const scenes = [
       const paga = L.seg(p, 0, .34);          // "mientras pagas"
       const cetes = L.seg(p, .30, .66);       // "sigue en Cetes al 6.2"
       const monto = L.eio(L.seg(p, .64, .96)); // "unos 400 pesos extra en el año"
-      w.cel.position.set(1.1, 1.29, -1.1);
-      w.ventana(.62);
+      w.cel.position.set(1.35, .76, -1.3);
+      w.ventana(.62, t);
       w.calendario(1, .2);
       w.plazo(1);
       w.chocolate(1, 3.4 + paga * 4.2);       // se siguen yendo: 3 de 12 → 8 de 12
       w.celular('rendimiento', 403 * monto, Math.max(.3, cetes));
-      w.vapor(t);
+      w.vapor(t); w.humo.visible = false;   // primer plano: las bolas de vapor tapaban el cuadro
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.16, -.06, 0],
         armR: [.66, .22, 1.2], armL: [.44, -.2, .95], bob: Math.sin(t * 1.6) * .02, brow: .25, smile: .55 });
-      encuadra(w, { cx: .6, yBot: 1.2, yTop: 3.5, ancho: 4.6, cz: -1.2, tilt: .3 });
+      w.sienta();
+      // el teléfono casi a pantalla completa (JP, 10 dic 2026): aquí el dato ES la pantalla
+      encuadra(w, { cx: 1.35, yBot: .80, yTop: 1.92, ancho: .78, cz: -1.2, tilt: .02 });
       w.focusOn(w.pant, 0); w.aperture = .00024;
     },
     overlay(lt, t, L) {
@@ -992,7 +1327,7 @@ const scenes = [
       w.celular('puntos', 0, .9);
       w.canjea([0, 0, 0]);
       w.compras.forEach(c => c.visible = false);
-      w.mueve(t, q);
+      w.mueve(t, q); if (w.firmamento) w.firmamento(t);
       w.per.position.set(mix(-14, -9.4, llega), .3, 1.5); w.per.rotation.y = Math.PI / 2;
       L.pose(w.per, { walk: llega < .98 ? q * 7.2 : null, amp: .52, lid: Math.max(.13, L.blink(q, 4)),
         head: [0, mix(-.4, -.1, llega), 0], armL: [.2, -.16, .4], bob: 0, brow: .15, smile: .35 });
@@ -1003,7 +1338,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, '#A8C070');
+      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ORO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 2 : 1, 1, ['tiempo', 'puntos', 'beneficios']);
     } },
 
@@ -1028,7 +1363,7 @@ const scenes = [
       w.compras[0].visible = uno > .3; w.compras[0].position.set(x - .55, 1.06, 1.75);
       w.compras[1].visible = dos > .3 && dos < .98; w.compras[1].position.set(2.45, 1.2, .1);
       w.compras[2].visible = tres > .3; w.compras[2].position.set(x + .5, 1.3, 1.7);
-      w.mueve(t, q);
+      w.mueve(t, q); if (w.firmamento) w.firmamento(t);
       const andando = (pasos % 1 > .08 && pasos % 1 < .92) || pasos < .08;
       w.per.position.set(x, .3, 1.5); w.per.rotation.y = Math.PI / 2;
       L.pose(w.per, { walk: andando ? q * 7.2 : null, amp: .5, lid: Math.max(.13, L.blink(q, 4)),
@@ -1042,7 +1377,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, '#A8C070');
+      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ORO);
       casillas(L, 2, 1, ['tiempo', 'puntos', 'beneficios']);
       chip(L, 'supone 1% · $8,000 al mes · ilustrativo', 90, 1000, '#A8C070', L.seg(p, .84, .96));
     } },
@@ -1061,13 +1396,15 @@ const scenes = [
       w.compras[0].visible = true; w.compras[0].position.set(5.15, 1.06, 1.75);
       w.compras[1].visible = false;
       w.compras[2].visible = true; w.compras[2].position.set(6.6, 1.3, 1.72);
-      w.mueve(t, q);
+      w.mueve(t, q); if (w.firmamento) w.firmamento(t);
+      // en este plano cerrado nadie cruza por delante del celular
+      w.gente[0].position.x = -11.5 + ((t * 1.3) % 5); w.gente[1].position.x = 13.5 - ((t * 1.08) % 5);
       w.per.position.set(5.6, .3, 1.5); w.per.rotation.y = Math.PI / 2 - .5;
       L.pose(w.per, { walk: null, lid: Math.max(.13, L.blink(q, 4)), head: [.3, -.15, 0],
         armR: [1.05, .22, 1.35], armL: [.3, -.18, .7], bob: Math.sin(t * 1.7) * .02, brow: .3, smile: .6 });
       w.cel.visible = true; w.cel.position.set(6.15, 1.82, 2.15); w.cel.rotation.set(-.1, -.46, -.08);
       w.canjea([vuelo, ropa, conci]);
-      encuadra(w, { cx: 6.2, yBot: 1.5, yTop: 2.75, ancho: 1.9, cz: 2.2, tilt: .14 });
+      encuadra(w, { cx: 6.25, yBot: 1.05, yTop: 2.62, ancho: 2.35, cz: 2.15, tilt: .1 });
       w.focusOn(w.pant, 0); w.aperture = .00036;
     },
     overlay(lt, t, L) {
@@ -1089,20 +1426,20 @@ const scenes = [
       const desc = L.seg(p, .22, .44);    // "descuentos"
       const even = L.seg(p, .46, .66);    // "eventos"
       const salas = L.eio(L.seg(p, .66, 1)); // "y salas de aeropuerto"
-      w.ventanal(t);
+      w.ventanal(t); w.vuelos(t);
       w.pantallas(even, desc);            // pant[0] = eventos · pant[1] = descuentos
       w.servicio(0, t, q);
       w.concierge(0); w.rotulos(0, 0);
       w.transeuntes(t, q);
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.2, L.blink(q, 8)), head: [.06, mix(.5, -.2, salas), 0],
         armR: [.28, .3, .55], armL: [.24, -.3, .5], bob: Math.sin(t * 1.5) * .025, brow: .2, smile: .5 });
-      encuadra(w, { cx: mix(5.2, 1.6, salas), yBot: .2, yTop: mix(4.6, 5.4, salas), ancho: mix(5.6, 7.4, salas), cz: -3.6, tilt: .8 });
+      encuadra(w, { cx: mix(-1.9, .2, salas), yBot: mix(3.9, .1, salas), yTop: mix(6.5, 6.5, salas), ancho: mix(7.4, 9.6, salas), cz: -1.4, tilt: .7 });
       w.focusOn(w.per, 1.1); w.aperture = .00012;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .80, '14,20,28');
+      L.scrim(L.C, 0, 960, .90, '14,20,28');
       const p = P(lt, this);
-      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, '#9CC2E6');
+      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, '#E0B33C');
       casillas(L, L.seg(p, .1, .3) > .5 ? 3 : 2, 1, ['tiempo', 'puntos', 'beneficios']);
     } },
 
@@ -1117,8 +1454,8 @@ const scenes = [
       const serv = L.seg(p, .36, .66);     // "y una sala en el aeropuerto capitalino"
       const acc = L.back(L.seg(p, .66, .84)); // "con 10 accesos al año"
       const placa = L.seg(p, .84, 1);      // "solo en ciertos niveles"
-      w.ventanal(t);
-      w.pantallas(1, 1);
+      w.ventanal(t); w.vuelos(t);
+      w.pantallas(0, 0);            // su beat ya pasó: liberan la franja del rótulo
       w.concierge(conc);
       w.servicio(serv, t, q);
       w.rotulos(acc, placa);
@@ -1127,15 +1464,15 @@ const scenes = [
         head: [mix(.3, .02, serv), mix(-.25, .3, serv), .04],
         armR: [mix(.35, 1.0, conc), .28, mix(.5, 1.35, conc)], armL: [.26, -.3, .5],
         bob: Math.sin(t * 1.5) * .025, brow: .25, smile: .55 });
-      encuadra(w, { cx: -.4, yBot: .7, yTop: 3.5, ancho: 5.8, cz: -1.0, tilt: .3 });
+      encuadra(w, { cx: -1.1, yBot: .55, yTop: 3.3, ancho: 5.2, cz: -.6, tilt: .3 });
       w.focusOn(w.per, 1.0); w.aperture = .00020;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .80, '14,20,28');
+      L.scrim(L.C, 0, 960, .90, '14,20,28');
       const p = P(lt, this);
-      head(L, 'Visa · verificado', ['Concierge y', '10 accesos al año'], null, TINTA, lt, '#9CC2E6');
+      head(L, 'Visa · verificado', ['Concierge y', '10 accesos al año'], null, TINTA, lt, '#E0B33C');
       casillas(L, 3, 1, ['tiempo', 'puntos', 'beneficios']);
-      chip(L, 'según el nivel de la tarjeta', 90, 1000, '#9CC2E6', L.seg(p, .86, .98));
+      chip(L, 'según el nivel de la tarjeta', 90, 1000, '#E0B33C', L.seg(p, .86, .98));
       fuente(L, 'visa.com.mx · Visa Digital Concierge y Visa Infinite Lounge T1 (AICM)', L.seg(p, .2, .36));
     } },
 
@@ -1154,7 +1491,7 @@ const scenes = [
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.9;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [-.12, .42, 0],
         armR: [.4, .2, .7], armL: [.3, -.2, .6], bob: Math.sin(t * 1.7) * .02, brow: .3, smile: .55 });
-      encuadra(w, { cx: 0, yBot: 2.5, yTop: 5.6, ancho: 8.6, cz: -10.2, tilt: .2 });
+      encuadra(w, { cx: 1.1, yBot: .35, yTop: 5.2, ancho: 10.2, cz: -3.4, tilt: .5 });
       w.focusOn(w.tv[1], 0); w.aperture = .00014;
     },
     overlay(lt, t, L) {
