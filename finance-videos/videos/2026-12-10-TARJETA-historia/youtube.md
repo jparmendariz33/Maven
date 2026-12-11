@@ -1,26 +1,34 @@
 # TÍTULO
-Deja de pagar con tu tarjeta de débito
+Deja de pagar con débito
 
 # DESCRIPCIÓN
-Cada vez que pagas con débito, el dinero sale completo de tu cuenta en ese momento y pierdes tres cosas que la de crédito sí te da: tiempo, puntos y beneficios.
+Cada vez que insertas la tarjeta de débito dejas tres cosas sobre la mesa: tiempo, puntos y beneficios.
 
-En este video, en 70 segundos:
-· TIEMPO — según tu fecha de corte, tu dinero se queda semanas más en tu cuenta, y a meses sin intereses el pago se parte en 12.
-· PUNTOS — la despensa, la gasolina y el café suman recompensas por lo que ya compras.
-· BENEFICIOS — descuentos, eventos y salas de aeropuerto.
+Pagar con la de crédito y liquidarla completa cada mes cuesta cero intereses, y mientras tanto tu dinero
+se queda semanas más en tu cuenta. A meses sin intereses, la compra se parte en 12 y el dinero que todavía
+no sale sigue rindiendo: con Cetes a 28 días al 6.20% anual (Banxico, subasta del 4 de diciembre de 2026),
+un saldo promedio de $6,500 deja alrededor de $401 en el año.
 
-La condición es una sola: liquidar el total cada mes. Si no, los intereses se comen cualquier beneficio.
+Los puntos salen de lo que ya compras —despensa, gasolina, café— y se canjean por vuelos, ropa o un concierto.
+Y los beneficios: descuentos, eventos y salas de aeropuerto. Visa Digital Concierge atiende reservaciones, y
+el Visa Infinite Lounge de la Terminal 1 del Aeropuerto Internacional de la Ciudad de México da hasta 10
+accesos al año, solo en ciertos niveles de tarjeta.
 
-Dato verificado: Cetes 28 días al 6.20% (Banxico, subasta del 8 de diciembre de 2026). Los $402 del ejemplo son ilustrativos, sobre un saldo promedio de $6,500. Concierge y la sala del Aeropuerto de la Ciudad de México con 10 accesos al año: visa.com.mx, solo en ciertos niveles de tarjeta.
+Este domingo: cómo elegir tu tarjeta y cómo sacarle el mayor provecho.
 
-Este domingo, el video largo: cómo elegir tu tarjeta y cómo sacarle el mayor provecho.
+¿Tu tarjeta te da más de lo que te cuesta?
 
-¿Tu tarjeta te da más de lo que te cuesta? Déjamelo en los comentarios.
+Fuentes: Banxico (Cetes 28 días, subasta del 4 de diciembre de 2026) · Visa.com.mx (Visa Digital Concierge
+y Visa Infinite Lounge T1 AICM).
 
-Desde la costa, todo se ve con claridad.
-@jparmendariz · Costa Studio Finance
+Contenido educativo. No es asesoría financiera ni una recomendación de compra o venta.
 
-Información educativa. No es recomendación de compra ni de venta.
+#TarjetaDeCredito #FinanzasPersonales #MesesSinIntereses #Cetes #CostaStudioFinance
+
+# PRIMER COMENTARIO
+El truco está en la fecha de corte: si compras justo después de que corta, tu dinero se queda en tu cuenta
+casi 50 días antes de salir. ¿Tú ya sabes cuál es tu fecha de corte?
 
 # ETIQUETAS
-tarjeta de credito, tarjeta de debito, finanzas personales, meses sin intereses, fecha de corte, cetes, puntos de recompensa, educacion financiera, mexico, costa studio finance, jp armendariz, ahorro, credito, finanzas en mexico, shorts
+tarjeta de crédito, finanzas personales, meses sin intereses, cetes, fecha de corte, puntos de recompensa,
+beneficios tarjeta, sala vip aeropuerto, educación financiera, méxico, ahorro, costa studio finance

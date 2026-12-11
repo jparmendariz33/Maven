@@ -1483,12 +1483,12 @@ const scenes = [
   // ocurriendo) · "ese dinero sigue en Cetes al 6.2" (la línea del celular sube) · "unos 400 pesos
   // extra en el año" (el contador corre a $403).
   { id: 'cetes', world: 'casa', d: 8, sfx: [[.80, 'shine', .45]],
-    cap: 'Mientras pagas, ese dinero sigue en Cetes al 6.2: unos 400 pesos extra en el año.',
+    cap: 'Mientras pagas, ese dinero sigue en Cetes al 6.2: unos 400 pesos extra al año.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const paga = L.seg(p, 0, .34);          // "mientras pagas"
       const cetes = L.seg(p, .30, .66);       // "sigue en Cetes al 6.2"
-      const monto = L.eio(L.seg(p, .64, .96)); // "unos 400 pesos extra en el año"
+      const monto = L.eio(L.seg(p, .64, .96)); // "unos 400 pesos extra al año"
       w.cel.position.set(.50, .82, -1.05);
       w.cel.scale.setScalar(mix(.52, .74, L.eio(L.seg(p, 0, .4))));
       w.ventana(.62, t);
@@ -1545,7 +1545,7 @@ const scenes = [
   // bomba, salta otra vez) · "el café" (recoge el vaso, tercer salto) · "cada compra te suma
   // recompensas" (el contador llega a 9,600).
   { id: 'compras', world: 'calle', d: 8, sfx: [[.26, 'coins', .55, .5]],
-    cap: 'La despensa, la gasolina, el café: cada compra te suma recompensas.',
+    cap: 'Despensa, gasolina, café: cada compra te suma recompensas.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const uno = L.seg(p, .02, .30);    // "la despensa"
