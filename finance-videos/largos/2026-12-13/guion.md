@@ -92,7 +92,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 7 | — | `chapter` **1 · Los conceptos básicos** · sub *Qué es y cómo funciona el aparato* |
+| 7 | Empecemos por lo básico, porque sin estos cinco conceptos nada de lo que sigue se entiende. | `chapter` **1 · Los conceptos básicos** · sub *Qué es y cómo funciona el aparato* |
 | 8 | Una tarjeta de crédito no es tu dinero: es una línea que el banco te presta cada mes. Si la devuelves completa y a tiempo, sale gratis. | `statement`: una flecha del banco a ti, y otra de regreso. Debajo: **"Si regresa completa, salió gratis"**. |
 | 9 | Eso que te presta tiene un techo, y se llama **límite de crédito**. Según Banxico, el límite promedio de una tarjeta Clásica anda en cuarenta y dos mil pesos; el de una Platino, en doscientos cuatro mil. | `bars` horizontales: **Clásica $42,715** · **Oro $76,899** · **Platino $204,621**. Pie: `Banxico, jun 2025` |
 | 10 | Ahora las dos fechas, que es lo que casi nadie usa bien. La **fecha de corte** es el día en que el banco cierra tu mes y suma lo que compraste. | `timeline` de un mes con el día del corte marcado en mostaza. |
@@ -104,7 +104,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 | 17 | Banxico mide la tasa de todo el mercado en veintitrés punto nueve por ciento. Pero contando solo a los que sí pagan intereses, sube a treinta y siete punto uno. | `bars` entrando: **23.9%** y **37.1%**. |
 | 18 | Y si esa deuda no trae ninguna promoción, llega a cincuenta y dos punto siete. | Entra la tercera barra, **52.7%**, en terracota. |
 | 19 | Cero, o más de la mitad de lo que debes al año. El mismo plástico, el mismo banco. La diferencia la pone el día que pagas. | Las tres barras, con una llave que une la primera con la última: **"0% → 52.7%"**. |
-| 20 | Falta un concepto, y es el que te va a servir para comparar: el **CAT**, el Costo Anual Total. CONDUSEF lo define como el costo total de un crédito expresado en términos porcentuales anuales. | `quote` con la definición literal. Autor: *CONDUSEF* |
+| 20 | Falta un concepto, el que te va a servir para comparar: el **CAT**, el Costo Anual Total. CONDUSEF lo define como una cifra en porcentaje anual que incorpora la totalidad de costos y gastos del crédito. | `quote`: *"Cifra expresada en porcentaje anual que, para fines informativos y de comparación, incorpora la totalidad de costos y gastos inherentes al crédito."* Autor: *CONDUSEF · glosario* |
 | 21 | Mete todo en un número: tasa, anualidad y comisiones. Por eso dos tarjetas con la misma tasa pueden tener CAT muy distintos. | `formula`: **Tasa + Anualidad + Comisiones = CAT** |
 
 ---
@@ -113,7 +113,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 22 | — | `chapter` **2 · Qué ganas de verdad** · sub *Tiempo, recompensas y beneficios* |
+| 22 | Ya sabes cómo funciona. Ahora, qué te devuelve de verdad. | `chapter` **2 · Qué ganas de verdad** · sub *Tiempo, recompensas y beneficios* |
 | 23 | Lo primero es el tiempo, y CONDUSEF pone el ejemplo completo: si compras justo después de tu corte, dispones de cincuenta días para saldar ese adeudo sin tener que pagar intereses. | `timeline` de 50 días: 30 de consumo + 20 de pago. Pie: `CONDUSEF · ejemplo de compras` |
 | 24 | Cincuenta días en los que tu dinero sigue trabajando. Con seis mil quinientos en bonos del gobierno al seis punto dos, son unos cuatrocientos pesos al año. | `metric` **≈ $403 al año**, con el rótulo: `Supone un saldo promedio de $6,500 en Cetes al 6.20%` |
 | 25 | Lo segundo, las recompensas. Con ocho mil pesos de gasto al mes y un punto por cada cien, son novecientos sesenta pesos al año. | `metric` **≈ $960 al año**, rótulo: `Supone $8,000 de gasto al mes y 1 punto por cada $100` |
@@ -128,7 +128,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 32 | — | `chapter` **3 · Qué hay en México** · sub *El cuadro oficial de Banxico* |
+| 32 | Hasta aquí la mecánica. Ahora los números reales de las tarjetas que puedes contratar en México. | `chapter` **3 · Qué hay en México** · sub *El cuadro oficial de Banxico* |
 | 33 | Ahora los números reales. Banxico publica un comparativo de tarjetas con la anualidad y el CAT de cada una, reportados por los propios bancos. Estos son los datos a junio de dos mil veintiséis. | `statement`: **"Comparativo de tarjetas · Banxico"**. Sub: `Datos a junio de 2026` |
 | 34 | Empiezo por las Clásicas, que son las de entrada. La Walmart de INVEX no cobra anualidad y trae un CAT de treinta y uno punto dos. La Azul de BBVA cobra setecientos cuarenta y ocho y su CAT es de noventa y ocho punto seis. | `table` de Clásicas: **Walmart INVEX $0 · 31.2%** · **Inbursa Clásica $390 · 83.5%** · **Azul BBVA $748 · 98.6%** · **Clásica Banorte $720 · 108.0%** |
 | 35 | Y en el mismo nivel, la de Ualá llega a ciento setenta y nueve, y la de Banco Plata a doscientos diecisiete. Misma categoría, siete veces el costo. | Se agregan dos filas al final: **Ualá $0 · 179.0%** y **Plata $0 · 217.1%**, en terracota. |
@@ -147,7 +147,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 45 | — | `chapter` **4 · Cómo usarla** · sub *Qué hacer y qué no* |
+| 45 | Y ahora sí, lo práctico: siete recomendaciones y tres errores que salen caros. | `chapter` **4 · Cómo usarla** · sub *Qué hacer y qué no* |
 | 46 | **Uno: compara el CAT.** No lo digo yo, lo dice CONDUSEF con todas sus letras: te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo. | `quote` con la cita. Autor: *CONDUSEF* |
 | 47 | Con un matiz que pone la misma CONDUSEF: si eres totalero y liquidas cada mes, la tasa de interés no es un factor que te afecte. Entonces compara anualidad y beneficios. | `compare`: **Si traes saldo → mira el CAT** · **Si eres totalero → mira la anualidad** |
 | 48 | **Dos: que la anualidad se pague sola.** No busques cero a toda costa. Busca que los beneficios que de verdad vas a usar valgan más que lo que te cobran. | `formula`: **Beneficios que uso > Anualidad** |
@@ -163,7 +163,7 @@ Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al añ
 | 58 | Y si quieres saber exactamente qué te cobra tu banco por eso, viene en la carátula de tu contrato, que es el documento donde están todas las comisiones. | `statement` azul: **"Revisa la carátula de tu contrato"** |
 | 59 | **Lo que no hay que hacer, en tres.** Uno: el pago mínimo. El veinticuatro por ciento de los que no pagan el total paga exactamente el mínimo. | `donut`: **24.2% paga el mínimo**. Pie: `Banxico, jun 2025` |
 | 60 | CONDUSEF dice que debe ser una práctica excepcional o para casos de emergencia. Pagas, y tu saldo casi no se mueve. | `quote` con la cita. Autor: *CONDUSEF* |
-| 62 | Varios bancos en México ya te dan una tarjeta digital, con otro número, y un código de seguridad que cambia cada pocos minutos. En BBVA cambia cada cinco. Y no cuesta nada. | `statement`: una tarjeta sin número con un contador. Sub: `BBVA, Santander · sin costo` |
+| 62 | Dos: sacar efectivo, que ya vimos. Y tres: comprar en línea con el número de tu tarjeta física. Varios bancos ya te dan una tarjeta digital, con otro número y un código que cambia cada pocos minutos. Y no cuesta nada. | `statement`: una tarjeta sin número con un contador. Sub: `BBVA, Santander · sin costo` |
 
 ---
 

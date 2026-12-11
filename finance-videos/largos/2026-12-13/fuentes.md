@@ -101,3 +101,60 @@ bancos"**, sin nombrarlos, porque el video no compara emisores.
 | **"Los intereses del retiro de efectivo corren desde el día uno"** | No aparece en el glosario de CONDUSEF ni en las dos notas leídas. | **No se dice.** Se dice lo que sí está documentado: que el retiro cobra una comisión que la compra no cobra, y que el ejemplo de los 50 días es de compras. Se remite al espectador a la carátula de su contrato. |
 | Comisiones de disposición por banco (Santander 10% del monto, Banregio $200 fijos) | Están en la nota 642 de CONDUSEF, **pero con datos de diciembre de 2015**. | **No se publican.** Tienen once años. |
 | CAT y anualidades por banco de esa misma nota (BanCoppel 85.7%, Banamex $600…) | Mismo problema: 2015. | **No se publican.** |
+
+---
+
+## Fuente nueva de la v4 · el comparativo de tarjetas de Banxico
+
+**Banco de México · "Comparativo de tarjetas Clásicas y Básicas / Oro / Platino. Datos a junio de 2026."**
+`https://www.banxico.org.mx/tarjetascat/TarjetasClásicas8001_15000.pdf` ·
+`https://www.banxico.org.mx/tarjetascat/TarjetasOro.pdf` ·
+`https://www.banxico.org.mx/tarjetascat/TarjetasPlatino.pdf`
+Bajados y leídos con `pdftotext -layout` el 11 de diciembre de 2026.
+
+Es la fuente correcta para una tabla comparativa porque es **un solo cuadro, un solo criterio y una sola
+fecha** para todos los bancos, en vez de seis páginas de banco cada una con su fecha de cálculo. Lo publica
+Banxico para cumplir el Artículo 4 Bis 2 de la Ley para la Transparencia y Ordenamiento de los Servicios
+Financieros, con datos reportados por las propias instituciones.
+
+**Sustituye** a las comisiones por banco de la nota 642 de CONDUSEF, que son de **diciembre de 2015** y no
+se publican por tener once años.
+
+### Lo que se usa en pantalla
+
+| Nivel | Tarjeta | Anualidad | CAT | Escena |
+|---|---|---|---|---|
+| Clásica | Walmart INVEX | $0 | 31.2% | 34, 35 |
+| Clásica | Inbursa Clásica | $390 | 83.5% | 34 |
+| Clásica | Azul BBVA | $748 | 98.6% | 34, 35 |
+| Clásica | Clásica (Banorte) | $720 | 108.0% | 34 |
+| Clásica | Tarjeta de Crédito Ualá | $0 | 179.0% | 35 |
+| Clásica | Plata (Banco Plata) | $0 | 217.1% | 35 · miniatura |
+| Oro | Tarjeta Win Banregio | $0 | 40.2% | 36, 37 |
+| Oro | Inbursa Óptima | $650 | 48.4% | 36 |
+| Oro | Oro BBVA | $1,151 | 66.8% | 36, 37, 38 |
+| Oro | LikeU (Santander) | $0 | 88.9% | 37, 38 |
+| Oro | Banorte Por Ti | $1,150 | 95.5% | 37 |
+| Platino | Infinite BBVA | $6,247 | 31.6% | 39 |
+| Platino | Inbursa Black American Express | $2,500 | 31.9% | 39 |
+| Platino | Platinum (Banregio) | $0 | 34.2% | 39, 40 |
+
+La columna de anualidad es, en el cuadro original, **"Comisión por administración de tarjeta del titular"**.
+En pantalla se dice "anualidad" porque es como la conoce la gente; la fuente al pie lleva el nombre del cuadro.
+
+### Las dos notas del cuadro que se citan literal
+
+| Nota | Texto literal | Escena |
+|---|---|---|
+| 4 | *"El CAT de publicidad no considera otros beneficios para las personas usuarias que el producto pudiera ofrecer."* | 41 |
+| 5 | *"Recuerda que, si decides cancelar tu tarjeta antes de cumplir el año, las instituciones están obligadas a reembolsarte la parte proporcional de la comisión por administración que ya pagaste."* | 43 |
+
+Y la nota 2 del mismo cuadro —*"El CAT para una persona usuaria particular depende de muchos factores,
+incluyendo su perfil de riesgo, por lo que puede ser diferente al CAT de publicidad del producto"*— es lo
+que sostiene la escena 44 y el párrafo de la descripción.
+
+### Conflicto de interés
+
+**JP confirmó el 11 de diciembre de 2026 que Costa Studio no tiene ni ha tenido como cliente a ningún banco,
+ni a Visa, Mastercard o American Express.** No hay nada que declarar en pantalla. Queda anotado en
+`plan/clientes-agencia.md`.
