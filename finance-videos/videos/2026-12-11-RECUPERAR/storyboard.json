@@ -1,0 +1,132 @@
+{
+  "ticker": "RECUPERAR",
+  "title": "Por qué una caída de 50% no se arregla con una subida de 50%",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "lentes"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "EDUCATIVO · ARITMÉTICA DE LA BOLSA",
+      "title": "Cae 50% y sube 50%",
+      "value": -50,
+      "decimals": 0,
+      "unit": "%",
+      "tone": "down",
+      "caption": "y NO estás igual: quedas en 75 de los 100 que tenías · te falta una cuarta parte",
+      "cue_value": "cae",
+      "host": {
+        "act": "senala",
+        "mood": "down",
+        "pos": "br"
+      },
+      "say": "Una acción cae 50%. Al día siguiente sube 50%. Y no estás donde empezaste: te falta una cuarta parte.",
+      "source": "Aritmética · cálculo propio",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.45,
+        0.55
+      ],
+      "theme": "negro"
+    },
+    {
+      "type": "statement",
+      "kicker": "POR QUÉ PASA",
+      "text": "No se miden sobre lo mismo",
+      "emphasis": "lo mismo",
+      "size": 76,
+      "sub": "El 50% que baja se mide sobre 100. El 50% que sube se mide sobre 50.",
+      "say": "El porcentaje que baja y el que sube no se miden sobre lo mismo."
+    },
+    {
+      "type": "statement",
+      "kicker": "EL EJEMPLO MÁS SIMPLE",
+      "text": "De 100 pesos quedan 50",
+      "emphasis": "50",
+      "size": 72,
+      "sub": "100 pesos es un ejemplo ilustrativo",
+      "say": "Pones 100 pesos y pierdes la mitad. Te quedan 50."
+    },
+    {
+      "type": "statement",
+      "kicker": "PARA VOLVER",
+      "text": "Esos 50 tienen que duplicarse",
+      "emphasis": "duplicarse",
+      "size": 68,
+      "sub": "Y duplicar es subir 100%, no 50%.",
+      "say": "Para volver a los 100, esos 50 tienen que duplicarse… y duplicar es subir 100%, no 50%."
+    },
+    {
+      "type": "statement",
+      "kicker": "LA REGLA",
+      "text": "Necesita subir 100%",
+      "emphasis": "100%",
+      "size": 80,
+      "sub": "Una caída de 50% no se arregla con otro 50%.",
+      "say": "Así que una caída de 50% no se arregla con otro 50%. Necesita 100%."
+    },
+    {
+      "type": "ranking",
+      "kicker": "LO QUE CUESTA VOLVER",
+      "title": "Cuánto tiene que subir para volver",
+      "sub": "La fórmula: lo que cayó ÷ lo que quedó",
+      "suffix": "%",
+      "bar": "verde",
+      "rows": [
+        {
+          "name": "Cae 20%",
+          "value": 25
+        },
+        {
+          "name": "Cae 50%",
+          "value": 100
+        },
+        {
+          "name": "Cae 80%",
+          "value": 400
+        },
+        {
+          "name": "Cae 90%",
+          "value": 900
+        }
+      ],
+      "note": "Aritmética · cálculo propio · funciona con cualquier caída",
+      "say": "Y entre más honda la caída, más se abre la cuenta. Una de 20% se recupera con 25%. Una de 80% necesita 400%. Una de 90% necesita 900%.",
+      "theme": "blue"
+    },
+    {
+      "type": "statement",
+      "kicker": "POR QUÉ IMPORTA",
+      "text": "La pérdida es lineal. La recuperación, no.",
+      "emphasis": "no",
+      "size": 68,
+      "sub": "Lo que tienes que recuperar crece mucho más rápido que lo que perdiste.",
+      "say": "Eso es lo que hace tan caro perder mucho: lo que tienes que recuperar crece mucho más rápido que lo que perdiste."
+    },
+    {
+      "type": "statement",
+      "kicker": "LO PRIMERO QUE SE MIRA",
+      "text": "Cuánto aguanta caer",
+      "emphasis": "aguanta caer",
+      "size": 80,
+      "sub": "No cuánto puede ganar.",
+      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer."
+    },
+    {
+      "type": "outro",
+      "question_a": "¿Ganar más…",
+      "question_b": "…o caer menos?",
+      "cue_a": "prefieres",
+      "cue_b": "caer",
+      "host": {
+        "act": "cierre",
+        "mood": "neutral",
+        "pos": "bl"
+      },
+      "sources": "Aritmética · cálculo propio",
+      "say": "¿Y tú qué prefieres: ganar más, o caer menos?"
+    }
+  ]
+}
