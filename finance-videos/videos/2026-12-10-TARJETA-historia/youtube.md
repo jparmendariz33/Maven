@@ -2,11 +2,11 @@
 Deja de pagar con débito
 
 # DESCRIPCIÓN
-Cada vez que insertas la tarjeta de débito dejas tres cosas sobre la mesa: tiempo, puntos y beneficios.
+Si pagas todas tus compras con la tarjeta de débito, estás dejando tres cosas sobre la mesa: tiempo,
+puntos y beneficios. Y lo más probable es que ni siquiera te estés dando cuenta.
 
-Pagar con la de crédito y liquidarla completa cada mes cuesta cero intereses, y mientras tanto tu dinero
-se queda semanas más en tu cuenta. A meses sin intereses, la compra se parte en 12 y el dinero que todavía
-no sale sigue rindiendo: con Cetes a 28 días al 6.20% anual (Banxico, subasta del 8 de diciembre de 2026),
+El primero es tiempo: según tu fecha de corte, tu dinero se queda semanas más en tu cuenta. A meses sin
+intereses, la compra se parte en 12 y el dinero que todavía no sale sigue rindiendo: con Cetes a 28 días al 6.20% anual (Banxico, subasta del 8 de diciembre de 2026),
 un saldo promedio de $6,500 deja alrededor de $401 en el año.
 
 Los puntos salen de lo que ya compras —despensa, gasolina, café— y se canjean por vuelos, ropa o un concierto.

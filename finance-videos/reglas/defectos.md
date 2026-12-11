@@ -104,3 +104,18 @@ Y **toda frase en pantalla empieza con mayúscula**, chips y data labels incluid
 | Entraba al local a medias | `pz` llegaba a −2.2 y la fachada empieza en −1.85 | `pz` a −3.2 y se apaga con `dentro > .88`: entra entero |
 | Atravesaba un tubo en la gasolinera | Una columna del techo de la bomba caía en (0, −1.8), que es la línea de entrada | Fuera techo y columnas, y la bomba a x 2.5 |
 | Título y subtítulo perdidos sobre fondo claro | El velo del encabezado estaba al .80 y la calle y el aeropuerto son casi blancos | .94 en la calle y .96 en la sala, y el velo llega a 1000 px |
+
+## Historia TARJETA — el gancho (JP, 11 dic 2026)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| Los primeros 12 s no enganchaban | El gancho describía un trámite ("así pagas casi siempre") y luego gastaba 10 s enseñando a usar la tarjeta: 17 s antes de decir qué se pierde | Dos frases y arranca: "Si tú eres de los que pagan todo con débito, deja de hacerlo" → "Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta". La promesa llega en el segundo 5 |
+| La escena de "paga el total cada mes · cero intereses" | Explicaba el cómo en el lugar del qué, y costó tres vueltas de correcciones | Se quitó entera, con su sello y su 0% |
+| La tarjeta asomaba por debajo de la terminal | La metía hasta y 1.21 y el cuerpo de la terminal acaba antes | Hasta 1.34: entra y no sale por abajo |
+| Una tarjeta flotando sola junto a la terminal | Al girarse a cámara, la mano deja de estar donde queda la tarjeta | Se apaga en cuanto la guarda |
+| Un extra cruzando por delante en el gancho | Los que pasan caminan en z 6.5, entre cámara y personaje | Se parquean fuera del cuadro, igual que en el cierre |
+| El amarillo del título perdido sobre fondo claro | Un solo acento (ORO) para doce escenas, la mitad con cielo o pared clara | Acento por mundo: azul fuerte en la casa, rojo vivo en la calle y en el aeropuerto |
+| "AV. DEL FARO" partida por el poste | Placa y poste en el mismo z (2.9) | La placa pasa a 3.06, por delante |
+| El fondo negro detrás de cada pantalla de la tienda | Marco hundido contra el muro: se leía como una mancha, no como un monitor | Marco y lienzo .34 hacia adelante: quedan montados sobre el muro |
+
+**El personaje viaja de blanco y con lentes negros en la sala VIP**: es el único mundo donde está de viaje
+y la ropa lo dice sin una sola palabra.

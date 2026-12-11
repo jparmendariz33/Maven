@@ -34,6 +34,8 @@ const ORO_OSC = '#8A6410';     // el oro sobre fondo claro
 const VERDE_OSC = '#4C5A2C';   // el musgo sobre fondo claro
 const AZUL_OSC = '#24405E';
 const ROJO = '#C9603F';
+const ROJO_VIVO = '#E8573C';   // el rojo de rótulo: el terracota se apagaba sobre fondo claro
+const AZUL_VIVO = '#5AA0F0';   // el azul fuerte que pidió JP para los títulos de la casa
 const VERDE = '#7E8C54';
 const MONTO = n => '$' + Math.round(n).toLocaleString('en-US');
 
@@ -179,9 +181,11 @@ const worlds = {
       const x = -3.5 + (i % 3) * 3.5, y = 4.5 - Math.floor(i / 3) * 2.1;
       // el marco es SÓLIDO y el lienzo va hundido dentro (JP: "los marcos se ven cortados").
       // Antes el borde medía 11 cm y a 28 de cámara el antialias se lo comía por tramos.
+      // montadas sobre el muro, no pegadas a él: hundidas, el marco se leía como una mancha
+      // negra detrás de cada pantalla (JP, 11 dic 2026).
       const marco = L.mesh(new L.THREE.BoxGeometry(3.18, 2.0, .26), L.clay2('#20262B', .55));
-      marco.position.set(x, y, -10.74); w.scene.add(marco);
-      const p = viva(L, 2.68, 1.5, 512, 1.15); p.position.set(x, y, -10.605); w.scene.add(p); w.tv.push(p);
+      marco.position.set(x, y, -10.40); w.scene.add(marco);
+      const p = viva(L, 2.68, 1.5, 512, 1.15); p.position.set(x, y, -10.265); w.scene.add(p); w.tv.push(p);
     }
 
     // --- la pared ya no está vacía: un cartel de la tienda (marca inventada, nunca una real).
@@ -312,13 +316,8 @@ const worlds = {
     w.mano.position.set(1.91, 1.62, 2.55);
 
     // --- el sello "pagar el total cada mes"
-    // AZUL OSCURO CON BLANCO (JP, 11 dic 2026): en crema sobre la tienda crema no se leía.
-    w.sello = L.label3d('Paga el total\ncada mes', 1.9, .84, { bg: AZUL_OSC, ink: '#FFFFFF', font: '800 112px Unbounded', pw: 1024 });
-    w.sello.visible = false; w.scene.add(w.sello);
-    // El 0% va en ROJO y con lienzo de sobra: a 420px en 512 el signo % se salía del lienzo y
-    // llegaba a cámara con un circulito cortado (JP, 11 dic 2026).
-    w.cero = L.label3d('0%', 1.3, .82, { bg: '#F6EFD8', ink: ROJO, font: '900 300px Unbounded', pw: 1024 });
-    w.cero.visible = false; w.scene.add(w.cero);
+    // Ni sello ni 0%: la escena de "paga el total cada mes" se quitó entera (JP, 11 dic 2026).
+    // El gancho no puede gastarse explicando cómo se usa la tarjeta; dice qué pierdes y arranca.
 
     // --- la tache y la palomita (dos barras cada una, sobre el mostrador)
     // el sello de aprobado/rechazado: una INSIGNIA, no dos palos sueltos. La cruz y la palomita
@@ -402,7 +401,7 @@ const worlds = {
     w.inserta = (cual, k, sale = 0) => {
       w.tDeb.visible = cual === 'deb'; w.tCre.visible = cual === 'cre';
       const kk = Math.max(k - sale, 0);
-      w.mano.position.set(mix(2.92, 1.91, kk), mix(2.16, 1.21, kk), mix(3.15, 2.43, kk));
+      w.mano.position.set(mix(2.92, 1.91, kk), mix(2.16, 1.34, kk), mix(3.15, 2.43, kk));
       w.mano.rotation.z = mix(-.12, 0, kk);
       // ALINEADA CON LA RANURA (JP, 11 dic 2026). La ranura es horizontal y la terminal está
       // girada -.35 en Y: la tarjeta toma ese mismo giro y se endereza (-.08 ≈ de canto)
@@ -415,12 +414,7 @@ const worlds = {
       w.tache.scale.setScalar(Math.max(.001, kT) * .66); w.palo.scale.setScalar(Math.max(.001, kP) * .66);
       w.tache.rotation.z = (1 - kT) * .5; w.palo.rotation.z = (1 - kP) * -.4;
     };
-    w.estampa = (kS, kC) => {
-      w.sello.visible = kS > .01; w.cero.visible = kC > .01;
-      w.sello.position.set(3.55, 2.86, 2.74); w.sello.scale.setScalar(Math.max(.001, mix(1.6, 1, kS)));
-      w.sello.material.opacity = kS; w.sello.material.transparent = true;
-      w.cero.position.set(3.55, 1.96, 2.74); w.cero.scale.setScalar(Math.max(.001, L.back(kC)));
-    };
+    w.estampa = () => {};   // quedó sin uso al quitarse el sello y el 0%
     // NADIE PASA POR DETRÁS DEL MOSTRADOR (JP, 10 dic 2026). No se acomoda a ojo: el mostrador
     // fija una línea y la geometría la respeta. Detrás solo cabe la cajera; el comprador y TODOS
     // los que cruzan van delante. Mostrador en z 1.6, fondo 1.9 → su cara frontal está en 2.55.
@@ -828,7 +822,7 @@ const worlds = {
     const posteP = L.mesh(new L.THREE.CylinderGeometry(.07, .07, 3.4, 8), L.clay2('#8C949A', .7));
     posteP.position.set(-6.2, 1.7, 2.9); w.scene.add(posteP);
     const placa = L.label3d('AV. DEL FARO', 2.3, .46, { bg: '#2F5CB4', ink: '#F2EEDF', font: '800 150px Unbounded', pw: 2048, ls: 3 });
-    placa.position.set(-6.2, 3.4, 2.9); w.scene.add(placa);
+    placa.position.set(-6.2, 3.4, 3.06);   // por delante del poste: a 2.9 el tubo la partía w.scene.add(placa);
 
     // --- los tres locales, en fila al fondo
     const LOC = [
@@ -1139,7 +1133,8 @@ const worlds = {
     });
 
     // --- el personaje, sentado con lentes, y su maleta
-    w.per = L.actor({ shirt: '#2F5CB4', pants: '#3A4450', shoes: '#E8E3D2', hair: '#2A1C14', hairStyle: 'short', collar: 'tee', glasses: true, seed: 7 });
+    // en la sala va de blanco y con lentes negros: es el único mundo donde está de viaje (JP, 11 dic)
+    w.per = L.actor({ shirt: '#F2EEDF', pants: '#2E3640', shoes: '#E8E3D2', hair: '#2A1C14', hairStyle: 'short', collar: 'tee', glasses: '#141414', seed: 7 });
     w.per.position.set(-1.6, .88, -1.0); w.scene.add(w.per);
     w.maleta = new L.THREE.Group(); w.maleta.position.set(.4, 0, -.1); w.scene.add(w.maleta);
     const mcu = L.rbox(.85, 1.25, .45, .08, L.clay2('#BB6F58', .8)); mcu.position.y = .68; w.maleta.add(mcu);
@@ -1296,6 +1291,7 @@ const worlds = {
 };
 
 // ---------------------------------------------------------------- capa editorial 2D
+const tresK = (L, p) => L.seg(p, .22, .5);
 function head(L, kicker, lineas, pie, ink, lt, acento) {
   L.kicker(kicker, 476, L.seg(lt, .1, .5), ink);
   let ts = 78; while (ts > 46 && lineas.some(l => L.tw(l, { f: L.F.d, w: 800, s: ts }) > 900)) ts -= 2;
@@ -1350,13 +1346,13 @@ const scenes = [
   // 1 · DETALLE. "Así pagas casi siempre" (mano quieta) · "insertas tu tarjeta de débito" (la mete)
   // · "y cada vez que lo haces" (sale el cobro) · "pierdes tres beneficios" (cae la tache).
   { id: 'inserta', world: 'tienda', d: 7, sfx: [[.42, 'vote', .6], [.74, 'thud', .7]],
-    cap: 'Así pagas casi siempre: insertas tu tarjeta de débito. Y cada vez que lo haces, pierdes tres beneficios.',
+    cap: 'Si tú eres de los que pagan todas sus compras con la tarjeta de débito, deja de hacerlo.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
-      const quieta = L.seg(p, 0, .22);          // "así pagas casi siempre"
-      const mete = L.eio(L.seg(p, .24, .46));   // "insertas tu tarjeta de débito"
-      const cobra = L.seg(p, .52, .70);         // "y cada vez que lo haces"
-      const tache = L.back(L.seg(p, .72, .92)); // "pierdes tres beneficios"
+      const quieta = L.seg(p, 0, .18);          // "si tú eres de los que pagan todas sus compras"
+      const mete = L.eio(L.seg(p, .20, .50));   // "con la tarjeta de débito"
+      const cobra = L.seg(p, .52, .68);         // el cobro sale completo
+      const tache = L.back(L.seg(p, .70, .92)); // "deja de hacerlo"
       w.inserta('deb', mete);
       w.terminal(cobra > .05 ? 'cobra' : 'espera', 12000);
       w.marca(tache, 0); w.estampa(0, 0);
@@ -1378,54 +1374,49 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1040, .88, '10,16,22');
       const p = P(lt, this);
-      head(L, 'Tarjeta de débito', ['Así pagas', 'casi siempre'], null, TINTA, lt);
-      // el rótulo en dos tiempos, solo aquí y en el remate
-      // el remate en dos tiempos va en píldora: suelto caía sobre el texto de las pantallas
-      chip(L, 'Esto es lo que NO debes hacer', 90, 812, ROJO, L.seg(p, .74, .9));
-      casillas(L, 0, L.seg(p, .86, 1), null);
-      chip(L, 'Sale completo de tu cuenta', 90, 1000, ROJO, L.seg(p, .56, .70));
+      head(L, 'Tarjeta de débito', ['Si pagas todo', 'con débito'], null, TINTA, lt, ROJO_VIVO);
+      chip(L, 'Sale completo de tu cuenta', 90, 870, ROJO, L.seg(p, .52, .66));
+      chip(L, 'Deja de hacerlo', 90, 1010, ROJO_VIVO, L.seg(p, .72, .88), { s: 58, relleno: true });
     } },
 
-  // 2 · MEDIO. "Deja de hacerlo" (SACA la tarjeta y la guarda: la orden y la acción son lo mismo) ·
-  // "paga con la de crédito" (saca la otra) · "y liquídala completa cada mes" (baja el sello) ·
-  // "cero intereses" (el 0%).
-  { id: 'cambia', world: 'tienda', d: 10, sfx: [[.40, 'pop', .6]],
-    cap: 'Deja de hacerlo. Paga con la de crédito y liquídala completa cada mes: cero intereses. Y ahora sí: estos son los tres beneficios que estás perdiendo.',
+  // 2 · MEDIO. "Estos son los tres beneficios que estás perdiendo" (guarda la tarjeta y aparecen
+  // las tres casillas vacías) · "y ni siquiera te estás dando cuenta" (el remate).
+  // La escena de "paga el total cada mes · cero intereses" se quitó entera (JP, 11 dic 2026):
+  // en el gancho no cabe explicar cómo se usa la tarjeta, solo qué se pierde por no usarla.
+  { id: 'pierdes', world: 'tienda', d: 6, sfx: [[.34, 'pop', .6]],
+    cap: 'Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
-      const saca = L.eio(L.seg(p, .03, .17));    // "deja de hacerlo"
-      const cre = L.eio(L.seg(p, .20, .34));     // "paga con la de crédito"
-      const sello = L.seg(p, .36, .50);          // "y liquídala completa cada mes"
-      const cero = L.seg(p, .52, .63);           // "cero intereses"
-      const tres = L.seg(p, .68, .96);           // "estos son los tres beneficios que estás perdiendo"
-      const gira = L.eio(L.seg(p, .20, .40));    // deja de mirar a cámara y mira a quien le cobra
-      const vuelve = L.eio(L.seg(p, .66, .84));  // y vuelve a cámara para anunciar los tres
-      w.inserta(cre > .04 ? 'cre' : 'deb', cre, saca * (cre > .04 ? 0 : 1));
-      w.terminal(cre > .5 ? 'ok' : 'espera', 0);
-      w.marca(1 - L.clamp(saca * 1.6), 0);
-      w.estampa(sello, cero);
+      const guarda = L.eio(L.seg(p, .02, .24));   // recoge la tarjeta: la escena 1 la dejó dentro
+      const tres = L.seg(p, .22, .72);            // las tres casillas vacías
+      const vuelve = L.eio(L.seg(p, .14, .40));   // se vuelve a cámara para decirlo de frente
+      w.inserta('deb', 1 - guarda, 0);
+      // y la guarda del todo: al girarse a cámara, la mano ya no está donde quedó la tarjeta
+      if (guarda > .6) { w.tDeb.visible = false; w.tCre.visible = false; }
+      w.terminal('espera', 0);
+      w.marca(1 - L.clamp(guarda * 1.5), 0);      // la tache del gancho se apaga al guardar
       w.pantallas(0, t, 1);
       w.mueve(t, q); w.cajera(t, q);
+      // nadie se le cruza por delante en el gancho: los que pasan salen del cuadro (JP, 11 dic)
+      w.extras[0].position.x = -12.5; w.carrito.position.x = -13.3;
+      w.extras[1].position.x = 13.5; w.extras[2].position.x = -7.4;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)),
-        head: [mix(.2, .05, cre), mix(mix(-.1, .26, gira), -.14, vuelve), 0],
-        armR: [mix(mix(.9, 1.05, cre), 1.25, vuelve), mix(.3, .5, vuelve), mix(1.5, 1.2, cre)],
+        head: [mix(.22, .04, vuelve), mix(.1, -.14, vuelve), 0],
+        armR: [mix(1.0, 1.25, vuelve), mix(.3, .5, vuelve), mix(1.4, 1.2, vuelve)],
         armL: [.24, -.16, .5], lean: .05,
-        bob: Math.sin(t * 1.8) * .02, brow: mix(-.2, .3, cre), smile: mix(-.1, .62, Math.max(cre, vuelve)) });
-      w.per.position.set(1.3, 0, 3.1);
-      // empieza a cámara, se vuelve al mostrador y VUELVE a cámara para anunciar los tres beneficios
-      w.per.rotation.y = mix(mix(-.38, -1.02, gira), -.30, vuelve);
+        bob: Math.sin(t * 1.8) * .02, brow: mix(.1, .3, vuelve), smile: mix(-.05, .5, vuelve) });
+      w.per.position.set(1.08, 0, 3.32);
+      w.per.rotation.y = mix(.76, -.28, vuelve);  // deja la terminal y habla a cámara
       encuadra(w, { cx: 1.9, yBot: 0, yTop: ALTO_PERSONA + .5, ancho: 7.2, cz: 1.8, tilt: .3 });
       w.focusOn(w.per, 1.6); w.aperture = .00020;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 1120, .80, '10,16,22');
+      L.scrim(L.C, 0, 1120, .86, '10,16,22');
       const p = P(lt, this);
-      head(L, 'Tarjeta de crédito', ['Paga con la', 'de crédito'], null, TINTA, lt);
-      if (p > .36) L.rise('Y liquídala completa', 90, 806, L.seg(p, .36, .50), { f: L.F.d, w: 800, s: 62, c: '#A8C070' });
-      // las tres casillas vacías SON el puente: el narrador las anuncia y ellas aparecen
-      casillas(L, 0, Math.max(.25, L.seg(p, .66, .80)), null);
-      // sin rótulos 2D: el 0% y "Paga el total cada mes" ya están EN la escena, en 3D, y
-      // repetirlos arriba era decir dos veces lo mismo (JP, 11 dic 2026).
+      head(L, 'Lo que te estás perdiendo', ['Tres beneficios', 'que estás perdiendo'], null, TINTA, lt, ROJO_VIVO);
+      // las tres casillas vacías SON la promesa: el narrador las anuncia y ellas aparecen
+      casillas(L, 0, Math.max(.25, tresK(L, p)), null);
+      chip(L, 'Y ni siquiera te das cuenta', 90, 1010, ROJO_VIVO, L.seg(p, .58, .76), { s: 50, relleno: true });
     } },
 
   // ============ MUNDO 2 · LA MESA DE SU CASA ============
@@ -1454,7 +1445,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, ORO);
+      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, AZUL_VIVO);
       casillas(L, L.seg(p, .1, .25) > .5 ? 1 : 0, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'El saldo no baja hasta la fecha de pago', 90, 1000, ORO, L.seg(p, .60, .74));
     } },
@@ -1486,7 +1477,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, ORO);
+      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, AZUL_VIVO);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Un cuadro de chocolate = un mes', 90, 1000, ORO, L.seg(p, .58, .74));
     } },
@@ -1523,7 +1514,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, ORO);
+      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, AZUL_VIVO);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Supone un saldo promedio de $6,500', 90, 1000, ORO, L.seg(p, .66, .8));
       fuente(L, 'Cetes 28 días 6.20% · Banxico, subasta del 8 dic 2026', L.seg(p, .34, .5));
@@ -1552,7 +1543,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ORO);
+      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ROJO_VIVO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 2 : 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
     } },
 
@@ -1617,7 +1608,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ORO);
+      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ROJO_VIVO);
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Supone 1% sobre $8,000 al mes', 90, 1150, '#A8C070', L.seg(p, .84, .96));
     } },
@@ -1651,7 +1642,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Y las canjeas', ['Vuelos, ropa', 'o un concierto'], null, TINTA, lt, '#A8C070');
+      head(L, 'Y las canjeas', ['Vuelos, ropa', 'o un concierto'], null, TINTA, lt, ROJO_VIVO);
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, '9,600 puntos ≈ $960', 90, 1000, '#A8C070', L.seg(p, .3, .44));
     } },
@@ -1682,7 +1673,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .96, '14,20,28');
       const p = P(lt, this);
-      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, '#E0B33C');
+      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, ROJO_VIVO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 3 : 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
     } },
 
