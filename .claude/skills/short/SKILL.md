@@ -3,6 +3,12 @@ name: short
 description: Crea un short vertical (YouTube Shorts / Reels / TikTok) con el análisis de una acción o de una empresa "caliente" (modo empresa), con fotos reales (logo, sucursales, productos), en el estilo de marca Costa Studio Finance, subtítulos-teleprompter y música. Úsala cuando el usuario diga "/short AAPL", "hazme el short de Tesla", "analiza la empresa X", "short de empresa", etc.
 argument-hint: "<TICKER o nombre de la empresa> [enfoque opcional]"
 ---
+
+> **ANTES DE EMPEZAR, abre `finance-videos/CLAUDE.md`** (el mapa) y de ahi el archivo que toque:
+> `reglas/editorial.md` para el guion | `reglas/maqueta-3d.md` + `reglas/defectos.md` para cualquier maqueta 3D |
+> `reglas/audio.md` para la voz y la mezcla | `reglas/produccion.md` para entregar.
+> **Esta skill es el FLUJO** (los comandos en orden y lo propio del formato), no el reglamento.
+
 > # ⚠️ LEE ESTO PRIMERO: `finance-videos/plan/anatomia-formatos.md`
 > Ahí está **qué debe llevar** cada pieza. Este skill es **cómo** se hace.
 >
@@ -39,6 +45,8 @@ argument-hint: "<TICKER o nombre de la empresa> [enfoque opcional]"
 
 
 # /short — análisis de una acción o empresa en video (Costa Studio Finance)
+
+
 
 Dos modos, mismo motor, misma duración (~65–75 s sin voz) y misma marca:
 - **Contexto** (lun, mar, jue; antes "reactivo"): la noticia de la sesión es el pretexto; el short cuenta algo que dure meses (sección 1c).

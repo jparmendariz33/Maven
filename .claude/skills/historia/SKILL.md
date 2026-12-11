@@ -3,6 +3,12 @@ name: historia
 description: Crea una "Historia 3D" vertical (75–90 s, YouTube Shorts / Reels / TikTok) que cuenta la historia de una empresa o de su fundador con maquetas de plastilina animadas, personajes que actúan, luz de cine, música y efectos — estilo Costa Diorama de Costa Studio Finance, con voz de IA ya puesta, lista para publicar. Se hacen DOS por semana (martes y jueves 12:00); la del jueves anuncia el largo del domingo. Úsala cuando digan "/historia", "haz la historia 3D de X", "video animado de Steve Jobs / Nike / Bimbo", "el video 3D de la semana", o cuando la tarea programada lo pida.
 argument-hint: "<empresa o personaje> [enfoque opcional]"
 ---
+
+> **ANTES DE EMPEZAR, abre `finance-videos/CLAUDE.md`** (el mapa) y de ahi el archivo que toque:
+> `reglas/editorial.md` para el guion | `reglas/maqueta-3d.md` + `reglas/defectos.md` para cualquier maqueta 3D |
+> `reglas/audio.md` para la voz y la mezcla | `reglas/produccion.md` para entregar.
+> **Esta skill es el FLUJO** (los comandos en orden y lo propio del formato), no el reglamento.
+
 > # ⚠️ LEE ESTO PRIMERO: `finance-videos/plan/anatomia-formatos.md`
 > Ahí está **qué debe llevar** cada pieza. Este skill es **cómo** se hace. No empieces sin leerlo.
 >
@@ -35,6 +41,8 @@ argument-hint: "<empresa o personaje> [enfoque opcional]"
 
 
 # /historia — historia 3D animada de una empresa o su fundador (Costa Studio Finance)
+
+
 
 Proyecto: `finance-videos/` (todo se ejecuta desde ahí: `cd finance-videos`). Usuario: **Juan Pablo Armendáriz (@jparmendariz)**;
 escríbele en español, corto y claro. **Voz:** las historias llevan **voz de IA** (Francisco, vidIQ) desde el 17 nov 2026, en UNA

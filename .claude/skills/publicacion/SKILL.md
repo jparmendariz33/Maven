@@ -2,6 +2,12 @@
 name: publicacion
 description: Crea una publicación de YouTube (pestaña Publicaciones) de 3–4 imágenes cuadradas que cuenta UNA noticia del día del mercado, en el estilo Costa Studio Finance, con el personaje 3D de JP recortado en la primera y la última imagen, más el texto y una encuesta para copiar. Úsala cuando digan "/publicacion", "haz la publicación de hoy", "post de la noticia", o cuando la tarea programada de lunes, miércoles y viernes lo pida.
 ---
+
+> **ANTES DE EMPEZAR, abre `finance-videos/CLAUDE.md`** (el mapa) y de ahi el archivo que toque:
+> `reglas/editorial.md` para el guion | `reglas/maqueta-3d.md` + `reglas/defectos.md` para cualquier maqueta 3D |
+> `reglas/audio.md` para la voz y la mezcla | `reglas/produccion.md` para entregar.
+> **Esta skill es el FLUJO** (los comandos en orden y lo propio del formato), no el reglamento.
+
 > # ⚠️ LEE ESTO PRIMERO: `finance-videos/plan/anatomia-formatos.md`
 > Ahí está **qué debe llevar** cada pieza. Este skill es **cómo** se hace.
 >
@@ -48,6 +54,8 @@ description: Crea una publicación de YouTube (pestaña Publicaciones) de 3–4 
 > **Voz de JP (obligatorio):** antes de escribir, lee `finance-videos/plan/voz-jp.md`. El texto no debe sonar a IA.
 
 # /publicacion — la noticia del día en 3–4 imágenes (Costa Studio Finance)
+
+
 
 **Para qué sirve este formato (plan del 11 nov 2026, `plan/PLAN.md` §2b):** las publicaciones son lo TEMPORAL del canal. Cuentan qué pasó
 hoy y abren conversación con quien ya sigue a JP. Aquí sí va la fecha y el "hoy" (los shorts ya no: son de contexto y duran meses).
