@@ -616,6 +616,69 @@ R.bars = (s, t) => {
     if (s.note_sub) rise(s.note_sub, 90, 1400, seg(t, tc + .2, tc + .8), { f: F.b, w: 500, s: fit(s.note_sub, F.b, 500, 36, 900, 24), c: B.g4 }); }
 };
 
+// ---------------- COLUMNAS VERTICALES con eje X y eje Y (regla del 20 nov 2026, repetida por JP el 11 dic) ----------------
+// Para COMPARAR cantidades. `ranking` (barras horizontales) sigue existiendo para listas con logo; esto es la gráfica.
+// rows: [{name, value, tone?, text?, cue?}] · suffix · base/top mueven el área de dibujo.
+R.columnas = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;                       // todo cuelga del final REAL del título
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+  const rows = (s.rows || []).slice(0, 6); if (!rows.length) return;
+  const base = s.base || 1290, top = Math.max(y + 140, 780);
+  const x0 = 140, x1 = 960, gw = (x1 - x0) / rows.length, bw = Math.min(s.bar_w || 150, gw * .62);
+  const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
+  const step = niceStep(mx / 4);                                   // eje Y: rejilla tenue rotulada
+  C.save(); C.strokeStyle = dk ? rgba(B.arena, .16) : B.grid; C.lineWidth = 2;
+  for (let v = step; v <= mx * 1.02; v += step) { const yy = base - v / mx * (base - top);
+    C.beginPath(); C.moveTo(x0 - 28, yy); C.lineTo(x1, yy); C.stroke();
+    txt(fmtNum(v, 0) + (s.suffix || ''), x0 - 42, yy + 8, { f: F.b, w: 500, s: 24, al: 'right', c: soft }); }
+  C.restore();
+  C.fillStyle = ink; C.fillRect(x0 - 28, top - 24, 3, base - top + 26); C.fillRect(x0 - 28, base, x1 - x0 + 28, 5);
+  rows.forEach((r, i) => {
+    const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .5, k = eo(seg(t, tc, tc + .75)); if (k <= 0) return;
+    const cx = x0 + gw * (i + .5), h = Math.abs(r.value) / mx * (base - top) * k;
+    C.fillStyle = r.tone ? toneC(r.tone) : (dk ? B0.azulClaro : B0.azul);
+    rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill();
+    C.fillStyle = ink; C.fillRect(cx - 2, base, 4, 14);            // marca del eje X, una por categoría
+    const nm = r.name || ''; txt(nm, cx, base + 66, { f: F.b, w: 700, s: fit(nm, F.b, 700, 32, gw - 14, 20), al: 'center', c: ink, a: k });
+    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 26,
+      { f: F.d, w: 800, s: 46, al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
+  });
+  if (s.note) { const tc = cueT(s, 'cue_note', 3.2);
+    rise(s.note, 90, Math.min(1520, base + 160), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
+// ---------------- CURVA de precio a partir de puntos EN LÍNEA ----------------
+// `price` solo sabe leer la serie de data.json (una empresa real). Esto explica una MECÁNICA
+// —una caída y lo que cuesta volver— sin nombrar ninguna acción. JP, 11 dic 2026.
+// points: [valor, ...] o [[x, valor], ...] · marks: [{i, label, value?, tone, cue, dir}]
+R.curva = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 78, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 490, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 490 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 64, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 64 + (sf.lines.length - 1) * slh; }
+  const pts = (s.points || []).map((p, i) => Array.isArray(p) ? p : [i, p]);
+  if (pts.length < 2) return;
+  const box = { x0: 120, x1: 960, y0: Math.max(y + 130, 790), y1: s.base || 1330 };
+  const marks = (s.marks || []).map(m => ({ ...m, i: Math.max(0, Math.min(pts.length - 1, m.i | 0)),
+    t: typeof m.cue === 'number' ? m.cue : s.t0 + 1.5 }));
+  const endT = typeof s.cue_end === 'number' ? s.cue_end : Math.max(s.t0 + 1, ...marks.map(m => m.t)) + 1.1;
+  const G = lineChart(s, t, pts, box, { marks, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
+    toneSegments: true, thick: s.thick || 7, dots: !!s.dots });
+  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]), { ...m, minY: box.y0 - 110 }, m.dir || 1, toneC(m.tone)));
+  if (s.note) { const tc = cueT(s, 'cue_note', 3.4);
+    rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
+};
+
 R.metric = (s, t) => {
   const dkM = isDarkBg(themeOf(s)), inkM = dkM ? B.arena : B.negro, numM = dkM ? B.mostaza : B.azul;
   kicker(s.kicker || 'Valuación', 90, 360, s.t0 + .1, t, inkM);

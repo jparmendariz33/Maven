@@ -1,110 +1,145 @@
 {
   "ticker": "RECUPERAR",
-  "title": "Si tu acción cae 90%, ¿cuánto tiene que subir para volver?",
+  "title": "Si tu acción cae 50%, no basta con que suba 50%",
   "host": {
     "outfit": "sueter",
     "accessory": "lentes"
   },
   "scenes": [
     {
-      "type": "hook",
-      "theme": "negro",
-      "bg_image": "images/tablero.jpg",
-      "bg_full": true,
-      "focus": [
-        0.35,
-        0.6
-      ],
+      "type": "curva",
+      "theme": "sand",
       "kicker": "EDUCATIVO · ARITMÉTICA DE LA BOLSA",
-      "title": "Tu acción cae 90%",
-      "value": 900,
-      "decimals": 0,
-      "unit": "%",
-      "signed": true,
-      "tone": "up",
-      "caption": "es lo que tiene que subir para que vuelvas a estar igual · casi todos dicen 90%",
-      "cue_value": "dicen",
-      "host": {
-        "act": "piensa",
-        "mood": "down",
-        "pos": "br"
-      },
-      "say": "Tu acción cae 90%. ¿Cuánto tiene que subir para que vuelvas a estar igual? Casi todos dicen 90%. Son 900%.",
+      "title": "Cae 50%. ¿Cuánto tiene que subir?",
+      "sub": "Una acción de 100 pesos · ejemplo ilustrativo",
+      "points": [
+        100,
+        102,
+        99,
+        103,
+        101,
+        100,
+        92,
+        81,
+        70,
+        61,
+        54,
+        50,
+        49,
+        51,
+        50,
+        55,
+        62,
+        70,
+        77,
+        84,
+        90,
+        95,
+        98,
+        100
+      ],
+      "marks": [
+        {
+          "i": 11,
+          "label": "Cae 50%",
+          "sub": "de 100 a 50 pesos",
+          "tone": "down",
+          "dir": -1,
+          "cue": "mitad"
+        },
+        {
+          "i": 23,
+          "label": "Sube 100%",
+          "sub": "de 50 a 100 pesos",
+          "tone": "up",
+          "dir": 1,
+          "cue": "doble"
+        }
+      ],
+      "say": "Tu acción vale 100 pesos y cae a la mitad. ¿Cuánto tiene que subir para volver a los 100? No 50%. Necesita subir el doble.",
       "source": "Aritmética · cálculo propio"
     },
     {
       "type": "statement",
       "theme": "blue",
-      "kicker": "Y NO ES UN CASO RARO",
-      "text": "Pasa con cualquier caída",
-      "emphasis": "cualquier",
-      "size": 76,
-      "sub": "Te lo enseño con una más fácil.",
-      "say": "Y pasa con cualquier caída. Te lo enseño con una más fácil.",
       "bg_image": "images/cuenta.jpg",
       "focus": [
         0.55,
         0.55
-      ]
+      ],
+      "kicker": "Y CASI NADIE LA HACE",
+      "text": "Es la cuenta que no sale sola",
+      "emphasis": "no sale sola",
+      "size": 70,
+      "sub": "Baja y sube el mismo número, y no empatan.",
+      "say": "Y es una cuenta que casi nadie hace cuando ve los números en rojo."
     },
     {
       "type": "statement",
-      "kicker": "EL EJEMPLO MÁS SIMPLE",
-      "text": "De 100 pesos quedan 50",
-      "emphasis": "50",
-      "size": 76,
-      "sub": "Pierdes la mitad · 100 pesos es un ejemplo ilustrativo",
-      "say": "Pones 100 pesos y pierdes la mitad. Te quedan 50.",
-      "theme": "negro"
-    },
-    {
-      "type": "statement",
-      "kicker": "PARA VOLVER",
-      "text": "Esos 50 tienen que duplicarse",
-      "emphasis": "duplicarse",
+      "theme": "sand",
+      "kicker": "LA REGLA, EN UNA LÍNEA",
+      "text": "Lo que cayó, entre lo que quedó",
+      "emphasis": "entre lo que quedó",
       "size": 68,
-      "sub": "Y duplicar es subir 100%, no 50%.",
-      "say": "Para volver a los 100, esos 50 tienen que duplicarse… y duplicar es subir 100%, no 50%.",
-      "theme": "blue",
-      "bg_image": "images/cartera.jpg",
-      "focus": [
-        0.5,
-        0.5
-      ]
+      "sub": "Esa división es todo el truco.",
+      "say": "La regla cabe en una línea: lo que cayó, dividido entre lo que quedó."
     },
     {
-      "type": "ranking",
+      "type": "statement",
       "theme": "blue",
+      "bg_image": "images/graficas.jpg",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "kicker": "UNA CAÍDA MÁS CHICA",
+      "text": "Cae un tercio, sube 50%",
+      "emphasis": "50%",
+      "size": 74,
+      "sub": "De 100 quedan 67 · para volver, la mitad otra vez encima",
+      "say": "Si cae un tercio, le basta con subir 50% para volver."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
       "kicker": "LO QUE CUESTA VOLVER",
-      "title": "Cuánto tiene que subir para volver",
-      "sub": "La fórmula: lo que cayó ÷ lo que quedó",
+      "title": "Entre más honda, más se abre la cuenta",
+      "sub": "Cuánto tiene que subir para volver al punto de partida",
       "suffix": "%",
-      "bar": "verde",
-      "bar_x": 330,
-      "bar_w": 420,
+      "base": 1300,
       "rows": [
         {
-          "name": "Cae 20%",
-          "value": 25
+          "name": "Cae un tercio",
+          "value": 50,
+          "tone": "up"
         },
         {
-          "name": "Cae 50%",
-          "value": 100
+          "name": "Cae la mitad",
+          "value": 100,
+          "tone": "up"
         },
         {
-          "name": "Cae 80%",
-          "value": 400
+          "name": "Cae dos tercios",
+          "value": 200,
+          "tone": "mostaza",
+          "cue": "tercios"
+        },
+        {
+          "name": "Cae tres cuartos",
+          "value": 300,
+          "tone": "down",
+          "cue": "cuartos"
         }
       ],
       "note": "Aritmética · cálculo propio · funciona con cualquier caída",
-      "say": "Entre más honda la caída, más se abre la cuenta. Una de 20% se arregla con 25%. Una de 80% necesita 400%."
+      "say": "Pero entre más honda la caída, más se abre la cuenta. Dos tercios piden 200%. Tres cuartos, 300%."
     },
     {
       "type": "metric",
-      "theme": "negro",
+      "theme": "blue",
       "kicker": "Y LA MÁS HONDA DE TODAS",
       "label": "Cae 90%",
-      "fullname": "Lo que tiene que subir para que vuelvas a estar igual",
+      "fullname": "Lo que tiene que subir para volver",
       "value": 900,
       "decimals": 0,
       "suffix": "%",
@@ -133,40 +168,33 @@
           ]
         ]
       },
-      "verdict": "Casi imposible",
-      "verdict_tone": "down",
-      "cue_value": "noventa",
-      "say": "Y la de 90%, 900%."
+      "cue_value": "necesita",
+      "say": "Y una que cae 90% necesita 900%."
     },
     {
       "type": "statement",
-      "theme": "negro",
+      "theme": "blue",
+      "bg_image": "images/cartera.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
       "kicker": "POR QUÉ NUNCA EMPATAN",
-      "text": "Baja sobre todo. Sube sobre lo poquito que quedó.",
+      "text": "Baja sobre todo. Sube sobre lo poquito.",
       "emphasis": "lo poquito",
       "size": 62,
       "sub": "El mismo porcentaje, medido sobre dos cosas distintas.",
-      "say": "Porque el porcentaje que baja se mide sobre todo lo que tenías, y el que sube se mide sobre lo poquito que quedó.",
-      "bg_image": "images/graficas.jpg",
-      "focus": [
-        0.4,
-        0.5
-      ]
+      "say": "Porque el porcentaje que baja se mide sobre todo lo que tenías, y el que sube, sobre lo poquito que quedó."
     },
     {
       "type": "statement",
+      "theme": "sand",
       "kicker": "LO PRIMERO QUE SE MIRA",
       "text": "Cuánto aguanta caer",
       "emphasis": "aguanta caer",
       "size": 84,
       "sub": "No cuánto puede ganar.",
-      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer.",
-      "theme": "blue",
-      "bg_image": "images/escritorio.jpg",
-      "focus": [
-        0.15,
-        0.8
-      ]
+      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer."
     },
     {
       "type": "outro",
