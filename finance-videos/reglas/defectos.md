@@ -161,3 +161,53 @@ cual y no interpreta el signo. En pantalla el `%` sigue siendo signo; en la voz,
 Y una de costo: **el guion de voz se cobra por tramos de 1.000 caracteres.** Con 1.009 se pagaba el
 doble; mandar el guion con saltos de línea sencillos en vez de párrafos separados lo dejó en 998 sin
 tocar una sola palabra, porque el aire entre escenas lo pone `voz3d.py` después, no el motor de voz.
+
+---
+
+## Largo del 13 dic · ocho reglas incumplidas en una sola pieza (11 dic 2026)
+
+JP revisó la maqueta y pidió que repasara el reglamento antes de seguir: *"estás haciendo muchas cosas que
+ya habíamos platicado que no se debían de hacer y estás haciendo otras que no sé por qué las estás
+haciendo."* Tenía razón ocho veces. **La causa común de las tres graves es la misma: construí primero y
+leí el reglamento después.** El mapa (`CLAUDE.md`) tiene una tabla de ruteo que dice exactamente qué
+archivo abrir antes de cada trabajo, y no la abrí.
+
+| # | Defecto | Causa real | Regla que lo prohibía |
+|---|---|---|---|
+| 1 | El `guion.md` no estaba en la plantilla de rodaje: era una tabla de tres columnas | Inventé un formato en vez de abrir la plantilla | `plan/guion-de-rodaje.md`, obligatoria desde el 27 nov |
+| 2 | Llevaba la presentación "Bienvenido a Costa Studio Finance, de Jota Pe Armendáriz" | La tomé del párrafo de voz de IA de la skill, que **todavía la manda usar** | `/largo`: *"NADA de presentación al inicio… se quitó para siempre"* (28 nov) |
+| 3 | **Cero imágenes reales en 59 escenas** | Nunca abrí la sección de imágenes de la skill | `/largo`: obligatorio 10–20, una `photo` cada 1–2 min |
+| 4 | Faltaba la escena `personal` con pregunta a la audiencia | Idem | `/largo`, estructura |
+| 5 | El cierre no llevaba CTA al siguiente video | Idem | `anatomia-formatos.md` § LARGO, "el cierre" |
+| 6 | No existía `youtube.md` ni se corrió `guion_lectura.py` | Entregué antes de terminar los entregables | `/largo` §4 |
+| 7 | Ningún SFX escrito | Idem | `anatomia-formatos.md` L5 |
+| 8 | **No corrí `keyword_research`** y puse el título por intuición | Pedí permiso para algo que la regla ya manda | `/largo`: *"el tema y el título se eligen con keyword_research, no por intuición"* |
+
+**Lo que costó el #8 y por qué vale la pena acordarse:** el título que había puesto por intuición,
+*"Cómo elegir tu tarjeta de crédito"*, tiene **volumen 0** — menos de 750 búsquedas al mes. La frase buena
+era *"cómo usar tarjeta de crédito"*: **33,580 búsquedas al mes, competencia 34 y +64.3%** de crecimiento.
+Cinco créditos de `keyword_research` cambiaron el título del video. **Correrlo no es opcional y no se
+pregunta: es parte de elegir el tema.**
+
+**⚠️ Contradicción dentro de la propia skill `/largo`, pendiente de arreglar:** la línea 117 prohíbe la
+presentación "para siempre" y la línea 207, en el párrafo de voz de IA, manda decir *"Bienvenido a Costa
+Studio Finance, de Jota Pe Armendáriz"*. Yo seguí la 207. **Hay que borrar esa frase de la 207** o volverá
+a pasar. Lo mismo con la línea 194, que todavía pide verificar una duración de 9.5–12.5 min cuando el
+formato son 6–7 desde el 13 nov.
+
+### Y tres defectos visuales de la misma maqueta, encontrados en las hojas de QA
+
+| Defecto | Causa |
+|---|---|
+| El anfitrión tapaba la leyenda de la dona del 57.9% y el último escalón de la cascada (el `$796 a favor`) | Lo puse en `br` sin mirar dónde terminaba el contenido. La skill lo dice: en `bignum`, `line`, `bars` y `table` el dato llega a la derecha |
+| "Beneficios" ×3 y "Intermedio"/"Completo" salían cortados y encimados en `compare` de tres columnas | A tres columnas, un `value` no admite más de ~6 caracteres a ese tamaño. No es un bug: es la regla L3.4, el texto que no cabe se recorta en silencio |
+| `render_host.js` reusó recortes 3D de una versión anterior del storyboard | Indexa por posición de escena y no detecta que cambiaron. **Hay que borrar `build/host` antes de volver a generarlo** si se movieron escenas |
+
+### Y un error de dato, que es el más grave de todos
+
+La escena de la "trampa de sin anualidad" **decía en la voz "un CAT de cuarenta" mientras la pantalla
+enseñaba la Oro BBVA con 66.8%**. El cuarenta era de la Win de Banregio, de la tabla anterior. Nadie lo
+habría notado al oírlo, y habría quedado un número falso en un video sobre verificar números. Lo cacé al
+escribir la casilla **DATOS DE ESTA ESCENA** de la plantilla de rodaje, que obliga a poner la fuente de
+cada cifra al lado de la frase que la dice. **Esa casilla es la que lo encontró: ésa es la razón de ser
+de la plantilla.**
