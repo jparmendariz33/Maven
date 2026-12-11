@@ -15,6 +15,10 @@ Nace de tres reglas que pidió JP el 11 dic 2026 viendo el short de ese día, y 
   3. Nadie habla a más de 165 palabras por minuto dentro de una escena. Ahí había
      escenas a 239.
 
+Cuenta como visual: una gráfica, una curva de precio, columnas, un medidor, un número
+que crece, UNA FÓRMULA DIBUJADA (tipo `formula`), una foto real, un logo o un icono en
+movimiento. NO cuenta: texto grande, por bien maquetado que esté.
+
 Por qué el mínimo son 7 s y no 5: a 150 palabras/min (el ritmo cómodo del canal)
 7 s son ~18 palabras, que es una frase entera con su respiración. Por debajo de eso
 la escena cambia antes de que el ojo termine de leer el rótulo.
@@ -27,14 +31,16 @@ WPM_MAX = 165.0        # por encima de esto, la escena atropella
 MIN_WORDS = 18         # 7 s a 150 palabras/min
 
 # Tipos de escena que YA son un visual: la gráfica o la foto es la escena.
+# Solo tipos que el motor DIBUJA de verdad (comprobado contra engine/engine.js):
+# una lista aspiracional daría un visto bueno falso.
 TIPOS_VISUALES = {
     'curva', 'columnas', 'bars', 'ranking', 'metric', 'waterfall', 'price',
-    'tabla', 'ronda', 'company', 'photo', 'news', 'zoom', 'pie',
+    'tabla', 'ronda', 'company', 'photo', 'news', 'zoom', 'formula',
 }
 # Tipos que son un rótulo: solo cuentan como visual si traen una de estas claves.
 CLAVES_VISUALES = (
     'bg_image', 'image', 'logo', 'logos', 'flags', 'icon', 'iconos',
-    'prop', 'points', 'rows', 'value', 'big', 'vineta',
+    'prop', 'points', 'rows', 'value', 'big', 'vineta', 'num', 'den',
 )
 
 

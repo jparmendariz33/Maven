@@ -679,6 +679,61 @@ R.curva = (s, t) => {
     rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
 };
 
+// ---------------- FÓRMULA: una cuenta DIBUJADA, no descrita ----------------
+// JP, 11 dic 2026: "o una fórmula... no puede haber solamente texto, tiene que haber algo".
+// La escena 3 del short de ese día decía "lo que cayó, entre lo que quedó" y la pintamos como
+// un titular. Era una división: va dibujada como división.
+// Se revela en cuatro tiempos, que es justo lo que llena una escena de 7 s SIN añadir palabras:
+// numerador → se traza la raya → denominador → "= resultado" → el mismo cálculo con números.
+// num / den / result: texto. example: {num, den, result} con las cifras.
+R.formula = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  const acc = s.tone ? toneC(s.tone) : (dk ? B.mostaza : B.terracota);
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;                        // cuelga del final REAL del título
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+
+  const cx = 540, AW = 880;                                        // la fracción vive centrada y sola
+  const num = s.num || '', den = s.den || ''; if (!num && !den) return;
+  const sz = Math.min(fit(num, F.d, 800, 66, AW, 32), fit(den, F.d, 800, 66, AW, 32));
+  const bar = Math.min(AW, Math.max(tw(num, F.d, 800, sz), tw(den, F.d, 800, sz)) + 90);
+  const yTop = Math.max(y + 190, 860), yBar = yTop + Math.round(sz * .95), yDen = yBar + Math.round(sz * 1.05);
+
+  const kN = seg(t, cueT(s, 'cue_num', .6), cueT(s, 'cue_num', .6) + .6);
+  rise(num, cx, yTop, kN, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
+  const tB = cueT(s, 'cue_num', .6) + .5, kB = ex(seg(t, tB, tB + .5));   // la raya se TRAZA
+  if (kB > 0) { C.fillStyle = acc; C.fillRect(cx - bar / 2, yBar, bar * kB, 7); }
+  const kD = seg(t, cueT(s, 'cue_den', 1.5), cueT(s, 'cue_den', 1.5) + .6);
+  rise(den, cx, yDen, kD, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
+
+  let yb = yDen;
+  if (s.result) {                                                  // el "=" va en su PROPIA línea:
+    const tR = cueT(s, 'cue_result', 2.6);                         // en vertical no caben dos bloques de lado
+    const rs = fit(s.result, F.d, 800, 58, 760, 30);
+    const kR = seg(t, tR, tR + .6);
+    if (kR > 0) { C.save(); C.globalAlpha *= kR;
+      txt('=', cx - tw(s.result, F.d, 800, rs) / 2 - 56, yDen + 150, { f: F.d, w: 800, s: rs, al: 'center', c: soft });
+      C.restore(); }
+    rise(s.result, cx + 30, yDen + 150, kR, { f: F.d, w: 800, s: rs, al: 'center', c: acc });
+    yb = yDen + 150;
+  }
+  const ex_ = s.example;
+  if (ex_ && ex_.num != null) {                                    // la misma cuenta, ya con cifras
+    const tE = cueT(s, 'cue_example', 4.2), kE = seg(t, tE, tE + .6);
+    const line = `${ex_.num} ÷ ${ex_.den}` + (ex_.result != null ? ` = ${ex_.result}` : '');
+    rise(line, cx, Math.min(1560, yb + 130), kE,
+      { f: F.b, w: 700, s: fit(line, F.b, 700, 44, 820, 26), al: 'center', c: soft });
+    yb = Math.min(1560, yb + 130);
+  }
+  if (s.note) { const tc = cueT(s, 'cue_note', 5.2);
+    rise(s.note, 90, Math.min(1620, yb + 110), seg(t, tc, tc + .6),
+      { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
 R.metric = (s, t) => {
   const dkM = isDarkBg(themeOf(s)), inkM = dkM ? B.arena : B.negro, numM = dkM ? B.mostaza : B.azul;
   kicker(s.kicker || 'Valuación', 90, 360, s.t0 + .1, t, inkM);

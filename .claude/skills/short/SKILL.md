@@ -57,7 +57,9 @@ terminar agrega el short ahí. `narration.txt` = los `say` del storyboard, uno p
 **Las tres reglas duras del 11 dic 2026 (las bloquea `script_check.py`; no son opinables):**
 1. **Ninguna escena baja de 7 segundos.** ~18 palabras habladas mínimo. Si una escena tiene menos, se
    funde con la de al lado; no se "rellena" con palabras.
-2. **Toda escena lleva un visual.** `statement`, `hook`, `outro` y `catalyst` necesitan foto, logo,
+2. **Toda escena lleva un visual.** Vale una gráfica, una curva, columnas, un medidor, un número
+   que crece, **una fórmula dibujada (`formula`)**, una foto real, un logo o un icono en movimiento.
+   No vale el texto. `statement`, `hook`, `outro` y `catalyst` necesitan foto, logo,
    número que crece o icono vivo. Una foto de fondo en duotono es textura: si la escena tiene que
    ENSEÑAR algo, va en `photo` con `layout: framed`.
 3. **Máximo 165 palabras/min por escena**; el ritmo cómodo son 150.

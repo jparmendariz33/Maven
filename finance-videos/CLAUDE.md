@@ -893,8 +893,21 @@ llevaban foto de fondo en duotono, que esta misma guía ya define como **textura
 del teclado y la de la cartera no se distingue qué son. O sea que **5 de 9 escenas no tenían nada
 que mirar** mientras la voz soltaba datos.
 
+**Qué cuenta como visual** (JP, 11 dic 2026): una gráfica, una curva de precio, columnas, un
+medidor, un número que crece o decrece, **una fórmula dibujada**, una foto de algo real, un logo, o
+iconos en movimiento. **No cuenta el texto**, por bien maquetado que esté.
 - Tipos que YA son un visual: `curva`, `columnas`, `bars`, `ranking`, `metric`, `waterfall`,
-  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`.
+  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`, **`formula`**.
+- **`formula` (nuevo, 11 dic 2026)** — una cuenta DIBUJADA, no descrita. JP: *"o una fórmula… no
+  puede haber solamente texto, tiene que haber algo"*. La escena 3 de ese short decía "lo que cayó,
+  entre lo que quedó" y la pintamos como un titular; era una división y va dibujada como división.
+  Claves: `num`, `den`, `result`, `example: {num, den, result}`, `tone`, y los cues `cue_num`,
+  `cue_den`, `cue_result`, `cue_example`. Se revela en cuatro tiempos —numerador, la raya que se
+  traza, denominador, "= resultado", y por último la misma cuenta con cifras—, que es **justo lo que
+  llena una escena de 7 s sin añadir una sola palabra al guion**. Ahí está la salida al dilema de
+  "más segundos pero menos texto": el tiempo lo llena el dibujo, no la voz.
+  Ojo: con la escena de 4.2 s que tenía el short, `cue_example` caía FUERA de la escena y el
+  ejemplo numérico no llegaba a verse. Comprobado al renderizarlo.
 - Tipos que son un rótulo y necesitan ganarse el visual: **`statement`**, `hook`, `outro`,
   `catalyst`. Se les pone `bg_image`/`image`, un logo, un número que crece, o un icono vivo.
 - Lo revisa `ritmo_check.py` y bloquea la voz.
