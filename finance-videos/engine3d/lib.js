@@ -178,7 +178,12 @@ export function stars(n = 160, seed = 4) {
 export let C = null; export const setCtx = c => C = c;
 export function txt(s, x, y, o = {}) {
   C.save(); C.font = `${o.it ? 'italic ' : ''}${o.w || 500} ${o.s || 40}px ${o.f || F.b}`; C.fillStyle = o.c || B.negro; C.textAlign = o.al || 'left';
-  C.textBaseline = 'alphabetic'; if (o.ls) C.letterSpacing = o.ls + 'px'; if (o.a != null) C.globalAlpha *= o.a; C.fillText(s, x, y); C.restore();
+  C.textBaseline = 'alphabetic'; if (o.ls) C.letterSpacing = o.ls + 'px'; if (o.a != null) C.globalAlpha *= o.a;
+  // DELINEADO (JP, 11 dic 2026): el acento de los títulos va SIEMPRE en oro y se despega del fondo
+  // con un contorno oscuro, no cambiando de color por mundo. `lineJoin round` evita las púas en las
+  // diagonales de la A y la V. Sin `o.borde` el dibujo es idéntico al de siempre.
+  if (o.borde) { C.lineJoin = 'round'; C.miterLimit = 2; C.lineWidth = (o.s || 40) * .14; C.strokeStyle = o.borde; C.strokeText(s, x, y); }
+  C.fillText(s, x, y); C.restore();
 }
 export function tw(s, o) { C.save(); C.font = `${o.it ? 'italic ' : ''}${o.w || 500} ${o.s}px ${o.f || F.b}`; const w = C.measureText(s).width; C.restore(); return w; }
 export function rise(s, x, y, k, o = {}) {           // texto que sube desde una máscara

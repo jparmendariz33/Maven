@@ -35,8 +35,7 @@ const VERDE_OSC = '#4C5A2C';   // el musgo sobre fondo claro
 const AZUL_OSC = '#24405E';
 const ROJO = '#C9603F';
 const ROJO_VIVO = '#E8573C';   // el rojo de rótulo: el terracota se apagaba sobre fondo claro
-const AZUL_VIVO = '#5AA0F0';   // el azul claro, para los fondos oscuros
-const AZUL_MAR = '#1D3C6E';    // el azul marino de los títulos de la casa (JP, 11 dic 2026)
+const NEGRO_BORDE = '#0E1116';   // el contorno del acento: el mismo negro de los scrims   // el azul claro, para los fondos oscuros
 const VERDE = '#7E8C54';
 const MONTO = n => '$' + Math.round(n).toLocaleString('en-US');
 
@@ -312,7 +311,9 @@ const worlds = {
     // --- las dos tarjetas, en la mano
     w.mano = new L.THREE.Group(); w.scene.add(w.mano);
     w.tDeb = tarjeta(L, 'DÉBITO', '#43566B', '#EDF2F6');
-    w.tCre = tarjeta(L, 'CRÉDITO', '#2F5CB4', '#F6EFD8');
+    // DORADA (JP, 11 dic 2026): mismo molde exacto que la de débito —las dos salen de `tarjeta()`—
+    // y solo cambia el color. El plateado se perdía contra el piso claro de la tienda.
+    w.tCre = tarjeta(L, 'CRÉDITO', '#C9A227', '#2A2114');
     [w.tDeb, w.tCre].forEach(c => { c.rotation.x = -.62; w.mano.add(c); });
     w.mano.position.set(1.91, 1.62, 2.55);
 
@@ -1312,11 +1313,15 @@ const worlds = {
 
 // ---------------------------------------------------------------- capa editorial 2D
 const tresK = (L, p) => L.seg(p, .22, .5);
+// El acento de la ÚLTIMA línea va siempre en ORO con delineado negro (JP, 11 dic 2026): los colores
+// por mundo (azul marino, rojo vivo, azul claro) hacían que cada escena pareciera de otro video. El
+// contraste sobre fondo claro ahora lo da el contorno, no el color. `acento` sigue siendo el interruptor.
 function head(L, kicker, lineas, pie, ink, lt, acento) {
   L.kicker(kicker, 476, L.seg(lt, .1, .5), ink);
   let ts = 78; while (ts > 46 && lineas.some(l => L.tw(l, { f: L.F.d, w: 800, s: ts }) > 900)) ts -= 2;
   lineas.forEach((l, i) => L.rise(l, 90, 586 + i * 96, L.seg(lt, .25 + i * .1, .8 + i * .1),
-    { f: L.F.d, w: 800, s: ts, c: i === lineas.length - 1 && acento ? acento : ink }));
+    i === lineas.length - 1 && acento ? { f: L.F.d, w: 800, s: ts, c: ORO, borde: NEGRO_BORDE }
+                                      : { f: L.F.d, w: 800, s: ts, c: ink }));
   if (pie) { let ps = 38; while (ps > 22 && L.tw(pie, { f: L.F.b, w: 500, s: ps }) > 900) ps -= 1;
     L.rise(pie, 90, 586 + lineas.length * 96 - 26, L.seg(lt, .7, 1.2), { s: ps, c: ink, a: .8 }); }
 }
@@ -1396,7 +1401,7 @@ const scenes = [
       const p = P(lt, this);
       // 'con débito' en azul: en rojo chocaba con la pantalla amarilla del fondo, y el rótulo
       // de "sale completo de tu cuenta" se fue con la frase que ya no se dice (JP, 11 dic 2026).
-      head(L, 'Tarjeta de débito', ['Si pagas todo', 'con débito'], null, TINTA, lt, AZUL_VIVO);
+      head(L, 'Tarjeta de débito', ['Si pagas todo', 'con débito'], null, TINTA, lt, ORO);
       chip(L, 'Deja de hacerlo', 90, 1010, ROJO_VIVO, L.seg(p, .72, .88), { s: 58, relleno: true });
     } },
 
@@ -1405,14 +1410,22 @@ const scenes = [
   // La escena de "paga el total cada mes · cero intereses" se quitó entera (JP, 11 dic 2026):
   // en el gancho no cabe explicar cómo se usa la tarjeta, solo qué se pierde por no usarla.
   { id: 'pierdes', world: 'tienda', d: 6, sfx: [[.34, 'pop', .6]],
-    cap: 'Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta.',
+    cap: 'Empieza a usar tu tarjeta de crédito. Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const vuelve = L.eio(L.seg(p, .04, .32));   // se vuelve a cámara para decirlo de frente
       // Ni tarjeta ni tache en toda la escena: aparecer para desvanecerse a media frase se veía
       // como un error de render. Lo que se fue, se fue en el corte (JP, 11 dic 2026).
       w.inserta('deb', 0, 1);
-      w.tDeb.visible = false; w.tCre.visible = false;
+      // LA TARJETA DE CRÉDITO (JP, 11 dic 2026): aparece en la mano cuando lo dice y SE QUEDA hasta
+      // el final de la escena. Nunca se desvanece —eso era el defecto de la vuelta pasada—: nace con
+      // un golpe de escala y de ahí se mantiene en 1. Misma tarjeta, mismo molde, en oro.
+      const saca = L.back(L.seg(p, .06, .24));
+      w.tDeb.visible = false; w.tCre.visible = saca > .01;
+      w.tCre.scale.setScalar(Math.max(.001, saca));
+      w.mano.position.set(1.24, 1.44, 3.92);
+      w.mano.rotation.set(0, .14, 0);
+      w.tCre.rotation.x = -.18; w.tCre.scale.multiplyScalar(1.25);
       w.terminal('espera', 0);
       w.marca(0, 0);
       w.pantallas(0, t, 1);
@@ -1431,11 +1444,11 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1120, .86, '10,16,22');
       const p = P(lt, this);
-      head(L, 'Lo que te estás perdiendo', ['Tres beneficios', 'que estás perdiendo'], null, TINTA, lt, ROJO_VIVO);
+      head(L, 'Tarjeta de crédito', ['Tres beneficios', 'que estás perdiendo'], null, TINTA, lt, ORO);
       // las tres casillas vacías SON la promesa: el narrador las anuncia y ellas aparecen
       casillas(L, 0, Math.max(.25, tresK(L, p)), null);
       // pegado al título, no suelto a media pantalla: es el remate de la misma frase
-      chip(L, 'Y ni siquiera te das cuenta', 90, 790, ROJO_VIVO, L.seg(p, .52, .72), { s: 50, relleno: true });
+      chip(L, 'Empieza a usar tu crédito', 90, 790, ROJO_VIVO, L.seg(p, .10, .28), { s: 50, relleno: true });
     } },
 
   // ============ MUNDO 2 · LA MESA DE SU CASA ============
@@ -1464,7 +1477,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, AZUL_MAR);
+      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, ORO);
       casillas(L, L.seg(p, .1, .25) > .5 ? 1 : 0, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'El saldo no baja hasta la fecha de pago', 90, 1000, ORO, L.seg(p, .60, .74));
     } },
@@ -1500,7 +1513,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, AZUL_MAR);
+      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, ORO);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Un cuadro de chocolate = un mes', 90, 1000, ORO, L.seg(p, .58, .74));
     } },
@@ -1537,7 +1550,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, AZUL_MAR);
+      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, ORO);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Supone un saldo promedio de $6,500', 90, 1000, ORO, L.seg(p, .66, .8));
       fuente(L, 'Cetes 28 días 6.20% · Banxico, subasta del 8 dic 2026', L.seg(p, .34, .5));
@@ -1566,7 +1579,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ROJO_VIVO);
+      head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ORO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 2 : 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
     } },
 
@@ -1631,7 +1644,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ROJO_VIVO);
+      head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ORO);
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Supone 1% sobre $8,000 al mes', 90, 1150, '#A8C070', L.seg(p, .84, .96));
     } },
@@ -1665,7 +1678,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
-      head(L, 'Y las canjeas', ['Vuelos, ropa', 'o un concierto'], null, TINTA, lt, ROJO_VIVO);
+      head(L, 'Y las canjeas', ['Vuelos, ropa', 'o un concierto'], null, TINTA, lt, ORO);
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, '9,600 puntos ≈ $960', 90, 1000, '#A8C070', L.seg(p, .3, .44));
     } },
@@ -1696,7 +1709,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .96, '14,20,28');
       const p = P(lt, this);
-      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, ROJO_VIVO);
+      head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, ORO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 3 : 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
     } },
 
@@ -1730,7 +1743,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1000, .96, '14,20,28');
       const p = P(lt, this);
-      head(L, 'Visa · beneficios', ['Concierge y', '10 accesos al año'], null, TINTA, lt, '#E0B33C');
+      head(L, 'Visa · beneficios', ['Concierge y', '10 accesos al año'], null, TINTA, lt, ORO);
       casillas(L, 3, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Según el nivel de la tarjeta', 90, 1150, '#E0B33C', L.seg(p, .86, .98));
       fuente(L, 'visa.com.mx · Visa Digital Concierge y Visa Infinite Lounge T1 (AICM)', L.seg(p, .2, .36));

@@ -131,3 +131,16 @@ y la ropa lo dice sin una sola palabra.
 | Un sonido de hoja rompiéndose cerca del final | El sfx `whoosh` del aviso | Fuera |
 | El corte 1→2 se sentía lento | `--aire` metía los mismos 0.7 s en los once cortes | `voz3d.py --corte N=S` da aire distinto a un corte: 0.2 s en el primero |
 | La liga del plazo no se notaba | Tendida sobre la mesa, de canto a cámara y de 2 cm de alto | La sostiene con las manos a la altura del pecho y la ABRE con los brazos: el estirón es la imagen |
+
+## Sexta vuelta · el acento en oro y la tarjeta de crédito (11 dic 2026)
+
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| Cada escena parecía de otro video: azul marino en la casa, rojo vivo en la calle, azul claro en el gancho | Resolvimos "el título se pierde con el fondo claro" cambiando de COLOR por mundo, cuando el problema era de CONTRASTE | `txt()` de `engine3d/lib.js` acepta `o.borde`: dibuja un `strokeText` con `lineJoin: 'round'` antes del relleno. El acento vuelve a ser siempre `ORO` y se despega con contorno `#0E1116`. Los 12 llamados de `head()` pasan a `ORO` y las constantes por mundo se borran |
+| El gancho decía "deja de usar tu débito" y nunca decía con qué sí | La historia se escribió por lo que se PIERDE y nunca nombró la alternativa. Un gancho que solo quita, no mueve a nada | Una frase al arrancar la escena 2: "Empieza a usar tu tarjeta de crédito". La escena 1 no se tocó |
+| — | — | La tarjeta de crédito ya existía (`w.tCre`, mismo molde que la de débito): solo cambió a oro `#C9A227` y se enciende en la escena 2 con `L.back`, **sin apagarse nunca** hasta el corte. Un objeto que nace a media escena se queda hasta el final; el que se desvanece se lee como error de render |
+| La tarjeta apareció pegada a la terminal, no en la mano | `w.mano` es un grupo con posición propia: no cuelga del brazo del actor. Hay que colocarlo a ojo y verificarlo en un cuadro | Tres cuadros sueltos (6.6 · 9.5 · 12.2) hasta dejarla en `(1.24, 1.44, 3.92)` a escala 1.25: sujeta por el puño, por delante de la terminal y por debajo de la cara |
+
+**Y una de método:** `scripts/voz3d.py` **no es idempotente**. Corre sobre el audio ya padeado, así que
+dos pasadas acumulan el aire y tiran palabras fuera de su hueco ("28 palabras quedaron sin audio").
+Si hay que repetirlo: `rm -f build/timing.js build/whisper.json` → `process_voice.py` → `voz3d.py` UNA vez.
