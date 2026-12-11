@@ -214,14 +214,8 @@ const worlds = {
       });
       // el letrero va sobre un caballete MACIZO detrás de la pirámide: colgado en el aire se
       // leía como un recorte flotando y el marco se veía a medias (JP, 11 dic 2026)
-      const marcoL = L.mesh(new L.THREE.BoxGeometry(3.3, 1.36, .16), L.clay2('#8E6540', .72));
-      marcoL.position.set(px, 2.74, pz - .95); w.scene.add(marcoL);
-      const letrero = L.label3d('TEMPORADA\nDE REGALOS', 3.06, 1.12, { bg: '#2F4356', ink: '#E8CDB0', font: '800 112px Unbounded', pw: 1024 });
-      letrero.position.set(px, 2.74, pz - .86); w.scene.add(letrero);
-      [-1.3, 1.3].forEach(dx => {
-        const pata = L.mesh(new L.THREE.CylinderGeometry(.06, .06, 2.1, 8), L.clay2('#8E6540', .6));
-        pata.position.set(px + dx, 1.05, pz - .95); w.scene.add(pata);
-      });
+      // sin letrero: en los dos encuadres donde sale, el borde del cuadro lo cortaba.
+      // La pirámide de regalos ya dice "temporada de regalos" sola (JP, 11 dic 2026).
     }
 
     // --- dos perchas de ropa (media distancia izquierda)
@@ -872,7 +866,7 @@ const worlds = {
       const p = L.mesh(new L.THREE.CylinderGeometry(.07, .07, .9, 8), L.clay2('#9AA3AA', .6)); p.position.set(x, .5, z); w.scene.add(p);
     });
     // postes, árbol y bicicletas
-    [[-5.5, 2.6], [2.9, 2.6]].forEach(([x, z]) => {
+    [[-5.5, 2.6], [-2.4, 2.6]].forEach(([x, z]) => {
       const p = L.mesh(new L.THREE.CylinderGeometry(.1, .13, 5.2, 10), L.clay2('#8C949A', .7)); p.position.set(x, 2.6, z); w.scene.add(p);
       const l = L.mesh(new L.THREE.SphereGeometry(.3, 14, 10), L.emit('#FFF0C8', .5)); l.position.set(x, 5.3, z); w.scene.add(l);
     });
@@ -1021,7 +1015,7 @@ const worlds = {
         const k = ks[i];
         g.visible = k > .01;
         g.scale.setScalar(Math.max(.001, L.back(k)) * .72);
-        g.position.set(base.x + .66, base.y - .02 + i * .58 + k * .14, base.z + .62);
+        g.position.set(base.x + .88, base.y - .02 + i * .58 + k * .14, base.z + .62);
         g.rotation.y = -.3; g.rotation.z = Math.sin(k * 3 + i) * .10;
       });
     };
@@ -1236,7 +1230,7 @@ const worlds = {
       w.celPant.material.emissiveIntensity = 1.2 * k;
     };
     w.rotulos = (kA, kP) => {
-      w.accesos.visible = kA > .01; w.placa.visible = false;
+      w.accesos.visible = false; w.placa.visible = false;   // el rótulo 2D ya dice "10 accesos al año"
       w.accesos.position.set(-.5, 2.55, -.7); w.accesos.scale.setScalar(Math.max(.001, L.back(kA)));
       w.placa.position.set(-1.0, mix(5.6, 1.15, L.eio(kP)), 1.3); w.placa.scale.setScalar(1);
     };
@@ -1541,19 +1535,19 @@ const scenes = [
       const conci = L.seg(p, .68, .92);    // "o un concierto"
       w.bomba_pant();
       w.celular('catalogo', 9600, 1, [vuelo, ropa, conci]);
-      w.compras[0].visible = true; w.compras[0].position.set(5.15, 1.06, 1.75);
+      w.compras[0].visible = true; w.compras[0].position.set(2.65, 1.06, 1.75);
       w.compras[1].visible = false;
-      w.compras[2].visible = true; w.compras[2].position.set(6.6, 1.3, 1.72);
+      w.compras[2].visible = true; w.compras[2].position.set(4.1, 1.3, 1.72);
       w.mueve(t, q); if (w.firmamento) w.firmamento(t);
       // en este plano cerrado nadie cruza por delante del celular
       w.gente[0].position.x = -11.5 + ((t * 1.3) % 5); w.gente[1].position.x = 13.5 - ((t * 1.08) % 5);
-      w.per.position.set(5.6, .3, 1.5); w.per.rotation.y = Math.PI / 2 - .5;
+      w.per.position.set(3.1, .3, 1.5); w.per.rotation.y = Math.PI / 2 - .5;
       L.pose(w.per, { walk: null, lid: Math.max(.13, L.blink(q, 4)), head: [.3, -.15, 0],
         armR: [1.05, .22, 1.35], armL: [.3, -.18, .7], bob: Math.sin(t * 1.7) * .02, brow: .3, smile: .6 });
       w.cel.visible = true; w.cel.scale.setScalar(mix(.62, .92, L.eio(L.seg(p, 0, .3))));
-      w.cel.position.set(6.38, 1.78, 2.42); w.cel.rotation.set(-.1, -.46, -.08);
+      w.cel.position.set(3.88, 1.78, 2.42); w.cel.rotation.set(-.1, -.46, -.08);
       w.canjea([vuelo, ropa, conci]);
-      encuadra(w, { cx: 6.55, yBot: 1.00, yTop: 2.66, ancho: 2.90, cz: 2.15, tilt: .1 });
+      encuadra(w, { cx: 4.05, yBot: 1.00, yTop: 2.66, ancho: 2.90, cz: 2.15, tilt: .1 });
       w.focusOn(w.pant, 0); w.aperture = .00036;
     },
     overlay(lt, t, L) {
