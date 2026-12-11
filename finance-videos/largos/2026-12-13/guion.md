@@ -1,18 +1,24 @@
 # Largo · CÓMO ELEGIR TU TARJETA DE CRÉDITO · domingo 13 de diciembre de 2026
 
-**Formato:** `/largo` (16:9, motor 2D `engine/long.js`) · 36 escenas · **1,056 palabras**
-**Duración estimada:** **8 min 48 s** con la voz de JP (~120 palabras/min). Ninguna escena pasa de 45 palabras.
-**Se publica:** domingo 13 de diciembre, 10:00 · **la voz la graba JP** (sin voz de IA, cero créditos).
-**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. No hay `storyboard.json` ni imágenes bajadas todavía.
+**Formato:** `/largo` (16:9, motor 2D `engine/long.js`) · 41 escenas · **1,172 palabras** · 6,361 caracteres
+**Duración estimada:** **6 min 22 s** con **voz de IA (Francisco, vidIQ, ~184 palabras/min)**. Ninguna escena pasa de 45 palabras.
+**Se publica:** domingo 13 de diciembre · **la voz la genera la IA** · costo: **98 créditos** (7 bloques de 1,000 caracteres × 14).
+**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. No hay `storyboard.json` ni imágenes bajadas todavía, y no se gasta ni un crédito hasta que digas.
 
-> ### ⚠️ Esto se pasa del rango del formato, y es una decisión tuya
-> La skill `/largo` pide **720–850 palabras (6–7 min)** desde el 13 de noviembre, porque la audiencia se
-> va al minuto. Tu estructura son 5 conceptos + 7 recomendaciones + 3 errores, y eso no cabe en 850
-> palabras sin dejar media recomendación en el aire.
+> ### Corrección del 11 dic: la voz es de IA, no tuya
+> La versión anterior de este encabezado decía que la grababas tú y calculaba todo a ~120 palabras/min.
+> **Francisco lee a ~184**, así que las mismas palabras duraban 8:48 contigo y duran 6:22 con él.
 >
-> **Lo escribí completo: 8:48.** Si lo quieres más corto, se cae el bloque de los tres errores
-> (capítulo 3, −129 palabras → **7:44**) y esos tres se van a un short entre semana, que es donde
-> funcionan mejor porque cada uno se basta solo. Ni así llega a 850, pero se queda cerca. **Tú dices.**
+> Eso **le da la vuelta al problema**: ya no sobra material, faltaba. Devolví las cinco escenas que había
+> recortado (14b, 20b, 27b, 31b, 32b) y los tres remates que había podado, y el video **cabe completo en el
+> rango de 6–7 minutos** con tu estructura entera: 5 conceptos + 7 recomendaciones + 3 errores. Ya no hay
+> nada que decidir ahí.
+>
+> También limpié el registro: `plan/voz-jp.md` prohíbe tus muletillas cuando la voz es sintética ("ojo con
+> el matiz", "la que más me gusta", "esto suena a regaño"), porque dichas por una IA suenan actuadas. Las
+> frases siguen siendo las mismas, dichas en neutro. Y la narración **nunca dice "soy JP"**: abre con
+> *"Bienvenido a Costa Studio Finance, de Jota Pe Armendáriz"*. En `youtube.md` va **contenido alterado o
+> sintético = Sí**, como en el largo del aguinaldo.
 
 ---
 
@@ -94,50 +100,53 @@ Los primeros 15 segundos llevan **tres planos distintos** y el dato va en el pri
 | 11 | Y cinco: el **CAT**, el Costo Anual Total. CONDUSEF lo define así: una cifra en porcentaje anual que, para fines de comparación, incorpora la totalidad de costos y gastos del crédito. | `quote` azul con la cita literal. Autor: *CONDUSEF · glosario*. |
 | 12 | O sea, el CAT no es solo la tasa. Trae dentro la tasa, las comisiones, los seguros y la anualidad. Por eso sirve para comparar dos tarjetas con un solo número. | `donut` de 4 rebanadas: *Tasa · Comisiones · Seguros · Anualidad*, todas de la misma familia de color. Centro: `CAT`. |
 | 13 | Ahora, esos cinco conceptos no son teoría. Mira cómo se mueve el número según cómo pagues. La tasa promedio de **todas** las tarjetas fue veintitrés punto nueve por ciento. | `bars` verticales, primera barra: **23.9%** · *Todas las tarjetas*. Eje Y visible. |
-| 14 | Si solo cuentas a los que sí pagan intereses, sube a **treinta y siete punto uno**. Y sin ninguna promoción, llega a **cincuenta y dos punto siete**. Mismo plástico: la diferencia la pones tú el día que pagas. | Entran la segunda y la tercera barra: **37.1%** y **52.7%** (terracota, la más alta). **JP en 3D** `bl`, size 300. |
+| 14 | Si solo cuentas a los que sí pagan intereses, sube a **treinta y siete punto uno**. Y si esa deuda no trae ninguna promoción, llega a **cincuenta y dos punto siete**. | Entran la segunda y la tercera barra: **37.1%** y **52.7%** (terracota, la más alta). **JP en 3D** `bl`, size 300. |
+| 14b | Cero, o más de la mitad de lo que debes al año. El mismo plástico. La diferencia no la pone el banco: la pones tú el día que pagas. | Las tres barras se quedan; entra una llave que une la primera con la última: **"0% → 52.7%"**. |
 
 ---
 
-### CAPÍTULO 2 · LAS SIETE RECOMENDACIONES · escenas 15–27 · 2:45–7:00
+### CAPÍTULO 2 · LAS SIETE RECOMENDACIONES · escenas 15–29 · 1:50–4:35
 
 | # | Se NARRA | Se VE |
 |---|---|---|
 | 15 | — | `chapter` **2 · Siete recomendaciones** · sub *Para elegirla y para usarla* |
 | 16 | **Uno: compara el CAT.** Y no lo digo yo, lo dice CONDUSEF con todas sus letras: te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo. | `quote` azul con la cita literal. Autor: *CONDUSEF*. **JP en 3D** `br`. |
-| 17 | Pero ojo con el matiz, porque la misma CONDUSEF lo dice: si eres totalero y liquidas cada mes, la tasa de interés no es un factor que te afecte. Ahí lo que pesa es la anualidad. | `compare` de 2 tarjetas: *Si cargas saldo → mira el CAT* · *Si pagas el total → mira la anualidad*. |
+| 17 | Pero hay un matiz, y lo pone la misma CONDUSEF: si eres totalero y liquidas cada mes, la tasa de interés no es un factor que te afecte. Ahí lo que pesa es la anualidad. | `compare` de 2 tarjetas: *Si cargas saldo → mira el CAT* · *Si pagas el total → mira la anualidad*. |
 | 18 | **Dos: busca beneficios que de verdad vayas a usar.** Cashback, millas, salas de aeropuerto. Visa, por ejemplo, tiene una sala en la Terminal 1 del aeropuerto capitalino, con hasta diez accesos al año según el nivel. | `photo` layout `full`: foto de una sala de aeropuerto. Ficha: `visa.com.mx, consultado el 10 de diciembre de 2026`. |
 | 19 | Y aquí está la prueba que casi nadie hace. Con ocho mil pesos al mes de gasto y un punto por cada cien, son **novecientos sesenta pesos** al año en recompensas. | `bignum` **$960** · sub con el supuesto: `Supone $8,000 al mes y 1 punto por cada $100`. |
 | 20 | Súmale el rendimiento del dinero que todavía no sale de tu cuenta: con seis mil quinientos de saldo promedio y Cetes al seis punto dos, otros **cuatrocientos tres pesos**. | `bignum` **$403** · sub: `Supone un saldo promedio de $6,500 a 28 días` · ficha: `Cetes 28 días 6.20% · Banxico, 8 de diciembre de 2026`. |
+| 20b | Esa resta es la que decide si una tarjeta vale la pena, y no el color ni el nombre del nivel. | `statement` azul: **"Beneficios menos anualidad"**, con *menos* en mostaza. |
 | 21 | Mil trescientos sesenta y tres pesos de beneficio. La anualidad promedio que reporta Banxico es de quinientos sesenta y siete. Te quedan **setecientos noventa y seis a favor**. | `cascade`: `Rendimiento $403` + `Puntos $960` − `Anualidad ($567)` = **`+$796`**. **JP en 3D** `br`, reaccionando. |
 | 22 | **Tres: si estás empezando, arranca sin anualidad.** Mientras construyes historial no necesitas pagar por beneficios que todavía no vas a usar. Y la cuenta de hace rato te dice cuándo sí. | `list` de 2: *Sin historial → sin anualidad* · *Con gasto que lo justifique → sube de nivel*. |
 | 23 | Porque esto es lo contraintuitivo del reporte de Banxico. La anualidad promedio de una Clásica son cuatrocientos quince pesos; la de una Platino, **mil seiscientos cuarenta y seis**. Casi cuatro veces. | `table`, 3 renglones (Clásica / Oro / Platino), una columna: *Anualidad promedio*. $415 · $525 · **$1,646**. |
 | 24 | Pero la Platino cobra la tasa **más baja** de las tres: dieciocho punto ocho por ciento, contra veinticinco punto ocho de una Clásica. | Entra la segunda columna: *Tasa efectiva promedio*. 25.8% · 25.4% · **18.8%**, Platino resaltada. **JP en 3D** `bl`, size 300. |
 | 25 | ¿Entonces cuál? Depende de cuánto gastas. Para que una Platino se pague sola con puntos necesitas pasarle unos **trece mil setecientos pesos al mes**. Si gastas menos, la Clásica te deja más. | `formula`: `$1,646 ÷ 1% ÷ 12 = $13,717 al mes` · sub: `Supone 1 punto por cada $100`. |
-| 26 | **Cuatro: trátala como dinero prestado, no como extensión de tu sueldo.** Esto suena a regaño y no lo es: es la definición. El límite de crédito es dinero del banco que tú vas a devolver completo. | `statement` azul: **"No es tu dinero"** con *tu* en mostaza. Sub: `Es una línea de crédito`. |
+| 26 | **Cuatro: trátala como dinero prestado, no como una extensión de tu sueldo.** Más que un consejo, es la definición del producto: el límite de crédito es dinero del banco que vas a devolver completo. | `statement` azul: **"No es tu dinero"** con *tu* en mostaza. Sub: `Es una línea de crédito`. |
 | 27 | **Cinco: sé totalero.** Paga el total cada mes. Es la recomendación más aburrida del video y es la única que, por sí sola, te mueve de cincuenta y dos punto siete por ciento a cero. | Vuelven las tres barras del capítulo 1, apagadas; se enciende solo la llave **"0%"** en mostaza. |
+| 27b | **Seis: cuida cuánto de tu límite traes usado.** Y aquí hace falta una aclaración, porque este punto arrastra un número que vas a oír en todos lados. | `statement` azul: **"30% de tu límite"**, con un signo de interrogación grande en mostaza al lado. |
 | 28 | Vas a oír que no uses más del treinta por ciento. Lo busqué, y no encontré ni una fuente oficial mexicana que lo publique. Unos dicen treinta, otros cincuenta, y nadie dice de dónde salió. | `compare` de 3 tarjetas con interrogaciones: *30%* · *50%* · *¿Fuente?*, la tercera resaltada. **JP en 3D** `bc`. |
 | 29 | Lo que sí es cierto es el principio: cuánto de tu línea traes usada es una de las cosas que miran las sociedades de información crediticia. Úsalo como criterio, no como regla exacta. | `statement` azul: **"El principio sí. El número, no de cualquiera."** |
 
 ---
 
-### CAPÍTULO 3 · LOS TRES ERRORES QUE SALEN CAROS · escenas 28–31 · 7:00–8:05
-
-*(Este es el bloque que se cae si lo quieres más corto: −129 palabras, el video queda en 7:44.)*
+### CAPÍTULO 3 · LOS TRES ERRORES QUE SALEN CAROS · escenas 30–33 · 4:35–5:25
 
 | # | Se NARRA | Se VE |
 |---|---|---|
 | 30 | — | `chapter` **3 · Tres errores caros** · sub *Y por qué son tan comunes* |
 | 31 | **Error uno: el pago mínimo.** El veinticuatro por ciento de los que no pagan el total paga exactamente el mínimo. CONDUSEF dice que debe ser una práctica excepcional, y explica por qué: como el pago es pequeño, casi todo se va a intereses. | `bignum` **24.2%** terracota · sub *Paga solo el mínimo · Banxico, junio de 2025*. Ficha con la cita de CONDUSEF. |
+| 31b | Pagas, y tu saldo casi no se mueve. Por eso una deuda que parecía chica se queda contigo meses. | `quote` azul con la cita literal de CONDUSEF sobre el pago mínimo. Autor: *CONDUSEF* |
 | 32 | **Error dos: sacar efectivo con la tarjeta.** CONDUSEF lo dice en su glosario: por disponer de efectivo se cobra una comisión. Una compra no te cobra eso, y los cincuenta días sin intereses que vemos al final son un ejemplo de compras. | `compare` de 2 tarjetas: *Compra · Sin comisión* (mostaza) y *Retiro de efectivo · Comisión aparte* (terracota). |
+| 32b | Y si quieres saber exactamente qué cobra tu banco por un retiro, viene en la carátula de tu contrato, que es el documento donde están todas las comisiones. | `statement` azul: **"Los 50 días son para compras"**. Sub: `El retiro, revísalo en tu carátula` |
 | 33 | **Error tres: comprar en línea con el número de tu tarjeta física.** Varios bancos en México ya te dan una tarjeta digital, con otro número y con un código de seguridad que cambia cada pocos minutos. Es gratis y lo sacas de la app. | `photo` layout `split`: celular con una tarjeta digital en pantalla. Ficha: `BBVA y Santander · educación financiera, consultado el 11 de diciembre de 2026`. **JP en 3D** `bl`. |
 
 ---
 
-### LA SÉPTIMA RECOMENDACIÓN, Y EL CIERRE · escenas 32–36 · 8:05–8:48
+### LA SÉPTIMA RECOMENDACIÓN, Y EL CIERRE · escenas 34–36 · 5:25–6:30
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 34 | Y te dejé la **siete** para el final porque es la que más me gusta. CONDUSEF pone este ejemplo: si tu corte es el día diez y compras el once, esa compra se va al estado de cuenta del mes siguiente. | `timeline` de 3 hitos: *Corte día 10 · Compra día 11 · Pago, mes siguiente*. |
+| 34 | Y la **siete** la dejé para el final porque es la más fácil de aprovechar desde mañana. CONDUSEF pone este ejemplo: si tu corte es el día diez y compras el once, esa compra se va al estado de cuenta del mes siguiente. | `timeline` de 3 hitos: *Corte día 10 · Compra día 11 · Pago, mes siguiente*. |
 | 35 | Y entonces, cito, dispones de cincuenta días para saldar este adeudo sin tener que pagar intereses. Cincuenta días. Por eso vale la pena hacer tus compras grandes justo después del corte, y no antes. | `bignum` **50 días** mostaza · ficha con la cita literal y *CONDUSEF · ¿Sabes cómo leer tu estado de cuenta?*. **JP en 3D** `br`. |
 | 36 | Ahora dime tú: ¿sabes cuál es tu fecha de corte? Si no la sabes, no estás usando ni la mitad del producto. Te leo en los comentarios. Esto es contenido educativo, no asesoría financiera: no te digo que saques una tarjeta. | `outro` · pregunta fijada: *¿Sabes cuál es tu fecha de corte?* · `cta` · `sources`: Banxico · CONDUSEF · visa.com.mx. |
 
@@ -220,3 +229,4 @@ Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa St
 |---|---|---|
 | 1 | 11 dic 2026 | Primera versión, con mi estructura (3 capítulos, 849 palabras). Sustituye al guion de la burbuja puntocom, que queda en `guion-puntocom-banco.md`. |
 | 2 | 11 dic 2026 | **Reescrito con la estructura de JP**: 5 conceptos → 7 recomendaciones → 3 errores. Se agregan CONDUSEF como segunda fuente primaria (CAT, fecha de corte, 20 días, pago mínimo, disposición de efectivo, los 50 días) y el bloque de tarjetas digitales. Se decide **no publicar el 30% de uso del límite** por falta de fuente, y se convierte esa falta en una escena. Sube de 849 a 1,056 palabras (8:48), fuera del rango del formato: la decisión queda planteada a JP con el recorte ya identificado (sin el capítulo 3, 7:44). |
+| 3 | 11 dic 2026 | **La voz es de IA, no de JP** (corrección de JP). A ~184 palabras/min las 1,056 palabras duraban 5:44, corto para el formato, así que se devuelven las cinco escenas recortadas (14b, 20b, 27b, 31b, 32b) y los tres remates podados: **41 escenas, 1,172 palabras, 6:22**, dentro del rango, con la estructura completa. Se limpian las muletillas que `plan/voz-jp.md` prohíbe en voz sintética. La narración no dice "soy JP". `youtube.md` declarará **contenido alterado o sintético = Sí**. Costo de voz: **98 créditos** (6,361 caracteres → 7 bloques × 14). |
