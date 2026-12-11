@@ -1160,6 +1160,38 @@ correcciones. Si quieres renderiza y súbelo ya directo."*
 - Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
   La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
 
+## Subir a YouTube: la ruta y la hora las pone `publishAt` (11 dic 2026)
+
+`vidiq_video_upload` **no publica**: solo mete el MP4 en la biblioteca de vidIQ y devuelve un
+`uploadId`. Publicar en YouTube son tres llamadas más, y la última es la que cobra la decisión:
+1. `vidiq_video_upload` con `localFile` → corre el comando `sh -c` que devuelve (sube por partes y
+   se puede reanudar) → vuelve a llamarlo con el `uploadId` hasta que diga `ready`.
+2. `vidiq_social_post_draft_create` — `platform: "YOUTUBE"`, `platformAccountId:
+   "UCw4ju50RUNzmswmU08RYOtQ"`, `privacyStatus: "public"`, `categoryId: 22`, el título en `title`,
+   la descripción en `text`.
+3. `vidiq_social_post_publish` con el `postId` **y la `revision`**, y después
+   `vidiq_social_post_status` hasta que la publicación quede `completed`: publicar corre en segundo
+   plano y devuelve `submitted`, no la liga. La liga sale en `postUrl`.
+**Lo que esto desbloquea, y es lo que hace posible el calendario de 16:30 y 19:30:** el borrador
+acepta `publishAt` (ISO 8601 con zona, p. ej. `2026-12-12T16:30:00-06:00`). YouTube guarda el video
+privado y lo hace público a esa hora. O sea que **la hora de publicación no depende de que la sesión
+esté despierta a esa hora**: la pieza se produce cuando se puede y se programa para su hora. No hay
+que amarrar las tareas programadas al minuto de publicación.
+Ojo: `unlisted` no se puede programar, y sin `publishAt` el video sale de inmediato.
+
+## La rama `costa-studio-finance` no existe (11 dic 2026)
+
+El proyecto vive en **`main`**. La rama que nombran CLAUDE.md y casi todas las tareas programadas
+—`costa-studio-finance`, y antes `costa-studio`— **no está en el remoto**: solo hay `main` y las
+ramas `claude/*`. Cualquier tarea que empiece con `git checkout costa-studio-finance` falla en el
+primer paso, y su `last_run: SUCCEEDED` no lo delata, porque eso solo dice que el disparo se
+entregó, no que el trabajo saliera.
+Y una trampa de las tareas programadas: **el prompt de una tarea solo se puede editar desde la
+conversación en la que esa tarea publica.** Desde otra sesión `update_trigger` rechaza el cambio de
+prompt (el nombre, el horario y el encendido sí se pueden). Las tres tareas que quedaron con la rama
+vieja —el borrador del largo del lunes, la historia 3D puente del miércoles y la revisión de números
+del día 9— hay que arreglarlas desde su propia conversación.
+
 ## El contenedor nuevo no trae `faster_whisper` (11 dic 2026)
 `process_voice.py` truena con `ModuleNotFoundError` **después** de haber gastado la voz. Se instala
 con `pip install faster_whisper` (trae ctranslate2, av y tokenizers; ~1 min). Conviene dejarlo en el
