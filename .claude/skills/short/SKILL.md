@@ -364,6 +364,16 @@ python3 scripts/fetch_images.py pick videos/$ID 3 tienda                 # …el
 python3 scripts/fetch_images.py commons videos/$ID sede "Nombre del archivo.jpg" --credit "Foto: Autor · CC BY-SA 4.0 · Wikimedia Commons"
 python3 scripts/fetch_images.py add videos/$ID fachada "https://…" --credit "Foto: Empresa (sala de prensa)"
 ```
+- **La vía que funciona desde el contenedor (11 dic 2026), cuando `search` no devuelve nada:** busca en
+  `https://api.openverse.org/v1/images/?q=<tema>&license_type=commercial&size=large&page_size=12` y baja cada
+  foto por `https://api.openverse.org/v1/images/<id>/thumb/?full_size=true` → **960 px, sin 403 ni 429**.
+  El CDN de stocksnap responde 403 sin Referer, rawpixel entrega 1024 y Wikimedia da 429.
+- **960 px ESTÁ BIEN.** Las fotos de los videos publicados miden 960–1024. El mínimo de 1600 px es de
+  **nitidez y encuadre** (sujeto solo, sin ruido), no un umbral para bajar una foto. Ver CLAUDE.md, bloque 3.
+- **Mira siempre las candidatas antes de elegir:** de 13 resultados, 7 eran clipart o ilustración, no
+  fotografía, y una era la MISMA foto que ya se había usado en un largo cinco días antes.
+- **De personas casi no hay** con licencia libre. Objetos, escritorios y lugares sí. Si la pieza necesita
+  una cara, pídesela a JP en vez de dar vueltas.
 - Para `commons`: busca nombres con WebFetch en `https://commons.wikimedia.org/wiki/Category:<Empresa>` (y subcategorías: CEO,
   tiendas, productos) y lee autor y licencia en la página `File:…` del archivo. Solo CC0, dominio público, CC BY o CC BY-SA.
 - Wikimedia limita las descargas desde la nube (429): el script reintenta solo, con paciencia (hasta ~3 min por foto).
@@ -495,6 +505,16 @@ Campos por tipo (todos opcionales salvo `type` y `say`; `theme` puede forzar `"b
 - `metric`: `kicker` ("Valuación · 1/3"), `label` ("P/E"), `fullname`, `value`, `decimals`, `prefix`, `suffix` ("x", "%"),
   `explain`, `scale` {"min","max","bands":[[a,b,"texto","tono?"]],"ref":{"value","label"}}, `verdict`, `verdict_tone`,
   `cue_value`, `cue_explain`, `cue_gauge`.
+- `columnas` (COMPARAR cantidades: columnas VERTICALES con eje X y eje Y — regla del 20 nov 2026, cableada el 11 dic):
+  `kicker`, `title`, `sub`, `rows` [{"name","value","tone?","text?","cue?"}] (máx 6), `suffix` ("%"), `base` (1290),
+  `bar_w` (150), `note`, `cue_note`. El valor no se escribe hasta que la columna llega arriba.
+  **Úsala en vez de `ranking` siempre que se comparen cantidades**; `ranking` queda para listas con logo.
+- `curva` (una MECÁNICA de precio, con puntos inventados y sin empresa real): `kicker`, `title`, `sub`,
+  `points` [v, …] o [[x,v], …], `marks` [{"i","label","sub","tone","cue","dir":-1|1}], `base` (1330), `thick` (7),
+  `dots`, `note`, `cue_note`. El tramo que BAJA se dibuja en terracota y el que SUBE en negro, solo.
+  A diferencia de `price`, no lee data.json: sirve para explicar sin nombrar ninguna acción.
+  **Las dos marcas nunca al mismo lado:** la del fondo `dir:-1`, la del final `dir:1`, o chocan con el pie
+  de fuente y con el subtítulo. Y con `marks` no pongas `note`: caen en la misma franja.
 - `waterfall` (cascada del estado de resultados, §1e): `kicker`, `title`, `subtitle`, `steps`, `callout`, `note`, `cue_note`.
   Valores siempre positivos; el motor pone paréntesis, porcentajes, colores funcionales y el logo.
 - `catalyst` (azul): `kicker`, `date` ("28 ENE"), `label`, `sub`, `cue_date`.

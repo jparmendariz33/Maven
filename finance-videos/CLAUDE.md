@@ -856,6 +856,70 @@ gancho en el motor (no extrayéndolo del MP4 ya comprimido, que llega lavado). D
 Shorts y largos ya la tenían con `scripts/render.js <carpeta> --thumb` (1280x720, lámina diseñada con `renderThumb()`);
 esa sigue igual y se corre aparte.
 
+## El mínimo de 1600 px es de NITIDEZ, no una aduana de descarga (11 dic 2026)
+
+JP preguntó por qué un short llevaba una sola foto repetida cuando los anteriores llevaban
+varias. Fui a verlos: **las fotos de Black Friday, Cuervo, TTWO y los dos largos miden 960 y
+1024 px**, de stocksnap y rawpixel. Yo había convertido la regla de los ≥1600 px en una
+condición para *bajar* una foto, y con ese filtro rechacé todos los resultados — incluidas
+las fotos exactas que el canal ya usaba. **Ningún video anterior habría pasado ese filtro.**
+- La regla de JP (11 nov 2026) habla de **nitidez y encuadre limpio**: sujeto solo, sin ruido
+  de fondo, nada de fotos de calle cargadas. No es un umbral de descarga.
+- Una foto de 960 px llena un lienzo de 1080 de ancho. Para duotono y fondo, sobra.
+- **La vía que funciona desde este contenedor:**
+  `https://api.openverse.org/v1/images/<id>/thumb/?full_size=true` → 960 px, sin 403 ni 429.
+  El CDN de stocksnap responde 403 sin Referer, rawpixel entrega 1024, y Wikimedia da 429.
+- Es la lección del 6 dic otra vez: **di por imposible algo que solo estaba mal filtrado por mí.**
+  Antes de decirle a JP que algo no se puede, mira si los videos anteriores ya lo hacían.
+
+## No hay fotografía de PERSONAS con licencia libre (11 dic 2026)
+JP pidió "fotos de gente desesperada". Seis búsquedas en Openverse con licencia comercial
+devolvieron **un solo resultado, irrelevante**. Objetos, escritorios, calculadoras y lugares sí
+hay; personas con cara y emoción, prácticamente no. Y de 13 candidatas, **7 eran clipart o
+ilustración**, no fotografía. Si una pieza necesita una persona, se la pedimos a JP.
+
+## El duotono solo funciona sobre fondo OSCURO (11 dic 2026)
+`bg_image` sin `bg_full` pinta la foto en escala de grises teñida con el color del tema. Sobre
+`blue` o `negro` da textura. **Sobre `sand` el velo es arena al 87% encima de una foto clara: queda
+una mancha beige**, más fea que la lámina limpia. Regla: las fotos en duotono van en las láminas
+oscuras; las de arena van limpias.
+
+## Una foto horizontal de fondo en un vertical es TEXTURA, no imagen (11 dic 2026)
+Las fotos de banco son 3:2 (relación 1.5) y el lienzo del short es 0.56. Puestas de fondo, `cover`
+recorta **el 73% del ancho**: una cartera vacía deja de leerse como cartera y queda como cuero. Sirve
+para romper un fondo plano, no para "enseñar" algo. Si la foto tiene que **decir** algo, va en una
+escena `photo` con `layout: framed` o `card`, que es lo que hacían los videos que gustaron.
+
+## Columnas verticales y curvas inventadas: ya están en el motor 2D (11 dic 2026)
+La regla del 20 nov pedía **columnas verticales con eje X y eje Y** para comparar cantidades, y
+llevaba tres semanas existiendo solo escrita: el motor 2D únicamente sabía barras horizontales
+(`ranking`) o columnas cableadas a datos trimestrales (`bars`). JP la volvió a pedir el 11 dic.
+- **`columnas`** — `rows: [{name, value, tone?, text?, cue?}]`, `suffix`, `base`, `bar_w`. Eje Y con
+  rejilla rotulada, eje X grueso con una marca por categoría, el valor **no se escribe hasta que la
+  columna llegó arriba**. Es la gráfica para comparar; `ranking` queda para listas con logo.
+- **`curva`** — `points: [v, ...]` en línea (no de data.json, o sea sin empresa real) y
+  `marks: [{i, label, sub, tone, cue, dir}]`. El tramo que baja se dibuja en terracota y el que sube
+  en negro. Reaprovecha `lineChart`, que ya aceptaba los puntos por parámetro.
+- Los dos caen por defecto en tema `sand`.
+- **Las etiquetas de una curva se enciman si las dos apuntan al mismo lado:** la del fondo va con
+  `dir: -1` (arriba del punto) y la del final con `dir: 1`, o chocan con el pie de fuente y con el
+  subtítulo. Y el `note` de una `curva` cae donde ya vive el pie: o uno, o el otro.
+
+## El medidor de `metric` estaba dibujado para fondo CLARO (11 dic 2026)
+La aguja, su marcador y la línea de referencia iban en `B.negro` y las etiquetas de banda en gris:
+sobre una lámina `negro` o `blue` **desaparecían**. Ahora se adaptan al fondo y la barra de bandas
+subió de 20 a 28 px. Otro caso de "una regla solo existe donde está cableada".
+Y el **`verdict` no puede repetir la etiqueta de su propia banda**: sale el mismo texto dos veces,
+encimado. Si la banda ya dice "Casi imposible", el veredicto sobra.
+
+## Las barras de `ranking` estaban topadas a 250 px (11 dic 2026)
+De los 1080 del lienzo. Comparando 25% contra 400%, la fila chica quedaba en una rayita y la lámina
+se veía vacía. Ahora acepta `bar_x` / `bar_w` opcionales; sin ellos nada cambia.
+
+## JP en 3D y el crédito de la foto pelean por la misma esquina (11 dic 2026)
+El crédito va **abajo a la izquierda en todas las escenas**. Poner a JP en `bl` lo tapa. En cualquier
+escena con foto, JP va en `br`.
+
 ---
 
 # 4. Audio: voz, aire y música
@@ -960,6 +1024,14 @@ Ojo: `--aire` se aplica una sola vez sobre `voice.wav`; para repetirlo hay que v
 Si el arreglo es de mezcla —nivel de música, aire, partitura— el video no cambia. Se rehace `make_audio.py` y se
 sustituye la pista con `ffmpeg -i video.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k
 -shortest salida.mp4`. El flujo de video se copia tal cual, así que son segundos en vez de los ~35 min de un render.
+
+## La cama de un SHORT necesita `--musica` explícito (11 dic 2026)
+`make_audio.py` sin el flag deja la cama de un short **al 7% de la voz**, que es exactamente el
+defecto que JP marcó el 19 nov ("estaba en 8% y casi no la oía"). El `2.50` documentado es de las
+**historias 3D**; en un short no aplica, porque `cama_mul` solo se usa cuando `MUS` no es `None`.
+- Medido en el short del 11 dic: **`--musica 8.2` → 60% exacto.**
+- **No se copia el número: se mide.** La línea `balance hablando: … música a N% de la voz` sale en
+  cada mezcla. Si no dice ~60%, se ajusta y se vuelve a mezclar — es gratis y no toca el render.
 
 ---
 
@@ -1072,6 +1144,32 @@ nunca** (reprocesar la mezcla, el ritmo y el render sale gratis a partir de él)
 Las empresas compiten en 5 rondas (ventas, utilidad de operación, margen, ROE y PEG), con puntos 5-4-3-2-1, minigráfica
 de evolución en las dos primeras y tabla final con una ganadora. El título promete un resultado; "5 empresas que estamos
 vigilando" no dice nada. Plan de acción completo en `plan/torneo.md`; reglas en `/short` §1d.
+
+## Calendario: DOS piezas al día, 16:30 y 19:30 (JP, 11 dic 2026 — sustituye "una pieza al día")
+*"Súbelo uno a las 4:30 y otro a las 7:30. Siempre, siempre, siempre."* Hora de CDMX.
+- **16:30** — pieza 1. **19:30** — pieza 2. Todos los días, sin excepción.
+- Sustituye el ritmo de UNA PIEZA AL DÍA del 27 nov. Lo que no cambia: **el largo y la historia 3D
+  los sigue haciendo JP en persona**, y las piezas con datos del día siguen esperando el cierre.
+
+## Las dos puertas pasan a ser UNA: la maqueta (JP, 11 dic 2026)
+*"De ahora en adelante nada más enséñame las maquetas y ya te doy visto bueno, y si no, te doy
+correcciones. Si quieres renderiza y súbelo ya directo."*
+- Se le manda **la hoja de QA** (y el `guion.md` cuando el guion cambió).
+- **Si la aprueba: se genera voz, se renderiza y se sube, sin volver a preguntar.**
+- Si da correcciones, se corrigen y se le manda otra maqueta.
+- Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
+  La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
+
+## El contenedor nuevo no trae `faster_whisper` (11 dic 2026)
+`process_voice.py` truena con `ModuleNotFoundError` **después** de haber gastado la voz. Se instala
+con `pip install faster_whisper` (trae ctranslate2, av y tokenizers; ~1 min). Conviene dejarlo en el
+script de arranque del entorno para no descubrirlo con la voz ya pagada.
+
+## Un ancla no puede depender de la conversión de números (11 dic 2026)
+Puse `cue_value: "noventa"` para un `say` que dice "90%". `tts_prep.py` lo convierte antes de mandarlo
+a la voz, así que whisper sí oye "noventa"… pero `build_timeline.py` resuelve los cues contra los
+tiempos que tenga, y con el teleprompter el ancla no aparece: `⚠️ cue no encontrado`. **Elige una
+palabra que exista igual escrita y hablada** ("necesita"), y revisa siempre esa línea de avisos.
 
 ---
 
