@@ -38,9 +38,16 @@ def palabras(say):
     """
     return sum(len(spoken(tok).split()) for tok in (say or '').split())
 
-MIN_SEC = 7.0          # duración mínima de una escena (JP, 11 dic 2026)
-WPM_META = 150.0       # ritmo cómodo: con esto se calculan los segundos estimados
-WPM_MAX = 165.0        # por encima de esto, la escena atropella
+MIN_SEC = 7.0          # duración mínima de una escena (JP, 11 dic 2026) — ESTA es la regla dura
+# El ritmo hablado es una GUÍA, no la regla, y el tope subió de 165 a 190 el 11 dic 2026.
+# JP corrigió en las dos direcciones el mismo día: primero "va sumamente rápido" (el video
+# atropellaba con escenas de 3.5 s) y, tras bajar la voz a 143 pal/min, "ahora va demasiado
+# lento, incluyendo la voz". Lo que cansa no son las palabras por minuto: son los CORTES.
+# Sus tres shorts de referencia van a 190, 177 y 197 pal/min y cortan poquísimo; con escenas
+# de 7 s o más, 190 se sigue a la perfección. Y la voz nunca se frena con atempo para cumplir
+# un número: alentar a Francisco un 16% se oye como una grabación trabada.
+WPM_META = 185.0       # ritmo real de la voz: con esto se calculan los segundos estimados
+WPM_MAX = 190.0        # por encima de esto sí atropella
 MIN_WORDS = 18         # 7 s a 150 palabras/min
 
 # Tipos de escena que YA son un visual: la gráfica o la foto es la escena.

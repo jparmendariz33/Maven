@@ -218,7 +218,8 @@ promedio **5.3 s**. El video entero iba a **174 palabras/min**, con escenas suel
 - **Mínimo 7 segundos por escena, sin excepción.** A 150 palabras/min eso son **~18 palabras
   habladas**: una frase entera con su respiración. Una escena con menos de 18 palabras no es una
   escena, es un parpadeo: fúndela con la de al lado.
-- **Máximo 165 palabras/min dentro de una escena.** El ritmo cómodo del canal son 150.
+- **Máximo 190 palabras/min dentro de una escena** (subió de 165 el mismo 11 dic 2026: ver
+  abajo). La voz **nunca** se frena con `atempo` para cumplir un número.
 - Lo revisa `python3 scripts/ritmo_check.py videos/<id>`, y `script_check.py` ya lo corre solo:
   **no deja generar voz** si una escena baja de 7 s, va a más de 165 pal/min o no tiene visual.
 - **Una escena larga sigue sin ser mala por larga** (regla del 29 nov): lo que la mata es que no pase
@@ -231,6 +232,23 @@ rápido de voz pero cortan poquísimo** — la imagen se queda quieta mientras l
 corría la voz *y* cortaba nueve veces. Lo que agota no son las palabras por minuto: es
 **palabras por minuto × cortes de escena**. Queda zanjada la nota de "pendiente de calibrar con el
 oído de JP": ya lo oyó, y la respuesta fue más despacio.
+
+## Lo que cansa son los CORTES, no las palabras por minuto (JP, 11 dic 2026)
+
+JP corrigió en las dos direcciones el mismo día, y las dos juntas son la regla:
+1. *"Va sumamente rápido, demasiada información en tan poco tiempo"* — con escenas de 3.5 s.
+2. Bajé la voz a 143 palabras/min alentándola con `atempo 0.84`: *"ahora va demasiado lento,
+   incluyendo la voz"*.
+
+**El error fue mío, no del guion: traté un ritmo hablado como si fuera la regla.** La regla que
+JP dio es el **mínimo de 7 segundos por escena**; las 150 palabras/min me las inventé yo para
+cumplirla, y la forma de cumplirlas —frenar a Francisco un 16%— suena a grabación trabada.
+- **El espacio lo dan los cortes, no el narrador.** Voz a su velocidad natural (`--wpm 200`,
+  o sea tempo ≈ 1.0) y el aire va **entre escenas** (`voz3d.py --aire 1.5`).
+- El tope por escena sube a **190 palabras/min**, que es donde van los tres shorts de referencia
+  que le gustan (190, 177 y 197) — y van así porque **cortan poquísimo**. Con escenas de 7 s o
+  más, 190 se sigue sin esfuerzo.
+- Medido en la versión buena: **70 s, 166 palabras/min, 8 escenas de 7.2 a 10.5 s.**
 
 ## El ritmo se fija con la voz REAL, no con el estimado (11 dic 2026)
 
