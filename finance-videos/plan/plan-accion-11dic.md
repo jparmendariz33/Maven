@@ -154,3 +154,104 @@ vidiq_video_upload (MP4 → uploadId)
 6. Correr una semana completa y revisar números.
 
 **Nada de los pasos 2–6 se toca sin el OK de JP.**
+
+---
+
+# ADENDA — 11 dic 2026, 2ª ronda: volumen automatizable y comentarios
+
+**Decisiones de JP (11 dic 2026), ya firmes:**
+1. **Voz de IA en TODO.** *"Siempre me gustaría que fuera voz con AI, no me gustaría que fuera la mía en ningún
+   video."* Se retira el modo sin voz (`no_voice.py`) de las piezas automatizadas.
+2. **La historia 3D y el largo NO se retiran, y NO se automatizan.** *"Esos yo los hago ya contigo de forma
+   personal."* Son las dos piezas que JP revisa al 100%.
+3. **Los shorts sí pueden ser de noticias, si la noticia es imperecedera** (ver "sabor hito" abajo).
+4. **Contestar comentarios es trabajo mío de ahora en adelante.**
+5. **Arranca ya.**
+
+## A. Los números reales (de `vidiq_credit_usage_list`, no estimaciones)
+
+| Concepto | Costo real |
+|---|---|
+| Voz de IA de un **short** (una toma) | **14 créditos** |
+| Voz de IA de un **largo** | 42–70 |
+| Voz de una **historia 3D** | 70 |
+| Miniatura generada | 22 |
+| Analytics / keyword research | 5 por llamada |
+| Responder un comentario | 1 |
+| **Ciclo** | **2,000 créditos, se recargan el 17 de cada mes** |
+
+**El hallazgo:** los créditos de vidIQ **nunca fueron el cuello de botella**. Un short completo con voz de IA cuesta
+14 créditos; con 2,000 al mes caben más de 100. Lo que de verdad limita es el **tiempo de sesión de Claude** y el
+**tiempo de render**. El plan se dimensiona por eso, no por créditos.
+
+## B. El calendario propuesto
+
+| Día | ≈17:00 — 📌 Publicación | 19:00 — 🎬 Short | Pieza grande |
+|---|---|---|---|
+| Lunes | noticia del día | **educativo** | |
+| Martes | noticia del día | **hito de mercado** | |
+| Miércoles | noticia del día | **contexto de empresa** | |
+| **Jueves** | noticia del día | — *(colchón)* | 🎬 **Historia 3D 12:00** (manual, con JP) |
+| Viernes | noticia del día | **educativo** | |
+| Sábado | el dato de la semana | **hito de mercado** | |
+| **Domingo** | el ranking | — *(colchón)* | **Largo 10:00** (manual, con JP) |
+
+**Totales por semana:** 7 publicaciones (las sube JP) + **5 shorts que produzco y subo yo** + 2 piezas grandes
+manuales = **14 piezas**.
+
+**El margen de emergencia está diseñado, no es sobrante:** jueves y domingo **no llevan short automático** a
+propósito. Son los días de las piezas grandes, y son el hueco donde cabe rehacer lo que haya salido mal entre lunes
+y sábado sin atrasar nada. Si una semana sale limpia, esos dos días simplemente no se usan.
+
+**Consumo mensual estimado:** 5 shorts × 14 × 4.3 semanas ≈ 300 · historias ≈ 300 · largos ≈ 300 · extras
+(analytics, miniaturas, comentarios) ≈ 150. **Total ≈ 1,050 de 2,000.** Quedan ~950 de margen, que son ~65 shorts
+rehechos. El presupuesto de créditos deja de ser un riesgo.
+
+## C. Los tres sabores de short (rotan; nunca dos iguales seguidos)
+
+**1. Educativo (lunes, viernes).** Un concepto, no una empresa: qué es un dividendo, por qué sube un P/E, qué pasa
+cuando sube la tasa, por qué el interés compuesto tarda. Gancho con una cifra con escala, nunca con una definición.
+Cero fechas de mercado: tiene que servir igual en 2031.
+
+**2. Hito de mercado (martes, sábado) — el sabor nuevo que pidió JP.** Noticia, pero imperecedera. El ejemplo de JP:
+*"la bolsa de Estados Unidos lleva 23 años…"*. La prueba para saber si una noticia entra aquí: **¿seguirá siendo
+cierta e interesante dentro de 5 años?**
+- ✅ Sí entra: un récord histórico, un nivel que no se veía desde una fecha concreta, la primera vez en X años, un
+  cambio estructural (una empresa entra o sale del índice, una fusión que cierra, un umbral que se cruza por
+  primera vez), una racha medida en años.
+- ❌ No entra: que algo subió o bajó hoy, un reporte trimestral suelto, una declaración, un movimiento de un día.
+- **Siempre con fecha absoluta y el periodo medido** ("por primera vez desde octubre de 2007"), nunca "esta semana".
+- El gancho es el número con escala, y la escala se **ve**, no se dice: aquí es donde entra la gráfica con personaje.
+
+**3. Contexto de empresa (miércoles).** `/short` §1c tal cual: la noticia es el pretexto, el short cuenta el periodo
+largo, el porqué y qué viene. Empresas gigantes y conocidas, que son las que retienen.
+
+## D. Comentarios: cómo va a funcionar
+
+**Hoy mismo no puedo contestar: `canReply` está en `false`.** Falta que JP abra el enlace de autorización de Google y
+marque todas las casillas. Sin eso, cero comentarios contestados.
+
+Una vez autorizado, el protocolo, por una razón concreta: esto es un canal de finanzas y una respuesta mía mal
+calibrada es asesoría financiera firmada con el nombre de JP.
+
+- **Primera tanda: yo redacto, JP aprueba.** Leo todos los comentarios sin responder del canal, los agrupo por tema
+  y le paso las respuestas para que las apruebe. Así calibro su voz (`plan/voz-jp.md`) con su visto bueno.
+- **Después, respondo directo** los de rutina: agradecimientos, dudas de dato que ya está en el video, preguntas de
+  concepto, correcciones de español.
+- **Nunca respondo solo, siempre le pregunto primero:** cualquier *"¿qué compro?"* / *"¿entro ahora?"* / *"¿me
+  recomiendas X?"*, cualquier crítica al canal o a JP, cualquier cosa sobre su vida personal o su portafolio,
+  cualquier oferta comercial, y cualquier comentario que corrija un dato nuestro (si tiene razón, hay que arreglar el
+  video, no solo contestar).
+- Toda respuesta cierra igual que el canal: contenido educativo, no asesoría financiera, cuando el tema lo roce.
+- Costo: 1 crédito por respuesta. Irrelevante.
+
+## E. Qué falta para arrancar (en orden)
+
+1. **JP abre el enlace de autorización de YouTube** y marca todas las casillas → desbloquea comentarios.
+2. **Arreglar la rama `costa-studio-finance`**, que no existe en este clon y a la que le hacen checkout TODAS las
+   tareas programadas.
+3. **Pieza piloto de punta a punta:** un short educativo con voz de IA, subido por mí como **privado**, para
+   comprobar la tubería completa antes de automatizar. Con las dos puertas de siempre.
+4. Actualizar `CLAUDE.md`, `plan/tareas.md` y `/short` (sabor hito + voz de IA + subida directa).
+5. Reconfigurar tareas programadas: 7 publicaciones + 5 shorts. Las viejas se **desactivan**, nunca se borran.
+6. Primera semana completa y revisión de números.
