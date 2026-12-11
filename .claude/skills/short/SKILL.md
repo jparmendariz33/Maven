@@ -54,6 +54,25 @@ terminar agrega el short ahí. `narration.txt` = los `say` del storyboard, uno p
 
 ### ✅ Checklist de estilo (reglas que pidió JP — revisa TODAS antes de entregar)
 
+**Las tres reglas duras del 11 dic 2026 (las bloquea `script_check.py`; no son opinables):**
+1. **Ninguna escena baja de 7 segundos.** ~18 palabras habladas mínimo. Si una escena tiene menos, se
+   funde con la de al lado; no se "rellena" con palabras.
+2. **Toda escena lleva un visual.** `statement`, `hook`, `outro` y `catalyst` necesitan foto, logo,
+   número que crece o icono vivo. Una foto de fondo en duotono es textura: si la escena tiene que
+   ENSEÑAR algo, va en `photo` con `layout: framed`.
+3. **Máximo 165 palabras/min por escena**; el ritmo cómodo son 150.
+
+Y de ahí sale la duración: **8–10 escenas × 7–12 s = 60–95 s** para contexto/educativo, y
+**85–120 s** para Análisis + Potencial. Los topes viejos (60 y 88 s) eran los que obligaban a
+atropellar las escenas y están corregidos en `script_check.py`.
+
+Comprobación obligatoria antes de la voz:
+```bash
+python3 scripts/ritmo_check.py videos/<id>          # sobre el guion, antes de gastar
+python3 scripts/ritmo_check.py videos/<id> --real   # después, con los tiempos de la voz
+```
+
+
 #### 🖼️ Logos: oficiales, sin tarjeta y en bloque (JP, 15 nov 2026)
 1. **Bájalos de la fuente oficial de cada empresa** (sala de prensa, gstatic, el sitio corporativo), no del catálogo
    monocromo: ése da la "G" en vez de la palabra Google y pierde el color. Anota el crédito en `images/credits.json`.

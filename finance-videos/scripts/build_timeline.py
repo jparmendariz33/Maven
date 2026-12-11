@@ -179,7 +179,7 @@ def main(vdir):
     if not LONG:
         for s in scenes: print(f'  {s["t0"]:6.2f}–{s["t1"]:6.2f}  {s["type"]}')
     else:
-        short = [s for s in scenes if s['t1'] - s['t0'] < 3.5]; longs = [s for s in scenes if s['t1'] - s['t0'] > 16]
+        short = [s for s in scenes if s['t1'] - s['t0'] < 7.0]   # era 3.5: por eso pasó una escena de 3.5 s sin un solo aviso (JP, 11 dic 2026); longs = [s for s in scenes if s['t1'] - s['t0'] > 16]
         print(f'escenas: {len(scenes)} | muy cortas (<3.5 s): {len(short)} | muy largas (>16 s): {len(longs)}')
         for s in short + longs: print(f'  revisar escena {scenes.index(s)} ({s["type"]}): {s["t1"] - s["t0"]:.1f}s')
 

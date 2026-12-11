@@ -39,12 +39,22 @@ def main(vdir):
     ok = True
     # La ventana de duración depende del formato: "Análisis + Potencial" (mode "empresa")
     # son 12 escenas de 75–85 s por especificación (/short §1b); el short de contexto, 45–60 s.
-    lo, hi = (70, 88) if sb.get('mode') == 'empresa' else (45, 60)
+    # Ventana de duración. Subió el 11 dic 2026: con el mínimo de 7 s por escena que pidió JP,
+    # 8 escenas ya son 56 s y 12 son 84, así que los topes viejos (60 y 88) obligaban a atropellar
+    # las escenas. Ese tope era la causa raíz de que el short del 11 dic fuera a 174 palabras/min.
+    lo, hi = (85, 120) if sb.get('mode') == 'empresa' else (60, 95)
     if n > 1000: print('⚠️  Pasa de 1,000 caracteres: costaría el doble. Recorta el guion.'); ok = False
     if est < lo: print(f'⚠️  Quedaría de menos de {lo} s. Agrega un poco de contenido.'); ok = False
     if est > hi: print(f'⚠️  Quedaría de más de {hi} s. Recorta el guion.'); ok = False
     for i, s in enumerate(sb['scenes']):
         if not s.get('say'): print(f'⚠️  La escena {i} ({s["type"]}) no tiene narración.'); ok = False
+    # Revisión escena por escena (duración mínima, visual obligatorio, densidad): JP, 11 dic 2026.
+    # Va aquí y no aparte para que no se pueda saltar: es la puerta previa a gastar créditos.
+    print('\n' + '-' * 60)
+    from ritmo_check import revisa
+    if not revisa(vdir):
+        ok = False
+    print('\n' + '=' * 60)
     print('✅ Guion listo para generar la voz.' if ok else '❌ Ajusta el guion antes de generar la voz.')
     sys.exit(0 if ok else 1)
 

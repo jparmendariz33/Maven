@@ -207,6 +207,31 @@ Qué sí mueve la entonación de la voz, y dónde ponerlo:
 Qué NO se usa con voz de IA: "a ver", "o sea", "pues", "¿sabes?", "¿no?", "¡súper!", exclamaciones de entusiasmo.
 Esas se quedan para cuando grabe JP.
 
+## NINGUNA escena baja de 7 segundos (JP, 11 dic 2026 — regla dura)
+
+*"Cada escena a fuerzas debe durar al menos 7 segundos. Cambias muy rápido de escena y es muy
+difícil seguirte la pista visualmente. No me podía ni detener a ver las escenas de qué eran."*
+
+Medido en el short del 11 dic: **7 de 9 escenas bajaban de 7 s**, la más corta era de **3.5 s** y el
+promedio **5.3 s**. El video entero iba a **174 palabras/min**, con escenas sueltas a **239**.
+
+- **Mínimo 7 segundos por escena, sin excepción.** A 150 palabras/min eso son **~18 palabras
+  habladas**: una frase entera con su respiración. Una escena con menos de 18 palabras no es una
+  escena, es un parpadeo: fúndela con la de al lado.
+- **Máximo 165 palabras/min dentro de una escena.** El ritmo cómodo del canal son 150.
+- Lo revisa `python3 scripts/ritmo_check.py videos/<id>`, y `script_check.py` ya lo corre solo:
+  **no deja generar voz** si una escena baja de 7 s, va a más de 165 pal/min o no tiene visual.
+- **Una escena larga sigue sin ser mala por larga** (regla del 29 nov): lo que la mata es que no pase
+  nada dentro. 7 s con la columna creciendo retienen mejor que dos cortes a láminas fijas.
+
+**Esto corrige lo que yo había concluido el 20 nov 2026.** Aquel día medí tres shorts de referencia
+que le gustaron a JP (190, 177 y 197 palabras/min), deduje que nuestras 145 se quedaban cortas y
+aceleré. La conclusión estaba mal, y el error fue comparar peras con manzanas: **esos shorts van
+rápido de voz pero cortan poquísimo** — la imagen se queda quieta mientras la voz corre. El nuestro
+corría la voz *y* cortaba nueve veces. Lo que agota no son las palabras por minuto: es
+**palabras por minuto × cortes de escena**. Queda zanjada la nota de "pendiente de calibrar con el
+oído de JP": ya lo oyó, y la respuesta fue más despacio.
+
 ## Regla del reloj con voz de IA (16 nov 2026)
 La voz de IA lee a ~150 palabras/min; `no_voice.py` presupuesta 120 para la voz de JP. **El mismo guion sale ~25% más
 corto con IA**: el largo de Apple pasó de 6:52 (teleprompter) a 5:21 (Francisco). Si un largo tiene que durar 6–7 min
@@ -855,6 +880,54 @@ gancho en el motor (no extrayéndolo del MP4 ya comprimido, que llega lavado). D
   los personajes están en cuadro. Para elegir otro: `node engine3d/render3d.js <carpeta> --mini <segundos> --hq`.
 Shorts y largos ya la tenían con `scripts/render.js <carpeta> --thumb` (1280x720, lámina diseñada con `renderThumb()`);
 esa sigue igual y se corre aparte.
+
+## TODA escena lleva un visual; ninguna es solo texto (JP, 11 dic 2026 — regla dura)
+
+*"Todas las escenas, absolutamente todas, deben tener un visual. Una gráfica, un número que
+visualmente aumente o disminuya, un pie chart, una gráfica de acciones, al menos una foto, iconos
+que estén en movimiento, o una foto de una persona o de algo real. Siempre tiene que haber algo
+visual para que la gente se quede entretenida. No nada más texto."*
+
+En el short del 11 dic **dos escenas eran puro texto** (las dos `statement` sin foto), y otras tres
+llevaban foto de fondo en duotono, que esta misma guía ya define como **textura, no imagen**: en la
+del teclado y la de la cartera no se distingue qué son. O sea que **5 de 9 escenas no tenían nada
+que mirar** mientras la voz soltaba datos.
+
+- Tipos que YA son un visual: `curva`, `columnas`, `bars`, `ranking`, `metric`, `waterfall`,
+  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`.
+- Tipos que son un rótulo y necesitan ganarse el visual: **`statement`**, `hook`, `outro`,
+  `catalyst`. Se les pone `bg_image`/`image`, un logo, un número que crece, o un icono vivo.
+- Lo revisa `ritmo_check.py` y bloquea la voz.
+- **Pendiente para que la regla sea cumplible sin repetir fotos:** `engine/long.js` ya tiene iconos
+  vivos (`ICON`, `pila()`, `VINETA`: la tarjeta que se balancea, la moneda que gira, la tormenta con
+  su rayo) y **el motor de shorts `engine/engine.js` no los tiene**. Portarlos es lo que permite que
+  una `statement` lleve movimiento sin depender de encontrar una foto.
+
+## Cada palabra y cada número necesitan su espacio medido (JP, 11 dic 2026)
+
+*"Hay muchos números y muchas palabras que se transponen con otras. Cada palabra o cada número o
+cada objeto debe tener su espacio y estar muy bien medido."*
+
+La regla de la maquetación ya decía que nada se encima, y aun así el short del 11 dic salió con esto
+—todo verificado sobre los cuadros del MP4, no sobre el storyboard—:
+- **El contador de `metric` se dibuja DETRÁS del subtítulo.** El "900%" gigante en gris claro quedó
+  tapado por el párrafo y en pantalla se lee **"0%"**. Un número grande y un bloque de texto no
+  pueden compartir la misma banda vertical.
+- **Una píldora de subtítulo fantasma** quedó medio borrada encima del medidor de bandas, que no
+  llegó a verse.
+- **La columna de "dos tercios" se quedó sin su 200%.** El valor solo se escribe cuando la columna
+  llega arriba (`k > .9`) y la escena cortaba antes: dos columnas rotuladas y una muda. Es el mismo
+  defecto que las escenas cortas, visto desde la gráfica.
+- **Las etiquetas del eje X salieron en tres tamaños distintos** y apretadas, pese a la regla de que
+  un nombre se mide contra el más largo de la lámina.
+- **`Cae un tercio, sube 50%`** partió en dos líneas dejando el "50%" solo, en otra tipografía y otro
+  color: se lee como dos frases.
+- **El outro amontona cinco bloques**: la pregunta, el handle, la firma, la ficha de datos, el aviso
+  legal y el crédito de foto, con JP en 3D encima.
+**La regla operativa: una lámina lleva UN protagonista.** Si hay un número grande, el texto se aparta
+de su banda; si hay gráfica, el rótulo vive arriba y no la invade; el crédito de foto, el aviso legal
+y la firma no comparten esquina con nada. Y se comprueba **en los cuadros del MP4**, uno por escena,
+no en `qa.jpg`.
 
 ## El mínimo de 1600 px es de NITIDEZ, no una aduana de descarga (11 dic 2026)
 
