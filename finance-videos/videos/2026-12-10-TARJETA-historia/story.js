@@ -312,9 +312,12 @@ const worlds = {
     w.mano.position.set(1.91, 1.62, 2.55);
 
     // --- el sello "pagar el total cada mes"
-    w.sello = L.label3d('pagar el total\ncada mes', 1.5, .7, { bg: '#F2EEDF', ink: '#20282E', font: '800 108px Unbounded', pw: 1024 });
+    // AZUL OSCURO CON BLANCO (JP, 11 dic 2026): en crema sobre la tienda crema no se leía.
+    w.sello = L.label3d('Paga el total\ncada mes', 1.9, .84, { bg: AZUL_OSC, ink: '#FFFFFF', font: '800 112px Unbounded', pw: 1024 });
     w.sello.visible = false; w.scene.add(w.sello);
-    w.cero = L.label3d('0%', .8, .62, { bg: null, ink: VERDE, font: '900 420px Unbounded', pw: 512 });
+    // El 0% va en ROJO y con lienzo de sobra: a 420px en 512 el signo % se salía del lienzo y
+    // llegaba a cámara con un circulito cortado (JP, 11 dic 2026).
+    w.cero = L.label3d('0%', 1.3, .82, { bg: '#F6EFD8', ink: ROJO, font: '900 300px Unbounded', pw: 1024 });
     w.cero.visible = false; w.scene.add(w.cero);
 
     // --- la tache y la palomita (dos barras cada una, sobre el mostrador)
@@ -399,8 +402,13 @@ const worlds = {
     w.inserta = (cual, k, sale = 0) => {
       w.tDeb.visible = cual === 'deb'; w.tCre.visible = cual === 'cre';
       const kk = Math.max(k - sale, 0);
-      w.mano.position.set(mix(2.92, 1.91, kk), mix(2.16, 1.42, kk), mix(3.15, 2.46, kk));
+      w.mano.position.set(mix(2.92, 1.91, kk), mix(2.16, 1.21, kk), mix(3.15, 2.43, kk));
       w.mano.rotation.z = mix(-.12, 0, kk);
+      // ALINEADA CON LA RANURA (JP, 11 dic 2026). La ranura es horizontal y la terminal está
+      // girada -.35 en Y: la tarjeta toma ese mismo giro y se endereza (-.08 ≈ de canto)
+      // conforme baja. Antes entraba tumbada 35° fuera de eje y se encajaba de lado.
+      w.mano.rotation.y = mix(0, -.35, kk);
+      [w.tDeb, w.tCre].forEach(c => { c.rotation.x = mix(-.62, -.08, kk); });
     };
     w.marca = (kT, kP) => {
       w.tache.visible = kT > .01; w.palo.visible = kP > .01;
@@ -409,9 +417,9 @@ const worlds = {
     };
     w.estampa = (kS, kC) => {
       w.sello.visible = kS > .01; w.cero.visible = kC > .01;
-      w.sello.position.set(1.55, 2.42, 2.5); w.sello.scale.setScalar(Math.max(.001, mix(1.6, 1, kS)));
+      w.sello.position.set(3.55, 2.86, 2.74); w.sello.scale.setScalar(Math.max(.001, mix(1.6, 1, kS)));
       w.sello.material.opacity = kS; w.sello.material.transparent = true;
-      w.cero.position.set(3.25, 2.42, 2.5); w.cero.scale.setScalar(Math.max(.001, L.back(kC)));
+      w.cero.position.set(3.55, 1.96, 2.74); w.cero.scale.setScalar(Math.max(.001, L.back(kC)));
     };
     // NADIE PASA POR DETRÁS DEL MOSTRADOR (JP, 10 dic 2026). No se acomoda a ojo: el mostrador
     // fija una línea y la geometría la respeta. Detrás solo cabe la cajera; el comprador y TODOS
@@ -482,8 +490,8 @@ const worlds = {
       b.position.set(-2.8, y, Z_FONDO + .12); w.scene.add(b);
     });
     // muro a la derecha, cortinas a la izquierda, paredes laterales y techo
-    const muroD = L.mesh(new L.THREE.BoxGeometry(6.6, ALTO_CUARTO, .4), L.clay2('#E4DAC2', .95));
-    muroD.position.set(6.9, ALTO_CUARTO / 2, Z_FONDO); w.scene.add(muroD);
+    const muroD = L.mesh(new L.THREE.BoxGeometry(8.0, ALTO_CUARTO, .4), L.clay2('#E4DAC2', .95));
+    muroD.position.set(6.6, ALTO_CUARTO / 2, Z_FONDO); w.scene.add(muroD);
     const cort = L.mesh(new L.THREE.BoxGeometry(1.5, 8.6, .3), L.clay2('#D9CFB6', .96));
     cort.position.set(-8.6, 4.3, Z_FONDO + .3); w.scene.add(cort);
     [-9.4, 9.2].forEach(x => {
@@ -506,9 +514,11 @@ const worlds = {
     // ALTO —el cuadro que estaba encima se quitó para dejarle el muro entero—, porque el diagrama
     // necesita tres bloques en vertical y en 3 unidades de alto se encimaban unos con otros.
     w.ciclo = viva(L, 3.9, 5.0, 1024, .5);
-    w.ciclo.position.set(4.20, 4.0, Z_FONDO + .30); w.scene.add(w.ciclo);
+    // El muro de la derecha arranca en x 2.6, justo donde acaba el ventanal (2.4). El pizarrón vive
+    // ENTERO sobre el muro, con pared a los dos lados y sin montarse en el vidrio (JP, 11 dic).
+    w.ciclo.position.set(4.90, 4.0, Z_FONDO + .30); w.scene.add(w.ciclo);
     const marcoD = L.mesh(new L.THREE.BoxGeometry(4.24, 5.34, .1), L.clay2('#8E6540', .7));
-    marcoD.position.set(4.20, 4.0, Z_FONDO + .18); w.scene.add(marcoD);
+    marcoD.position.set(4.90, 4.0, Z_FONDO + .18); w.scene.add(marcoD);
 
     // --- la mesa
     // mesa de centro (antes era de comedor y le llegaba al pecho estando sentado)
@@ -846,14 +856,13 @@ const worlds = {
         f.position.set(-10.6 + (i % 3) * .98 - .25 + (j % 2) * .5, .85 + Math.floor(i / 3) * .52, -1.1 - .15 + Math.floor(j / 2) * .3); w.scene.add(f); }
     }
     // la bomba de gasolina del segundo
-    const bomba = new L.THREE.Group(); bomba.position.set(1.9, 0, -.5); w.scene.add(bomba);
+    const bomba = new L.THREE.Group(); bomba.position.set(2.5, 0, -.5); w.scene.add(bomba);
     const bcuerpo = L.rbox(1.1, 2.3, .8, .06, L.clay2('#A8402C', .7)); bcuerpo.position.y = 1.15; bomba.add(bcuerpo);
     const bpant = viva(L, .78, .5, 256, .7); bpant.position.set(0, 1.75, .42); bomba.add(bpant); w.bpant = bpant;
     const bmang = L.mesh(new L.THREE.CylinderGeometry(.07, .07, .7, 10), L.clay2('#2E3640', .6));
     bmang.position.set(.62, 1.2, .2); bmang.rotation.z = .4; bomba.add(bmang);
-    const btecho = L.rbox(4.6, .22, 3.2, .05, L.clay2('#E0DAC0', .9)); btecho.position.set(0, 3.5, 0); bomba.add(btecho);
-    [[-1.9, -1.3], [1.9, -1.3]].forEach(([x, z]) => { const p = L.mesh(new L.THREE.CylinderGeometry(.12, .12, 3.5, 10), L.clay2('#C0B998', .8));
-      p.position.set(x, 1.75, z); bomba.add(p); });
+    // Sin techo ni columnas: una de las columnas caía en (0, -1.8), que es justo la línea por la
+    // que el personaje entra a la gasolinera, y la atravesaba (JP, 11 dic 2026).
     // mesitas y sombrilla del tercero
     w.sombrilla = new L.THREE.Group(); w.sombrilla.position.set(15.5, 0, .2); w.scene.add(w.sombrilla);
     const past = L.mesh(new L.THREE.CylinderGeometry(.04, .04, 3.6, 8), L.clay2('#8E6540', .8)); past.position.y = 1.80; w.sombrilla.add(past);
@@ -1353,10 +1362,13 @@ const scenes = [
       w.marca(tache, 0); w.estampa(0, 0);
       w.pantallas(0, t, 1);
       w.mueve(t, q); w.cajera(t, q);
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [mix(.18, .52, mete), mix(-.1, .34, mete), 0],
+      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [mix(.18, .52, mete), mix(.12, .02, mete), 0],
         armR: [.9 + mete * .2, .3, 1.5], armL: [.2, -.16, .4], lean: .08, bob: Math.sin(t * 1.8) * .02,
         brow: mix(.1, -.5, tache), smile: mix(.3, -.4, tache) });
-      w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.5;
+      // MIRA LA TERMINAL (JP, 11 dic 2026). Estaba en -.5, que es de cara a cámara y de espaldas
+      // al aparato: pagaba sin ver dónde. La terminal está en (2.1, 1.9) y él en (1.3, 3.1), o sea
+      // adelante y a su izquierda: el cuerpo gira hacia ella mientras mete la tarjeta.
+      w.per.position.set(1.08, 0, 3.32); w.per.rotation.y = mix(.30, .76, mete);
       encuadra(w, { cx: 2.05, yBot: 1.02, yTop: 2.10, ancho: mix(2.9, 3.5, tache), cz: 2.3, tilt: .12 });
       w.focusOn(w.mano, 0); w.aperture = .00042;   // el fondo desenfocado: las tele y la gente
       // en este plano el rótulo 2D cae justo sobre las pantallas: bajan de brillo (siguen
@@ -1412,8 +1424,8 @@ const scenes = [
       if (p > .36) L.rise('Y liquídala completa', 90, 806, L.seg(p, .36, .50), { f: L.F.d, w: 800, s: 62, c: '#A8C070' });
       // las tres casillas vacías SON el puente: el narrador las anuncia y ellas aparecen
       casillas(L, 0, Math.max(.25, L.seg(p, .66, .80)), null);
-      chip(L, '0% de intereses', 90, 960, ROJO, L.seg(p, .52, .62), { s: 58, relleno: true });
-      chip(L, 'Estos son los tres que pierdes', 90, 1086, ORO, L.seg(p, .70, .84));
+      // sin rótulos 2D: el 0% y "Paga el total cada mes" ya están EN la escena, en 3D, y
+      // repetirlos arriba era decir dos veces lo mismo (JP, 11 dic 2026).
     } },
 
   // ============ MUNDO 2 · LA MESA DE SU CASA ============
@@ -1462,7 +1474,7 @@ const scenes = [
       w.celular('saldo', 12000, .5);
       w.plazo(Math.max(estira, doce));
       w.chocolate(L.seg(p, .52, .66), parte * 3.4);
-      w.choMira(L.eio(L.seg(p, .66, .94)));
+      w.choMira(1);   // de cara a cámara desde el primer cuadro: acostada no se veía partir
       w.vapor(t); w.humo.visible = true; w.taza.visible = true; w.orejaT.visible = true;
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.3, .05, 0],
         armR: [.72, .24, 1.3], armL: [.46, -.2, 1.0], bob: Math.sin(t * 1.7) * .02, brow: .2, smile: .45 });
@@ -1497,7 +1509,10 @@ const scenes = [
       w.chocolate(1, 3.4 + paga * 4.2);       // se siguen yendo: 3 de 12 → 8 de 12
       w.choMira(1);                           // sigue de cara a cámara: lo levantado no se vuelve a acostar
       w.celular('rendimiento', 403 * monto, Math.max(.3, cetes));
-      w.vapor(t); w.humo.visible = false; w.taza.visible = false; w.orejaT.visible = false;   // primer plano: taza y vapor tapaban el cuadro
+      // la taza se queda, pero del otro lado de la mesa: junto al celular lo tapaba (JP, 11 dic)
+      w.taza.position.set(1.10, .93, -2.30); w.orejaT.position.set(.82, .94, -2.30);
+      w.humo.position.set(1.10, 1.33, -2.30);
+      w.vapor(t); w.humo.visible = true; w.taza.visible = true; w.orejaT.visible = true;
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.16, -.06, 0],
         armR: [.66, .22, 1.2], armL: [.44, -.2, .95], bob: Math.sin(t * 1.6) * .02, brow: .25, smile: .55 });
       w.sienta();
@@ -1527,15 +1542,15 @@ const scenes = [
       w.canjea([0, 0, 0]);
       w.compras.forEach(c => c.visible = false);
       w.mueve(t, q); if (w.firmamento) w.firmamento(t);
-      w.per.position.set(mix(-14, -9.4, llega), .3, 1.5); w.per.rotation.y = Math.PI / 2;
-      L.pose(w.per, { walk: llega < .98 ? q * 7.2 : null, amp: .52, lid: Math.max(.13, L.blink(q, 4)),
+      w.per.position.set(mix(-11.0, -9.6, llega), .3, 1.5); w.per.rotation.y = Math.PI / 2;
+      L.pose(w.per, { walk: llega < .98 ? q * 4.4 : null, amp: .42, lid: Math.max(.13, L.blink(q, 4)),
         head: [0, mix(-.4, -.1, llega), 0], armL: [.2, -.16, .4], bob: 0, brow: .15, smile: .35 });
       w.cel.visible = false;
       encuadra(w, { cx: -5.2, yBot: 0, yTop: 5.6, ancho: 15.5, cz: -.6, tilt: 1.1 });
       w.focusOn(w.per, 1.4); w.aperture = .00012;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .80, '20,24,12');
+      L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
       head(L, 'Ventaja 2 · puntos', ['Por lo que', 'ya compras'], null, TINTA, lt, ORO);
       casillas(L, L.seg(p, .1, .3) > .5 ? 2 : 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
@@ -1561,8 +1576,11 @@ const scenes = [
       const sale = L.eio(L.clamp((k - .52) / .48));   // de la puerta a la banqueta, ya con la compra
       const dentro = entra * (1 - sale);              // 1 = está adentro, tapado por la fachada
       const paga = L.seg(k, .24, .50);                // saca la tarjeta en la puerta
-      const px = bx - mix(2.2, 0, entra) + sale * 1.5;
-      const pz = mix(1.5, -2.2, dentro);
+      // menos camino por local (JP, 11 dic): antes recorría 2.2 unidades en 1.6 s y parecía que
+      // corría. El primero arranca donde lo dejó la escena 6, pegado a la despensa.
+      const acerca = i === 0 ? 1.1 : 1.6;
+      const px = bx - mix(acerca, 0, entra) + sale * 1.2;
+      const pz = mix(1.5, -3.2, dentro);   // -2.2 lo dejaba a medio salir: ahora entra completo
       const andando = k < .36 || k > .54;
       const comprados = 3 * (i / 3 + sale / 3);       // 0..3 compras hechas
       const puntos = 9600 * L.clamp(comprados / 3 * .84 + L.eio(suma) * .16);
@@ -1584,8 +1602,9 @@ const scenes = [
       w.gente[0].position.set(px - 8.2, .3, 2.6);
       w.gente[1].position.set(px + 8.6, .3, 3.4);
       w.per.position.set(px, .3, pz);
+      w.per.visible = dentro < .88;   // adentro no se asoma: lo tapa la fachada y además se apaga
       w.per.rotation.y = mix(Math.PI / 2, Math.PI, dentro);
-      L.pose(w.per, { walk: andando ? q * 5.2 : null, amp: .46, lid: Math.max(.13, L.blink(q, 4)),
+      L.pose(w.per, { walk: andando ? q * 4.2 : null, amp: .40, lid: Math.max(.13, L.blink(q, 4)),
         head: [mix(0, .18, paga), mix(-.25, 0, dentro), 0],
         armR: [mix(.3, 1.12, paga), .22, mix(.9, 1.3, paga)],
         armL: [.22, -.18, .5, 1], brow: .2, smile: .5 });
@@ -1596,7 +1615,7 @@ const scenes = [
       w.focusOn(w.per, 1.3); w.aperture = .00022;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .80, '20,24,12');
+      L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
       head(L, 'Compras de siempre', ['Cada compra', 'te suma puntos'], null, TINTA, lt, ORO);
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
@@ -1630,7 +1649,7 @@ const scenes = [
       w.focusOn(w.pant, 0); w.aperture = .00036;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .80, '20,24,12');
+      L.scrim(L.C, 0, 1000, .94, '20,24,12');
       const p = P(lt, this);
       head(L, 'Y las canjeas', ['Vuelos, ropa', 'o un concierto'], null, TINTA, lt, '#A8C070');
       casillas(L, 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
@@ -1661,7 +1680,7 @@ const scenes = [
       w.focusOn(w.per, 1.1); w.aperture = .00012;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .90, '14,20,28');
+      L.scrim(L.C, 0, 1000, .96, '14,20,28');
       const p = P(lt, this);
       head(L, 'Ventaja 3 · beneficios', ['Descuentos,', 'eventos y salas'], null, TINTA, lt, '#E0B33C');
       casillas(L, L.seg(p, .1, .3) > .5 ? 3 : 2, 1, ['Tiempo', 'Puntos', 'Beneficios']);
@@ -1695,7 +1714,7 @@ const scenes = [
       w.focusOn(w.per, 1.0); w.aperture = .00020;
     },
     overlay(lt, t, L) {
-      L.scrim(L.C, 0, 960, .90, '14,20,28');
+      L.scrim(L.C, 0, 1000, .96, '14,20,28');
       const p = P(lt, this);
       head(L, 'Visa · beneficios', ['Concierge y', '10 accesos al año'], null, TINTA, lt, '#E0B33C');
       casillas(L, 3, 1, ['Tiempo', 'Puntos', 'Beneficios']);

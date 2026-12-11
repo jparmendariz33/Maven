@@ -6,7 +6,7 @@ Cada vez que insertas la tarjeta de débito dejas tres cosas sobre la mesa: tiem
 
 Pagar con la de crédito y liquidarla completa cada mes cuesta cero intereses, y mientras tanto tu dinero
 se queda semanas más en tu cuenta. A meses sin intereses, la compra se parte en 12 y el dinero que todavía
-no sale sigue rindiendo: con Cetes a 28 días al 6.20% anual (Banxico, subasta del 4 de diciembre de 2026),
+no sale sigue rindiendo: con Cetes a 28 días al 6.20% anual (Banxico, subasta del 8 de diciembre de 2026),
 un saldo promedio de $6,500 deja alrededor de $401 en el año.
 
 Los puntos salen de lo que ya compras —despensa, gasolina, café— y se canjean por vuelos, ropa o un concierto.
@@ -18,7 +18,7 @@ Este domingo: cómo elegir tu tarjeta y cómo sacarle el mayor provecho.
 
 ¿Tu tarjeta te da más de lo que te cuesta?
 
-Fuentes: Banxico (Cetes 28 días, subasta del 4 de diciembre de 2026) · Visa.com.mx (Visa Digital Concierge
+Fuentes: Banxico (Cetes 28 días, subasta del 8 de diciembre de 2026) · Visa.com.mx (Visa Digital Concierge
 y Visa Infinite Lounge T1 AICM).
 
 Contenido educativo. No es asesoría financiera ni una recomendación de compra o venta.

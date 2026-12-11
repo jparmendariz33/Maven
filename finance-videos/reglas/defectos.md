@@ -88,3 +88,19 @@ Al terminar la hoja de QA, vuelve a leer **solo la primera columna**: es una lis
 **Regla que cambia:** la palabra `ilustrativo` ya no se escribe (JP, 11 dic 2026). Una cifra simulada
 se marca con su SUPUESTO —"Supone 1% sobre $8,000 al mes"—, que dice lo mismo y se entiende.
 Y **toda frase en pantalla empieza con mayúscula**, chips y data labels incluidos.
+
+## Historia TARJETA — cuarta vuelta (JP, 11 dic 2026)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| Pagaba sin ver la terminal | `rotation.y = -.5` es de cara a cámara y de espaldas al aparato | Gira a `.30 → .76` mientras mete la tarjeta: el cuerpo acompaña a la mano |
+| La tarjeta se encajaba de lado | Bajaba con el giro de la MANO (0) mientras la terminal está girada −.35, y tumbada −.62 | La mano toma el giro de la terminal y la tarjeta se endereza a −.08: entra de canto y alineada |
+| Al "0%" le faltaba un circulito | `label3d('0%', …, font 420px, pw 512)`: la glifa no cabía en el lienzo y el % se cortaba al pintarlo | 300px en un lienzo de 1024, y placa crema con tinta ROJO en vez de verde sobre tienda oscura |
+| "Pagar el total cada mes" no se notaba | Crema sobre crema, y detrás del personaje | Azul oscuro con blanco, mayúscula inicial, y movido a x 3.55 (lado libre del mostrador) |
+| Dos rótulos repitiendo lo que ya estaba en 3D | Se añadieron chips de "0% de intereses" y "Estos son los tres que pierdes" sobre una escena que ya los decía | Fuera los dos: lo que está en la maqueta no se repite arriba |
+| El pizarrón del ciclo montado en el ventanal | El muro derecho empezaba en x 3.6 y el ventanal acababa en 2.4: entre los dos había un hueco de 1.2 y el pizarrón caía justo ahí | El muro arranca en 2.6 (pega al ventanal) y el pizarrón se centra en 4.90: pared a los dos lados |
+| La barra de chocolate acostada hasta la mitad de la escena | `choMira` se animaba de 0 a 1 entre el 66% y el 94% | `choMira(1)` desde el primer cuadro |
+| La taza desaparecida en la escena de Cetes | Se apagó porque tapaba el celular | Vuelve, pero al fondo derecho de la mesa (x 1.10, z −2.30): se ve y no toca el celular |
+| Corría entre los tres locales | 2.2 unidades de acercamiento por local en 1.6 s | 1.1 en el primero (sigue donde lo dejó la escena 6) y 1.6 en los otros, y el paso baja de 5.2 a 4.2 |
+| Entraba al local a medias | `pz` llegaba a −2.2 y la fachada empieza en −1.85 | `pz` a −3.2 y se apaga con `dentro > .88`: entra entero |
+| Atravesaba un tubo en la gasolinera | Una columna del techo de la bomba caía en (0, −1.8), que es la línea de entrada | Fuera techo y columnas, y la bomba a x 2.5 |
+| Título y subtítulo perdidos sobre fondo claro | El velo del encabezado estaba al .80 y la calle y el aeropuerto son casi blancos | .94 en la calle y .96 en la sala, y el velo llega a 1000 px |
