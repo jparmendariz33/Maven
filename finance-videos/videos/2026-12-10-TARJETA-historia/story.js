@@ -1527,7 +1527,7 @@ const scenes = [
   // ocurriendo) · "ese dinero sigue en Cetes al 6.2" (la línea del celular sube) · "unos 400 pesos
   // extra en el año" (el contador corre a $403).
   { id: 'cetes', world: 'casa', d: 8, sfx: [[.80, 'shine', .45]],
-    cap: 'Mientras pagas, ese dinero sigue en bonos del gobierno al 6.2: unos 400 pesos extra al año.',
+    cap: 'Mientras pagas, ese dinero sigue en bonos del gobierno al 6.2 por ciento: unos 400 pesos extra al año.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const paga = L.seg(p, 0, .34);          // "mientras pagas"

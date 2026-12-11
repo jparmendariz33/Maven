@@ -154,3 +154,10 @@ Si hay que repetirlo: `rm -f build/timing.js build/whisper.json` → `process_vo
 | La liga le cruzaba el cuello | Sentado, las manos bajan; la altura 2.16 estaba calculada para la pose de pie de la escena 4 | `estiraLiga` acepta un segundo argumento `alto`. Sentado va a 1.80 |
 | "Cetes" no dice nada fuera de México | El público es de toda Latinoamérica y el rótulo daba por sabido un nombre local | En pantalla y en la voz se dice **bonos del gobierno**; el celular rotula "BONOS DEL GOBIERNO / (CETES) · 28 DÍAS" y un data label aclara "En México, Certificados de la Tesorería (Cetes)". La fuente de Banxico se queda como estaba |
 | El gancho saltaba de "empieza a usar una tarjeta de crédito" a "tres beneficios" sin costura | Dos frases seguidas sin nexo: la segunda no decía de qué se está perdiendo | "...que te estás perdiendo **por no usarla**". Se eligió el pronombre sobre "por no usar una" porque la frase anterior ya dice "una" y repetirlo se traba al oído |
+
+**Octava vuelta (11 dic 2026):** la voz decía "al seis punto dos" y la frase quedaba colgada. Un
+porcentaje hablado lleva **"por ciento" escrito en `narration.txt`**: el motor de voz lee el guion tal
+cual y no interpreta el signo. En pantalla el `%` sigue siendo signo; en la voz, palabras.
+Y una de costo: **el guion de voz se cobra por tramos de 1.000 caracteres.** Con 1.009 se pagaba el
+doble; mandar el guion con saltos de línea sencillos en vez de párrafos separados lo dejó en 998 sin
+tocar una sola palabra, porque el aire entre escenas lo pone `voz3d.py` después, no el motor de voz.
