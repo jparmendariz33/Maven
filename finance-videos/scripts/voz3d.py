@@ -58,13 +58,14 @@ def alinea(caps, wd, VDUR):
     return cw, t0s, t1s, miss, anclada
 
 
-def aire(vdir, idx, t0s, t1s, seg, cw, anclada):
+def aire(vdir, idx, t0s, t1s, seg, cw, anclada, corte=None):
     """Mete `seg` s de silencio en los límites entre escenas y corre los tiempos. Devuelve la duración."""
     import wave as wv, numpy as np
     wf = wv.open(os.path.join(vdir, 'audio', 'voice.wav'), 'rb')
     ch, sw, sr, nf = wf.getnchannels(), wf.getsampwidth(), wf.getframerate(), wf.getnframes()
     a = np.frombuffer(wf.readframes(nf), dtype=np.int16).reshape(-1, ch); wf.close()
-    pad = np.zeros((int(seg * sr), ch), dtype=np.int16)
+    corte = corte or {}                       # {n: segundos} para un corte concreto
+    pads = {}
     m1 = np.abs(a.astype(np.float32).mean(1)); win = max(1, int(.02 * sr)); busca = int(.45 * sr)
     umbral = m1.mean() * .18                      # por debajo de esto la onda está de verdad callada
 
@@ -77,14 +78,17 @@ def aire(vdir, idx, t0s, t1s, seg, cw, anclada):
         k = int(np.argmin(e))
         if e[k] > umbral: continue                # no hay silencio cerca: no se mete aire aquí
         j = min(max(lo + k * win, prev), len(a))
-        out += [a[prev:j], pad]; prev = j; hechos.append(si)
+        sk = corte.get(si, seg)
+        if sk not in pads: pads[sk] = np.zeros((int(sk * sr), ch), dtype=np.int16)
+        out += [a[prev:j], pads[sk]]; prev = j; hechos.append(si)
     out.append(a[prev:])
     b = np.concatenate(out)
     o = wv.open(os.path.join(vdir, 'audio', 'voice.wav'), 'wb')
     o.setnchannels(ch); o.setsampwidth(sw); o.setframerate(sr); o.writeframes(b.tobytes()); o.close()
 
     for si in hechos:                             # corre todo lo que va detrás de cada pad insertado
-        for i in range(idx[si + 1][0], len(t0s)): t0s[i] += seg; t1s[i] += seg
+        sk = corte.get(si, seg)
+        for i in range(idx[si + 1][0], len(t0s)): t0s[i] += sk; t1s[i] += sk
     DUR = len(b) / sr
     rms = lambda x: float(np.sqrt((x.astype(float) ** 2).mean())) if len(x) else 0.0
     mono = b.mean(1)
@@ -99,7 +103,17 @@ def aire(vdir, idx, t0s, t1s, seg, cw, anclada):
     return DUR
 
 
-def main(vdir, extra=0.0):
+def parse_cortes(av):
+    """--corte 1=0.2 → {1: 0.2}: aire distinto en un corte concreto (JP, 11 dic 2026)."""
+    d = {}
+    for i, a in enumerate(av):
+        if a == '--corte' and i + 1 < len(av):
+            n, v = av[i + 1].split('=');  d[int(n)] = float(v)
+    return d
+
+
+def main(vdir, extra=0.0, corte=None):
+    corte = corte or {}
     src = open(os.path.join(vdir, 'story.js'), encoding='utf-8').read()
     caps = [c.replace("\\'", "'") for c in re.findall(r"\bcap:\s*'((?:[^'\\]|\\.)*)'", src)]
     if not caps: sys.exit('❌ story.js no tiene escenas con cap:')
@@ -111,7 +125,7 @@ def main(vdir, extra=0.0):
     idx, k = [], 0
     for c in n: idx.append(list(range(k, k + c))); k += c                    # palabras de cada escena
 
-    if extra: VDUR = aire(vdir, idx, t0s, t1s, extra, cw, anclada)
+    if extra: VDUR = aire(vdir, idx, t0s, t1s, extra, cw, anclada, corte)
 
     scenes, groups = [], []
     for si, ii in enumerate(idx):
@@ -145,4 +159,4 @@ def main(vdir, extra=0.0):
 if __name__ == '__main__':
     av = sys.argv[1:]
     if not av: sys.exit(__doc__)
-    main(av[0], float(av[av.index('--aire') + 1]) if '--aire' in av else 0.0)
+    main(av[0], float(av[av.index('--aire') + 1]) if '--aire' in av else 0.0, parse_cortes(av))

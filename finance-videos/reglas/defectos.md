@@ -119,3 +119,15 @@ Y **toda frase en pantalla empieza con mayúscula**, chips y data labels incluid
 
 **El personaje viaja de blanco y con lentes negros en la sala VIP**: es el único mundo donde está de viaje
 y la ropa lo dice sin una sola palabra.
+
+## Historia TARJETA — últimos remates (JP, 11 dic 2026)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| "Sale completo de tu cuenta" en el gancho | Era el rótulo de la narración vieja; la frase ya no se dice | Fuera: un rótulo sin voz detrás es ruido |
+| "Con débito" en rojo sobre la pantalla amarilla | Un acento por mundo no basta cuando el fondo cambia dentro del mismo mundo | Azul claro en esa línea |
+| La tache y la tarjeta desaparecían a media frase | La escena 2 heredaba el estado de la 1 y lo apagaba en pantalla | En la escena 2 no existen: lo que se fue, se fue en el corte |
+| Una caja cruzando sola el cuadro | `w.bolsa` es un objeto suelto que mueve `mueve`: al parquear solo a la persona, la bolsa seguía su camino | `w.despeja()` saca a la gente Y lo que llevan, en un solo sitio |
+| El azul claro de los títulos de la casa | Un azul de fondo oscuro puesto sobre cielo y mar claros | `AZUL_MAR` #1D3C6E: marino, casi negro, que es lo que pedía el fondo |
+| Un sonido de hoja rompiéndose cerca del final | El sfx `whoosh` del aviso | Fuera |
+| El corte 1→2 se sentía lento | `--aire` metía los mismos 0.7 s en los once cortes | `voz3d.py --corte N=S` da aire distinto a un corte: 0.2 s en el primero |
+| La liga del plazo no se notaba | Tendida sobre la mesa, de canto a cámara y de 2 cm de alto | La sostiene con las manos a la altura del pecho y la ABRE con los brazos: el estirón es la imagen |

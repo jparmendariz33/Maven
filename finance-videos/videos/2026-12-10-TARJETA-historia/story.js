@@ -35,7 +35,8 @@ const VERDE_OSC = '#4C5A2C';   // el musgo sobre fondo claro
 const AZUL_OSC = '#24405E';
 const ROJO = '#C9603F';
 const ROJO_VIVO = '#E8573C';   // el rojo de rótulo: el terracota se apagaba sobre fondo claro
-const AZUL_VIVO = '#5AA0F0';   // el azul fuerte que pidió JP para los títulos de la casa
+const AZUL_VIVO = '#5AA0F0';   // el azul claro, para los fondos oscuros
+const AZUL_MAR = '#1D3C6E';    // el azul marino de los títulos de la casa (JP, 11 dic 2026)
 const VERDE = '#7E8C54';
 const MONTO = n => '$' + Math.round(n).toLocaleString('en-US');
 
@@ -422,6 +423,13 @@ const worlds = {
     w.zCliente = Z_MOSTRADOR + FONDO_MOSTRADOR / 2 + .6;   // 3.15 · de aquí para acá, todo el mundo
     // y los que SOLO pasan van aún más al frente, para no encimarse con quien está pagando
     w.zCajera = Z_MOSTRADOR - FONDO_MOSTRADOR / 2 - .45;   // 0.20 · solo ella
+    // Saca de cuadro a los que pasan Y lo que llevan. La bolsa es un objeto suelto que mueve
+    // `mueve`: al parquear solo a la persona, la bolsa seguía cruzando sola (JP, 11 dic 2026).
+    w.despeja = () => {
+      w.extras[0].position.x = -12.5; w.carrito.position.x = -13.3;
+      w.extras[1].position.x = 13.5; w.bolsa.position.x = 13.0;
+      w.extras[2].position.x = -7.4;
+    };
     w.mueve = (t, q) => {
       const a = w.extras[0], b = w.extras[1], c = w.extras[2];
       const xa = -11.5 + ((t * 1.25 + 1.2) % 9);      // carril izquierdo
@@ -568,7 +576,7 @@ const worlds = {
 
     // --- la línea del tiempo sobre la mesa, con sus 12 marcas
     w.linea = new L.THREE.Group(); w.linea.position.set(-2.30, .77, -2.20); w.scene.add(w.linea);
-    const riel = L.mesh(new L.THREE.BoxGeometry(1, .02, .06), L.clay2('#6B6552', .8), false);
+    const riel = L.mesh(new L.THREE.BoxGeometry(1, .07, .11), L.clay2('#6B6552', .8), false);
     riel.position.set(.5, 0, 0); w.linea.add(riel); w.riel = riel;
     w.marcas = [];
     for (let i = 0; i < 12; i++) {
@@ -747,6 +755,18 @@ const worlds = {
       w.pant.material.emissiveIntensity = 1.15 * k;
     };
     // la línea del tiempo se ESTIRA de un mes a doce
+    // LA LIGA EN LAS MANOS (JP, 11 dic 2026): sobre la mesa no se veía estirarse. Aquí la sostiene
+    // a la altura del pecho y la abre con los brazos: el estirón ES la imagen de "se estira a 12".
+    w.estiraLiga = (k) => {
+      const largo = mix(.34, 1.45, k);          // lo que de verdad abarcan sus brazos
+      w.riel.scale.x = largo; w.riel.position.x = largo / 2;
+      w.marcas.forEach((m, i) => {
+        const vis = k > .22 && i < Math.round(mix(1, 12, L.seg(k, .22, 1)));
+        m.visible = vis; m.position.set(.07 + i * (largo - .14) / 11, .05, 0);
+      });
+      w.linea.visible = true;
+      w.linea.position.set(-1.44 - largo / 2, 2.16, -2.18);   // a la altura de las manos
+    };
     w.plazo = (k) => {
       const largo = mix(.5, 6.0, k);
       w.riel.scale.x = largo; w.riel.position.x = largo / 2;
@@ -1374,8 +1394,9 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 1040, .88, '10,16,22');
       const p = P(lt, this);
-      head(L, 'Tarjeta de débito', ['Si pagas todo', 'con débito'], null, TINTA, lt, ROJO_VIVO);
-      chip(L, 'Sale completo de tu cuenta', 90, 870, ROJO, L.seg(p, .52, .66));
+      // 'con débito' en azul: en rojo chocaba con la pantalla amarilla del fondo, y el rótulo
+      // de "sale completo de tu cuenta" se fue con la frase que ya no se dice (JP, 11 dic 2026).
+      head(L, 'Tarjeta de débito', ['Si pagas todo', 'con débito'], null, TINTA, lt, AZUL_VIVO);
       chip(L, 'Deja de hacerlo', 90, 1010, ROJO_VIVO, L.seg(p, .72, .88), { s: 58, relleno: true });
     } },
 
@@ -1387,19 +1408,16 @@ const scenes = [
     cap: 'Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
-      const guarda = L.eio(L.seg(p, .02, .24));   // recoge la tarjeta: la escena 1 la dejó dentro
-      const tres = L.seg(p, .22, .72);            // las tres casillas vacías
-      const vuelve = L.eio(L.seg(p, .14, .40));   // se vuelve a cámara para decirlo de frente
-      w.inserta('deb', 1 - guarda, 0);
-      // y la guarda del todo: al girarse a cámara, la mano ya no está donde quedó la tarjeta
-      if (guarda > .6) { w.tDeb.visible = false; w.tCre.visible = false; }
+      const vuelve = L.eio(L.seg(p, .04, .32));   // se vuelve a cámara para decirlo de frente
+      // Ni tarjeta ni tache en toda la escena: aparecer para desvanecerse a media frase se veía
+      // como un error de render. Lo que se fue, se fue en el corte (JP, 11 dic 2026).
+      w.inserta('deb', 0, 1);
+      w.tDeb.visible = false; w.tCre.visible = false;
       w.terminal('espera', 0);
-      w.marca(1 - L.clamp(guarda * 1.5), 0);      // la tache del gancho se apaga al guardar
+      w.marca(0, 0);
       w.pantallas(0, t, 1);
       w.mueve(t, q); w.cajera(t, q);
-      // nadie se le cruza por delante en el gancho: los que pasan salen del cuadro (JP, 11 dic)
-      w.extras[0].position.x = -12.5; w.carrito.position.x = -13.3;
-      w.extras[1].position.x = 13.5; w.extras[2].position.x = -7.4;
+      w.despeja();   // nadie —ni nada— se le cruza por delante en el gancho
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)),
         head: [mix(.22, .04, vuelve), mix(.1, -.14, vuelve), 0],
         armR: [mix(1.0, 1.25, vuelve), mix(.3, .5, vuelve), mix(1.4, 1.2, vuelve)],
@@ -1416,7 +1434,8 @@ const scenes = [
       head(L, 'Lo que te estás perdiendo', ['Tres beneficios', 'que estás perdiendo'], null, TINTA, lt, ROJO_VIVO);
       // las tres casillas vacías SON la promesa: el narrador las anuncia y ellas aparecen
       casillas(L, 0, Math.max(.25, tresK(L, p)), null);
-      chip(L, 'Y ni siquiera te das cuenta', 90, 1010, ROJO_VIVO, L.seg(p, .58, .76), { s: 50, relleno: true });
+      // pegado al título, no suelto a media pantalla: es el remate de la misma frase
+      chip(L, 'Y ni siquiera te das cuenta', 90, 790, ROJO_VIVO, L.seg(p, .52, .72), { s: 50, relleno: true });
     } },
 
   // ============ MUNDO 2 · LA MESA DE SU CASA ============
@@ -1445,7 +1464,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, AZUL_VIVO);
+      head(L, 'Ventaja 1 · tiempo', ['Tu dinero sigue', 'en tu cuenta'], null, TINTA, lt, AZUL_MAR);
       casillas(L, L.seg(p, .1, .25) > .5 ? 1 : 0, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'El saldo no baja hasta la fecha de pago', 90, 1000, ORO, L.seg(p, .60, .74));
     } },
@@ -1463,12 +1482,16 @@ const scenes = [
       w.ventana(.8, t);
       w.calendario(1, .35);
       w.celular('saldo', 12000, .5);
-      w.plazo(Math.max(estira, doce));
+      w.estiraLiga(Math.max(estira, doce));
       w.chocolate(L.seg(p, .52, .66), parte * 3.4);
       w.choMira(1);   // de cara a cámara desde el primer cuadro: acostada no se veía partir
       w.vapor(t); w.humo.visible = true; w.taza.visible = true; w.orejaT.visible = true;
-      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.3, .05, 0],
-        armR: [.72, .24, 1.3], armL: [.46, -.2, 1.0], bob: Math.sin(t * 1.7) * .02, brow: .2, smile: .45 });
+      // los brazos ABREN la liga: el ancho entre las manos crece con el estirón
+      const abre = Math.max(estira, doce);
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 6)), head: [.26, .04, 0],
+        armR: [1.18, mix(.10, .30, abre), mix(1.15, 1.72, abre)],
+        armL: [1.18, mix(-.10, -.30, abre), mix(1.15, 1.72, abre)],
+        bob: Math.sin(t * 1.7) * .02, brow: .25, smile: .5 });
       w.sienta();
       w.cel.position.set(1.6, .76, -2.5);          // el celular se aparta: aquí manda el chocolate
       encuadra(w, { cx: -1.80, yBot: .78, yTop: 1.2, ancho: 3.9, cz: -1.45, tilt: .34 });
@@ -1477,7 +1500,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, AZUL_VIVO);
+      head(L, 'Meses sin intereses', ['La compra', 'se parte en 12'], null, TINTA, lt, AZUL_MAR);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Un cuadro de chocolate = un mes', 90, 1000, ORO, L.seg(p, .58, .74));
     } },
@@ -1514,7 +1537,7 @@ const scenes = [
     overlay(lt, t, L) {
       L.scrim(L.C, 0, 960, .80, '26,20,10');
       const p = P(lt, this);
-      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, AZUL_VIVO);
+      head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, AZUL_MAR);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
       chip(L, 'Supone un saldo promedio de $6,500', 90, 1000, ORO, L.seg(p, .66, .8));
       fuente(L, 'Cetes 28 días 6.20% · Banxico, subasta del 8 dic 2026', L.seg(p, .34, .5));
@@ -1716,7 +1739,7 @@ const scenes = [
   // ============ MUNDO 5 = MUNDO 1 · DE VUELTA A LA CAJA ============
   // 11 · MEDIO. "Este domingo a las 10" (las 6 televisiones se sincronizan) · "cómo elegir tu
   // tarjeta" (entra el título) · "y cuándo la anualidad no vale la pena" (la palabra ANUALIDAD).
-  { id: 'aviso', world: 'tienda', d: 6, sfx: [[.14, 'whoosh', .45]],
+  { id: 'aviso', world: 'tienda', d: 6, sfx: [],   // sin 'whoosh': sonaba a hoja rompiéndose (JP, 11 dic)
     cap: 'Este domingo: cómo elegir tu tarjeta y cómo sacarle el mayor provecho.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1725,9 +1748,7 @@ const scenes = [
       w.inserta('cre', 1, L.seg(p, .02, .30) * .72); w.terminal('ok', 0);   // la saca: dentro traspasaba la terminal
       w.marca(0, 0); w.estampa(0, 0);
       w.mueve(t, q); w.cajera(t, q);
-      // nadie cruza por delante de él en el aviso: se quedan fuera del cuadro (JP, 11 dic 2026)
-      w.extras[0].position.x = -12.5; w.carrito.position.x = -13.3;
-      w.extras[1].position.x = 13.5; w.extras[2].position.x = -7.4;
+      w.despeja();   // nadie cruza por delante de él en el aviso
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.9;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [-.12, .42, 0],
         armR: [.4, .2, .7], armL: [.3, -.2, .6], bob: Math.sin(t * 1.7) * .02, brow: .3, smile: .55 });
@@ -1755,8 +1776,7 @@ const scenes = [
       w.mano.position.y -= .40;    // la tarjeta tapaba la palomita (JP, 11 dic 2026)
       w.marca(0, palo); w.estampa(0, 0);
       w.mueve(t, q); w.cajera(t, q);
-      w.extras[0].position.x = -12.5; w.carrito.position.x = -13.3;
-      w.extras[1].position.x = 13.5; w.extras[2].position.x = -7.4;
+      w.despeja();
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.22;
       // hace algo: guarda la tarjeta y se encoge de hombros preguntando
       L.pose(w.per, { walk: null, lid: Math.max(.16, L.blink(q, 4)),
