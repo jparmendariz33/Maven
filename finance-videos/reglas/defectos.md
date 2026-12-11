@@ -52,3 +52,14 @@ La columna que importa es **la causa real**, porque casi nunca es la obvia.
 
 Antes de construir una maqueta, lee la tabla entera. Son dos minutos y evita media jornada de correcciones.
 Al terminar la hoja de QA, vuelve a leer **solo la primera columna**: es una lista de qué buscar.
+
+## Publicaciones — 11 dic 2026 (Grab)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| Columnas de la tabla encimadas | La tabla no existía; se dibujó sin anchos fijos por columna | Tipo `tabla` en `engine/post.html`: 3 columnas con tope de ancho y cada celda se encoge hasta caber |
+| La última fila de la tabla cortada abajo | El alto de fila se calculó con `870` en vez de `870 − y` | `H = ((s.note ? 866 : 924) − y) / filas` |
+| Viñetas de `dato` desbordadas | Tamaño fijo de 40 px: cualquier texto largo se salía | Se premide y se encoge hasta 28 px para caber antes del pie |
+| Título y bajada de `portada` fuera de la lámina | Tamaño fijo de 84/42 px | Se encogen juntos hasta el tope (700 px con personaje, 880 sin él) |
+| Eje de la gráfica con `$5 $4 $4 $3` | Redondeaba a enteros, y con precios chicos repite valores | `axis_dec`: 2 decimales cuando el rango es menor a 20 |
+| La nota de la gráfica se salía por la derecha | Era un `T()` de una línea, sin `wrap` | Se parte en renglones, anclada abajo |
+| El pie de fuentes se metía debajo del personaje | Ancho fijo de 940 px con el recorte 3D encima | El ancho del pie se reduce con `host_size` cuando hay personaje |

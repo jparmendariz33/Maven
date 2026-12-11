@@ -1,0 +1,100 @@
+{
+ "title": "Grab reportó su mejor trimestre y la acción está en mínimos",
+ "logo": "images/logo.png",
+ "host": {
+  "outfit": "hoodie"
+ },
+ "sources": "Grab Holdings, resultados del 3T 2026 (3 nov 2026) · Yahoo Finance, cierre del 10 dic 2026",
+ "slides": [
+  {
+   "type": "portada",
+   "kicker": "Grab (GRAB) · Nasdaq",
+   "title": "Su mejor trimestre, y la acción en mínimos",
+   "sub": "La súper app del sudeste asiático reportó récord de ingresos y de usuarios. Su acción cerró el 10 de diciembre en $2.71, a 1.5% de su mínimo del año.",
+   "host": {
+    "act": "senala",
+    "mood": "neutral"
+   },
+   "show_logo": true,
+   "host_size": 300
+  },
+  {
+   "type": "tabla",
+   "kicker": "Resultados del 3 de noviembre de 2026",
+   "title": "El negocio, trimestre contra trimestre",
+   "col_a": "jul–sep 2025",
+   "col_b": "jul–sep 2026",
+   "col_d": "cambio",
+   "rows": [
+    {
+     "label": "Ingresos",
+     "a": "$873 M",
+     "b": "$1,112 M",
+     "d": "+27%",
+     "tone": "up"
+    },
+    {
+     "label": "Usuarios activos al mes",
+     "a": "47.7 M",
+     "b": "57.2 M",
+     "d": "+20%",
+     "tone": "up"
+    },
+    {
+     "label": "Utilidad de operación",
+     "a": "$27 M",
+     "b": "$108 M",
+     "d": "+297%",
+     "tone": "up"
+    },
+    {
+     "label": "Préstamos por cobrar",
+     "a": "$903 M",
+     "b": "$2,711 M",
+     "d": "+200%",
+     "tone": "up"
+    },
+    {
+     "label": "Utilidad neta",
+     "a": "$17 M",
+     "b": "$18 M",
+     "d": "+5%",
+     "tone": "neutral"
+    }
+   ],
+   "note": "Trimestre julio–septiembre. Cifras en dólares, de la propia empresa."
+  },
+  {
+   "type": "dato",
+   "kicker": "Lo que casi nadie contó",
+   "title": "Vender más no es ganar más",
+   "big": "+297% vs +5%",
+   "tone": "neutral",
+   "bullets": [
+    "La utilidad de operación —lo que deja el negocio diario— pasó de 27 a 108 millones de dólares",
+    "La utilidad neta se quedó en 18 millones: una pérdida contable de 57 millones por el valor de sus inversiones se comió el resto",
+    "Aun así subió su pronóstico de ingresos de 2026 a entre 4,150 y 4,200 millones"
+   ]
+  },
+  {
+   "type": "grafica",
+   "kicker": "Últimos 12 meses",
+   "title": "De $5.18 a $2.71",
+   "sub": "Diciembre de 2025 a diciembre de 2026. Cayó 48% en el año.",
+   "dec": 2,
+   "note": "Cierre del 10 de diciembre: $2.71 · Mínimo del año: $2.67"
+  },
+  {
+   "type": "pregunta",
+   "kicker": "Tu turno",
+   "question": "¿El mercado está viendo algo que el reporte no dice, o simplemente dejó de creerle?",
+   "cta": "Te leo en los comentarios 👇",
+   "host": {
+    "act": "cierre",
+    "mood": "neutral"
+   },
+   "host_size": 320
+  }
+ ],
+ "text": "Grab reportó su mejor trimestre y la acción está cerca de su precio más bajo del año.\n\nGrab es la súper app del sudeste asiático: en ocho países pides un viaje en moto o en coche, pides comida, pagas y hasta sacas un préstamo desde la misma pantalla. Cotiza en Nasdaq con la clave GRAB.\n\nEl 3 de noviembre de 2026 presentó sus resultados del trimestre de julio a septiembre, y casi todo subió:\n\nIngresos: de 873 a 1,112 millones de dólares, 27% más que el mismo trimestre de 2025.\n\nUsuarios activos al mes: de 47.7 a 57.2 millones, 20% más y un récord para la empresa.\n\nUtilidad de operación: de 27 a 108 millones de dólares.\n\nPréstamos por cobrar: de 903 a 2,711 millones, tres veces más que un año antes, y su división de servicios financieros dejó de perder dinero por primera vez.\n\nY aquí está la parte que casi nadie contó. Mientras la utilidad de operación crecía 297%, la utilidad neta se quedó en 18 millones de dólares, apenas 5% arriba del año pasado. La razón está en el mismo reporte: una pérdida contable de 57 millones por el cambio de valor de sus inversiones, más 12 millones de un deterioro, se comieron casi toda la mejora. Vender más y operar mejor no es lo mismo que ganar más.\n\nLa empresa también subió su pronóstico para todo 2026, a entre 4,150 y 4,200 millones de dólares de ingresos.\n\nY el precio: la acción cerró el jueves 10 de diciembre en 2.71 dólares, 48% abajo que hace un año y a 1.5% de su mínimo de 12 meses, que es 2.67 dólares.\n\n¿El mercado está viendo algo que el reporte no dice, o simplemente dejó de creerle?\n\nFuentes: Grab Holdings Limited, comunicado de resultados del tercer trimestre de 2026, 3 de noviembre de 2026; Yahoo Finance, cierre del jueves 10 de diciembre de 2026.\n\nContenido educativo. No es asesoría financiera ni una recomendación de compra o venta.\n\n#grab #bolsa #inversiones #mercados #educacionfinanciera"
+}
