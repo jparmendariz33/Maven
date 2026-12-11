@@ -542,19 +542,13 @@ const worlds = {
     for (let i = 0; i < 5; i++) { const h = L.mesh(new L.THREE.SphereGeometry(.42 - i * .05, 14, 10), L.clay2(VERDE, .95));
       h.position.set(-7.2 + Math.sin(i * 2.1) * .3, .8 + i * .3, -4.2 + Math.cos(i * 2.1) * .25); w.scene.add(h); }
 
-    // --- la bolsa de la tienda, con la compra asomando
-    w.bolsaC = new L.THREE.Group(); w.bolsaC.position.set(-2.3, .76, -2.1); w.scene.add(w.bolsaC);
-    const bc = L.rbox(1.15, 1.3, .62, .05, L.clay2('#C2A882', .95)); bc.position.y = .65; w.bolsaC.add(bc);
-    [[-.22, '#BB6F58'], [.2, '#4173D1']].forEach(([x, c], i) => {
-      const pr = L.rbox(.4, .5, .14, .05, L.clay2(c, .95)); pr.position.set(x, 1.42, 0); w.bolsaC.add(pr); });
-    const asaB = L.mesh(new L.THREE.TorusGeometry(.26, .03, 8, 20, Math.PI), L.clay2('#A89468', .8), false);
-    asaB.position.set(0, 1.3, 0); w.bolsaC.add(asaB);
+    // (la bolsa de la compra se quitó: el chocolate la traspasaba y no se entendía qué era — JP, 11 dic 2026)
 
     // --- la taza con humo
     const taza = L.mesh(new L.THREE.CylinderGeometry(.26, .2, .34, 18), L.clay2('#F2EEDF', .5));
     taza.position.set(.5, .93, -1.0); w.scene.add(taza);
     const oreja = L.mesh(new L.THREE.TorusGeometry(.13, .035, 8, 16), L.clay2('#F2EEDF', .5), false);
-    oreja.position.set(2.18, .94, -1.0); oreja.rotation.y = Math.PI / 2; w.scene.add(oreja);
+    oreja.position.set(.78, .94, -1.0); oreja.rotation.y = Math.PI / 2; w.scene.add(oreja);
     w.humo = L.puffs(9, .22, .12, 17, '#F6F2E6');
     w.humo.position.set(.5, 1.33, -1.0); w.scene.add(w.humo);
 
@@ -579,7 +573,7 @@ const worlds = {
     }
 
     // --- la barra de chocolate: 12 cuadros que se van
-    w.choco = new L.THREE.Group(); w.choco.position.set(-3.0, .79, -1.55); w.scene.add(w.choco);
+    w.choco = new L.THREE.Group(); w.choco.position.set(-3.35, .79, -1.30); w.scene.add(w.choco);
     const papel = L.rbox(3.1, .07, .95, .03, L.clay2('#4A3220', .8)); papel.position.set(1.35, -.03, 0); w.choco.add(papel);
     w.cuadros = [];
     for (let i = 0; i < 12; i++) {
@@ -762,7 +756,7 @@ const worlds = {
     // el chocolate se levanta de la mesa y mira a cámara: acostado, los 12 números no se leen
     w.choMira = (k) => {
       w.choco.rotation.x = k * 1.18;      // +x gira la cara de arriba HACIA la cámara
-      w.choco.position.set(-3.0, .79 + k * .50, -1.55 - k * .55);
+      w.choco.position.set(-3.35, .79 + k * .50, -1.30 + k * .42);  // se ADELANTA: atrás traspasaba el celular
     };
     w.chocolate = (k, idos) => {
       w.choco.visible = k > .01;
@@ -1302,7 +1296,7 @@ const scenes = [
       w.marca(tache, 0); w.estampa(0, 0);
       w.pantallas(0, t, 1);
       w.mueve(t, q); w.cajera(t, q);
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.26, -.12, 0],
+      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [mix(.18, .52, mete), mix(-.1, .34, mete), 0],
         armR: [.9 + mete * .2, .3, 1.5], armL: [.2, -.16, .4], lean: .08, bob: Math.sin(t * 1.8) * .02,
         brow: mix(.1, -.5, tache), smile: mix(.3, -.4, tache) });
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.5;
@@ -1411,7 +1405,7 @@ const scenes = [
         armR: [.72, .24, 1.3], armL: [.46, -.2, 1.0], bob: Math.sin(t * 1.7) * .02, brow: .2, smile: .45 });
       w.sienta();
       w.cel.position.set(1.6, .76, -2.5);          // el celular se aparta: aquí manda el chocolate
-      encuadra(w, { cx: -1.55, yBot: .78, yTop: 1.2, ancho: 3.5, cz: -1.55, tilt: .34 });
+      encuadra(w, { cx: -1.80, yBot: .78, yTop: 1.2, ancho: 3.9, cz: -1.45, tilt: .34 });
       w.focusOn(w.choco, .2); w.aperture = .00034;
     },
     overlay(lt, t, L) {
@@ -1432,7 +1426,8 @@ const scenes = [
       const paga = L.seg(p, 0, .34);          // "mientras pagas"
       const cetes = L.seg(p, .30, .66);       // "sigue en Cetes al 6.2"
       const monto = L.eio(L.seg(p, .64, .96)); // "unos 400 pesos extra en el año"
-      w.cel.position.set(-.05, .76, -1.3);
+      w.cel.position.set(.95, .76, -1.05);
+      w.cel.scale.setScalar(mix(.52, .74, L.eio(L.seg(p, 0, .4))));
       w.ventana(.62, t);
       w.calendario(1, .2);
       w.plazo(1);
@@ -1444,7 +1439,7 @@ const scenes = [
         armR: [.66, .22, 1.2], armL: [.44, -.2, .95], bob: Math.sin(t * 1.6) * .02, brow: .25, smile: .55 });
       w.sienta();
       // el teléfono casi a pantalla completa (JP, 10 dic 2026): aquí el dato ES la pantalla
-      encuadra(w, { cx: -.75, yBot: .72, yTop: 2.46, ancho: 2.7, cz: -2.0, tilt: .14 });
+      encuadra(w, { cx: -.35, yBot: .72, yTop: 2.52, ancho: 3.5, cz: -1.8, tilt: .14 });
       w.focusOn(w.pant, 0); w.aperture = .00024;
     },
     overlay(lt, t, L) {
@@ -1633,7 +1628,7 @@ const scenes = [
       const p = P(lt, this), q = L.on2(t);
       const sinc = L.seg(p, .06, .34);
       w.pantallas(1, t, Math.max(.3, sinc));
-      w.inserta('cre', 1); w.terminal('ok', 0);
+      w.inserta('cre', 1, L.seg(p, .02, .30) * .72); w.terminal('ok', 0);   // la saca: dentro traspasaba la terminal
       w.marca(0, 0); w.estampa(0, 0);
       w.mueve(t, q); w.cajera(t, q);
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.9;
@@ -1659,7 +1654,7 @@ const scenes = [
       const duda = L.eio(L.seg(p, .52, .9));
       const vaiven = Math.sin(t * 4.2);
       w.pantallas(1, t, .22);
-      w.inserta('cre', 1); w.terminal('ok', 0);
+      w.inserta('cre', 1, L.seg(p, .02, .30) * .72); w.terminal('ok', 0);   // la saca: dentro traspasaba la terminal
       w.marca(0, palo); w.estampa(0, 0);
       w.mueve(t, q); w.cajera(t, q);
       w.per.position.set(1.3, 0, 3.1); w.per.rotation.y = -.22;
