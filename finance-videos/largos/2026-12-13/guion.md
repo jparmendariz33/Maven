@@ -1,42 +1,46 @@
-# Largo · CÓMO ELEGIR TU TARJETA DE CRÉDITO · domingo 13 de diciembre de 2026
+# Largo · CÓMO ELEGIR Y USAR TU TARJETA DE CRÉDITO · domingo 13 de diciembre de 2026
 
-**Formato:** `/largo` (16:9, motor 2D `engine/long.js`) · 41 escenas · **1,172 palabras** · 6,361 caracteres
-**Duración estimada:** **6 min 22 s** con **voz de IA (Francisco, vidIQ, ~184 palabras/min)**. Ninguna escena pasa de 45 palabras.
-**Se publica:** domingo 13 de diciembre · **la voz la genera la IA** · costo: **98 créditos** (7 bloques de 1,000 caracteres × 14).
-**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. No hay `storyboard.json` ni imágenes bajadas todavía, y no se gasta ni un crédito hasta que digas.
+**Formato:** `/largo` (16:9, motor 2D `engine/long.js`) · voz de IA (Francisco, vidIQ, ~184 palabras/min)
+**Estado:** 🚦 PRIMERA PUERTA — esperando tu OK. Sin `storyboard.json`, sin imágenes, sin un crédito gastado.
 
-> ### Corrección del 11 dic: la voz es de IA, no tuya
-> La versión anterior de este encabezado decía que la grababas tú y calculaba todo a ~120 palabras/min.
-> **Francisco lee a ~184**, así que las mismas palabras duraban 8:48 contigo y duran 6:22 con él.
+> ### Qué cambió respecto a lo que no te gustó
+> Tiré el guion anterior. Este sigue **tu** orden, no el mío: **gancho del short → qué es → qué ganas →
+> qué hay en México → cómo usarla.** Las recomendaciones ya no abren el video: lo cierran, que es donde
+> sirven, porque para entonces el espectador ya sabe qué es un CAT y por qué le importa.
 >
-> Eso **le da la vuelta al problema**: ya no sobra material, faltaba. Devolví las cinco escenas que había
-> recortado (14b, 20b, 27b, 31b, 32b) y los tres remates que había podado, y el video **cabe completo en el
-> rango de 6–7 minutos** con tu estructura entera: 5 conceptos + 7 recomendaciones + 3 errores. Ya no hay
-> nada que decidir ahí.
+> **El gancho es el del short, extendido.** Misma idea y misma primera frase ("cada vez que pagas con
+> débito…"), más el efectivo, que es lo que agregaste, y la promesa de lo que trae el video. Quien vio el
+> short del jueves reconoce la entrada; quien no, entra igual.
 >
-> También limpié el registro: `plan/voz-jp.md` prohíbe tus muletillas cuando la voz es sintética ("ojo con
-> el matiz", "la que más me gusta", "esto suena a regaño"), porque dichas por una IA suenan actuadas. Las
-> frases siguen siendo las mismas, dichas en neutro. Y la narración **nunca dice "soy JP"**: abre con
-> *"Bienvenido a Costa Studio Finance, de Jota Pe Armendáriz"*. En `youtube.md` va **contenido alterado o
-> sintético = Sí**, como en el largo del aguinaldo.
+> **La tabla comparativa tiene fuente de verdad.** Banxico publica tres comparativos —Clásicas, Oro y
+> Platino— con **datos a junio de 2026**: nombre de la tarjeta, anualidad y CAT, reportados por los
+> bancos y con el mismo criterio para todos. Así que la tabla no es mi recopilación de páginas sueltas,
+> es un cuadro oficial. Los seis bancos que me dijiste están ahí.
+>
+> **Lo que la tabla NO hace, y se dice en pantalla:** Banxico mismo advierte que el CAT de publicidad no
+> considera los beneficios del producto. Así que la tabla compara costo, no valor. El valor se calcula
+> aparte, y ese cálculo es el capítulo 2.
+>
+> ⚠️ **Falta tu respuesta sobre una cosa:** si Costa Studio tiene o tuvo como cliente a un banco, a Visa,
+> a Mastercard o a Amex. Con una tabla que los nombra, si hay relación se declara en voz y en descripción.
 
 ---
 
 ## 1 · El ángulo
 
-**Lo que dicen todos:** "las tarjetas de crédito son peligrosas, mejor no las uses". Es el titular de
-siempre y es por donde llega el espectador.
+**Lo que dicen todos:** "las tarjetas de crédito son peligrosas, mejor paga con débito". Es por donde
+llega el espectador, y es con lo que abre el video para contradecirlo.
 
-**Lo que no dice casi nadie, y abre el video:** en México **casi 6 de cada 10 tarjetas no pagan un solo
-peso de intereses**. Banxico las llama *clientela totalera* y mide su tasa efectiva en **cero**. O sea:
-la tarjeta no tiene una tasa, tiene dos, y cuál te toca la decides tú cada mes. Eso convierte todo lo
-demás —el CAT, la anualidad, los 50 días— en decisiones con consecuencia, no en trivia.
+**El giro, que es el del short:** pagar con débito o con efectivo **no es neutral, es renunciar**. El
+dinero sale el mismo día, no acumula nada y no te da ningún respaldo. Lo mismo gastado con crédito, y
+pagado completo, devuelve tiempo, puntos y beneficios. En México **casi 6 de cada 10 tarjetas no pagan
+un solo peso de intereses** (Banxico las llama *clientela totalera*): el riesgo del que todos hablan es
+real, pero es una elección mensual, no una propiedad del plástico.
 
-**Por qué dura meses:** aquí no hay noticia. Las proporciones de Banxico se mueven décimas al año y la
-mecánica no cambia. Dentro de seis meses sigue siendo cierto todo.
+**Por qué dura meses:** no hay noticia. La mecánica no cambia y las proporciones de Banxico se mueven
+décimas al año. La tabla de CAT sí se actualiza, y por eso lleva su fecha en pantalla.
 
-**El motor narrativo:** *primero entiendes el aparato, luego lo usas.* Conceptos → recomendaciones →
-errores. Es tu orden, y es el de alguien que va a usar la tarjeta el lunes.
+**El motor narrativo:** *entiende el aparato → mira qué devuelve → ve qué hay en el mercado → úsalo bien.*
 
 ---
 
@@ -44,180 +48,184 @@ errores. Es tu orden, y es el de alguien que va a usar la tarjeta el lunes.
 
 | Cifra o afirmación | Estado | Fuente | ¿Entra? |
 |---|---|---|---|
-| 57.9% de las tarjetas son de clientela totalera | Hecho medido | Banxico, RIB junio 2025, p. 13 | **Sí**, es el gancho |
-| Tasa efectiva de la clientela totalera: cero | Hecho medido | Banxico, RIB junio 2025, p. 11 | **Sí**, es la tesis |
-| 23.9% · 37.1% · 52.7% | Hecho medido | Banxico, RIB junio 2025, Cuadro 1 y p. 26 | **Sí**, las tres juntas |
-| Definición de CAT | Cita textual | CONDUSEF, glosario de tarjetas | **Sí**, citada literal |
-| "CONDUSEF te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo" | Cita textual | CONDUSEF, nota 642 | **Sí**, es tu recomendación 1 |
-| Si eres totalero "la tasa de interés no es un factor que te afecte" | Cita textual | CONDUSEF, nota 642 | **Sí**, reconcilia tu 1 con tu 5 |
-| Fecha límite de pago: ~20 días naturales tras el corte | Hecho documentado | CONDUSEF, glosario y nota 905 | **Sí** |
-| "Dispones de 50 días para saldar este adeudo sin tener que pagar intereses" | Cita textual | CONDUSEF, nota 905 (ejemplo de compras) | **Sí**, es tu recomendación 7 |
-| Pago mínimo: "práctica excepcional o para casos de emergencia" | Cita textual | CONDUSEF, nota 905 | **Sí** |
-| Anualidad promedio $567 · $415 / $525 / $1,646 | Hecho medido | Banxico, RIB junio 2025, Cuadro 1 | **Sí** |
-| TEPP por nivel: 25.8% / 25.4% / 18.8% | Hecho medido | Banxico, RIB junio 2025, Cuadro 1 | **Sí**, y es contraintuitivo |
-| 24.2% de los no-totaleros paga el mínimo | Hecho medido | Banxico, RIB junio 2025, nota 26 | **Sí** |
-| Retirar efectivo cobra comisión | Hecho documentado | CONDUSEF, glosario | **Sí**, sin cifra |
-| Tarjeta digital con código de seguridad que cambia | Hecho documentado | BBVA (educación financiera) y Santander | **Sí**, sin nombrar bancos en pantalla |
-| Cetes 28 días 6.20% | Hecho ocurrido | Banxico, subasta del 8 dic 2026 | **Sí**, con fecha explícita |
-| $403 · $960 · $796 · $13,717 | **Cálculos propios** | Ver `fuentes.md` | **Sí**, con el supuesto rotulado |
-| **"No uses más del 30% de tu límite"** | ⚠️ **No verificable** | Solo blogs; unos dicen 30%, otros 50%, ninguno cita a Buró | **El número NO.** Entra el principio, y entra el hecho de que nadie publica de dónde sale (escena 31) |
-| "Los intereses del retiro corren desde el día uno" | ⚠️ **No verificable** | No aparece en ninguna página de CONDUSEF que leí | **No.** Se dice lo que sí está: que cobra comisión y que los 50 días son un ejemplo de compras |
-| Comisiones de disposición por banco (Santander 10%, Banregio $200) | Dato de **2015** | CONDUSEF, nota 642 | **No.** Tiene once años, no se publica |
-| Beneficios de Mastercard por nivel | **No verificable** | Su sitio bloquea el acceso automatizado | **No** |
-| Cuál tarjeta o cuál banco conviene | — | — | **No.** Es recomendación de producto, y este canal no recomienda |
+| 57.9% de las tarjetas son totaleras; 42.1% no | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
+| Tasa efectiva de la clientela totalera: nula | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
+| TEPP 23.9% total · 37.1% no-totaleros · 52.7% sin promociones | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
+| Anualidad promedio del mercado: $567 | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
+| 24.2% de los no-totaleros paga exactamente el mínimo | Hecho medido | Banxico, RIB jun 2025, nota 26 | **Sí** |
+| CAT y anualidad por tarjeta, 6 bancos | Hecho reportado | **Banxico, comparativos de tarjetas, datos a junio de 2026** | **Sí, con fecha en pantalla** |
+| "El CAT de publicidad no considera otros beneficios" | Cita literal | Banxico, nota 4 de los comparativos | **Sí** |
+| Si cancelas antes del año, te reembolsan la anualidad proporcional | Obligación legal citada | Banxico, nota 5 de los comparativos | **Sí** |
+| Definición de CAT · "utiliza la que tenga el CAT más bajo" | Cita literal | CONDUSEF | **Sí** |
+| "Si eres totalero, la tasa de interés no es un factor que te afecte" | Cita literal | CONDUSEF | **Sí** |
+| Fecha de corte y fecha límite · "generalmente 20 días naturales" | Cita literal | CONDUSEF | **Sí** |
+| Los 50 días sin intereses (ejemplo de **compras**) | Cita literal | CONDUSEF | **Sí, dicho como compras** |
+| Pago mínimo: "práctica excepcional o para casos de emergencia" | Cita literal | CONDUSEF | **Sí** |
+| Disposición de efectivo: cobra comisión | Cita literal | CONDUSEF | **Sí** |
+| CVV dinámico / tarjeta digital (BBVA, Santander) | Verificado en sus páginas | BBVA · Santander | **Sí** |
+| $960 en puntos + $403 de rendimiento = $1,363 al año | **Cálculo propio** | Rotulado con su supuesto | **Sí, rotulado** |
+| "No uses más del 30% de tu límite" | **Sin fuente oficial** | — | **NO como número. Se convierte en escena.** |
+| Comisiones por banco de CONDUSEF nota 642 | Dato de **dic 2015** | — | **NO. Once años viejo.** |
 
-Comprobaciones aritméticas y supuestos: al final de `fuentes.md`.
-
----
-
-## 3 · Estructura · 41 escenas
-
-Los primeros 15 segundos llevan **tres planos distintos** y el dato va en el primero. Nadie se presenta.
+**Los supuestos de los cálculos propios, tal como van rotulados en pantalla:**
+`Supone $8,000 de gasto al mes y 1 punto por cada $100` → 960 puntos ≈ $960 al año.
+`Supone un saldo promedio de $6,500 en Cetes al 6.20%` → ≈ $403 al año.
+Suma: **$1,363**. Menos la anualidad promedio de Banxico, $567 → **$796 al año**.
 
 ---
 
-### GANCHO · escenas 1–4 · 0:00–0:26
+## 3 · Estructura
 
-| # | Se NARRA (tal cual) | Se VE |
-|---|---|---|
-| 1 | De cada diez tarjetas de crédito que hay en México, casi **seis** no pagan un solo peso de intereses. | `bignum` **57.9%** mostaza sobre `bg_image` duotono azul de una terminal de pago. Ficha: `Banxico · junio de 2025`. **JP en 3D** `bl`, size 300, mirando el número. |
-| 2 | Ni uno. Su tasa de interés, medida por Banxico, es **cero**. | CORTE. `statement` azul: **"Tasa efectiva: 0%"**, *cero* en serif mostaza. Sub: `Clientela totalera · Banxico, junio de 2025`. Sin JP. |
-| 3 | Y no tienen una tarjeta especial. Es la misma que la tuya. Lo único distinto es **cuándo** pagan. | CORTE. `compare` de 2 tarjetas idénticas en gris; abajo, el único renglón distinto: *Paga el total* / *Paga una parte*. |
-| 4 | Así que vamos en orden. Primero los cinco conceptos que tienes que entender sí o sí. Luego **siete** recomendaciones concretas para usarla. Y al final, los tres errores que más caro salen. | `list` de 3 entrando uno a uno: *5 conceptos · 7 recomendaciones · 3 errores*. **JP en 3D** `bl`, señalando. |
-
----
-
-### CAPÍTULO 1 · LOS CINCO CONCEPTOS · escenas 5–14 · 0:26–2:45
+### GANCHO · el del short, extendido
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 5 | — | `chapter` **1 · Los cinco conceptos** · sub *Lo que tienes que entender antes de usarla* |
-| 6 | Uno: el **límite de crédito**. Es el máximo que el banco te presta. No es un saldo tuyo ni es dinero que tengas: es hasta dónde te dejan deber. | `bignum` genérico **$50,000** con la etiqueta *Límite de crédito* y debajo, en terracota, `Dinero del banco, no tuyo`. |
-| 7 | Dos: la **fecha de corte**. Es, palabras de CONDUSEF, el día del mes en que termina el periodo de facturación. Ese día el banco suma todo lo que gastaste y te manda el estado de cuenta. | `quote` azul con la cita literal y el autor *CONDUSEF · glosario de tarjetas de crédito*. |
-| 8 | Tres: la **fecha límite de pago**. Es el último día para pagar sin caer en morosidad, y CONDUSEF dice que los bancos generalmente dan veinte días naturales después del corte. | `timeline` de 2 hitos: *Fecha de corte* → *Fecha límite de pago*, con **20 días naturales** rotulado sobre el tramo. |
-| 9 | Cuatro: el **pago mínimo**, contra pagar el total. El mínimo es lo que tienes que pagar para que tu cuenta siga al corriente. Nada más. No es lo que te conviene pagar. | `compare` de 2 tarjetas: *Pago mínimo · Te mantiene al corriente* (terracota) y *Pago total · No generas intereses* (mostaza). **JP en 3D** `br`. |
-| 10 | Si pagas el total, no generas intereses. Así está diseñado el producto. A esa persona Banxico le dice **totalera**, y es la mayoría: cincuenta y siete punto nueve por ciento. | `donut` de 2 rebanadas: 57.9% mostaza, 42.1% terracota. Centro: `57.9%`. |
-| 11 | Y cinco: el **CAT**, el Costo Anual Total. CONDUSEF lo define así: una cifra en porcentaje anual que, para fines de comparación, incorpora la totalidad de costos y gastos del crédito. | `quote` azul con la cita literal. Autor: *CONDUSEF · glosario*. |
-| 12 | O sea, el CAT no es solo la tasa. Trae dentro la tasa, las comisiones, los seguros y la anualidad. Por eso sirve para comparar dos tarjetas con un solo número. | `donut` de 4 rebanadas: *Tasa · Comisiones · Seguros · Anualidad*, todas de la misma familia de color. Centro: `CAT`. |
-| 13 | Ahora, esos cinco conceptos no son teoría. Mira cómo se mueve el número según cómo pagues. La tasa promedio de **todas** las tarjetas fue veintitrés punto nueve por ciento. | `bars` verticales, primera barra: **23.9%** · *Todas las tarjetas*. Eje Y visible. |
-| 14 | Si solo cuentas a los que sí pagan intereses, sube a **treinta y siete punto uno**. Y si esa deuda no trae ninguna promoción, llega a **cincuenta y dos punto siete**. | Entran la segunda y la tercera barra: **37.1%** y **52.7%** (terracota, la más alta). **JP en 3D** `bl`, size 300. |
-| 14b | Cero, o más de la mitad de lo que debes al año. El mismo plástico. La diferencia no la pone el banco: la pones tú el día que pagas. | Las tres barras se quedan; entra una llave que une la primera con la última: **"0% → 52.7%"**. |
+| 1 | Cada vez que pagas con tu tarjeta de débito estás perdiendo beneficios, recompensas y tiempo. Y no te estás dando cuenta. | `hook`: **"Cada vez que pagas con débito, pierdes"**. Fondo oscuro, *pierdes* en mostaza. **JP en 3D** `br`, size 320. |
+| 2 | Con efectivo pasa lo mismo: el dinero sale y no te devolvió nada. El mismo gasto con una tarjeta de crédito, pagada completa, te regresa tres cosas. | `statement`: dos iconos, un billete y una tarjeta de débito, los dos con una flecha que sale y no regresa. |
+| 3 | Tiempo, recompensas y beneficios que ya vienen incluidos. Y no te estoy diciendo que gastes más: es el mismo gasto, con otro plástico. | `list` de tres: **Tiempo · Recompensas · Beneficios**, entrando una por una. |
+| 5 | En este video vas a ver qué es realmente una tarjeta de crédito, qué ganas con ella, qué tarjetas hay en México y cuánto cuestan, y al final qué hacer y qué no hacer. | `list` de cuatro, con numeritos: **Qué es · Qué ganas · Qué hay en México · Cómo usarla**. |
+| 6 | Bienvenido a Costa Studio Finance, de Jota Pe Armendáriz. | `statement` con el logo + **FINANCE**. **JP en 3D** `bl`, size 300. |
 
 ---
 
-### CAPÍTULO 2 · LAS SIETE RECOMENDACIONES · escenas 15–29 · 1:50–4:35
+### CAPÍTULO 1 · LOS CONCEPTOS BÁSICOS
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 15 | — | `chapter` **2 · Siete recomendaciones** · sub *Para elegirla y para usarla* |
-| 16 | **Uno: compara el CAT.** Y no lo digo yo, lo dice CONDUSEF con todas sus letras: te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo. | `quote` azul con la cita literal. Autor: *CONDUSEF*. **JP en 3D** `br`. |
-| 17 | Pero hay un matiz, y lo pone la misma CONDUSEF: si eres totalero y liquidas cada mes, la tasa de interés no es un factor que te afecte. Ahí lo que pesa es la anualidad. | `compare` de 2 tarjetas: *Si cargas saldo → mira el CAT* · *Si pagas el total → mira la anualidad*. |
-| 18 | **Dos: busca beneficios que de verdad vayas a usar.** Cashback, millas, salas de aeropuerto. Visa, por ejemplo, tiene una sala en la Terminal 1 del aeropuerto capitalino, con hasta diez accesos al año según el nivel. | `photo` layout `full`: foto de una sala de aeropuerto. Ficha: `visa.com.mx, consultado el 10 de diciembre de 2026`. |
-| 19 | Y aquí está la prueba que casi nadie hace. Con ocho mil pesos al mes de gasto y un punto por cada cien, son **novecientos sesenta pesos** al año en recompensas. | `bignum` **$960** · sub con el supuesto: `Supone $8,000 al mes y 1 punto por cada $100`. |
-| 20 | Súmale el rendimiento del dinero que todavía no sale de tu cuenta: con seis mil quinientos de saldo promedio y Cetes al seis punto dos, otros **cuatrocientos tres pesos**. | `bignum` **$403** · sub: `Supone un saldo promedio de $6,500 a 28 días` · ficha: `Cetes 28 días 6.20% · Banxico, 8 de diciembre de 2026`. |
-| 20b | Esa resta es la que decide si una tarjeta vale la pena, y no el color ni el nombre del nivel. | `statement` azul: **"Beneficios menos anualidad"**, con *menos* en mostaza. |
-| 21 | Mil trescientos sesenta y tres pesos de beneficio. La anualidad promedio que reporta Banxico es de quinientos sesenta y siete. Te quedan **setecientos noventa y seis a favor**. | `cascade`: `Rendimiento $403` + `Puntos $960` − `Anualidad ($567)` = **`+$796`**. **JP en 3D** `br`, reaccionando. |
-| 22 | **Tres: si estás empezando, arranca sin anualidad.** Mientras construyes historial no necesitas pagar por beneficios que todavía no vas a usar. Y la cuenta de hace rato te dice cuándo sí. | `list` de 2: *Sin historial → sin anualidad* · *Con gasto que lo justifique → sube de nivel*. |
-| 23 | Porque esto es lo contraintuitivo del reporte de Banxico. La anualidad promedio de una Clásica son cuatrocientos quince pesos; la de una Platino, **mil seiscientos cuarenta y seis**. Casi cuatro veces. | `table`, 3 renglones (Clásica / Oro / Platino), una columna: *Anualidad promedio*. $415 · $525 · **$1,646**. |
-| 24 | Pero la Platino cobra la tasa **más baja** de las tres: dieciocho punto ocho por ciento, contra veinticinco punto ocho de una Clásica. | Entra la segunda columna: *Tasa efectiva promedio*. 25.8% · 25.4% · **18.8%**, Platino resaltada. **JP en 3D** `bl`, size 300. |
-| 25 | ¿Entonces cuál? Depende de cuánto gastas. Para que una Platino se pague sola con puntos necesitas pasarle unos **trece mil setecientos pesos al mes**. Si gastas menos, la Clásica te deja más. | `formula`: `$1,646 ÷ 1% ÷ 12 = $13,717 al mes` · sub: `Supone 1 punto por cada $100`. |
-| 26 | **Cuatro: trátala como dinero prestado, no como una extensión de tu sueldo.** Más que un consejo, es la definición del producto: el límite de crédito es dinero del banco que vas a devolver completo. | `statement` azul: **"No es tu dinero"** con *tu* en mostaza. Sub: `Es una línea de crédito`. |
-| 27 | **Cinco: sé totalero.** Paga el total cada mes. Es la recomendación más aburrida del video y es la única que, por sí sola, te mueve de cincuenta y dos punto siete por ciento a cero. | Vuelven las tres barras del capítulo 1, apagadas; se enciende solo la llave **"0%"** en mostaza. |
-| 27b | **Seis: cuida cuánto de tu límite traes usado.** Y aquí hace falta una aclaración, porque este punto arrastra un número que vas a oír en todos lados. | `statement` azul: **"30% de tu límite"**, con un signo de interrogación grande en mostaza al lado. |
-| 28 | Vas a oír que no uses más del treinta por ciento. Lo busqué, y no encontré ni una fuente oficial mexicana que lo publique. Unos dicen treinta, otros cincuenta, y nadie dice de dónde salió. | `compare` de 3 tarjetas con interrogaciones: *30%* · *50%* · *¿Fuente?*, la tercera resaltada. **JP en 3D** `bc`. |
-| 29 | Lo que sí es cierto es el principio: cuánto de tu línea traes usada es una de las cosas que miran las sociedades de información crediticia. Úsalo como criterio, no como regla exacta. | `statement` azul: **"El principio sí. El número, no de cualquiera."** |
+| 7 | — | `chapter` **1 · Los conceptos básicos** · sub *Qué es y cómo funciona el aparato* |
+| 8 | Una tarjeta de crédito no es tu dinero: es una línea que el banco te presta cada mes. Si la devuelves completa y a tiempo, sale gratis. | `statement`: una flecha del banco a ti, y otra de regreso. Debajo: **"Si regresa completa, salió gratis"**. |
+| 9 | Eso que te presta tiene un techo, y se llama **límite de crédito**. Según Banxico, el límite promedio de una tarjeta Clásica anda en cuarenta y dos mil pesos; el de una Platino, en doscientos cuatro mil. | `bars` horizontales: **Clásica $42,715** · **Oro $76,899** · **Platino $204,621**. Pie: `Banxico, jun 2025` |
+| 10 | Ahora las dos fechas, que es lo que casi nadie usa bien. La **fecha de corte** es el día en que el banco cierra tu mes y suma lo que compraste. | `timeline` de un mes con el día del corte marcado en mostaza. |
+| 11 | Y la segunda es la **fecha límite de pago**. CONDUSEF lo dice así: entre el corte y esa fecha, los bancos generalmente te dan veinte días naturales. | `quote` con la cita de CONDUSEF. Autor: *CONDUSEF* |
+| 12 | Ya compraste, ya te lo entregaron, y el dinero sigue en tu cuenta. Eso es lo que regalas cuando pagas con débito. | `timeline` con el tramo de 20 días resaltado y el rótulo **"Tu dinero todavía es tuyo"**. |
+| 13 | Cuando llega esa fecha tienes dos caminos, y son dos tarjetas distintas. O pagas el total, o pagas menos. | `compare` de dos columnas: **Pago total** · **Menos del total**. |
+| 14 | Si pagas el total eres lo que Banxico llama **totalero**, y tu tasa es cero. No baja: Banxico mide la tasa efectiva de la clientela totalera en nula. | `bignum` **0%** en verde, con el rótulo *Tasa efectiva de la clientela totalera · Banxico, jun 2025*. |
+| 15 | Y en México eso es mayoría: cincuenta y siete punto nueve por ciento de las tarjetas no pagan un solo peso de intereses. | `donut`: **57.9% totalera** / 42.1% no. **JP en 3D** `br`, size 300. |
+| 17 | Banxico mide la tasa de todo el mercado en veintitrés punto nueve por ciento. Pero contando solo a los que sí pagan intereses, sube a treinta y siete punto uno. | `bars` entrando: **23.9%** y **37.1%**. |
+| 18 | Y si esa deuda no trae ninguna promoción, llega a cincuenta y dos punto siete. | Entra la tercera barra, **52.7%**, en terracota. |
+| 19 | Cero, o más de la mitad de lo que debes al año. El mismo plástico, el mismo banco. La diferencia la pone el día que pagas. | Las tres barras, con una llave que une la primera con la última: **"0% → 52.7%"**. |
+| 20 | Falta un concepto, y es el que te va a servir para comparar: el **CAT**, el Costo Anual Total. CONDUSEF lo define como el costo total de un crédito expresado en términos porcentuales anuales. | `quote` con la definición literal. Autor: *CONDUSEF* |
+| 21 | Mete todo en un número: tasa, anualidad y comisiones. Por eso dos tarjetas con la misma tasa pueden tener CAT muy distintos. | `formula`: **Tasa + Anualidad + Comisiones = CAT** |
 
 ---
 
-### CAPÍTULO 3 · LOS TRES ERRORES QUE SALEN CAROS · escenas 30–33 · 4:35–5:25
+### CAPÍTULO 2 · QUÉ GANAS DE VERDAD
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 30 | — | `chapter` **3 · Tres errores caros** · sub *Y por qué son tan comunes* |
-| 31 | **Error uno: el pago mínimo.** El veinticuatro por ciento de los que no pagan el total paga exactamente el mínimo. CONDUSEF dice que debe ser una práctica excepcional, y explica por qué: como el pago es pequeño, casi todo se va a intereses. | `bignum` **24.2%** terracota · sub *Paga solo el mínimo · Banxico, junio de 2025*. Ficha con la cita de CONDUSEF. |
-| 31b | Pagas, y tu saldo casi no se mueve. Por eso una deuda que parecía chica se queda contigo meses. | `quote` azul con la cita literal de CONDUSEF sobre el pago mínimo. Autor: *CONDUSEF* |
-| 32 | **Error dos: sacar efectivo con la tarjeta.** CONDUSEF lo dice en su glosario: por disponer de efectivo se cobra una comisión. Una compra no te cobra eso, y los cincuenta días sin intereses que vemos al final son un ejemplo de compras. | `compare` de 2 tarjetas: *Compra · Sin comisión* (mostaza) y *Retiro de efectivo · Comisión aparte* (terracota). |
-| 32b | Y si quieres saber exactamente qué cobra tu banco por un retiro, viene en la carátula de tu contrato, que es el documento donde están todas las comisiones. | `statement` azul: **"Los 50 días son para compras"**. Sub: `El retiro, revísalo en tu carátula` |
-| 33 | **Error tres: comprar en línea con el número de tu tarjeta física.** Varios bancos en México ya te dan una tarjeta digital, con otro número y con un código de seguridad que cambia cada pocos minutos. Es gratis y lo sacas de la app. | `photo` layout `split`: celular con una tarjeta digital en pantalla. Ficha: `BBVA y Santander · educación financiera, consultado el 11 de diciembre de 2026`. **JP en 3D** `bl`. |
+| 22 | — | `chapter` **2 · Qué ganas de verdad** · sub *Tiempo, recompensas y beneficios* |
+| 23 | Lo primero es el tiempo, y CONDUSEF pone el ejemplo completo: si compras justo después de tu corte, dispones de cincuenta días para saldar ese adeudo sin tener que pagar intereses. | `timeline` de 50 días: 30 de consumo + 20 de pago. Pie: `CONDUSEF · ejemplo de compras` |
+| 24 | Cincuenta días en los que tu dinero sigue trabajando. Con seis mil quinientos en bonos del gobierno al seis punto dos, son unos cuatrocientos pesos al año. | `metric` **≈ $403 al año**, con el rótulo: `Supone un saldo promedio de $6,500 en Cetes al 6.20%` |
+| 25 | Lo segundo, las recompensas. Con ocho mil pesos de gasto al mes y un punto por cada cien, son novecientos sesenta pesos al año. | `metric` **≈ $960 al año**, rótulo: `Supone $8,000 de gasto al mes y 1 punto por cada $100` |
+| 26 | Súmalos: mil trescientos sesenta y tres pesos. La anualidad promedio que reporta Banxico es de quinientos sesenta y siete. Te quedan setecientos noventa y seis a favor. | `cascade`: **+$960 → +$403 → −$567 → $796** |
+| 28 | Lo tercero son los beneficios que ya vienen incluidos y que casi nadie usa, y esos no los pone tu banco: los pone la red. | `statement`: tres bloques, **Visa · Mastercard · American Express**, sin logos, solo los nombres. |
+| 29 | Visa, por ejemplo, tiene concierge para tus reservaciones y una sala en la Terminal 1 del aeropuerto capitalino, con diez accesos al año. Solo en ciertos niveles. | `list`: **Concierge · Sala de aeropuerto · 10 accesos al año**. Pie: `Visa · solo en ciertos niveles` |
+| 30 | Y luego está lo que cambia por nivel: seguro de auto de renta, protección de compras, garantía extendida. Entre más alto el nivel, más beneficios y más anualidad. | `compare` de tres niveles con una lista corta en cada uno. **JP en 3D** `bl`, size 280. |
 
 ---
 
-### LA SÉPTIMA RECOMENDACIÓN, Y EL CIERRE · escenas 34–36 · 5:25–6:30
+### CAPÍTULO 3 · QUÉ HAY EN MÉXICO, Y CUÁNTO CUESTA
 
 | # | Se NARRA | Se VE |
 |---|---|---|
-| 34 | Y la **siete** la dejé para el final porque es la más fácil de aprovechar desde mañana. CONDUSEF pone este ejemplo: si tu corte es el día diez y compras el once, esa compra se va al estado de cuenta del mes siguiente. | `timeline` de 3 hitos: *Corte día 10 · Compra día 11 · Pago, mes siguiente*. |
-| 35 | Y entonces, cito, dispones de cincuenta días para saldar este adeudo sin tener que pagar intereses. Cincuenta días. Por eso vale la pena hacer tus compras grandes justo después del corte, y no antes. | `bignum` **50 días** mostaza · ficha con la cita literal y *CONDUSEF · ¿Sabes cómo leer tu estado de cuenta?*. **JP en 3D** `br`. |
-| 36 | Ahora dime tú: ¿sabes cuál es tu fecha de corte? Si no la sabes, no estás usando ni la mitad del producto. Te leo en los comentarios. Esto es contenido educativo, no asesoría financiera: no te digo que saques una tarjeta. | `outro` · pregunta fijada: *¿Sabes cuál es tu fecha de corte?* · `cta` · `sources`: Banxico · CONDUSEF · visa.com.mx. |
+| 32 | — | `chapter` **3 · Qué hay en México** · sub *El cuadro oficial de Banxico* |
+| 33 | Ahora los números reales. Banxico publica un comparativo de tarjetas con la anualidad y el CAT de cada una, reportados por los propios bancos. Estos son los datos a junio de dos mil veintiséis. | `statement`: **"Comparativo de tarjetas · Banxico"**. Sub: `Datos a junio de 2026` |
+| 34 | Empiezo por las Clásicas, que son las de entrada. La Walmart de INVEX no cobra anualidad y trae un CAT de treinta y uno punto dos. La Azul de BBVA cobra setecientos cuarenta y ocho y su CAT es de noventa y ocho punto seis. | `table` de Clásicas: **Walmart INVEX $0 · 31.2%** · **Inbursa Clásica $390 · 83.5%** · **Azul BBVA $748 · 98.6%** · **Clásica Banorte $720 · 108.0%** |
+| 35 | Y en el mismo nivel, la de Ualá llega a ciento setenta y nueve, y la de Banco Plata a doscientos diecisiete. Misma categoría, siete veces el costo. | Se agregan dos filas al final: **Ualá $0 · 179.0%** y **Plata $0 · 217.1%**, en terracota. |
+| 36 | En las Oro cambia el panorama. La Win de Banregio no cobra anualidad y su CAT es de cuarenta punto dos, el más bajo de las que cobran cero. | `table` de Oro: **Win Banregio $0 · 40.2%** · **Inbursa Óptima $650 · 48.4%** · **Oro BBVA $1,151 · 66.8%** |
+| 37 | Y arriba de ellas: la LikeU de Santander no cobra anualidad pero su CAT es de ochenta y ocho punto nueve. La Por Ti de Banorte cobra mil ciento cincuenta y llega a noventa y cinco punto cinco. | Se agregan: **LikeU Santander $0 · 88.9%** · **Banorte Por Ti $1,150 · 95.5%** |
+| 38 | Ahí está la trampa de "sin anualidad". Cero de anualidad con un CAT de ochenta y nueve te sale más caro que mil ciento cincuenta con un CAT de cuarenta, si traes saldo. | `compare`: **$0 y 88.9%** contra **$1,151 y 66.8%**, con la pregunta **"¿Traes saldo?"** en medio. |
+| 39 | Y en las Platino se invierte todo. La Infinite de BBVA cobra seis mil doscientos cuarenta y siete de anualidad y tiene el CAT más bajo de su tabla: treinta y uno punto seis. | `table` de Platino: **Infinite BBVA $6,247 · 31.6%** · **Inbursa Black Amex $2,500 · 31.9%** · **Platinum Banregio $0 · 34.2%** |
+| 40 | Las más caras de mantener son las más baratas de deber. Y la Platinum de Banregio hace las dos cosas: cero de anualidad y treinta y cuatro punto dos. | La fila de Banregio se ilumina. **JP en 3D** `br`, size 280. |
+| 41 | Dos advertencias que pone Banxico y que son parte del dato. La primera: el CAT de publicidad no considera los otros beneficios que el producto pueda ofrecer. | `quote` con la cita literal. Autor: *Banxico · nota 4 del comparativo* |
+| 43 | Y la segunda, que casi nadie sabe: si cancelas tu tarjeta antes de cumplir el año, el banco está obligado a reembolsarte la parte proporcional de la anualidad que ya pagaste. | `quote` con la cita literal. Autor: *Banxico · nota 5 del comparativo* |
+| 44 | Y ojo: este es el CAT de publicidad. El tuyo depende de tu perfil, y el banco no está obligado a darte estas condiciones. | `statement`: **"El CAT de publicidad no es tu CAT"**. Sub: `Depende de tu perfil` |
+
+---
+
+### CAPÍTULO 4 · LAS RECOMENDACIONES DE USO
+
+| # | Se NARRA | Se VE |
+|---|---|---|
+| 45 | — | `chapter` **4 · Cómo usarla** · sub *Qué hacer y qué no* |
+| 46 | **Uno: compara el CAT.** No lo digo yo, lo dice CONDUSEF con todas sus letras: te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo. | `quote` con la cita. Autor: *CONDUSEF* |
+| 47 | Con un matiz que pone la misma CONDUSEF: si eres totalero y liquidas cada mes, la tasa de interés no es un factor que te afecte. Entonces compara anualidad y beneficios. | `compare`: **Si traes saldo → mira el CAT** · **Si eres totalero → mira la anualidad** |
+| 48 | **Dos: que la anualidad se pague sola.** No busques cero a toda costa. Busca que los beneficios que de verdad vas a usar valgan más que lo que te cobran. | `formula`: **Beneficios que uso > Anualidad** |
+| 49 | **Tres: si estás empezando, arranca sin anualidad.** Mientras construyes historial no tiene sentido pagar por salas de aeropuerto que no vas a pisar. | `statement` azul: **"Primero historial, luego beneficios"** |
+| 50 | **Cuatro: trátala como dinero prestado.** No es una extensión de tu sueldo. Más que un consejo, es la definición del producto. | `statement`: la misma flecha de ida y vuelta del principio. |
+| 51 | **Cinco: sé totalero.** Paga el total cada mes. Es la recomendación más aburrida del video y es la única que, sola, te mueve del cincuenta y dos punto siete al cero. | `bignum` **52.7% → 0%** |
+| 52 | **Seis: cuida cuánto de tu límite traes usado.** Y aquí necesito aclarar algo, porque este punto arrastra un número que vas a oír en todos lados. | `statement` azul: **"30% de tu límite"**, con un interrogante grande en mostaza. |
+| 53 | Vas a oír que no uses más del treinta por ciento. Lo busqué, y no encontré ni una sola fuente oficial mexicana que lo publique. Unos dicen treinta, otros cincuenta. | `statement`: **"30%"** y **"50%"** uno frente al otro, los dos con un interrogante. |
+| 54 | Así que no te voy a dar un número que no puedo respaldar. El principio sí es cierto: cuánto de tu línea traes usada es una de las cosas que miran las sociedades de información crediticia. | `statement` azul: **"El principio sí: menos usado, mejor"**. Sub: `El número exacto, nadie oficial lo publica` |
+| 55 | **Siete: gestiona tus fechas.** Si tu corte es el día diez, lo que compras el once te lo cobran hasta el siguiente ciclo. Ahí viven los cincuenta días. | `timeline` con el corte el día 10 y una compra el día 11. |
+| 56 | Y ojo con un detalle del que casi nadie habla: ese ejemplo de los cincuenta días es de **compras**. Sacar efectivo con la tarjeta es otra cosa. | `statement`: **"Los 50 días son para compras"** |
+| 57 | CONDUSEF lo dice en su glosario: por disponer de efectivo se cobra una comisión. Una compra normal no la tiene. | `quote` con la cita. Autor: *CONDUSEF* |
+| 58 | Y si quieres saber exactamente qué te cobra tu banco por eso, viene en la carátula de tu contrato, que es el documento donde están todas las comisiones. | `statement` azul: **"Revisa la carátula de tu contrato"** |
+| 59 | **Lo que no hay que hacer, en tres.** Uno: el pago mínimo. El veinticuatro por ciento de los que no pagan el total paga exactamente el mínimo. | `donut`: **24.2% paga el mínimo**. Pie: `Banxico, jun 2025` |
+| 60 | CONDUSEF dice que debe ser una práctica excepcional o para casos de emergencia. Pagas, y tu saldo casi no se mueve. | `quote` con la cita. Autor: *CONDUSEF* |
+| 62 | Varios bancos en México ya te dan una tarjeta digital, con otro número, y un código de seguridad que cambia cada pocos minutos. En BBVA cambia cada cinco. Y no cuesta nada. | `statement`: una tarjeta sin número con un contador. Sub: `BBVA, Santander · sin costo` |
+
+---
+
+### EL CIERRE
+
+| # | Se NARRA | Se VE |
+|---|---|---|
+| 64 | Bien usada, una tarjeta te devuelve tiempo, recompensas y beneficios por el gasto que ya hacías. Mal usada, te cobra la mitad de lo que debes al año. Y lo que decide de qué lado caes es una sola cosa: si pagas el total. | `list` de dos columnas: **Bien usada** · **Mal usada** |
+| 66 | Esto es contenido educativo, no es asesoría financiera, y nada de lo que viste es una recomendación de contratar ningún producto. | `statement` en chico, registro legal. |
+| 67 | Yo te quiero preguntar una cosa: ¿sabes cuál es tu fecha de corte? Porque si no la sabes, no estás usando ni la mitad del producto. Te leo en los comentarios. | `outro` con la pregunta + logo **FINANCE**. **JP en 3D** `bl`, size 320. |
 
 ---
 
 ## 4 · Decisiones de estilo
 
-- **Paleta:** una sola familia — azul profundo para capítulos y afirmaciones, mostaza para todo lo que
-  juega a favor del espectador, terracota **solo** para los cuatro números que duelen (52.7%, la
-  anualidad entre paréntesis, 24.2% y la comisión del retiro).
-- **El recurso que sostiene el video:** la `quote` azul con cita literal de CONDUSEF, cuatro veces
-  (los conceptos de corte y CAT, la recomendación del CAT más bajo y los 50 días). Es lo que separa este video de los cien que repiten lo mismo sin fuente,
-  y es el mismo recurso cada vez, así que no rompe la paleta.
-- **Fotos reales previstas (12):** edificio de Banxico · terminal de pago · estado de cuenta en papel ·
-  calendario de pared · despensa · gasolinera · sala de aeropuerto · cajero automático · celular con
-  tarjeta digital · dos de tarjetas genéricas sin marca legible · fachada de la Bolsa Mexicana.
-  Todas de licencia libre y **ninguna con un logo de banco reconocible**.
-- **JP en 3D en 8 escenas**, repartidas y nunca seguidas: el gancho, la promesa, el pago mínimo, las
-  tres barras, la cita del CAT, la cascada de los $796, la tabla de niveles y los 50 días del cierre. En `bignum`, `bars` y `table` va `pos: "bl"` y size 300, porque el dato llega
-  hasta la derecha.
-- **Regla de la casa que rompo a propósito (1):** uso una `cascade` —que el manual reserva para estados
-  de resultados de empresas— para el presupuesto de una persona (escena 22). Era la única forma de que
-  la resta beneficios menos anualidad se viera como una sola cuenta y no como tres pantallas sueltas.
-- **Regla de la casa que rompo a propósito (2):** el video dura 8:26 y el rango del formato es 6–7 min.
-  Está explicado arriba, con el recorte listo por si lo prefieres corto.
-- **Lo que NO lleva:** ningún banco por nombre en pantalla, ninguna comparación de emisores, ninguna
-  recomendación de tarjeta, ninguna cifra de Mastercard y **ningún porcentaje de uso del límite**.
+- **Una sola paleta:** azul profundo de fondo, mostaza para el acento, terracota solo para lo que cuesta
+  caro (las barras del 52.7%, los CAT de tres dígitos). Verde solo en el cero del totalero.
+- **Ningún logo de banco en pantalla.** Los nombres van en texto, en la tipografía del canal. Visa,
+  Mastercard y American Express también van solo como texto. Nada de logos reales (regla 5 del canal).
+- **Toda tabla lleva su fecha visible** (`Banxico · datos a junio de 2026`), porque el CAT se actualiza.
+- **Todo número propio lleva su supuesto pegado**, nunca la palabra "ilustrativo".
+- **Nunca se dice "hoy" ni una hora.** El video se ve en meses.
+- **El `%` se narra como "por ciento"** en `narration.txt`, siempre. Y los decimales se escriben con
+  palabras ("seis punto dos"), porque el motor de voz lee el punto como pausa.
+- **JP en 3D** aparece 7 veces: gancho, cierre y cinco puntos del cuerpo.
 
 ---
 
-## 5 · Título y descripción, listos para copiar
+## 5 · Título y descripción
 
-**Título** (62 caracteres, con la búsqueda objetivo al inicio):
-```
-Cómo elegir tu tarjeta de crédito (y que te deje dinero)
-```
-Alternativos: `Tarjeta de crédito: 5 conceptos y 7 recomendaciones` (51) ·
-`Tu tarjeta tiene dos tasas: 0% o 52.7%. Tú eliges` (49)
-
-> **Nota:** la skill pide elegir el título con `keyword_research` de vidIQ. **No lo corrí todavía**:
-> cuesta créditos y quería tu OK del guion primero. Si me dices que sí, lo corro antes de construir.
+**Título (pendiente de `keyword_research`, si lo autorizas):**
+`Cómo elegir tu tarjeta de crédito en México (y cómo usarla bien)`
 
 **Descripción:**
 ```
-En México, casi 6 de cada 10 tarjetas de crédito no pagan un solo peso de intereses. No tienen una tarjeta especial: pagan el total cada mes. En este video van los 5 conceptos que tienes que entender, 7 recomendaciones concretas para elegir y usar tu tarjeta, y los 3 errores que más caro salen.
+Pagar con débito o con efectivo no es gratis: es renunciar a tiempo, a recompensas y a beneficios que ya
+vienen incluidos. En este video: qué es realmente una tarjeta de crédito, qué ganas con ella, qué tarjetas
+hay en México y cuánto cuestan de verdad, y qué hacer y qué no hacer con la tuya.
 
-Capítulos:
-00:00 Casi 6 de cada 10 no pagan intereses
-00:26 Los cinco conceptos
-02:45 Las siete recomendaciones
-07:00 Los tres errores caros
-08:05 Los 50 días sin intereses
+Capítulos
+00:00 Lo que pierdes cada vez que pagas con débito
+01:00 Los conceptos básicos: límite, corte, fecha límite y CAT
+02:30 Qué ganas de verdad: tiempo, recompensas y beneficios
+03:40 Qué hay en México: el comparativo de Banxico
+05:00 Cómo usarla: siete recomendaciones y tres errores
+06:10 La pregunta
 
-Fuentes:
-· Banco de México, "Indicadores Básicos de Tarjetas de Crédito. Datos a junio de 2025": https://www.banxico.org.mx/publicaciones-y-prensa/rib-tarjetas-de-credito/
-· CONDUSEF, glosario del Simulador de Tarjetas de Crédito: https://tarjetas.condusef.gob.mx/glosario.php
-· CONDUSEF, "¿Sabes cómo leer tu estado de cuenta?": https://www.condusef.gob.mx/?p=contenido&idc=905&idcat=1
-· CONDUSEF, "Conoce las comisiones de la Tarjeta de Crédito Clásicas": https://www.condusef.gob.mx/?p=contenido&idc=642&idcat=1
-· Banco de México, subasta de Cetes del 8 de diciembre de 2026.
-· visa.com.mx (sala Visa Infinite de la Terminal 1 del AICM), consultado el 10 de diciembre de 2026.
-· BBVA y Santander (educación financiera), sobre tarjetas digitales con código de seguridad dinámico.
+Fuentes
+· Banxico — Reporte de Indicadores Básicos de Tarjetas de Crédito, datos a junio de 2025
+· Banxico — Comparativos de tarjetas Clásicas, Oro y Platino, datos a junio de 2026
+· CONDUSEF — CAT, fecha de corte, fecha límite de pago, pago mínimo y disposición de efectivo
+· BBVA y Santander — páginas de tarjeta digital y código de seguridad dinámico
 
-Los montos de rendimiento y de puntos son cálculos propios y llevan su supuesto escrito en pantalla.
-Sobre el "30% de tu límite": no encontré ninguna fuente oficial mexicana que publique ese número, y por eso el video explica el principio pero no da la cifra.
+El CAT que aparece en los comparativos es el CAT de publicidad; el de cada persona depende de su perfil y
+las instituciones no están obligadas a otorgar esas condiciones. Banxico advierte además que el CAT de
+publicidad no considera los otros beneficios del producto.
 
-Contenido educativo. No es asesoría financiera.
-Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa Studio.
+Contenido educativo. No es asesoría financiera ni una recomendación para contratar ningún producto.
+Contenido alterado o sintético: sí, la narración es una voz de IA.
 
 #TarjetaDeCredito #FinanzasPersonales #Banxico #Condusef #EducacionFinanciera
 ```
-*(Los créditos de las imágenes se agregan al final cuando se bajen, con `fetch_images.py credits`.)*
 
 **Comentario fijado:** ¿Sabes cuál es tu fecha de corte? Porque si no la sabes, no estás usando ni la mitad del producto.
 
@@ -227,6 +235,6 @@ Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa St
 
 | v | Fecha | Qué cambió |
 |---|---|---|
-| 1 | 11 dic 2026 | Primera versión, con mi estructura (3 capítulos, 849 palabras). Sustituye al guion de la burbuja puntocom, que queda en `guion-puntocom-banco.md`. |
-| 2 | 11 dic 2026 | **Reescrito con la estructura de JP**: 5 conceptos → 7 recomendaciones → 3 errores. Se agregan CONDUSEF como segunda fuente primaria (CAT, fecha de corte, 20 días, pago mínimo, disposición de efectivo, los 50 días) y el bloque de tarjetas digitales. Se decide **no publicar el 30% de uso del límite** por falta de fuente, y se convierte esa falta en una escena. Sube de 849 a 1,056 palabras (8:48), fuera del rango del formato: la decisión queda planteada a JP con el recorte ya identificado (sin el capítulo 3, 7:44). |
-| 3 | 11 dic 2026 | **La voz es de IA, no de JP** (corrección de JP). A ~184 palabras/min las 1,056 palabras duraban 5:44, corto para el formato, así que se devuelven las cinco escenas recortadas (14b, 20b, 27b, 31b, 32b) y los tres remates podados: **41 escenas, 1,172 palabras, 6:22**, dentro del rango, con la estructura completa. Se limpian las muletillas que `plan/voz-jp.md` prohíbe en voz sintética. La narración no dice "soy JP". `youtube.md` declarará **contenido alterado o sintético = Sí**. Costo de voz: **98 créditos** (6,361 caracteres → 7 bloques × 14). |
+| 1 | 11 dic 2026 | Primera versión, con mi estructura. Sustituye al guion de la burbuja puntocom (`guion-puntocom-banco.md`). |
+| 2 | 11 dic 2026 | Reescrito con la estructura de JP: 5 conceptos → 7 recomendaciones → 3 errores. |
+| 3 | 11 dic 2026 | Ajustado a voz de IA (~184 ppm) tras la corrección de JP. |
