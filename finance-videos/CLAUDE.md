@@ -232,6 +232,22 @@ corría la voz *y* cortaba nueve veces. Lo que agota no son las palabras por min
 **palabras por minuto × cortes de escena**. Queda zanjada la nota de "pendiente de calibrar con el
 oído de JP": ya lo oyó, y la respuesta fue más despacio.
 
+## El ritmo se fija con la voz REAL, no con el estimado (11 dic 2026)
+
+El short v2 pasó `ritmo_check.py` sobre el storyboard a 150 palabras/min y, con la voz ya
+pagada, salió a **200**: ninguna escena cumplía la regla de JP. El estimado de 150 es una
+suposición; **Francisco lee a ~200 palabras/min de fábrica**, y eso no lo arregla el guion.
+- `process_voice.py --wpm 150` deja de apuntar a una duración y apunta a un **ritmo hablado**:
+  calcula el tempo que hace falta (puede ser menor que 1, o sea alentar la voz).
+- Alentar sola la voz pide `atempo 0.79`, que suena a grabación frenada. El reparto bueno es
+  **tempo ~0.84 más aire en los cortes**: `--wpm 170` y luego `voz3d.py <carpeta> --aire 1.6`.
+- `voz3d.py` ya no es solo de historias 3D: sin `story.js` lee los `say` del storyboard y mete
+  el silencio **en el corte de escena**, no donde la voz respiró, que es la diferencia entre
+  escenas parejas y tres escenas atropelladas. Reescribe `whisper.json` con los tiempos corridos
+  porque `build_timeline.py` los usa.
+- **Y el orden importa:** `ritmo_check.py --real` después de `build_timeline.py`. El visto bueno
+  sobre el storyboard no vale; el que cuenta es el de la voz que va a salir en el video.
+
 ## Regla del reloj con voz de IA (16 nov 2026)
 La voz de IA lee a ~150 palabras/min; `no_voice.py` presupuesta 120 para la voz de JP. **El mismo guion sale ~25% más
 corto con IA**: el largo de Apple pasó de 6:52 (teleprompter) a 5:21 (Francisco). Si un largo tiene que durar 6–7 min

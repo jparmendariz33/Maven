@@ -1,7 +1,9 @@
-# YouTube — Short del 11 dic 2026
+# YouTube — Short del 11 dic 2026 (v2)
 
-**Archivo:** `video_short.mp4` · 1080×1920 · 47.6 s · h264 + aac · 16.9 MB
-**Publicación:** 11 dic 2026, inmediata (autorizada por JP). Desde el 12 dic: 16:30 y 19:30 CDMX.
+**Archivo:** `video_short.mp4` · 1080×1920 · 80.4 s · h264 + aac
+**Publicación:** 11 dic 2026, 16:30 CDMX (programada con `publishAt`). Rehecho con las reglas
+del 11 dic: 8 escenas de 7 a 12 s, 143 palabras/min, visual en todas y nada encimado.
+Sustituye al short privado `P0oMjgwe5QY`.
 
 ## Título
 

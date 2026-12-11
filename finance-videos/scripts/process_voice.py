@@ -10,7 +10,7 @@ Reglas shorts: pausas internas máx 0.32 s, entre párrafos 0.55 s, tempo 1.04x 
 Reglas largos (storyboard "format": "long"): pausas internas máx 0.55 s, entre párrafos 0.8 s, tempo 1.0 (voz natural).
 Varias piezas: pon audio/voice_part1.mp3, voice_part2.mp3… y se unen solas (0.8 s entre piezas) en voice_raw.mp3.
 """
-import sys, os, json, subprocess, wave
+import argparse, sys, os, json, subprocess, wave
 import numpy as np
 
 SR = 44100
@@ -44,7 +44,7 @@ def silences(x, thr_db=-38, min_len=.25):
     return out
 
 
-def main(vdir):
+def main(vdir, wpm_meta=None, aire=None):
     a = os.path.join(vdir, 'audio'); b = os.path.join(vdir, 'build'); os.makedirs(b, exist_ok=True)
     sbp = os.path.join(vdir, 'storyboard.json')
     SB = json.load(open(sbp, encoding='utf-8')) if os.path.exists(sbp) else {}
@@ -75,12 +75,28 @@ def main(vdir):
         if s1 >= len(x) / SR - .02:
             parts.append(x[int(pos * SR):int((s0 + .15) * SR)]); pos = None; break
         keep = (.8 if d > 1.0 else min(d, .55)) if LONG else (.55 if d > .85 else min(d, .32))   # largos: pausas naturales
+        # Con --aire, la pausa ENTRE PÁRRAFOS (que es donde cambia la escena) se ensancha en vez de
+        # recortarse: es lo que separa una escena de la siguiente sin tocar el ritmo dentro de la frase.
+        if aire and d > .5: keep = max(keep, aire)
         parts.append(x[int(pos * SR):int((s0 + keep / 2) * SR)])
         pos = s1 - keep / 2
     if pos is not None: parts.append(x[int(pos * SR):])
     y = np.concatenate(parts); tight = os.path.join(a, '_tight.wav'); write_wav(tight, y)
     dur = len(y) / SR
     tempo = 1.0 if LONG else min(1.10, max(1.00, dur / OBJETIVO))   # largos: sin acelerar la voz
+    # --wpm: el tempo deja de apuntar a una duración y apunta a un RITMO HABLADO. Francisco lee a
+    # ~200 palabras/min de fábrica y la regla de JP (11 dic 2026) son 150: eso no se arregla con
+    # silencios entre escenas, se arregla alentando la locución (tempo por debajo de 1).
+    if wpm_meta:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from no_voice import spoken
+        txtp = os.path.join(vdir, 'narration.txt')
+        base = open(txtp, encoding='utf-8').read() if os.path.exists(txtp) else ''
+        nw = sum(len(spoken(tok).split()) for tok in base.split())
+        if nw:
+            objetivo = nw / wpm_meta * 60.0
+            tempo = max(.75, min(1.10, dur / objetivo))
+            print(f'ritmo pedido: {wpm_meta:.0f} pal/min · {nw} palabras → {objetivo:.1f}s de voz → tempo {tempo:.3f}x')
     out = os.path.join(a, 'voice.wav')
     run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tight, '-af',
          f'atempo={tempo:.3f},highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=7',
@@ -106,4 +122,10 @@ def main(vdir):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser(); ap.add_argument('vdir')
+    ap.add_argument('--wpm', type=float, default=None,
+                    help='ritmo hablado objetivo (p. ej. 150): alenta o acelera la locución hasta alcanzarlo')
+    ap.add_argument('--aire', type=float, default=None,
+                    help='segundos mínimos de pausa entre párrafos (los cortes de escena)')
+    A = ap.parse_args()
+    main(A.vdir, wpm_meta=A.wpm, aire=A.aire)

@@ -6,6 +6,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 
 | Publicado | Tipo | Tema / empresa | Carpeta |
 |---|---|---|---|
+| **11 dic 2026 16:30 · programado por Claude** | Short educativo | Si tu acción cae 50%, no basta con que suba 50% (**v2**: 8 escenas de 7–12 s, 143 pal/min, visual en todas) · sustituye al v1, que quedó privado · https://www.youtube.com/watch?v=Ooo3oL-qjBk | `videos/2026-12-11-RECUPERAR-v2/` |
 | **11 dic 2026 · subido por Claude** | Short educativo | Si tu acción cae 50%, no basta con que suba 50% (la regla de recuperación: lo que cayó entre lo que quedó) · **primer video que Claude subió solo a YouTube, con el OK de JP** · https://www.youtube.com/watch?v=P0oMjgwe5QY | `videos/2026-12-11-RECUPERAR/` |
 | ~5 nov 2026 | Largo | ¿Qué es una acción y por qué sube o baja? (versión con voz de IA, 8:38) | `largos/publicado-que-es-una-accion-voz/` |
 | ~5 nov 2026 | Short | Nvidia cayó 9% en un día y el Nasdaq entró en corrección (NVDA) | (hecho por la tarea del 5 nov; no llegó a GitHub) |

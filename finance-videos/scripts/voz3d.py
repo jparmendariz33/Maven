@@ -99,10 +99,19 @@ def aire(vdir, idx, t0s, t1s, seg, cw, anclada):
     return DUR
 
 
-def main(vdir, extra=0.0):
-    src = open(os.path.join(vdir, 'story.js'), encoding='utf-8').read()
-    caps = [c.replace("\\'", "'") for c in re.findall(r"\bcap:\s*'((?:[^'\\]|\\.)*)'", src)]
-    if not caps: sys.exit('❌ story.js no tiene escenas con cap:')
+def main(vdir, extra=0.0, solo_aire=False):
+    # Una historia 3D guarda sus frases en story.js (`cap:`); un short, en el `say` de cada escena del
+    # storyboard. El trabajo —meter aire justo en el CORTE DE ESCENA, no donde la voz respiró— es el
+    # mismo, así que el short usa esta máquina en vez de tener una propia (11 dic 2026).
+    sp = os.path.join(vdir, 'story.js')
+    if os.path.exists(sp):
+        src = open(sp, encoding='utf-8').read()
+        caps = [c.replace("\\'", "'") for c in re.findall(r"\bcap:\s*'((?:[^'\\]|\\.)*)'", src)]
+    else:
+        SB = json.load(open(os.path.join(vdir, 'storyboard.json'), encoding='utf-8'))
+        caps = [sc['say'] for sc in SB.get('scenes', []) if sc.get('say')]
+        solo_aire = True        # el ritmo del short lo fija build_timeline.py; aquí solo se da el aire
+    if not caps: sys.exit('❌ no hay escenas con texto (story.js `cap:` o storyboard `say`)')
     W = json.load(open(os.path.join(vdir, 'build', 'whisper.json'), encoding='utf-8'))
     wd, VDUR = W['words'], W['duration']
 
@@ -112,6 +121,17 @@ def main(vdir, extra=0.0):
     for c in n: idx.append(list(range(k, k + c))); k += c                    # palabras de cada escena
 
     if extra: VDUR = aire(vdir, idx, t0s, t1s, extra, cw, anclada)
+    if solo_aire:
+        # Al meter silencio, los tiempos de whisper.json se quedaron viejos y build_timeline.py los
+        # usa: hay que reescribirlos ya corridos. Se guardan las palabras del GUION con su tiempo
+        # (es lo que alinea() acaba de resolver), así que la siguiente alineación casa al 100%.
+        wp = os.path.join(vdir, 'build', 'whisper.json')
+        W2 = json.load(open(wp, encoding='utf-8'))
+        W2['duration'] = round(VDUR, 3)
+        W2['words'] = [[round(t0s[i], 3), round(t1s[i], 3), cw[i]] for i in range(len(cw))]
+        json.dump(W2, open(wp, 'w'), ensure_ascii=False)
+        print(f'aire de {extra:.1f}s entre escenas · voz {VDUR:.1f}s · sigue: build_timeline.py')
+        return
 
     scenes, groups = [], []
     for si, ii in enumerate(idx):
