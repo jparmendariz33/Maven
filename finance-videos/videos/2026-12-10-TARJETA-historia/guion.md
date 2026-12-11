@@ -173,9 +173,9 @@ y lo que se ve tienen que coincidir **en el mismo instante**, no en promedio.
 | 10 | "y una sala en el aeropuerto capitalino" | **El mesero deja la bebida** |
 | 10 | "con 10 accesos al año." | Rótulo `10 accesos al año` |
 | 10 | "Solo en ciertos niveles." | Baja la placa `según el nivel de la tarjeta` y se queda |
-| 11 | "Este domingo a las 10:" | Vuelta a la tienda: las seis pantallas se sincronizan |
-| 11 | "cómo elegir tu tarjeta" | Entra el título del largo |
-| 11 | "y cuándo la anualidad no vale la pena." | Ficha con la palabra ANUALIDAD |
+| 11 | "Este domingo:" | Vuelta a la tienda: las seis pantallas se sincronizan en `ESTE DOMINGO` |
+| 11 | "cómo elegir tu tarjeta" | Las pantallas completan `CÓMO ELEGIR TU TARJETA` |
+| 11 | "y cómo sacarle el mayor provecho." | Ficha `y cómo sacarle el mayor provecho` |
 | 12 | "¿Tu tarjeta te da más de lo que te cuesta?" | Primer plano: paga con crédito, **sale la palomita** donde cayó la tache, las tres casillas llenas |
 
 ---
@@ -215,3 +215,30 @@ Cuesta tiempo de máquina y **cero créditos**.
 3. Ninguna pared termina dentro del cuadro.
 4. Todo rótulo se lee contra su propio fondo.
 5. `build/sfx.json`: cada efecto dentro de su escena.
+
+
+---
+
+## 9 · v6 — la vuelta 3 de maqueta (JP, 10 dic 2026, tras ver la hoja de QA)
+
+**La hora se quita para siempre.** La escena 11 decía *"Este domingo a las 10"*; ahora dice
+**"Este domingo: cómo elegir tu tarjeta y cómo sacarle el mayor provecho."** y las seis pantallas
+se sincronizan en `ESTE DOMINGO` + `CÓMO ELEGIR TU TARJETA`, sin hora. Es la única frase hablada
+que cambia en esta vuelta; las otras once quedan como en v5.
+
+**Reglas nuevas que salen de esta revisión y valen para cualquier pieza:**
+
+1. **Una pantalla nunca se ve negra.** Si una pantalla del mundo no tiene beat en esa escena, no se
+   apaga: se queda con su lámina, encendida y en movimiento. Apagarla se lee como un fallo de render.
+2. **El cuadro se dibuja a la medida del texto, nunca al revés.** Toda barra, píldora o recuadro que
+   lleve texto dentro se mide primero (`measureText`) y se dibuja con ese ancho más su margen. De
+   aquí salían los `-30%` fuera del cuadro verde, `PERIODO DE COMPRAS` fuera del subrayado y
+   `GASOLINA` cortada en los dos extremos.
+3. **El rótulo del 2D no puede chocar con el texto del mundo.** No basta con despejar la franja del
+   49%: si el mundo tiene letreros (tableros, pantallas, placas), ninguno entra en esa franja.
+4. **Un objeto en la mano va SIEMPRE por delante del cuerpo**, con su z mayor que la del torso, o se
+   funde con el personaje. Es el mismo "nadie atraviesa nada" aplicado a lo que se sostiene.
+5. **Quien se sienta, se sienta ENCIMA.** La altura sale de la del cojín menos el offset de cadera, y
+   la espalda queda delante del respaldo. Nunca a ojo.
+6. **Un avión que despega dentro del cuadro rompe la escala.** Los aviones cruzan el fondo en
+   horizontal, lejos y pequeños. Nada de pista ni de despegue.
