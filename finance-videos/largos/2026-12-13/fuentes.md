@@ -69,3 +69,35 @@ como cliente a algún banco, a Visa o a Mastercard, dímelo y lo declaramos en v
 A favor: el video no menciona ningún banco por nombre, no compara emisores y no recomienda ninguna
 tarjeta en particular. La única marca que aparece es Visa, y solo como fuente de un beneficio público
 de su propio sitio.
+
+---
+
+# Fuentes añadidas en la v2 del guion (estructura de JP, 11 dic 2026)
+
+## CONDUSEF — segunda fuente primaria
+
+| Dato | Cita literal | Página |
+|---|---|---|
+| **CAT** | *"Cifra expresada en porcentaje anual que, para fines informativos y de comparación incorpora la totalidad de costos y gastos inherentes al crédito."* El cálculo incluye *"capital, intereses ordinarios, comisiones, seguros (excepto seguro de daños en el caso de automóviles) y otros gastos."* | Glosario del Simulador de Tarjetas · https://tarjetas.condusef.gob.mx/glosario.php |
+| **Elegir por CAT** | *"CONDUSEF te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo."* | Nota 642 · https://www.condusef.gob.mx/?p=contenido&idc=642&idcat=1 |
+| **El matiz del totalero** | Si la persona liquida cada mes, *"la tasa de interés no es un factor que te afecte"*; conviene fijarse en la anualidad. | Nota 642 |
+| **Fecha de corte** | *"Día del mes en que termina el periodo de facturación de una tarjeta de crédito."* | Glosario |
+| **Fecha límite de pago** | *"Día máximo que se tiene para realizar el pago y no caer en morosidad. Generalmente los bancos otorgan 20 días naturales a partir de la fecha de corte."* | Glosario (y nota 905) |
+| **Los 50 días** | Con corte el día 10, una compra el día 11 pasa al estado del mes siguiente: *"dispones de 50 días para saldar este adeudo sin tener que pagar intereses."* **Es un ejemplo de compras, no de retiros.** | Nota 905 · https://www.condusef.gob.mx/?p=contenido&idc=905&idcat=1 |
+| **Pago mínimo** | *"Monto mínimo en pesos que debe pagarse cada mes para que la cuenta se mantenga al corriente."* | Glosario |
+| **Advertencia del mínimo** | *"El recurrir al pago mínimo debe considerarse como una práctica excepcional o para casos de emergencia."* · *"Como el pago es pequeño, la mayor parte se va a cubrir los intereses y no la deuda."* | Nota 905 |
+| **Disposición de efectivo** | *"Obtener dinero en efectivo de la línea autorizada de crédito… en ocasiones se cobra una comisión en porcentaje o una cantidad fija."* | Glosario |
+
+**Tarjetas digitales con código de seguridad dinámico:** BBVA México (educación financiera) describe un
+CVV que cambia cada 5 minutos, con número distinto al de la tarjeta física y sin costo; Santander ofrece
+lo mismo en su tarjeta digital. Consultado el 11 de diciembre de 2026. En pantalla se dice **"varios
+bancos"**, sin nombrarlos, porque el video no compara emisores.
+
+## Lo que se buscó y NO se pudo verificar
+
+| Afirmación | Qué encontré | Decisión |
+|---|---|---|
+| **"No uses más del 30% de tu límite"** | Ninguna página oficial de Buró de Crédito ni de CONDUSEF lo publica. Los secundarios se contradicen: unos dicen 30%, otros 50%, y los que citan a Buró lo hacen de segunda mano. Las dos viñetas de JP también difieren entre sí (30–50% en una, 50% en la otra). | **No se publica el número.** Se publica el principio —cuánto de tu línea traes usada es una de las cosas que miran las sociedades de información crediticia— y se le dice al espectador, en pantalla, que ese número anda suelto sin fuente. Es una escena del video, no una omisión. |
+| **"Los intereses del retiro de efectivo corren desde el día uno"** | No aparece en el glosario de CONDUSEF ni en las dos notas leídas. | **No se dice.** Se dice lo que sí está documentado: que el retiro cobra una comisión que la compra no cobra, y que el ejemplo de los 50 días es de compras. Se remite al espectador a la carátula de su contrato. |
+| Comisiones de disposición por banco (Santander 10% del monto, Banregio $200 fijos) | Están en la nota 642 de CONDUSEF, **pero con datos de diciembre de 2015**. | **No se publican.** Tienen once años. |
+| CAT y anualidades por banco de esa misma nota (BanCoppel 85.7%, Banamex $600…) | Mismo problema: 2015. | **No se publican.** |
