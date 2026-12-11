@@ -41,10 +41,10 @@
       "size": 76,
       "sub": "Te lo enseño con una más fácil.",
       "say": "Y pasa con cualquier caída. Te lo enseño con una más fácil.",
-      "bg_image": "images/tablero.jpg",
+      "bg_image": "images/cuenta.jpg",
       "focus": [
-        0.2,
-        0.45
+        0.55,
+        0.55
       ]
     },
     {
@@ -66,10 +66,10 @@
       "sub": "Y duplicar es subir 100%, no 50%.",
       "say": "Para volver a los 100, esos 50 tienen que duplicarse… y duplicar es subir 100%, no 50%.",
       "theme": "blue",
-      "bg_image": "images/tablero.jpg",
+      "bg_image": "images/cartera.jpg",
       "focus": [
-        0.7,
-        0.6
+        0.5,
+        0.5
       ]
     },
     {
@@ -147,10 +147,10 @@
       "size": 62,
       "sub": "El mismo porcentaje, medido sobre dos cosas distintas.",
       "say": "Porque el porcentaje que baja se mide sobre todo lo que tenías, y el que sube se mide sobre lo poquito que quedó.",
-      "bg_image": "images/tablero.jpg",
+      "bg_image": "images/graficas.jpg",
       "focus": [
-        0.5,
-        0.25
+        0.4,
+        0.5
       ]
     },
     {
@@ -161,7 +161,12 @@
       "size": 84,
       "sub": "No cuánto puede ganar.",
       "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer.",
-      "theme": "blue"
+      "theme": "blue",
+      "bg_image": "images/escritorio.jpg",
+      "focus": [
+        0.15,
+        0.8
+      ]
     },
     {
       "type": "outro",
