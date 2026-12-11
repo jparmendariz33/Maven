@@ -63,3 +63,28 @@ Al terminar la hoja de QA, vuelve a leer **solo la primera columna**: es una lis
 | Eje de la gráfica con `$5 $4 $4 $3` | Redondeaba a enteros, y con precios chicos repite valores | `axis_dec`: 2 decimales cuando el rango es menor a 20 |
 | La nota de la gráfica se salía por la derecha | Era un `T()` de una línea, sin `wrap` | Se parte en renglones, anclada abajo |
 | El pie de fuentes se metía debajo del personaje | Ancho fijo de 940 px con el recorte 3D encima | El ancho del pie se reduce con `host_size` cuando hay personaje |
+
+## Historia TARJETA — tercera vuelta (JP, 11 dic 2026)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| "El primero…" sin saber el primero de qué | No había puente entre el mundo 1 y el 2: se pasaba de "cero intereses" a "El primero" | La escena 2 crece a 10 s y cierra anunciando "estos son los tres beneficios que estás perdiendo" |
+| El "cero intereses" no se veía | Chip verde con borde, del mismo tamaño que una nota al pie | `chip(..., { s: 58, relleno: true })` en ROJO: píldora sólida, letra blanca |
+| El pizarrón del ciclo, tapado y cortado | Estaba en x 6.3 (se salía del cuadro) y en crema sobre crema | A x 4.20, fondo azul oscuro y texto blanco; el plano abre a cx 2.3 para dejar pared |
+| `tiempo · puntos · beneficios` en minúscula y las tres desde el inicio | La etiqueta se dibujaba siempre, llena o no | Mayúscula inicial y `if (etiquetas[i] && on)`: la palabra llega con su mundo |
+| Los cuadros de chocolate se evaporaban | Volaban y `visible = false` | Se desprenden, suben a la boca y se encogen; el hueco sobre el papel ES el mordisco |
+| El personaje hundido / mezclado en el sofá | `yCojin − .57` y z −3.12: la cadera quedaba 5 cm dentro del cojín y las piernas en él | `yCojin − .55` y z −2.92: muslos sobre el cojín, piernas colgando del filo |
+| La taza traspasada por el celular, y luego por el chocolate | Moverla a la izquierda la metió dentro de la barra de chocolate | A x 1.00 (frente derecho de la mesa) y apagada en el plano cerrado de Cetes |
+| El personaje corriendo entre los tres locales | 17.8 unidades en 8 s = 5.6 u/s | Un local por trozo de frase: camina a la puerta, entra y sale con la compra. El salto cae en el corte |
+| La bolsa parecía una caja | Era un `rbox` liso | Asa de medio toro + fruta asomando; y la manguera pasó a ser un bidón que sí se puede cargar |
+| El personaje traspasando la sombrilla y a los transeúntes | La sombrilla en el carril de paso y la gente a 1 m en z | Sombrilla fuera del cuadro (x 15.5) y los extras parqueados fuera del encuadre |
+| El rótulo del evento no se entendía | Una placa que solo decía EVENTO | Un boleto con troquel, código de barras, ciudad, fila y asiento, y cada renglón achicado hasta caber antes del talón |
+| Las "pirámides" de la pantalla de EVENTOS | Un escenario abstracto con triángulos | Tres filas que se leen: CONCIERTO 2x1 · TEATRO −25% · FESTIVAL PREVENTA |
+| El avión parecía volar dentro de la sala VIP | A y 9.2, por encima del ventanal (0..7.8) | Bajan a 4.4 + i·1.1: siempre dentro del vidrio |
+| Una tira negra temblando en el mostrador | `banda.position.x = -.9 + ((t*.3) % .4)`: saltaba 40 cm y volvía | Quieta |
+| Alguien cruzaba por delante en el cierre | Los extras caminan en z 6.55/7.35, entre cámara y personaje | Se parquean fuera del cuadro en las escenas 11 y 12 |
+| La tarjeta tapaba la palomita | Mano a y 1.95; la palomita, a 2.30, empezaba abajo de la tarjeta | `w.mano.position.y -= .40` solo en el cierre |
+| El mar mareaba y el bote no lo seguía | Olas a `t*.055` con amplitud 3+u·9, y el bote con su propia fase | Olas a `t*.018`, amplitud 1.4+u·3, y el bote con la MISMA fase que la ola |
+
+**Regla que cambia:** la palabra `ilustrativo` ya no se escribe (JP, 11 dic 2026). Una cifra simulada
+se marca con su SUPUESTO —"Supone 1% sobre $8,000 al mes"—, que dice lo mismo y se entiende.
+Y **toda frase en pantalla empieza con mayúscula**, chips y data labels incluidos.

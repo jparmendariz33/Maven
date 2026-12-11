@@ -34,7 +34,8 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
    agencia (Getty, Bloomberg, Reuters). Las capturas de la app de JP no se usan ni se guardan.
 6. **Un portafolio en pantalla va por sectores, nunca con nombres de empresas reales.**
 7. **Cualquier relación entre quien escribe y la empresa analizada se declara**, aunque nadie pregunte.
-8. **Un número proyectado o simulado lleva la palabra `ilustrativo` pegada a la cifra, en pantalla.**
+8. **Un número proyectado o simulado se rotula con su SUPUESTO** ("Supone 1% sobre $8,000 al mes"),
+   nunca con la palabra `ilustrativo`. Y **toda frase en pantalla empieza con mayúscula.**
 9. **Las tres puertas, en orden, y ninguna se salta:** tema → **OK** → `guion.md` → **OK** → maqueta/QA → **OK**
    → voz y render. *"Haz el contenido de hoy" NO es luz verde de ninguna.*
 10. **El archivo final nunca viaja solo:** el mensaje lleva pegados el TÍTULO, la DESCRIPCIÓN y las etiquetas.
