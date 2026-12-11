@@ -739,8 +739,11 @@ const worlds = {
           for (let i = 0; i < 4; i++) { g.fillStyle = '#1C2A35';
             g.fillRect(W2 * .1, H2 * (.5 + i * .11), W2 * .8, H2 * .07); }
         } else {
-          pinta(g, W2, H2, '#121B22', [['CETES 28 DÍAS', .09, H2 * .04, '#7FA8C4', 600],
-            ['6.20%', .17, H2 * .07, ORO]]);
+          // "Bonos del gobierno" y no "Cetes" a secas (JP, 11 dic 2026): el público es de toda
+          // Latinoamérica y fuera de México la palabra no dice nada. El nombre mexicano va al lado.
+          pinta(g, W2, H2, '#121B22', [['BONOS DEL GOBIERNO', .075, H2 * .035, '#7FA8C4', 600],
+            ['(CETES) · 28 DÍAS', .125, H2 * .03, '#5E7C92', 600],
+            ['6.20%', .205, H2 * .07, ORO]]);
           // la línea que sube de verdad, trazada hasta k
           g.strokeStyle = '#9DBE7A'; g.lineWidth = 7; g.beginPath();
           const x0 = W2 * .12, x1 = W2 * .88, y0 = H2 * .74, y1 = H2 * .42;
@@ -758,15 +761,15 @@ const worlds = {
     // la línea del tiempo se ESTIRA de un mes a doce
     // LA LIGA EN LAS MANOS (JP, 11 dic 2026): sobre la mesa no se veía estirarse. Aquí la sostiene
     // a la altura del pecho y la abre con los brazos: el estirón ES la imagen de "se estira a 12".
-    w.estiraLiga = (k) => {
-      const largo = mix(.34, 1.45, k);          // lo que de verdad abarcan sus brazos
+    w.estiraLiga = (k, alto = 2.16) => {
+      const largo = mix(.34, 1.05, k);          // lo que de verdad abarcan sus brazos, sin pasarse
       w.riel.scale.x = largo; w.riel.position.x = largo / 2;
       w.marcas.forEach((m, i) => {
         const vis = k > .22 && i < Math.round(mix(1, 12, L.seg(k, .22, 1)));
         m.visible = vis; m.position.set(.07 + i * (largo - .14) / 11, .05, 0);
       });
       w.linea.visible = true;
-      w.linea.position.set(-1.44 - largo / 2, 2.16, -2.18);   // a la altura de las manos
+      w.linea.position.set(-1.44 - largo / 2, alto, -2.18);   // a la altura de las manos
     };
     w.plazo = (k) => {
       const largo = mix(.5, 6.0, k);
@@ -1410,7 +1413,7 @@ const scenes = [
   // La escena de "paga el total cada mes · cero intereses" se quitó entera (JP, 11 dic 2026):
   // en el gancho no cabe explicar cómo se usa la tarjeta, solo qué se pierde por no usarla.
   { id: 'pierdes', world: 'tienda', d: 6, sfx: [[.34, 'pop', .6]],
-    cap: 'Empieza a usar tu tarjeta de crédito. Estos son los tres beneficios que estás perdiendo y ni siquiera te estás dando cuenta.',
+    cap: 'Empieza a usar una tarjeta de crédito. Estos son los tres beneficios que te estás perdiendo por no usarla y ni siquiera te estás dando cuenta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const vuelve = L.eio(L.seg(p, .04, .32));   // se vuelve a cámara para decirlo de frente
@@ -1423,9 +1426,11 @@ const scenes = [
       const saca = L.back(L.seg(p, .06, .24));
       w.tDeb.visible = false; w.tCre.visible = saca > .01;
       w.tCre.scale.setScalar(Math.max(.001, saca));
-      w.mano.position.set(1.24, 1.44, 3.92);
+      // Más chica y más al frente (JP, 11 dic 2026): a escala 1.25 y en z 3.92 se le encajaba en el
+      // pecho. Aquí vive por delante del cuerpo y lo único que cruza es el puño que la sujeta.
+      w.mano.position.set(1.30, 1.50, 4.26);   // el puño que la sujeta asoma por su borde derecho
       w.mano.rotation.set(0, .14, 0);
-      w.tCre.rotation.x = -.18; w.tCre.scale.multiplyScalar(1.25);
+      w.tCre.rotation.x = -.18; w.tCre.scale.multiplyScalar(.92);
       w.terminal('espera', 0);
       w.marca(0, 0);
       w.pantallas(0, t, 1);
@@ -1448,7 +1453,7 @@ const scenes = [
       // las tres casillas vacías SON la promesa: el narrador las anuncia y ellas aparecen
       casillas(L, 0, Math.max(.25, tresK(L, p)), null);
       // pegado al título, no suelto a media pantalla: es el remate de la misma frase
-      chip(L, 'Empieza a usar tu crédito', 90, 790, ROJO_VIVO, L.seg(p, .10, .28), { s: 50, relleno: true });
+      chip(L, 'Usa una tarjeta de crédito', 90, 790, ROJO_VIVO, L.seg(p, .10, .28), { s: 50, relleno: true });
     } },
 
   // ============ MUNDO 2 · LA MESA DE SU CASA ============
@@ -1522,17 +1527,19 @@ const scenes = [
   // ocurriendo) · "ese dinero sigue en Cetes al 6.2" (la línea del celular sube) · "unos 400 pesos
   // extra en el año" (el contador corre a $403).
   { id: 'cetes', world: 'casa', d: 8, sfx: [[.80, 'shine', .45]],
-    cap: 'Mientras pagas, ese dinero sigue en Cetes al 6.2: unos 400 pesos extra al año.',
+    cap: 'Mientras pagas, ese dinero sigue en bonos del gobierno al 6.2: unos 400 pesos extra al año.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       const paga = L.seg(p, 0, .34);          // "mientras pagas"
-      const cetes = L.seg(p, .30, .66);       // "sigue en Cetes al 6.2"
+      const cetes = L.seg(p, .30, .66);       // "sigue en bonos del gobierno al 6.2"
       const monto = L.eio(L.seg(p, .64, .96)); // "unos 400 pesos extra al año"
       w.cel.position.set(.50, .82, -1.05);
       w.cel.scale.setScalar(mix(.52, .74, L.eio(L.seg(p, 0, .4))));
       w.ventana(.62, t);
       w.calendario(1, .2);
-      w.plazo(1);
+      // LA LIGA NO SE MUEVE (JP, 11 dic 2026): `plazo(1)` la estiraba a 6 unidades sobre la mesa y
+      // cruzaba la pantalla entera. Una vez estirada en la escena 4, se queda en sus manos y ahí vive.
+      w.estiraLiga(1, 1.80);   // sentado las manos bajan: a 2.16 la liga le cruzaba el cuello
       w.chocolate(1, 3.4 + paga * 4.2);       // se siguen yendo: 3 de 12 → 8 de 12
       w.choMira(1);                           // sigue de cara a cámara: lo levantado no se vuelve a acostar
       w.celular('rendimiento', 403 * monto, Math.max(.3, cetes));
@@ -1552,6 +1559,7 @@ const scenes = [
       const p = P(lt, this);
       head(L, 'Mientras pagas', ['Tu dinero', 'sigue rindiendo'], null, TINTA, lt, ORO);
       casillas(L, 1, 1, ['Tiempo', 'Puntos', 'Beneficios']);
+      chip(L, 'En México, Certificados de la Tesorería (Cetes)', 90, 936, ORO, L.seg(p, .34, .5), { s: 34 });
       chip(L, 'Supone un saldo promedio de $6,500', 90, 1000, ORO, L.seg(p, .66, .8));
       fuente(L, 'Cetes 28 días 6.20% · Banxico, subasta del 8 dic 2026', L.seg(p, .34, .5));
     } },

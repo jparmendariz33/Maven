@@ -144,3 +144,13 @@ y la ropa lo dice sin una sola palabra.
 **Y una de método:** `scripts/voz3d.py` **no es idempotente**. Corre sobre el audio ya padeado, así que
 dos pasadas acumulan el aire y tiran palabras fuera de su hueco ("28 palabras quedaron sin audio").
 Si hay que repetirlo: `rm -f build/timing.js build/whisper.json` → `process_voice.py` → `voz3d.py` UNA vez.
+
+## Séptima vuelta · la tarjeta, la liga y los Cetes (11 dic 2026)
+
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| La tarjeta de crédito se le encajaba en el pecho | Escala 1.25 y `z` 3.92: quedaba DENTRO del volumen del torso, no delante | Escala .92 en `z` 4.26 y `x` 1.30. Vive por delante del cuerpo y lo único que la cruza es el puño que la sujeta, que asoma por su borde derecho |
+| La liga cruzaba la pantalla entera en la escena de los bonos | La escena 5 llamaba `w.plazo(1)`, que la estira a **6 unidades** sobre la mesa. `estiraLiga` y `plazo` son dos funciones distintas para el mismo objeto y la escena usaba la vieja | La escena 5 llama `w.estiraLiga(1, 1.80)`: una vez estirada en la escena 4, la liga se queda en sus manos y no vuelve a moverse. El máximo del estirón baja de 1.45 a 1.05 |
+| La liga le cruzaba el cuello | Sentado, las manos bajan; la altura 2.16 estaba calculada para la pose de pie de la escena 4 | `estiraLiga` acepta un segundo argumento `alto`. Sentado va a 1.80 |
+| "Cetes" no dice nada fuera de México | El público es de toda Latinoamérica y el rótulo daba por sabido un nombre local | En pantalla y en la voz se dice **bonos del gobierno**; el celular rotula "BONOS DEL GOBIERNO / (CETES) · 28 DÍAS" y un data label aclara "En México, Certificados de la Tesorería (Cetes)". La fuente de Banxico se queda como estaba |
+| El gancho saltaba de "empieza a usar una tarjeta de crédito" a "tres beneficios" sin costura | Dos frases seguidas sin nexo: la segunda no decía de qué se está perdiendo | "...que te estás perdiendo **por no usarla**". Se eligió el pronombre sobre "por no usar una" porque la frase anterior ya dice "una" y repetirlo se traba al oído |
