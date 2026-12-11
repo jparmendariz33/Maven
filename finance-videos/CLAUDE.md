@@ -897,7 +897,7 @@ que mirar** mientras la voz soltaba datos.
 medidor, un número que crece o decrece, **una fórmula dibujada**, una foto de algo real, un logo, o
 iconos en movimiento. **No cuenta el texto**, por bien maquetado que esté.
 - Tipos que YA son un visual: `curva`, `columnas`, `bars`, `ranking`, `metric`, `waterfall`,
-  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`, **`formula`**.
+  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`, **`formula`**, **`pie`**.
 - **`formula` (nuevo, 11 dic 2026)** — una cuenta DIBUJADA, no descrita. JP: *"o una fórmula… no
   puede haber solamente texto, tiene que haber algo"*. La escena 3 de ese short decía "lo que cayó,
   entre lo que quedó" y la pintamos como un titular; era una división y va dibujada como división.
@@ -911,10 +911,22 @@ iconos en movimiento. **No cuenta el texto**, por bien maquetado que esté.
 - Tipos que son un rótulo y necesitan ganarse el visual: **`statement`**, `hook`, `outro`,
   `catalyst`. Se les pone `bg_image`/`image`, un logo, un número que crece, o un icono vivo.
 - Lo revisa `ritmo_check.py` y bloquea la voz.
-- **Pendiente para que la regla sea cumplible sin repetir fotos:** `engine/long.js` ya tiene iconos
-  vivos (`ICON`, `pila()`, `VINETA`: la tarjeta que se balancea, la moneda que gira, la tormenta con
-  su rayo) y **el motor de shorts `engine/engine.js` no los tiene**. Portarlos es lo que permite que
-  una `statement` lleve movimiento sin depender de encontrar una foto.
+- **Ya resuelto (11 dic 2026):** los iconos vivos dejaron de ser exclusivos de los largos.
+  `ICON`, `VINETA` y `pila()` salieron de `engine/long.js` a **`engine/iconos.js`**, que cargan los
+  dos motores. Una escena de rótulo lleva movimiento sin depender de encontrar una foto:
+  `"icon": "moneda"` (regalo, tarjeta, billete, vela, moneda, reloj, escudo, paraguas, flecha), con
+  `icon_tone`, `icon_size` e `icon_y`, o `"vineta": "tormenta" | "curva"`. Con un visual el texto
+  **sube solo** y le deja la mitad de abajo entera, que es la regla de que cada cosa tenga su banda.
+- **`pie` (nuevo, 11 dic 2026)** — el pie chart que pidió JP por su nombre. `slices` (máximo 5: con
+  más no se lee), `hole` (.52 por defecto, o sea dona), `center` y `center_sub` para el total dentro
+  del hueco, `cue_pie`. El pastel se **barre**, no aparece. La leyenda va **debajo**, una fila por
+  porción: en 1080 px de ancho las etiquetas alrededor del pastel se enciman, que es justo el
+  defecto que JP marcó. Para comparar cantidades entre sí sigue mandando `columnas`.
+- **Lo que se aprendió al portarlo:** los dos motores viven dentro de un IIFE, así que su contexto
+  `C` y sus ayudantes de dibujo (`rr`, `txt`, `rgba`) son **privados**. `iconos.js` no los ve. Por eso
+  recibe sus dependencias explícitamente (`iconosInit`, `iconosCtx`) en vez de dar por hecho un scope
+  global, que fue lo que falló a la primera. Y se extrajo en vez de copiarse: un icono arreglado en
+  un formato queda arreglado en el otro.
 
 ## Cada palabra y cada número necesitan su espacio medido (JP, 11 dic 2026)
 

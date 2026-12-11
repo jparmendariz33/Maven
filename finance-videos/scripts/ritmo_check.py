@@ -35,12 +35,12 @@ MIN_WORDS = 18         # 7 s a 150 palabras/min
 # una lista aspiracional daría un visto bueno falso.
 TIPOS_VISUALES = {
     'curva', 'columnas', 'bars', 'ranking', 'metric', 'waterfall', 'price',
-    'tabla', 'ronda', 'company', 'photo', 'news', 'zoom', 'formula',
+    'tabla', 'ronda', 'company', 'photo', 'news', 'zoom', 'formula', 'pie',
 }
 # Tipos que son un rótulo: solo cuentan como visual si traen una de estas claves.
 CLAVES_VISUALES = (
     'bg_image', 'image', 'logo', 'logos', 'flags', 'icon', 'iconos',
-    'prop', 'points', 'rows', 'value', 'big', 'vineta', 'num', 'den',
+    'prop', 'points', 'rows', 'value', 'big', 'vineta', 'num', 'den', 'slices',
 )
 
 

@@ -80,6 +80,7 @@ function applyBrand(s) {
 }
 
 let C; // contexto activo
+if (typeof iconosInit === 'function') iconosInit({ rr, txt, rgba, F, B });
 function font(f, w, s) { C.font = `${w} ${s}px ${f}`; }
 function txt(s, x, y, o = {}) {
   C.save(); font(o.f || F.b, o.w || 500, o.s || 40);
@@ -195,9 +196,14 @@ function themeOf(s) {
   return t === 'blue' ? 'sand' : t;
 }
 const isDarkBg = th => th === 'blue' || th === 'brand' || th === 'dark' || th === 'negro';
+// El color de fondo de un tema, en UN solo sitio: lo necesitan bg() y el hueco de la dona de R.pie,
+// y tenerlo dos veces es como se desincronizan los temas.
+function bgColor(th) {
+  return th === 'brand' ? BGB : th === 'negro' ? B0.negro : isDarkBg(th) ? B0.azul : th === 'white' ? B.gris : B0.arena;
+}
 function bg(s, t) {
   const th = themeOf(s), lt = t - s.t0;
-  C.fillStyle = th === 'brand' ? BGB : th === 'negro' ? B0.negro : isDarkBg(th) ? B0.azul : th === 'white' ? B.gris : B0.arena; C.fillRect(0, 0, W, H);
+  C.fillStyle = bgColor(th); C.fillRect(0, 0, W, H);
   const bf = s.bg_full && img(s.bg_image);
   if (bf) { const [fx, fy] = focus(s);                            // foto del tema a TODO el fondo, a color, con velo oscuro para leer el texto
     C.save(); C.filter = 'saturate(.92) contrast(1.05)'; cover(bf, 0, 0, W, H, kb(s, t), fx, fy); C.restore();
@@ -302,7 +308,10 @@ R.statement = (s, t) => {
   const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, em = dk ? B.mostaza : B.azul;
   if (s.kicker) kicker(s.kicker, 90, 520, s.t0 + .1, t, ink);
   const size = s.size || 84, lines = wrap(s.text, F.d, 600, size, 900), lh = size * 1.22;
-  const y0 = 760 - (lines.length - 1) * lh / 2 + 80, emw = (s.emphasis || '').toLowerCase();
+  // Con icono o viñeta el texto SUBE y le deja la mitad de abajo entera: cada cosa en su banda,
+  // que es la regla de JP del 11 dic 2026. Sin visual, el rótulo se queda centrado como siempre.
+  const vivo = s.vineta || s.icon;
+  const y0 = (vivo ? 660 : 840) - (lines.length - 1) * lh / 2, emw = (s.emphasis || '').toLowerCase();
   lines.forEach((l, i) => {
     const k = seg(t, s.t0 + .15 + i * .12, s.t0 + .75 + i * .12); if (k <= 0) return;
     C.save(); C.beginPath(); C.rect(0, y0 + i * lh - size * 1.15, W, size * 1.45); C.clip();
@@ -312,7 +321,27 @@ R.statement = (s, t) => {
     C.restore();
   });
   if (s.sub) riseLines(wrap(s.sub, F.b, 500, 44, 820), 90, y0 + lines.length * lh + 50, 56, s.t0 + .9, t, { f: F.b, w: 500, s: 44, c: ink, a: .85 });
+  dibujaVivo(s, t, ink, dk);
 };
+
+// Dibuja el icono vivo o la viñeta de una escena de rótulo, en la banda de abajo.
+// Es lo que permite cumplir "ninguna escena es solo texto" sin depender de encontrar una foto:
+// `"icon": "moneda"` (regalo, tarjeta, billete, vela, moneda, reloj, escudo, paraguas, flecha)
+// o `"vineta": "tormenta" | "curva"`. Los dibuja engine/iconos.js, compartido con los largos.
+function dibujaVivo(s, t, ink, dk) {
+  const ph = Math.max(0, t - s.t0), acc = s.icon_tone ? toneC(s.icon_tone) : (dk ? B.mostaza : B.azul);
+  const cy = s.icon_y || 1330, k = ex(seg(t, s.t0 + .5, s.t0 + 1.2));
+  if (k <= 0) return;
+  C.save(); C.globalAlpha *= k;
+  if (s.vineta && typeof VINETA !== 'undefined' && VINETA[s.vineta]) {
+    VINETA[s.vineta](540, cy, s.icon_size || 520, ph, ink, acc);
+  } else if (s.icon && typeof ICON !== 'undefined' && ICON[s.icon]) {
+    const ic = ICON[s.icon], w = s.icon_size || 360, h = w / ic.ar;
+    scaleAt(540, cy, .86 + .14 * k);                    // entra creciendo, no apareciendo de golpe
+    ic.draw(540 - w / 2, cy - h / 2, w, h, acc, ink, ph);
+  }
+  C.restore();
+}
 
 // ---------------- TORNEO: una ronda por métrica y la tabla final (plan/torneo.md) ----------------
 // Cada fila: logo · nombre · barra proporcional · valor rotulado · puntos. Gana el mayor, salvo invert:true (PEG).
@@ -679,6 +708,61 @@ R.curva = (s, t) => {
     rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
 };
 
+// ---------------- PIE CHART: repartir un todo en sus partes ----------------
+// JP lo pidió por su nombre el 11 dic 2026 en la lista de lo que cuenta como visual.
+// Es la gráfica para "de cada 100 pesos, X se va en...". Para comparar cantidades entre sí
+// sigue mandando `columnas`: un pie con seis porciones no se lee y es el error clásico.
+// slices: [{name, value, tone?, text?}] · hole (0 = pastel macizo, .55 = dona)
+R.pie = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+
+  const sl = (s.slices || []).slice(0, 5); if (!sl.length) return;   // más de 5 porciones no se leen
+  const tot = sl.reduce((a, r) => a + Math.abs(r.value), 0) || 1;
+  const R_ = s.radius || 285, cx = 540, cy = Math.max(y + 180 + R_, 940);
+  const hole = s.hole == null ? .52 : s.hole;                        // dona por defecto: deja sitio al total
+  const PAL = [dk ? B0.azulClaro : B0.azul, B.mostaza, B.terracota, B.musgo, dk ? rgba(B.arena, .5) : B.g4];
+  const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 1.5));   // el pastel se BARRE, no aparece
+  let a0 = -Math.PI / 2;
+  sl.forEach((r, i) => {
+    const frac = Math.abs(r.value) / tot, a1 = a0 + frac * Math.PI * 2 * k;
+    if (a1 > a0) { C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, R_, a0, a1); C.closePath();
+      C.fillStyle = r.tone ? toneC(r.tone) : PAL[i % PAL.length]; C.fill();
+      C.strokeStyle = th === 'sand' ? B.arena : (dk ? B.azul : B.arena); C.lineWidth = 6; C.stroke(); }
+    a0 = a0 + frac * Math.PI * 2 * k;
+  });
+  if (hole > 0) {                                                    // el hueco, y el total dentro
+    C.beginPath(); C.arc(cx, cy, R_ * hole, 0, 7); C.fillStyle = bgColor(th); C.fill();
+    if (s.center) { const cs = fit(s.center, F.d, 800, 76, R_ * hole * 1.7, 34);
+      txt(s.center, cx, cy + (s.center_sub ? 0 : cs * .34), { f: F.d, w: 800, s: cs, al: 'center', c: ink, a: k });
+      if (s.center_sub) txt(s.center_sub, cx, cy + cs * .78,
+        { f: F.b, w: 500, s: fit(s.center_sub, F.b, 500, 30, R_ * hole * 1.7, 18), al: 'center', c: soft, a: k }); }
+  }
+  // Leyenda DEBAJO, una fila por porción: en 1080 px de ancho no caben etiquetas alrededor del pastel
+  // sin encimarse, que es justo lo que JP marcó el 11 dic.
+  let ly = cy + R_ + 96;
+  sl.forEach((r, i) => {
+    const kk = seg(t, t0 + .8 + i * .22, t0 + 1.4 + i * .22); if (kk <= 0) return;
+    C.save(); C.globalAlpha *= kk;
+    C.fillStyle = r.tone ? toneC(r.tone) : PAL[i % PAL.length]; rr(90, ly - 24, 34, 34, 10); C.fill();
+    const val = r.text != null ? r.text : Math.round(Math.abs(r.value) / tot * 100) + '%';
+    const vw = tw(val, F.d, 800, 42);
+    txt(val, 990, ly + 4, { f: F.d, w: 800, s: 42, al: 'right', c: ink });
+    const nm = r.name || '';
+    txt(nm, 146, ly + 4, { f: F.b, w: 500, s: fit(nm, F.b, 500, 38, 990 - vw - 190, 24), c: soft });
+    C.restore(); ly += 68;
+  });
+  if (s.note) { const tc = cueT(s, 'cue_note', 4.0);
+    rise(s.note, 90, Math.min(1660, ly + 44), seg(t, tc, tc + .6),
+      { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
 // ---------------- FÓRMULA: una cuenta DIBUJADA, no descrita ----------------
 // JP, 11 dic 2026: "o una fórmula... no puede haber solamente texto, tiene que haber algo".
 // La escena 3 del short de ese día decía "lo que cayó, entre lo que quedó" y la pintamos como
@@ -969,6 +1053,7 @@ function captions(t) {
 // ---------------- composición ----------------
 function drawScene(ctx, s, t) {
   C = ctx; C.setTransform(1, 0, 0, 1, 0, 0); C.globalAlpha = 1;
+  if (typeof iconosCtx === 'function') iconosCtx(ctx);   // engine/iconos.js dibuja con el mismo contexto
   applyBrand(s);
   bg(s, t);
   C.save(); scaleAt(W / 2, H / 2, 1 + .018 * seg(t, s.t0, s.t1)); // deriva lenta de cámara
