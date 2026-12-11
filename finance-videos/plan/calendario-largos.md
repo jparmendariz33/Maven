@@ -928,4 +928,11 @@ algo concreto que prometer. Lo que el short deja fuera a propósito y el largo t
 - **Los beneficios por nivel de Visa**, verificados el 10 dic en visa.com.mx. Mastercard sigue pendiente:
   su sitio rechaza el acceso automatizado.
 
-El guion viejo del puntocom se queda en `largos/2026-12-13/guion.md` como banco de ideas para otro domingo.
+El guion viejo del puntocom se quedó en `largos/2026-12-13/guion-puntocom-banco.md` como banco de ideas
+para otro domingo (renombrado el 11 dic 2026, cuando se escribió el guion nuevo).
+
+**Guion nuevo escrito el 11 dic 2026** (`largos/2026-12-13/guion.md`): 34 escenas, 849 palabras, 7:04 con
+la voz de JP. Primera puerta abierta, esperando el OK. Todas las cifras salen del PDF oficial de Banxico
+"Indicadores Básicos de Tarjetas de Crédito, datos a junio de 2025", leído completo; **se descartaron**
+las cifras de prensa 22.82 / 36.29 / 51.34 del bimestre ene-feb 2026 porque los medios no coinciden y no
+se pudo abrir el SIE.

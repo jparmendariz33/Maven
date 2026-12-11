@@ -1,100 +1,71 @@
-# Fuentes · Largo del 13 de diciembre de 2026 · La burbuja puntocom
+# Fuentes · Largo del domingo 13 de diciembre de 2026
 
-Bajadas y verificadas el **7 de diciembre de 2026**. Cada cifra se puede reproducir con el comando
-que viene abajo.
+**Tema:** Cómo elegir tu tarjeta de crédito y cómo sacarle el mayor provecho.
 
-## Índice Nasdaq Composite (^IXIC)
+## Fuente primaria principal
 
-Serie diaria de cierres, Yahoo Finance:
+**Banco de México · "Indicadores Básicos de Tarjetas de Crédito. Datos a junio de 2025"**
+(publicado en cumplimiento del artículo 4 Bis 2 de la Ley para la Transparencia y Ordenamiento de
+los Servicios Financieros). Es el reporte más reciente de la serie: se bajó el PDF y se leyó el texto
+completo el 11 de diciembre de 2026.
+https://www.banxico.org.mx/publicaciones-y-prensa/rib-tarjetas-de-credito/
 
-```
-python3 scripts/fetch_series.py "^IXIC" 1999-01-01 1d salida.json
-python3 scripts/fetch_series.py "^IXIC" 1995-01-01 1mo salida.json
-```
+| Dato | Cifra | Dónde está en el PDF |
+|---|---|---|
+| Tarjetas de la cartera comparable | 26,517,380 (26.5 millones) | Cuadro 1 y p. 11 |
+| Saldo de crédito otorgado | $556,086 millones | Cuadro 1 |
+| **Clientela totalera** | **57.9%** de las tarjetas | p. 13, Gráfica 4a |
+| Clientela no-totalera | 42.1% (11,160,523 tarjetas) · 64.3% del saldo | p. 13 y Cuadro 1 |
+| Definición de totalero | *"La clientela totalera es aquella que, en el periodo considerado, no generó intereses a tasa ordinaria ni a tasa preferencial."* | nota al pie 24 |
+| TEPP, toda la clientela | **23.9%** | Cuadro 1 y Cuadro 3 |
+| TEPP, clientela no-totalera | **37.1%** | Cuadro 1 |
+| TEPP, no-totalera **sin promociones** | **52.7%** | p. 26 |
+| Tasa efectiva de la clientela totalera | **nula (cero)** | p. 11 |
+| Saldo no-totalero a tasas ≥ 50% | 28.7% del saldo | p. 14 |
+| Anualidad promedio, toda la clientela | **$567** | Cuadro 1 |
+| Anualidad promedio Clásica / Oro / Platino | **$415 / $525 / $1,646** | Cuadro 1 |
+| TEPP por nivel, toda la clientela | Clásica 25.8% · Oro 25.4% · Platino 18.8% | Cuadro 1 |
+| TEPP por nivel, no-totalera | Clásica 41.4% · Oro 39.7% · Platino 27.8% | Cuadro 1 |
+| Límite de crédito promedio | Clásica $42,715 · Oro $76,899 · Platino $204,621 | Cuadro 1 |
+| Reparto de tarjetas | Clásicas 57.3% · Oro 33.2% · Platino 9.4% | p. 11 y Cuadro 1 |
+| Comportamiento de pago (no-totaleros) | 24.2% pagó el mínimo · 70.8% pagó más del mínimo · 5.0% no alcanzó el mínimo | nota al pie 26 |
+| Saldo contratado a meses sin intereses (toda la clientela) | 27.2% | Cuadro 2 |
+| Pago mínimo, fórmula legal | 1.5% del saldo revolvente + intereses e IVA, **o** 1.25% de la línea de crédito, el que resulte mayor | p. 10, Reglas de pago mínimo |
 
-| Dato | Cifra |
-|---|---|
-| Cierre del 2 de enero de 1995 | 755.20 |
-| **Máximo de cierre: 10 de marzo de 2000** | **5,048.62** |
-| Multiplicador 1995 → pico | ×6.68 (se dice "seis punto siete") |
-| **Mínimo de cierre: 9 de octubre de 2002** | **1,114.11** |
-| Caída pico → fondo | **−77.93%** |
-| Primer cierre por encima del máximo: **23 de abril de 2015** | 5,056.06 |
-| Tiempo en recuperar | **15.1 años** |
+**Nota sobre una cifra que NO se usó:** en la prensa del 9 de diciembre de 2026 circularon 22.82%,
+36.29% y 51.34%, atribuidas al cuadro CF840 del SIE de Banxico para el bimestre enero–febrero de 2026.
+No pude abrir el SIE para confirmarlas y los medios no coinciden entre sí (51.20 vs. 51.34). Por la
+regla del número que no se puede verificar, el video **no las usa**: usa las del reporte oficial de
+junio de 2025, que sí leí completo.
 
-De $10,000 al pico quedaban $2,207 en el fondo (10,000 × 0.2207). **Va rotulado `ilustrativo`**: es
-aritmética sobre el índice, no el rendimiento de un producto real.
+## Otras fuentes
 
-## Amazon (AMZN)
+| Dato | Fuente | Estado |
+|---|---|---|
+| Cetes 28 días **6.20%** | Banxico, subasta del 8 de diciembre de 2026 | Verificado (es el mismo dato de la historia 3D del jueves) |
+| Visa Digital Concierge · Sala Visa Infinite T1 del AICM con hasta 10 accesos al año, según el nivel | visa.com.mx, consultado el 10 de diciembre de 2026 | Verificado |
+| Mastercard: beneficios por nivel | — | **No se usa.** Su sitio rechaza el acceso automatizado y no conseguí fuente primaria. El video habla de niveles en general y solo cita a Visa, que sí está verificada |
 
-Precios: misma serie diaria de Yahoo, **ajustados por splits** (incluye el 20:1 de 2022; por eso el
-pico sale en $5.33 y no en los ~$106 nominales de 1999). El porcentaje no cambia con el ajuste.
+## Cálculos propios (todos con su supuesto en pantalla)
 
-| Dato | Cifra |
-|---|---|
-| Máximo: 10 de diciembre de 1999 | $5.33 |
-| Mínimo: 28 de septiembre de 2001 | $0.30 |
-| Caída | **−94.4%** |
-| Volvió a su máximo: 23 de octubre de 2009 | **9.9 años** |
-| Cierre del 4 de diciembre de 2026 | $254.52 = **×47.8** sobre el pico de 1999 |
+| Cálculo | Operación | Supuesto rotulado en pantalla |
+|---|---|---|
+| Rendimiento del dinero que no sale | $6,500 × 6.20% = **$403 al año** | `Supone un saldo promedio de $6,500 a 28 días` |
+| Puntos de un gasto normal | $8,000 × 12 × 1% = **$960 al año** | `Supone $8,000 al mes y 1 punto por cada $100` |
+| Suma contra la anualidad promedio | $403 + $960 = $1,363 − $567 = **+$796** | `Anualidad promedio de Banxico, junio de 2025` |
+| Gasto que una Platino necesita para pagarse sola | $1,646 ÷ 1% ÷ 12 = **$13,717 al mes** | `Supone 1 punto por cada $100` |
 
-**Pérdida neta del año 2000 — fuente primaria:**
-SEC, formulario **10-K405** presentado el **23 de marzo de 2001**, número de acceso
-**0001032210-01-500087**, documento `d10k405.txt`.
-Estado de resultados: `Net loss ... $(1,411,273)` en miles de dólares = **$1,411 millones**.
-(El mismo estado da 1999: $(719,968) miles, y 1998: $(124,546) miles.)
-
-```
-https://www.sec.gov/Archives/edgar/data/1018724/000103221001500087/d10k405.txt
-```
-
-## Cisco (CSCO)
-
-| Dato | Cifra |
-|---|---|
-| Máximo: 27 de marzo de 2000 | $80.06 |
-| Mínimo: 8 de octubre de 2002 | $8.60 |
-| Caída | **−89.3%** |
-| Volvió a su máximo: **10 de diciembre de 2025** | **25.7 años** |
-| Cierre del 4 de diciembre de 2026 | $109.46 = **+36.7%** sobre el pico de 2000 |
-
-⚠️ **Los 25.7 años son de PRECIO, no de rendimiento total.** Cisco paga dividendo desde 2011, así
-que un inversionista que los reinvirtió recuperó antes. **En pantalla va `solo precio · sin
-dividendos`** en las dos escenas donde sale la cifra (la 1 y la 30). Sin esa marca, el número engaña.
-
-En el guion se dice "cuarenta por ciento más" por +36.7%: es redondeo hacia arriba de menos de cuatro
-puntos y la frase va acompañada del número exacto en pantalla.
-
-## Nvidia (NVDA)
-
-**Utilidad neta del año fiscal 2026, cerrado el 25 de enero de 2026: $120,067 millones de dólares.**
-
-Fuente primaria: SEC, datos XBRL del 10-K, concepto `us-gaap:NetIncomeLoss`.
-
-```
-https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/NetIncomeLoss.json
-```
-
-Para dar escala, del mismo origen: año fiscal 2024, $29,760 millones; 2025, $72,880 millones.
-
-## Lo que se buscó y NO se publica
-
-- **Múltiplos de valuación.** Para comparar "qué tan caro está" lo natural era el CAPE de Shiller.
-  Las fuentes consultadas el 7 de diciembre dan, para el mismo mes, **37.3 · 37.77 · 39.37 · 39.4**.
-  Por la regla del número que no se puede verificar, una dispersión así es alerta roja, no un dato.
-  Se bajó la hoja original de Robert Shiller
-  (`https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/ie_data.xls`,
-  autor `RShiller`) y está guardada en **septiembre de 2024**: sirve para el pico de 1999, no para
-  hoy. **Se omite toda comparación de múltiplos** y el video compara en cambio algo verificable: si
-  las empresas ganan dinero o no.
-- **"Cisco fue la empresa más valiosa del mundo en marzo de 2000."** Se cita en todos lados y es casi
-  seguro cierto, pero no se encontró fuente primaria. No se dice.
-- **Cuánto se invierte hoy en centros de datos.** Las estimaciones varían demasiado entre casas de
-  análisis. Se dice el hecho cualitativo, sin cifra.
+**Comprobaciones aritméticas:** 6,500 × 0.062 = 403.0 ✔ · 8,000 × 12 = 96,000; × 0.01 = 960 ✔ ·
+403 + 960 = 1,363 ✔ · 1,363 − 567 = 796 ✔ · 1,646 ÷ 0.01 = 164,600 ÷ 12 = 13,716.7 ✔ ·
+57.9 + 42.1 = 100 ✔ · 24.2 + 70.8 + 5.0 = 100 ✔ · 57.3 + 33.2 + 9.4 = 99.9 (el resto son Básicas, 0.06%) ✔
 
 ## Conflicto de interés
 
-- `plan/clientes-agencia.md` está vacío: ninguna de las empresas del video es cliente de la agencia.
-- `plan/posiciones-jp.md` lista GAP y Mercado Libre. **Ninguna sale en este video**, así que no hay
-  nada que declarar en pantalla.
-- Las tres empresas nombradas (Amazon, Cisco, Nvidia) cotizan en bolsa, como pide la regla.
+La tabla de `plan/clientes-agencia.md` **está vacía** (sigue con el renglón `_(llenar)_`), así que no
+puedo confirmar contra ella que no haya relación comercial con un banco emisor, con Visa o con
+Mastercard: solo puedo decir que no hay ninguna declarada. **JP: si Costa Studio tiene o ha tenido
+como cliente a algún banco, a Visa o a Mastercard, dímelo y lo declaramos en voz y en la descripción.**
+
+A favor: el video no menciona ningún banco por nombre, no compara emisores y no recomienda ninguna
+tarjeta en particular. La única marca que aparece es Visa, y solo como fuente de un beneficio público
+de su propio sitio.
