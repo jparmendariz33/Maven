@@ -38,38 +38,36 @@
         98,
         100
       ],
-      "marks": [
-        {
-          "i": 11,
-          "label": "de 100 a 50 pesos",
-          "sub": "Cae 50%",
-          "tone": "down",
-          "cue": "mitad",
-          "dir": 1
-        },
-        {
-          "i": 20,
-          "label": "de 50 a 100 pesos",
-          "sub": "Sube 100%",
-          "tone": "up",
-          "cue": "doble",
-          "dir": 1
-        }
-      ],
       "source": "Aritmética · cálculo propio",
       "say": "Tu acción vale 100 pesos y cae a la mitad. ¿Cuánto tiene que subir para volver a los 100? No 50%. Necesita subir el doble.",
-      "base": 1250
+      "base": 1300,
+      "zones": [
+        {
+          "i0": 0,
+          "i1": 11,
+          "tone": "down",
+          "label": "−50%",
+          "sub": "de 100 a 50 pesos",
+          "cue": "mitad"
+        },
+        {
+          "i0": 11,
+          "i1": 23,
+          "tone": "up",
+          "label": "+100%",
+          "sub": "de 50 a 100 pesos",
+          "cue": "doble"
+        }
+      ]
     },
     {
-      "type": "statement",
-      "theme": "blue",
+      "type": "photo",
       "kicker": "y casi nadie la hace",
-      "text": "Parece que se cancelan.",
-      "emphasis": "cancelan",
-      "sub": "Una caída y una subida del mismo número no empatan.",
-      "icon": "moneda",
-      "icon_tone": "accent",
-      "say": "Y es una cuenta que casi nadie hace cuando ve los números en rojo, porque parece que una caída y una subida iguales se cancelan."
+      "say": "Y es una cuenta que casi nadie hace cuando ve los números en rojo, porque parece que una caída y una subida iguales se cancelan.",
+      "layout": "full",
+      "image": "images/cuenta.jpg",
+      "title": "Parece que se cancelan.",
+      "caption": "Una caída y una subida del mismo número no empatan."
     },
     {
       "type": "formula",
@@ -160,15 +158,13 @@
       "say": "Mira el caso extremo. Una acción que cae 90% te deja 10 pesos de cada 100. Para volver, esos 10 tienen que multiplicarse por diez."
     },
     {
-      "type": "statement",
-      "theme": "blue",
+      "type": "photo",
       "kicker": "lo primero que se mira",
-      "text": "Cuánto aguanta caer.",
-      "emphasis": "aguanta",
-      "sub": "No cuánto puede ganar.",
-      "icon": "escudo",
-      "icon_tone": "up",
-      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar. Es cuánto aguanta caer."
+      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar. Es cuánto aguanta caer.",
+      "layout": "full",
+      "image": "images/graficas.jpg",
+      "title": "Cuánto aguanta caer.",
+      "caption": "No cuánto puede ganar."
     },
     {
       "type": "outro",

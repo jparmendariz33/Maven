@@ -505,16 +505,32 @@ function lineChart(s, t, pts, box, opt) {
   if (t < K[0][0]) p = 0;
   const m = Math.floor(p), fr = p - m;
   const head = m < n - 1 ? [lerp(px(m), px(m + 1), fr), lerp(py(vals[m]), py(vals[m + 1]), fr)] : [px(n - 1), py(vals[n - 1])];
-  // área
-  const g = C.createLinearGradient(0, box.y0, 0, box.y1); g.addColorStop(0, rgba(B.azul, .35)); g.addColorStop(1, rgba(B.azul, 0));
-  C.beginPath(); C.moveTo(px(0), box.y1); for (let i = 0; i <= m; i++) C.lineTo(px(i), py(vals[i])); C.lineTo(head[0], head[1]); C.lineTo(head[0], box.y1); C.closePath(); C.fillStyle = g; C.fill();
-  // línea (tramos de bajada en terracota si opt.tone)
+  // ÁREA. Con `zones` el relleno se parte en tramos de color: el de la caída en rojo y el de la
+  // recuperación en verde, que es la gráfica que pidió JP el 11 dic 2026 ("toda la gráfica de
+  // color rojo... y del punto rojo en adelante, verde"). Sin zonas, el azul de siempre.
+  const zonaDe = i => (opt.zones || []).find(z => i > z.i0 && i <= z.i1);
+  const area = (i0, i1, col) => {
+    const hasta = Math.min(i1, m); if (hasta < i0 && p < i0) return;
+    C.beginPath(); C.moveTo(px(i0), box.y1);
+    for (let i = i0; i <= hasta; i++) C.lineTo(px(i), py(vals[i]));
+    if (p > i0 && p < i1) C.lineTo(head[0], head[1]), C.lineTo(head[0], box.y1);
+    else C.lineTo(px(Math.min(i1, Math.max(i0, Math.floor(p)))), box.y1);
+    C.closePath();
+    const g = C.createLinearGradient(0, box.y0, 0, box.y1);
+    g.addColorStop(0, rgba(col, .42)); g.addColorStop(1, rgba(col, .06));
+    C.fillStyle = g; C.fill();
+  };
+  if (opt.zones && opt.zones.length) opt.zones.forEach(z => area(z.i0, z.i1, toneC(z.tone)));
+  else area(0, n - 1, B.azul);
+  // línea: el color lo manda la zona; sin zonas, los tramos de bajada en terracota
   C.lineCap = 'round'; C.lineJoin = 'round';
   for (let i = 1; i <= Math.ceil(p); i++) {
     const k = i <= m ? 1 : fr; if (k <= 0) continue;
     const x0 = px(i - 1), y0 = py(vals[i - 1]), x1 = lerp(x0, px(i), k), y1 = lerp(y0, py(vals[i]), k);
+    const z = zonaDe(i);
     const dn = opt.toneSegments && vals[i] < vals[i - 1] * (1 - (opt.toneThreshold || 0));
-    C.strokeStyle = dn ? B.terracota : B.negro; C.lineWidth = opt.thick || 5; C.beginPath(); C.moveTo(x0, y0); C.lineTo(x1, y1); C.stroke();
+    C.strokeStyle = z ? toneC(z.tone) : dn ? B.terracota : B.negro;
+    C.lineWidth = opt.thick || 5; C.beginPath(); C.moveTo(x0, y0); C.lineTo(x1, y1); C.stroke();
   }
   if (opt.dots) for (let i = 0; i <= m; i++) { C.fillStyle = B.negro; C.beginPath(); C.arc(px(i), py(vals[i]), 6, 0, 7); C.fill(); }
   // cabeza
@@ -712,8 +728,23 @@ R.curva = (s, t) => {
   const marks = (s.marks || []).map(m => ({ ...m, i: Math.max(0, Math.min(pts.length - 1, m.i | 0)),
     t: typeof m.cue === 'number' ? m.cue : s.t0 + 1.5 }));
   const endT = typeof s.cue_end === 'number' ? s.cue_end : Math.max(s.t0 + 1, ...marks.map(m => m.t)) + 1.1;
-  const G = lineChart(s, t, pts, box, { marks, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
-    toneSegments: true, thick: s.thick || 7, dots: !!s.dots });
+  // ZONAS: tramos de la curva con su propio color y su propia etiqueta. La etiqueta vive DENTRO
+  // del ancho de su zona, sin línea de conexión, así que no hay forma de que cruce la de al lado
+  // (JP, 11 dic 2026: "no pueden interrumpir nada los data labels de otro").
+  const zones = (s.zones || []).map(z => ({ ...z,
+    i0: Math.max(0, Math.min(pts.length - 1, z.i0 | 0)),
+    i1: Math.max(0, Math.min(pts.length - 1, z.i1 | 0)),
+    t: typeof z.cue === 'number' ? z.cue : s.t0 + 1.2 }));
+  const G = lineChart(s, t, pts, box, { marks, zones, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
+    toneSegments: !zones.length, thick: s.thick || 7, dots: !!s.dots });
+  zones.forEach(z => {
+    const k = seg(t, z.t, z.t + .5); if (k <= 0) return;
+    const xa = G.px(z.i0), xb = G.px(z.i1), cx = (xa + xb) / 2, w = Math.max(160, xb - xa - 30), col = toneC(z.tone);
+    if (z.label) rise(z.label, cx, box.y1 - 54, k,
+      { f: F.d, w: 800, s: fit(z.label, F.d, 800, 76, w, 40), al: 'center', c: col });
+    if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
+      { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
+  });
   let row = 0;
   marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]),
     { ...m, minY: box.y0 - 110, row: (m.dir || 1) > 0 ? row++ : 0 }, m.dir || 1, toneC(m.tone)));
