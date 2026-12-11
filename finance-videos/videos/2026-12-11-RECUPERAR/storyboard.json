@@ -1,6 +1,6 @@
 {
   "ticker": "RECUPERAR",
-  "title": "Por qué una caída de 50% no se arregla con una subida de 50%",
+  "title": "Si tu acción cae 90%, ¿cuánto tiene que subir para volver?",
   "host": {
     "outfit": "sueter",
     "accessory": "lentes"
@@ -8,46 +8,54 @@
   "scenes": [
     {
       "type": "hook",
-      "kicker": "EDUCATIVO · ARITMÉTICA DE LA BOLSA",
-      "title": "Cae 50% y sube 50%",
-      "value": -50,
-      "decimals": 0,
-      "unit": "%",
-      "tone": "down",
-      "caption": "y NO estás igual: quedas en 75 de los 100 que tenías · te falta una cuarta parte",
-      "cue_value": "cae",
-      "host": {
-        "act": "senala",
-        "mood": "down",
-        "pos": "br"
-      },
-      "say": "Una acción cae 50%. Al día siguiente sube 50%. Y no estás donde empezaste: te falta una cuarta parte.",
-      "source": "Aritmética · cálculo propio",
+      "theme": "negro",
       "bg_image": "images/tablero.jpg",
       "bg_full": true,
       "focus": [
-        0.45,
-        0.55
+        0.35,
+        0.6
       ],
-      "theme": "negro"
+      "kicker": "EDUCATIVO · ARITMÉTICA DE LA BOLSA",
+      "title": "Tu acción cae 90%",
+      "value": 900,
+      "decimals": 0,
+      "unit": "%",
+      "signed": true,
+      "tone": "up",
+      "caption": "es lo que tiene que subir para que vuelvas a estar igual · casi todos dicen 90%",
+      "cue_value": "dicen",
+      "host": {
+        "act": "piensa",
+        "mood": "down",
+        "pos": "br"
+      },
+      "say": "Tu acción cae 90%. ¿Cuánto tiene que subir para que vuelvas a estar igual? Casi todos dicen 90%. Son 900%.",
+      "source": "Aritmética · cálculo propio"
     },
     {
       "type": "statement",
-      "kicker": "POR QUÉ PASA",
-      "text": "No se miden sobre lo mismo",
-      "emphasis": "lo mismo",
+      "theme": "blue",
+      "kicker": "Y NO ES UN CASO RARO",
+      "text": "Pasa con cualquier caída",
+      "emphasis": "cualquier",
       "size": 76,
-      "sub": "El 50% que baja se mide sobre 100. El 50% que sube se mide sobre 50.",
-      "say": "El porcentaje que baja y el que sube no se miden sobre lo mismo."
+      "sub": "Te lo enseño con una más fácil.",
+      "say": "Y pasa con cualquier caída. Te lo enseño con una más fácil.",
+      "bg_image": "images/tablero.jpg",
+      "focus": [
+        0.2,
+        0.45
+      ]
     },
     {
       "type": "statement",
       "kicker": "EL EJEMPLO MÁS SIMPLE",
       "text": "De 100 pesos quedan 50",
       "emphasis": "50",
-      "size": 72,
-      "sub": "100 pesos es un ejemplo ilustrativo",
-      "say": "Pones 100 pesos y pierdes la mitad. Te quedan 50."
+      "size": 76,
+      "sub": "Pierdes la mitad · 100 pesos es un ejemplo ilustrativo",
+      "say": "Pones 100 pesos y pierdes la mitad. Te quedan 50.",
+      "theme": "negro"
     },
     {
       "type": "statement",
@@ -56,24 +64,24 @@
       "emphasis": "duplicarse",
       "size": 68,
       "sub": "Y duplicar es subir 100%, no 50%.",
-      "say": "Para volver a los 100, esos 50 tienen que duplicarse… y duplicar es subir 100%, no 50%."
-    },
-    {
-      "type": "statement",
-      "kicker": "LA REGLA",
-      "text": "Necesita subir 100%",
-      "emphasis": "100%",
-      "size": 80,
-      "sub": "Una caída de 50% no se arregla con otro 50%.",
-      "say": "Así que una caída de 50% no se arregla con otro 50%. Necesita 100%."
+      "say": "Para volver a los 100, esos 50 tienen que duplicarse… y duplicar es subir 100%, no 50%.",
+      "theme": "blue",
+      "bg_image": "images/tablero.jpg",
+      "focus": [
+        0.7,
+        0.6
+      ]
     },
     {
       "type": "ranking",
+      "theme": "blue",
       "kicker": "LO QUE CUESTA VOLVER",
       "title": "Cuánto tiene que subir para volver",
       "sub": "La fórmula: lo que cayó ÷ lo que quedó",
       "suffix": "%",
       "bar": "verde",
+      "bar_x": 330,
+      "bar_w": 420,
       "rows": [
         {
           "name": "Cae 20%",
@@ -86,36 +94,84 @@
         {
           "name": "Cae 80%",
           "value": 400
-        },
-        {
-          "name": "Cae 90%",
-          "value": 900
         }
       ],
       "note": "Aritmética · cálculo propio · funciona con cualquier caída",
-      "say": "Y entre más honda la caída, más se abre la cuenta. Una de 20% se recupera con 25%. Una de 80% necesita 400%. Una de 90% necesita 900%.",
-      "theme": "blue"
+      "say": "Entre más honda la caída, más se abre la cuenta. Una de 20% se arregla con 25%. Una de 80% necesita 400%."
+    },
+    {
+      "type": "metric",
+      "theme": "negro",
+      "kicker": "Y LA MÁS HONDA DE TODAS",
+      "label": "Cae 90%",
+      "fullname": "Lo que tiene que subir para que vuelvas a estar igual",
+      "value": 900,
+      "decimals": 0,
+      "suffix": "%",
+      "explain": "De cada 100 te quedan 10. Para volver a 100, esos 10 tienen que multiplicarse por diez.",
+      "scale": {
+        "min": 0,
+        "max": 900,
+        "bands": [
+          [
+            0,
+            100,
+            "Se recupera",
+            "accent"
+          ],
+          [
+            100,
+            400,
+            "Cuesta",
+            "up"
+          ],
+          [
+            400,
+            900,
+            "Casi imposible",
+            "down"
+          ]
+        ]
+      },
+      "verdict": "Casi imposible",
+      "verdict_tone": "down",
+      "cue_value": "noventa",
+      "say": "Y la de 90%, 900%."
     },
     {
       "type": "statement",
-      "kicker": "POR QUÉ IMPORTA",
-      "text": "La pérdida es lineal. La recuperación, no.",
-      "emphasis": "no",
-      "size": 68,
-      "sub": "Lo que tienes que recuperar crece mucho más rápido que lo que perdiste.",
-      "say": "Eso es lo que hace tan caro perder mucho: lo que tienes que recuperar crece mucho más rápido que lo que perdiste."
+      "theme": "negro",
+      "kicker": "POR QUÉ NUNCA EMPATAN",
+      "text": "Baja sobre todo. Sube sobre lo poquito que quedó.",
+      "emphasis": "lo poquito",
+      "size": 62,
+      "sub": "El mismo porcentaje, medido sobre dos cosas distintas.",
+      "say": "Porque el porcentaje que baja se mide sobre todo lo que tenías, y el que sube se mide sobre lo poquito que quedó.",
+      "bg_image": "images/tablero.jpg",
+      "focus": [
+        0.5,
+        0.25
+      ]
     },
     {
       "type": "statement",
       "kicker": "LO PRIMERO QUE SE MIRA",
       "text": "Cuánto aguanta caer",
       "emphasis": "aguanta caer",
-      "size": 80,
+      "size": 84,
       "sub": "No cuánto puede ganar.",
-      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer."
+      "say": "Por eso lo primero que se mira en un portafolio no es cuánto puede ganar… es cuánto aguanta caer.",
+      "theme": "blue"
     },
     {
       "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.8,
+        0.4
+      ],
       "question_a": "¿Ganar más…",
       "question_b": "…o caer menos?",
       "cue_a": "prefieres",
@@ -123,7 +179,7 @@
       "host": {
         "act": "cierre",
         "mood": "neutral",
-        "pos": "bl"
+        "pos": "br"
       },
       "sources": "Aritmética · cálculo propio",
       "say": "¿Y tú qué prefieres: ganar más, o caer menos?"

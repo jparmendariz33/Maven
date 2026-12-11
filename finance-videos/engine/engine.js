@@ -361,7 +361,9 @@ R.ranking = (s, t) => {
   const rows = (s.rows || []).slice(0, 5);
   const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
   const y0 = Math.round(yW + 86), H2 = 152, x0 = 90, hasLogo = rows.some(r => r.logo);
-  const bx = hasLogo ? 530 : 470, bw = hasLogo ? 190 : 250;   // la barra arranca DESPUÉS del nombre, nunca encima
+  // `bar_x` / `bar_w` ensanchan la barra cuando la lámina compara un rango muy ancho (25% contra 900%):
+  // con el ancho por defecto las filas chicas quedan en nada y la gráfica se ve vacía (JP, 11 dic 2026).
+  const bx = s.bar_x || (hasLogo ? 530 : 470), bw = s.bar_w || (hasLogo ? 190 : 250);   // la barra arranca DESPUÉS del nombre, nunca encima
   rows.forEach((r, i) => {
     const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .45, k = ex(seg(t, tc, tc + .5)); if (k <= 0) return;
     const y = y0 + i * H2, neg = r.value < 0;
@@ -630,13 +632,14 @@ R.metric = (s, t) => {
   if (kg <= 0) return;
   C.save(); C.globalAlpha *= kg;
   (sc.bands || []).forEach((b, i) => { const xa = X_(b[0]), xb = X_(b[1]); C.fillStyle = b[3] ? toneC(b[3]) : [B.musgo, B.mostaza, B.terracota][i % 3];
-    rr(xa + 3, gy - 10, (xb - xa - 6) * ex(kg), 20, 10); C.fill();
-    txt(b[2], (xa + xb) / 2, gy + 64, { f: F.b, w: 700, s: 30, al: 'center', c: B.g3 }); });
-  if (sc.ref) { const xr = X_(sc.ref.value); C.fillStyle = B.negro; C.fillRect(xr - 1.5, gy - 36, 3, 72);
-    txt(sc.ref.label, xr, gy - 52, { f: F.b, w: 500, s: 26, al: 'center', c: B.g3 }); }
+    rr(xa + 3, gy - 14, (xb - xa - 6) * ex(kg), 28, 14); C.fill();
+    txt(b[2], (xa + xb) / 2, gy + 70, { f: F.b, w: 700, s: 34, al: 'center', c: dkM ? rgba(B.arena, .82) : B.g3 }); });
+  if (sc.ref) { const xr = X_(sc.ref.value); C.fillStyle = dkM ? B.arena : B.negro; C.fillRect(xr - 1.5, gy - 36, 3, 72);
+    txt(sc.ref.label, xr, gy - 52, { f: F.b, w: 500, s: 26, al: 'center', c: dkM ? rgba(B.arena, .82) : B.g3 }); }
   const tm = tg + .5, km = eio(seg(t, tm, tm + 1.3)), xm = lerp(gx0, X_(s.value), km);
-  C.fillStyle = B.negro; C.beginPath(); C.moveTo(xm, gy - 22); C.lineTo(xm - 18, gy - 52); C.lineTo(xm + 18, gy - 52); C.closePath(); C.fill();
-  C.fillStyle = B.arena; C.strokeStyle = B.negro; C.lineWidth = 5; C.beginPath(); C.arc(xm, gy, 20, 0, 7); C.fill(); C.stroke();
+  const mk = dkM ? B.arena : B.negro;                                  // sobre fondo oscuro la aguja va en arena, no en negro
+  C.fillStyle = mk; C.beginPath(); C.moveTo(xm, gy - 22); C.lineTo(xm - 18, gy - 52); C.lineTo(xm + 18, gy - 52); C.closePath(); C.fill();
+  C.fillStyle = dkM ? B.mostaza : B.arena; C.strokeStyle = mk; C.lineWidth = 5; C.beginPath(); C.arc(xm, gy, 22, 0, 7); C.fill(); C.stroke();
   if (s.verdict && km > .98) rise(s.verdict, 90, 1430, seg(t, tm + 1.3, tm + 1.8), { f: F.s, w: 400, s: 72, c: toneC(s.verdict_tone || 'blue') });
   C.restore();
 };
