@@ -1,0 +1,15 @@
+Tu acción vale 100 pesos y cae a la mitad. ¿Cuánto tiene que subir para volver a los 100? No 50%. Necesita subir el doble.
+
+Y es una cuenta que casi nadie hace cuando ve los números en rojo, porque parece que una caída y una subida iguales se cancelan.
+
+La regla cabe en una línea: lo que cayó, dividido entre lo que quedó. Esa división es todo el truco.
+
+Si cae un tercio, le basta con subir 50%. Si cae la mitad, necesita 100%. Y dos tercios ya piden 200%.
+
+Porque el porcentaje que baja se mide sobre todo lo que tenías, y el que sube se mide sobre lo poquito que quedó.
+
+Mira el caso extremo. Una acción que cae 90% te deja 10 pesos de cada 100. Para volver, esos 10 tienen que multiplicarse por diez.
+
+Por eso lo primero que se mira en un portafolio no es cuánto puede ganar. Es cuánto aguanta caer.
+
+¿Y tú qué prefieres: ganar más, o caer menos? Déjamelo en los comentarios, que de eso aprendemos todos.

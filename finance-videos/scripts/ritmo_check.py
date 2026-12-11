@@ -24,6 +24,19 @@ Por qué el mínimo son 7 s y no 5: a 150 palabras/min (el ritmo cómodo del can
 la escena cambia antes de que el ojo termine de leer el rótulo.
 """
 import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from no_voice import spoken
+
+
+def palabras(say):
+    """Cuántas palabras se DICEN de verdad.
+
+    Contar los tokens del guion subestima cualquier escena con cifras: "50%" es un token
+    y se dice "cincuenta por ciento", que son tres. Es la regla de los números del proyecto
+    ("nunca calcules tiempos por caracteres") aplicada aquí, y en la primera versión de este
+    script se me olvidó: una escena de "Cae 90%. Sube 900%" parecía de 4 palabras y son 10.
+    """
+    return sum(len(spoken(tok).split()) for tok in (say or '').split())
 
 MIN_SEC = 7.0          # duración mínima de una escena (JP, 11 dic 2026)
 WPM_META = 150.0       # ritmo cómodo: con esto se calculan los segundos estimados
@@ -61,7 +74,7 @@ def revisa(vdir, real=False):
         fuente = 'tiempos reales de la voz'
     else:
         sb = json.load(open(os.path.join(vdir, 'storyboard.json')))
-        escenas = [(s, len((s.get('say') or '').split()) / WPM_META * 60) for s in sb['scenes']]
+        escenas = [(s, palabras(s.get('say')) / WPM_META * 60) for s in sb['scenes']]
         fuente = f'estimado a {WPM_META:.0f} palabras/min'
 
     print(f'{len(escenas)} escenas · {fuente}\n')
@@ -69,7 +82,7 @@ def revisa(vdir, real=False):
     fallos = []
     total_w = total_d = 0.0
     for i, (s, d) in enumerate(escenas, 1):
-        w = len((s.get('say') or '').split())
+        w = palabras(s.get('say'))
         wpm = w / d * 60 if d > 0 else 0
         vis = visual_de(s)
         total_w += w

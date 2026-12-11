@@ -529,13 +529,24 @@ function pin(t, x, y, m, dir, col) {
   const k = seg(t, m.t, m.t + .45); if (k <= 0) return;
   let L = m.len || 120;
   if (dir < 0 && y - L - 90 < (m.minY || 0)) { L = y - (m.minY || 0) - 90; if (L < 45) { dir = 1; L = m.len || 120; } }
-  const len = (dir < 0 ? -1 : 1) * L;
+  let len = (dir < 0 ? -1 : 1) * L;
   C.save(); C.globalAlpha *= k;
+  if (dir > 0) len = Math.max(L, (1450 - (m.sub ? 42 : 0) - (m.row || 0) * 150) - 50 - y);
   C.strokeStyle = col; C.lineWidth = 2; C.setLineDash([6, 7]); C.beginPath(); C.moveTo(x, y); C.lineTo(x, y + len * ex(k)); C.stroke(); C.setLineDash([]);
   C.fillStyle = B.arena; C.strokeStyle = col; C.lineWidth = 4; C.beginPath(); C.arc(x, y, 10, 0, 7); C.fill(); C.stroke();
-  const al = x < 260 ? 'left' : x > 820 ? 'right' : 'center', tx = cl(x, 90, 990), ty = y + len + (dir < 0 ? -44 : 50);
-  rise(m.label, tx, ty, k, { f: F.d, w: 600, s: 38, al, c: col });
-  if (m.sub) rise(m.sub, tx, ty + (dir < 0 ? -48 : 42), seg(t, m.t + .15, m.t + .6), { f: F.b, w: 500, s: 27, al, c: B.g4 });
+  const al = x < 260 ? 'left' : x > 820 ? 'right' : 'center', tx = cl(x, 90, 990);
+  // El pie de fuente vive en y=1508: una etiqueta colgada hacia abajo se le echaba encima
+  // (JP, 11 dic 2026: cada cosa con su espacio medido). Se topa aquí, no escena por escena.
+  // Una etiqueta que cuelga NO flota donde caiga: baja a su carril, y cada etiqueta tiene el suyo
+  // (m.row). Con dos marcas colgando libres, las dos acababan en la misma banda y se encimaban.
+  const BOT = 1450 - (m.sub ? 42 : 0);
+  let ty = y + len + (dir < 0 ? -44 : 50);
+  if (dir > 0) ty = Math.max(y + 50, BOT - (m.row || 0) * 150);
+  // Y el ancho: a 38 px fijos, "de 50 a 100 pesos" alineado a la derecha se salía del lienzo.
+  const aw = al === 'center' ? Math.min(tx - 90, 990 - tx) * 2 : al === 'right' ? tx - 90 : 990 - tx;
+  rise(m.label, tx, ty, k, { f: F.d, w: 600, s: fit(m.label, F.d, 600, 38, aw, 24), al, c: col });
+  if (m.sub) rise(m.sub, tx, ty + (dir < 0 ? -48 : 42), seg(t, m.t + .15, m.t + .6),
+    { f: F.b, w: 500, s: fit(m.sub, F.b, 500, 27, aw, 18), al, c: B.g4 });
   C.restore();
 }
 
@@ -703,7 +714,9 @@ R.curva = (s, t) => {
   const endT = typeof s.cue_end === 'number' ? s.cue_end : Math.max(s.t0 + 1, ...marks.map(m => m.t)) + 1.1;
   const G = lineChart(s, t, pts, box, { marks, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
     toneSegments: true, thick: s.thick || 7, dots: !!s.dots });
-  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]), { ...m, minY: box.y0 - 110 }, m.dir || 1, toneC(m.tone)));
+  let row = 0;
+  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]),
+    { ...m, minY: box.y0 - 110, row: (m.dir || 1) > 0 ? row++ : 0 }, m.dir || 1, toneC(m.tone)));
   if (s.note) { const tc = cueT(s, 'cue_note', 3.4);
     rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
 };
@@ -725,7 +738,15 @@ R.pie = (s, t) => {
 
   const sl = (s.slices || []).slice(0, 5); if (!sl.length) return;   // más de 5 porciones no se leen
   const tot = sl.reduce((a, r) => a + Math.abs(r.value), 0) || 1;
-  const R_ = s.radius || 285, cx = 540, cy = Math.max(y + 180 + R_, 940);
+  // El pastel se ENCOGE hasta que la leyenda quepa encima del pie de fuente (y=1508).
+  // Con radio fijo, la primera fila de la leyenda caía justo sobre "Fuente: ..." (JP, 11 dic 2026:
+  // cada cosa necesita su espacio medido), y el radio no es un dato: es lo que sobra.
+  const LEG_BOT = 1460, cx = 540;
+  let R_ = s.radius || 285, cy = Math.max(y + 180 + R_, 940);
+  if (!s.radius) for (; R_ > 150; R_ -= 5) {
+    cy = Math.max(y + 180 + R_, 940);
+    if (cy + R_ + 96 + sl.length * 68 <= LEG_BOT) break;
+  }
   const hole = s.hole == null ? .52 : s.hole;                        // dona por defecto: deja sitio al total
   const PAL = [dk ? B0.azulClaro : B0.azul, B.mostaza, B.terracota, B.musgo, dk ? rgba(B.arena, .5) : B.g4];
   const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 1.5));   // el pastel se BARRE, no aparece
@@ -758,8 +779,10 @@ R.pie = (s, t) => {
     txt(nm, 146, ly + 4, { f: F.b, w: 500, s: fit(nm, F.b, 500, 38, 990 - vw - 190, 24), c: soft });
     C.restore(); ly += 68;
   });
-  if (s.note) { const tc = cueT(s, 'cue_note', 4.0);
-    rise(s.note, 90, Math.min(1660, ly + 44), seg(t, tc, tc + .6),
+  // La nota solo se dibuja si queda sitio por encima del pie de fuente: antes se estampaba
+  // a 1660 px, encima de la píldora del subtítulo.
+  if (s.note && ly + 44 <= LEG_BOT + 20) { const tc = cueT(s, 'cue_note', 4.0);
+    rise(s.note, 90, ly + 44, seg(t, tc, tc + .6),
       { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
 };
 
