@@ -1,1259 +1,1496 @@
-# Largo · CÓMO USAR TU TARJETA DE CRÉDITO · domingo 13 de diciembre de 2026
+# Guion de rodaje v6 — "Cómo usar una tarjeta de crédito en México"
+Largo del domingo **13 de diciembre de 2026** · 16:9 · **maqueta 3D** · 44 escenas · **801 palabras · 6:34** · 70 créditos de voz
 
-**Formato:** `/largo` (16:9, motor 2D `engine/long.js`) · 59 escenas · 1,637 palabras / 8,828 caracteres
-**Duración estimada:** **≈ 8 min 54 s** con voz de IA (Francisco, ~184 palabras/min, medido en el largo
-del aguinaldo). **Se pasa del formato** (720–850 palabras / 6–7 min) y es una excepción aprobada por JP el
-11 dic. Si se quiere recortar, el bloque que sale entero es el capítulo 3 (la tabla de Banxico, escenas
-28–39, −430 palabras → 6:30) y se va a un short entre semana.
-**Se publica:** domingo 13 de diciembre · **voz de IA: Francisco (vidIQ, `EK54is7sa3aPFLD9BwCC`)**, elegida
-por JP el 11 dic sobre Daniel, porque es la del largo del aguinaldo y la de la historia del jueves.
-**Costo de voz:** 9 bloques de 1,000 caracteres × 14 = **126 créditos**. No se gasta ninguno hasta el OK.
-**Estado:** 🚦 PRIMERA PUERTA — esperando OK. El `storyboard.json` anterior queda invalidado por esta versión.
+**Qué cambia respecto a la v5.** Todo. La v5 se descarta entera (queda en el scratchpad). Este guion:
 
-> ### Por qué existe esta versión (v5)
-> JP revisó la maqueta de la v4 y pidió que repasara el reglamento. Encontré ocho incumplimientos míos.
-> Los tres graves: **el guion no estaba en esta plantilla** (`plan/guion-de-rodaje.md`, obligatoria desde el
-> 27 nov); **llevaba la presentación de JP**, prohibida desde el 28 nov; y **no tenía una sola imagen real**,
-> cuando la skill pide de 10 a 20. Los otros cinco: faltaba la escena `personal`, el cierre no llevaba CTA al
-> siguiente video, no existía `youtube.md`, no se habían escrito los SFX, y **no había corrido
-> `keyword_research`**, que es obligatorio y que al correrlo cambió el título del video.
->
-> **Lo que cambió el título:** "cómo elegir tarjeta de crédito" tiene **volumen 0** (menos de 750 búsquedas
-> al mes). "**cómo usar tarjeta de crédito**" tiene volumen 68, la competencia más baja del grupo (34),
-> **33,580 búsquedas al mes** y **+64.3%** de crecimiento. El video se llama "cómo usar". Elegir es el
-> capítulo 3; usar es el resto.
->
-> **Conflicto de interés:** ninguno. JP confirmó el 11 dic que Costa Studio no tiene ni ha tenido como
-> cliente a ningún banco, ni a Visa, Mastercard o American Express. Queda en `plan/clientes-agencia.md`.
+1. **Se rehace con tus 20 notas del 13 dic**, una por una, anotadas escena por escena abajo.
+2. **Se rueda en 3D**, no en láminas 2D, reutilizando los mundos que ya construimos.
+3. **Baja de 8:54 a 6:34** (de 1,637 a 801 palabras). El cálculo no es a 184 ppm sino a **122 ppm
+   efectivos**, que es el ritmo medido del short del 10 de diciembre que ya aprobaste (177 palabras en
+   86.7 s con la misma voz de IA): incluye las pausas entre escenas y los golpes visuales. Al medirlo
+   como antes, a 184 ppm de lectura seca, darían 4:21, y el video saldría corto.
+4. Aplica las **dos reglas editoriales nuevas** (nada de atribuirle pensamientos al espectador;
+   nada de amarillismo fuera del título y del gancho) y las **tres leyes del 3D**.
+
+---
+
+## 1 · Las 20 notas, y dónde quedó cada una
+
+| # | Tu nota | Dónde se resuelve |
+|---|---|---|
+| 1 | Quitar de la escena 1 "beneficios, recompensas y tiempo" | E1 ya no los nombra |
+| 2 | Que el gancho **prometa** los 3 puntos, sin decirlos | E1–E2 |
+| 3 | Los 3 nombres salen hasta "te regresa tres cosas" | E6, una sola vez en todo el video |
+| 4 | Nada de assumptions ("no te estoy diciendo que gastes más") | Borrada. Regla anotada en `reglas/editorial.md` |
+| 5 | Quitar "realmente" | No aparece la palabra en todo el guion |
+| 6 | Prometer también el "qué hacer y qué no" | E4 |
+| 7 | Mantenerlo simple, sin choro | Ninguna escena pasa de 32 palabras |
+| 8 | Nada de "es tu dinero" | E8–E9 explican el mecanismo, no la metáfora |
+| 9 | "Devolverla completa" se entendía como devolver el plástico | Se dice **"pagar el total"**, nunca "devolver" |
+| 10 | "Eso que te presta, ¿quién?" | E10 lo dice con sujeto: *el banco, a través de tu tarjeta* |
+| 11 | Nada de "casi nadie sabe" / "aquí la gente lo hace mal" | Borradas. Regla anotada |
+| 12 | La fecha límite de pago no se explicaba | E13–E14, con el calendario en pantalla |
+| 13 | CONDUSEF y Banxico en el **footnote**, no narrados | Ninguna escena los nombra; van en la firma de pantalla |
+| 14 | La escena 10 ("ya compraste qué") no se entendía | Rehecha: E11–E12, una compra concreta de $3,000 |
+| 15 | "Cuando llega cuál fecha" | E14 dice la fecha con nombre y la señala |
+| 16 | Quitar la escena 12 | Quitada |
+| 17 | La anualidad no quedaba clara | E17–E18 |
+| 18 | "¿Cuál tasa?" — escenas 14, 15 y 16 incomprensibles | E19–E21, rehechas desde cero |
+| 19 | El costo total anual: decir qué es, sin citarlo | E22–E24 |
+| 20 | Faltan fotos y elementos, todo debe moverse | Es 3D: 7 mundos, las tres leyes |
 
 ---
 
 ## 2 · El ángulo y los titulares
 
-**Lo que dicen todos:** "las tarjetas de crédito son peligrosas, mejor paga con débito". Es por donde llega
-el espectador y es lo que el gancho contradice en los primeros tres segundos.
+**El ángulo.** No es "por qué deberías tener una tarjeta de crédito". Es **cómo funciona y cómo se usa**,
+explicado para alguien que llega sin nada de contexto. El gancho es el mismo del short del 10 de
+diciembre —si pagas todo con débito o con efectivo— pero aquí la promesa es el manual completo.
 
-**Lo que dice casi nadie, y es el cuerpo:** en México **57.9% de las tarjetas no pagan un solo peso de
-intereses**. Banxico las llama *clientela totalera* y mide su tasa efectiva en **cero**. O sea que la tarjeta
-no tiene una tasa, tiene dos, y cuál te toca la decides tú cada mes.
+**La búsqueda objetivo.** `cómo usar una tarjeta de crédito`, 33,580 búsquedas al mes en México,
+competencia 34, creciendo 64.3%. (`cómo elegir tarjeta de crédito`, que era el título de la v5, tiene
+volumen **0**.)
 
-**Las cifras donde las fuentes no coinciden (alerta roja):** el famoso "no uses más del 30% de tu límite".
-Ninguna fuente oficial mexicana lo publica y los secundarios se contradicen (30% contra 50%). **No se
-publica el número**; se publica el principio y la falta de fuente se convierte en una escena.
-
-**Por qué dura meses:** aquí no hay noticia. La mecánica no cambia y las proporciones de Banxico se mueven
-décimas al año. Lo único que caduca es la tabla de CAT, y por eso lleva su fecha en pantalla.
-
-**El motor narrativo:** *entiende el aparato → mira qué te devuelve → ve qué hay en el mercado → úsalo bien.*
-Es el orden que pidió JP y es el orden en que alguien lo necesita el lunes.
+**Puente.** La historia 3D del jueves 10 prometió en pantalla: *"Este domingo: cómo elegir tu tarjeta
+y cómo sacarle el mayor provecho."* Este largo es esa promesa.
 
 ---
 
 ## 3 · La tabla de verdad de los datos
 
-| Cifra o afirmación | Estado | Fuente | ¿Entra? |
+Todo sale de `fuentes.md`, que ya está verificado contra los PDF originales.
+
+| Dato que se dice | Valor | Fuente | Dónde se usa |
 |---|---|---|---|
-| 57.9% totalera / 42.1% no | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
-| Tasa efectiva de la clientela totalera: nula | Hecho medido | Banxico, RIB jun 2025, nota 24 | **Sí** |
-| TEPP 23.9% · 37.1% · 52.7% | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
-| Anualidad promedio del mercado: $567 | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
-| Límites promedio $42,715 / $76,899 / $204,621 | Hecho medido | Banxico, RIB jun 2025 | **Sí** |
-| 24.2% de los no-totaleros paga el mínimo | Hecho medido | Banxico, RIB jun 2025, nota 26 | **Sí** |
-| Anualidad y CAT de 14 tarjetas | Hecho reportado | Banxico, comparativos, **datos a junio de 2026** | **Sí, con la fecha en pantalla** |
-| "El CAT de publicidad no considera otros beneficios" | Cita literal | Banxico, nota 4 del comparativo | **Sí** |
-| Reembolso proporcional de la anualidad al cancelar | Obligación citada | Banxico, nota 5 del comparativo | **Sí** |
-| Definición de CAT | Cita literal | CONDUSEF, glosario | **Sí** |
-| "Utiliza la tarjeta que tenga el CAT más bajo" | Cita literal | CONDUSEF, nota 642 | **Sí** |
-| "Si eres totalero, la tasa no es un factor que te afecte" | Cita literal | CONDUSEF, nota 642 | **Sí** |
-| "Generalmente los bancos otorgan 20 días naturales" | Cita literal | CONDUSEF, glosario | **Sí** |
-| Los 50 días sin intereses | Cita literal, **ejemplo de compras** | CONDUSEF, nota 905 | **Sí, dicho como compras** |
-| "Práctica excepcional o para casos de emergencia" | Cita literal | CONDUSEF, nota 905 | **Sí** |
-| Disposición de efectivo: cobra comisión | Cita literal | CONDUSEF, glosario | **Sí** |
-| CVV dinámico sin costo | Verificado en sus páginas | BBVA · Santander, 11 dic 2026 | **Sí, sin nombrar bancos** |
-| $960 en puntos al año | **Cálculo propio** | Supuesto rotulado en pantalla | **Sí, rotulado** |
-| $403 de rendimiento al año | **Cálculo propio** | Supuesto rotulado en pantalla | **Sí, rotulado** |
-| "No uses más del 30% de tu límite" | **Sin fuente oficial** | — | **NO como número. Es la escena 48.** |
-| Comisiones por banco de CONDUSEF nota 642 | Dato de **dic 2015** | — | **NO. Once años viejo.** |
+| Tarjetas de crédito en México | 26,517,380 | Banxico, RIB jun 2025 | E5 |
+| Pagan el total cada mes | 57.9% | Banxico, RIB jun 2025 (nota 24) | E16 |
+| Anualidad promedio | $567 al año | Banxico, RIB jun 2025 | E17 |
+| Anualidad por tipo | Clásica $415 · Oro $525 · Platino $1,646 | Banxico, RIB jun 2025 | E18 |
+| Tasa efectiva promedio (clásicas) | 52.7% anual | Banxico, RIB jun 2025 (TEPP) | E21 |
+| Límite promedio por tipo | $42,715 · $76,899 · $204,621 | Banxico, RIB jun 2025 | E10 |
+| CAT más bajo de la tabla | 31.2% (Walmart INVEX) | Banxico, comparativo jun 2026 | E30 |
+| CAT más alto de la tabla | 217.1% (Plata) | Banxico, comparativo jun 2026 | E35 |
+| Cuántas veces más caro | 6.96 ≈ **siete veces** | 217.1 ÷ 31.2 | E35 |
+| Las 12 tarjetas de la tabla | ver §5 | Banxico, comparativo jun 2026 | E29–E34 |
 
-**Comprobaciones aritméticas escritas:**
-`57.9 + 42.1 = 100` ✓ · `24.2 + 75.8 = 100` ✓
-`$8,000 × 12 = $96,000 ÷ $100 = 960 puntos ≈ $960` ✓
-`$6,500 × 6.20% = $403` ✓ · `$960 + $403 = $1,363` ✓ · `$1,363 − $567 = $796` ✓
-**Ningún número va rotulado `ilustrativo`** (palabra prohibida): los dos cálculos propios llevan su supuesto
-escrito al lado, que es la regla que la sustituyó.
+**Lo que NO se dice porque no se pudo verificar:** ningún número de puntos por peso gastado, ningún
+valor en pesos de un punto, ningún número de accesos a salas de aeropuerto. Los beneficios se
+describen **en cualitativo** (E25–E28).
+
+**Conflicto de interés:** ninguno. Costa Studio nunca ha tenido como cliente a un banco, a Visa, a
+Mastercard ni a American Express (confirmado por JP el 11 dic 2026, anotado en `plan/clientes-agencia.md`).
+
+**Lo que no es:** este video no recomienda contratar ninguna tarjeta. Compara costos publicados.
 
 ---
 
-## 4 · El desglose por escena
+## 4 · Los siete mundos (todos reutilizados)
 
-**Convenciones de este documento (para no repetirlas 59 veces).** En 2D no hay cámara física: el "plano" es
-el **tipo de lámina** y el motor hace su propio empuje de 1.4% por escena, así que la columna CÁMARA solo se
-escribe cuando cambia algo más. Las **bandas** son tres y son fijas: *rótulo* (y 240–300), *cuerpo*
-(y 380–870) y *teleprompter* (y > 900, **intocable**). Ningún elemento pasa de x > 930 hacia el lado del
-anfitrión cuando el anfitrión está. Todo rótulo **entra con su escena y sale con ella**: el motor limpia el
-lienzo en cada corte, así que la regla L3.6 se cumple por construcción y solo se anota la salida cuando un
-elemento tiene que apagarse **antes** del final de su escena.
+| Mundo | De dónde sale | Escenas | Qué se le agrega |
+|---|---|---|---|
+| `tienda` | `2026-12-10-TARJETA-historia` | 1–4, 11–12 | La terminal pasa al centro del cuadro 16:9; entra una lavadora al pasillo |
+| `casa` | `2026-12-10-TARJETA-historia` | 5–10, 13–16 | Mesa baja con las piezas del ejemplo y un calendario de pared |
+| `pizarra` | `2026-11-14-JOBS-historia` (`board`) | 17–24 | Donde se explican anualidad, tasa y costo anual total |
+| `camino` | `2026-12-09-ESCALERA-100K` | 25–27 | Los 12 meses como escalones que sube |
+| `sala` | `2026-12-10-TARJETA-historia` | 28–30 | Sala de aeropuerto: puntos y beneficios |
+| `stage` | `2026-11-14-JOBS-historia` | 31–36 | La tabla comparativa, proyectada en la pantalla de atrás |
+| `calle` | `2026-12-10-TARJETA-historia` | 37–44 | El cierre: qué hacer y qué no, con la ciudad viva detrás |
 
-### GANCHO · escenas 1–4 · [00:00 – 00:22]
+**Las tres leyes, aplicadas aquí.** (1) Cada mundo declara su línea de mostrador / pared / borde de
+escenario y los personajes se colocan contra ella. (2) Cada mundo lleva mínimo cuatro cosas animadas
+que no son el protagonista, en direcciones distintas. (3) Cada número que dice la voz está en pantalla
+en el mismo segundo — por eso cada escena tiene abajo su casilla **DATOS DE ESTA ESCENA**.
 
-#### ESCENA 1 · `hook` · [00:00 – 00:07] · dur ~7 s · PLANO: lámina a sangre con foto de fondo
+---
+
+## 5 · El desglose por escena
+
+### ACTO 0 · EL GANCHO (0:00 – 0:30) · mundo `tienda`
+
+#### ESCENA 1 · gancho · [0:00 – 0:08] · dur ~8 s · PLANO: medio frontal del mostrador
+
 **NARRACIÓN**
-> «Cada vez que **pagas** con tu tarjeta de débito estás perdiendo beneficios, recompensas y tiempo. Y no te estás dando **cuenta**.»
+> «Si pagas todas tus compras con **tarjeta de débito**, o con **efectivo**, hay **tres cosas** que tu banco podría estar dándote cada mes y no te está dando.»
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.0 | Entra la foto de fondo en duotono azul | `bg_image`, alpha .46 |
-| +0.1 | Arranca la voz | sin silencio de cortesía |
-| +0.3 | Sube el título, línea por línea | `rise`, 0.1 s entre líneas |
-| +1.2 | Entra JP en 3D abajo a la izquierda | acto `saluda`, ánimo `up`, size 320 |
+**GUION DE TIEMPOS** · 0.0 arranca la voz, sin aire · 1.8 "tarjeta de débito" · 3.1 "efectivo" · 4.6 "tres cosas"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `COSTA STUDIO FINANCE · GUÍA COMPLETA` | rótulo | arena 70% | +0.1 | fin |
-| título | `Cada vez que pagas con débito, pierdes` | cuerpo | arena, *pierdes* en mostaza serif | +0.3 | fin |
-| subtítulo | `Tiempo, recompensas y beneficios que ya eran tuyos` | cuerpo | arena 75% | +0.9 | fin |
+| Rótulo | `Tres cosas que no estás recibiendo` | superior | negro | 4.6 | — |
+| Contador | `1 · 2 · 3` en placas vacías | inferior | mostaza | 5.4 | — |
+| Firma | logo + FINANCE + @jparmendariz | sup. izq. | negro | 0.0 | — |
 
-**ELEMENTOS Y ACCIONES**
-| Elemento | Entra | Qué hace | Sale | Capa |
-|---|---|---|---|---|
-| `foto_terminal` | +0.0 | fija, duotono | fin | fondo |
-| JP 3D | +1.2 | saluda a cámara una vez y baja la mano | fin | encima, `bl`, size 320 |
+**ELEMENTOS Y ACCIONES.** El protagonista está frente al mostrador. Saca **una tarjeta gris** (débito)
+y la pasa por la terminal; a los 3.1 s saca **billetes** y los deja en el mostrador. Las dos cosas
+quedan sobre la superficie, separadas, sin encimarse. A los 5.4 aparecen tres placas vacías flotando
+sobre el mostrador, no sobre él.
 
-**SFX** — `0.00` · *swoosh* de entrada · −14 dB. (1 de 7)
+**MUNDO VIVO.** Cajera detrás del mostrador (y solo ella detrás). Un figurante con carrito cruza de
+izquierda a derecha; otro con bolsa, de derecha a izquierda, más al fondo. Las seis pantallas de la
+pared rotan contenido desfasadas. Las prendas de las perchas se mecen cuando pasa el del carrito.
 
-**DATOS DE ESTA ESCENA** — ninguna cifra.
+**CÁMARA.** Fija, a la altura del mostrador. Nada de movimiento: el gancho se lee quieto.
 
-**POR QUÉ EXISTE** — Es el gancho del short del jueves, extendido. Quien lo vio reconoce la frase; quien no, entra igual.
+**SFX.** Beep de terminal en 2.2. Nada más.
+
+**DATOS DE ESTA ESCENA.** Ninguno. No hay cifras en el gancho.
+
+**POR QUÉ EXISTE.** Es el gancho del short que funcionó, extendido a efectivo. Nombra lo conocido
+(pagar con débito) y abre con una contradicción (tu banco te debe algo). **No dice cuáles son las tres
+cosas** — esa es tu nota 2.
 
 ---
 
-#### ESCENA 2 · `statement` · [00:07 – 00:13] · dur ~6 s · PLANO: lámina a sangre con otra foto
-**NARRACIÓN**
-> «Con **efectivo** pasa lo mismo: el dinero sale y no te devolvió nada. El mismo gasto con una tarjeta de crédito, pagada completa, te regresa tres **cosas**.»
+#### ESCENA 2 · statement · [0:08 – 0:15] · dur ~7 s · PLANO: contrapicado corto sobre las tres placas
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.0 | Corte a la foto de billetes | corte duro, no disolvencia |
-| +0.4 | Entra la frase | `rise` |
-| +2.8 | Aparece el icono de flecha, tenue | alpha .15 |
+**NARRACIÓN**
+> «Quédate estos seis minutos y vas a saber exactamente **cuáles son** esas tres cosas.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.4 "seis minutos" · 4.3 "cuáles son"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `El dinero sale y no te devolvió nada.` | cuerpo | arena, *no te devolvió nada* en mostaza | +0.4 | fin |
+| Rótulo | `6 minutos` | centro | negro | 2.4 | 4.0 |
+| Placas | siguen vacías, ahora giran de frente | centro | mostaza | 0.0 | — |
 
-**ELEMENTOS Y ACCIONES**
-| Elemento | Entra | Qué hace | Sale | Capa |
-|---|---|---|---|---|
-| `foto_billetes` | +0.0 | fija, duotono | fin | fondo |
-| icono `billete` | +2.8 | aparece al 15% a la derecha | fin | detrás del texto |
+**ELEMENTOS Y ACCIONES.** Las tres placas giran y se acomodan en fila frente a cámara, aún en blanco.
+El protagonista las mira. **Ningún texto dentro de las placas todavía.**
 
-**CÁMARA** — Cambia de lámina con foto a lámina con foto **distinta**: es el segundo de los tres planos que exige la regla de los 15 segundos.
+**MUNDO VIVO.** Sigue la tienda: el del carrito sale de cuadro, entra una tercera figurante por el
+pasillo del fondo.
 
-**DATOS** — ninguna cifra.
+**CÁMARA.** Sube 0.4 unidades mientras habla.
 
-**POR QUÉ EXISTE** — JP pidió que el efectivo entrara al gancho: sin esta escena, el que paga en efectivo se siente fuera del video.
+**SFX.** Tres clics suaves, uno por placa.
+
+**DATOS DE ESTA ESCENA.** `6 minutos` es la duración real del video (6:30). Se puede decir.
+
+**POR QUÉ EXISTE.** La promesa explícita. Es el "quédate en este video" que pediste, con un plazo
+concreto para que valga algo.
 
 ---
 
-#### ESCENA 3 · `list` azul · [00:13 – 00:18] · dur ~5 s · PLANO: lámina de lista sin foto
-**NARRACIÓN**
-> «**Tiempo**, **recompensas** y **beneficios** que ya vienen incluidos. Y no te estoy diciendo que gastes más: es el mismo gasto, con otro **plástico**.»
+#### ESCENA 3 · statement · [0:15 – 0:22] · dur ~7 s · PLANO: medio del protagonista
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.0 | Corte a fondo azul plano | tercer plano del gancho |
-| +0.5 | Entra "Tiempo" con su icono | en la palabra **Tiempo** |
-| +1.1 | Entra "Recompensas" | en **recompensas** |
-| +1.8 | Entra "Beneficios incluidos" | en **beneficios** |
+**NARRACIÓN**
+> «Primero, qué es una tarjeta de crédito y cómo funciona por dentro. Con palabras normales.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "qué es" · 4.2 "palabras normales"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `Lo que sí te regresa una tarjeta de crédito` | rótulo | arena 70% | +0.1 | fin |
-| título | `Tres cosas, por el mismo gasto` | cuerpo | arena | +0.3 | fin |
-| ítem 1 | `Tiempo` + icono reloj | cuerpo | arena | +0.5 | fin |
-| ítem 2 | `Recompensas` + icono moneda | cuerpo | arena | +1.1 | fin |
-| ítem 3 | `Beneficios incluidos` + icono escudo | cuerpo | arena | +1.8 | fin |
+| Rótulo | `Parte 1 · Cómo funciona` | superior | negro | 1.6 | — |
 
-**SFX** — `0.08`, `0.22`, `0.36` · *tick* corto al entrar cada ítem · −18 dB. (2, 3 y 4 de 7)
+**ELEMENTOS Y ACCIONES.** Aparece en su mano una **tarjeta amarilla** con la palabra `CRÉDITO`,
+del mismo tamaño que la gris de la escena 1 — se escala contra el ancho de la mano, no contra la
+pantalla, y no cruza el cuerpo (defecto marcado el 10 dic).
 
-**DATOS** — ninguna cifra.
+**MUNDO VIVO.** Igual que la 2.
 
-**POR QUÉ EXISTE** — Es la promesa en una línea, dentro de los primeros 15 segundos, como manda la regla del primer minuto.
+**CÁMARA.** Fija.
+
+**SFX.** Ninguno.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Primera de las tres promesas. Descriptiva, sin suponer nada de quien mira.
 
 ---
 
-#### ESCENA 4 · `list` azul, dos columnas · [00:18 – 00:27] · dur ~9 s · PLANO: lámina de lista con anfitrión
-**NARRACIÓN**
-> «En este video vas a ver qué es **realmente** una tarjeta de crédito, qué **ganas** con ella, qué tarjetas hay en **México** y cuánto cuestan, y al final qué **hacer** y qué no hacer.»
+#### ESCENA 4 · statement · [0:22 – 0:30] · dur ~8 s · PLANO: el mostrador con las tres placas
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.4 | Entran los cuatro ítems, uno por su palabra | numeritos mostaza |
-| +1.0 | Entra JP en 3D abajo a la derecha | acto `senala`, `up`, size 300 |
+**NARRACIÓN**
+> «Luego, qué te da a cambio. Y al final, **qué hacer y qué no hacer** para sacarle el mayor provecho.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.9 "qué te da" · 3.4 "al final" · 4.1 "qué hacer y qué no hacer"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `En este video` | rótulo | arena 70% | +0.1 | fin |
-| título | `Vas a saber exactamente:` | cuerpo | arena | +0.3 | fin |
-| ítems 1–4 | `Qué es una tarjeta de crédito` · `Qué ganas con ella` · `Qué hay en México y cuánto cuesta` · `Qué hacer y qué no hacer` | cuerpo, x ≤ 930 | arena | por cue | fin |
+| Rótulo | `Parte 2 · Qué te da` | superior | negro | 1.9 | 3.3 |
+| Rótulo | `Parte 3 · Qué hacer y qué no` | superior | negro | 4.1 | — |
+| Checklist | `✓` y `✕` en dos columnas vacías | derecha | musgo / terracota | 4.6 | — |
 
-**ELEMENTOS Y ACCIONES**
-| Elemento | Entra | Qué hace | Sale | Capa |
-|---|---|---|---|---|
-| JP 3D | +1.0 | señala la lista, mira a los ítems | fin | `br`, size **300** (no 380: la lista llega a la derecha) |
+**ELEMENTOS Y ACCIONES.** A la derecha del cuadro se arma una lista de dos columnas, con palomitas
+verdes y tachas terracota, **sin texto en los renglones** todavía.
 
-**DATOS** — ninguna cifra.
+**MUNDO VIVO.** Tienda.
 
-**POR QUÉ EXISTE** — Es el índice del video. **Aquí ya NO va presentación**: la regla del 28 nov la prohíbe en todos los largos y la v4 la traía.
+**CÁMARA.** Fija.
+
+**SFX.** Dos tonos, uno por columna.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Tu nota 6: el video promete desde el minuto cero que termina en tips de uso.
 
 ---
 
-### CAPÍTULO 1 · LOS CONCEPTOS BÁSICOS · escenas 5–18 · [00:27 – 02:40]
+### ACTO 1 · CÓMO FUNCIONA (0:30 – 2:45) · mundos `casa` y `pizarra`
 
-#### ESCENA 5 · `chapter` · [00:27 – 00:33] · dur ~6 s · PLANO: portadilla con foto de fondo
+#### ESCENA 5 · bignum · [0:30 – 0:38] · dur ~8 s · PLANO: sala con ventanal al mar, él sentado
+
 **NARRACIÓN**
-> «Empecemos por lo **básico**, porque sin estos cinco conceptos nada de lo que sigue se **entiende**.»
+> «En México hay **26 millones y medio** de tarjetas de crédito. Vamos a empezar por lo que es.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.4 "26 millones y medio" · 4.8 "lo que es"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `CAPÍTULO 1` | rótulo | arena 70% | +0.1 | fin |
-| título | `Los conceptos básicos` | cuerpo | arena | +0.3 | fin |
-| subtítulo | `Qué es y cómo funciona el aparato` | cuerpo | mostaza serif | +0.8 | fin |
-| número | `1` gigante al fondo | cuerpo | arena 8% | +0.2 | fin |
+| Cifra | `26,517,380` | centro | negro | 1.4 | — |
+| Sub | `Tarjetas de crédito en México` | bajo la cifra | negro | 2.2 | — |
+| Fuente | `Banxico · Reporte de Indicadores Básicos de Tarjetas de Crédito, jun 2025` | pie | negro 60% | 1.4 | — |
 
-**ELEMENTOS Y ACCIONES** — `foto_tarjetas` de fondo en duotono, alpha .5, fija.
+**ELEMENTOS Y ACCIONES.** La cifra se arma dígito por dígito sobre la mesa baja, en volumen, no como
+rótulo plano. Él está **sentado en el sillón**, no de pie.
 
-**SFX** — `0.00` · *ola* de cambio de capítulo · −16 dB. (5 de 7, y solo en la primera portadilla)
+**MUNDO VIVO.** Ventanal de piso a techo: mar, dos botes que avanzan en direcciones opuestas, nubes
+que cruzan, gaviota. Dentro: lámpara encendida, planta que se mueve con el aire del ventilador.
 
-**POR QUÉ EXISTE** — Abre el capítulo con su mini-promesa: cinco conceptos, y sin ellos no se entiende el resto.
+**CÁMARA.** Empuje lento hacia la mesa.
+
+**SFX.** Ola suave al abrir el mundo.
+
+**DATOS DE ESTA ESCENA.** `26,517,380` · Banxico RIB jun 2025. Verificado en `fuentes.md`.
+
+**POR QUÉ EXISTE.** Da escala antes de explicar. Y cumple la ley 3: el número que dice la voz está
+en pantalla ese mismo segundo.
 
 ---
 
-#### ESCENA 6 · `statement` · [00:33 – 00:41] · dur ~8 s
+#### ESCENA 6 · list · [0:38 – 0:47] · dur ~9 s · PLANO: las tres placas, ahora llenas
+
 **NARRACIÓN**
-> «Una **tarjeta** de crédito no es tu dinero: es una línea que el banco te presta cada mes. Si la devuelves completa y a tiempo, sale **gratis**.»
+> «Una tarjeta de crédito, bien usada, te regresa tres cosas: **tiempo**, **puntos** y **beneficios**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 3.5 "tiempo" · 4.4 "puntos" · 5.3 "beneficios"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `No es tu dinero: es una línea que te presta el banco.` | cuerpo | arena, *te presta el banco* en mostaza | +0.4 | fin |
-| subtítulo | `Si la devuelves completa y a tiempo, sale gratis.` | cuerpo | arena 70% | +1.4 | fin |
-| icono | flecha de ida y vuelta | cuerpo derecho | arena 15% | +0.8 | fin |
+| Placa 1 | `Tiempo` | centro izq. | mostaza | 3.5 | — |
+| Placa 2 | `Puntos` | centro | mostaza | 4.4 | — |
+| Placa 3 | `Beneficios` | centro der. | mostaza | 5.3 | — |
 
-**POR QUÉ EXISTE** — Es la definición, y es la que sostiene la recomendación cuatro del capítulo 4. El icono de ida y vuelta vuelve allá, a propósito.
+**ELEMENTOS Y ACCIONES.** Las tres placas vacías del gancho **vuelven** y se llenan una por una, en
+el segundo exacto en que la voz dice cada palabra. Cada placa cae con peso sobre la mesa y queda
+separada de las otras.
+
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Fija y frontal: es la escena que hay que leer.
+
+**SFX.** Tres golpes, uno por placa.
+
+**DATOS DE ESTA ESCENA.** Ninguno numérico.
+
+**POR QUÉ EXISTE.** Tu nota 3: aquí, y solo aquí, se dicen los tres nombres. Cierra el círculo del
+gancho y no se vuelven a repetir hasta el acto 2.
 
 ---
 
-#### ESCENA 7 · `bars` · [00:41 – 00:52] · dur ~11 s · PLANO: gráfica de columnas verticales con ejes
-**NARRACIÓN**
-> «Eso que te presta tiene un techo, y se llama límite de crédito. Según Banxico, el límite promedio de una tarjeta Clásica anda en **cuarenta** y dos mil pesos; el de una Platino, en **doscientos** cuatro mil.»
+#### ESCENA 7 · statement · [0:47 – 0:56] · dur ~9 s · PLANO: medio, él con la tarjeta amarilla
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.5 | Se dibujan el eje X y el eje Y | la regla de JP del 20 nov: ejes visibles |
-| +2.6 | Crece la columna Clásica | en **cuarenta** |
-| +3.4 | Crece la columna Oro | encadenada |
-| +5.0 | Crece la columna Platino, en verde | en **doscientos** |
+**NARRACIÓN**
+> «Una tarjeta de crédito no es dinero tuyo guardado. Es un **permiso del banco** para gastar dinero del banco.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.1 "no es dinero tuyo guardado" · 4.4 "permiso del banco"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `Límite de crédito promedio` | rótulo | tinta 70% | +0.1 | fin |
-| título | `El techo de lo que te presta` | cuerpo | tinta | +0.3 | fin |
-| data labels | `$42,715` · `$76,899` · `$204,621` | encima de su columna | tinta | con su columna | fin |
-| pie de fuente | `Fuente: Banxico · Indicadores Básicos de Tarjetas de Crédito, datos a junio de 2025` | pie | tinta 62% | +1.0 | fin |
+| Rótulo tachado | `Dinero tuyo guardado` con tacha | izquierda | terracota | 2.1 | 5.8 |
+| Rótulo | `Permiso del banco para gastar su dinero` | derecha | negro | 4.4 | — |
 
-**DATOS** — los tres límites promedio, Banxico RIB jun 2025. Cada data label sale de la variable, no escrito a mano (regla L3.2).
+**ELEMENTOS Y ACCIONES.** A la izquierda, una **alcancía** (la tarjeta de débito); a la derecha, el
+**mostrador del banco** con la tarjeta amarilla. Una tacha terracota cruza la alcancía. Las dos
+piezas están separadas en Z: la sombra lo dice.
 
-**POR QUÉ EXISTE** — Da escala: el espectador entiende de cuánto dinero ajeno estamos hablando antes de que se hable de tasas.
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Fija.
+
+**SFX.** Un trazo seco en la tacha.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Tu nota 8. No dice "es tu dinero" ni lo contrario en metáfora: dice el
+mecanismo, y lo contrasta con el débito, que el espectador sí conoce.
 
 ---
 
-#### ESCENA 8 · `timeline` · [00:52 – 01:01] · dur ~9 s
+#### ESCENA 8 · timeline · [0:56 – 1:06] · dur ~10 s · PLANO: mesa baja, vista cenital corta
+
 **NARRACIÓN**
-> «Ahora las dos fechas, que es lo que casi nadie usa bien. La fecha de **corte** es el día en que el banco cierra tu mes y suma lo que **compraste**.»
+> «Cuando pagas con ella, el banco le paga a la tienda ese mismo día. Tú no pagaste todavía: **le debes al banco**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.6 "el banco le paga a la tienda" · 5.9 "le debes al banco"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `La fecha de corte cierra tu mes` | cuerpo | tinta | +0.3 | fin |
-| hito 1 | `Día 1 · Empieza tu ciclo` | línea de tiempo | azul | +1.0 | fin |
-| hito 2 | `Día del corte · El banco cierra y suma` + sub `Todo lo que compraste en el mes` | línea de tiempo | mostaza | en **corte** | fin |
-| hito 3 | `Después · Arranca el siguiente ciclo` | línea de tiempo | azul | +3.4 | fin |
+| Rótulo A | `Tú → tienda: $0` | izquierda | negro | 4.8 | — |
+| Rótulo B | `Banco → tienda: pagado hoy` | centro | musgo | 2.6 | — |
+| Rótulo C | `Tú → banco: lo debes` | derecha | terracota | 5.9 | — |
 
-**POR QUÉ EXISTE** — Sin la fecha de corte, los 50 días del capítulo 2 no significan nada.
+**ELEMENTOS Y ACCIONES.** Tres piezas sobre la mesa: **tú**, **banco**, **tienda**. Una moneda viaja
+del banco a la tienda. De ti a la tienda **no viaja nada**. Entre tú y el banco queda un hilo tenso.
+
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Cenital corta, fija, para que se lean las tres piezas.
+
+**SFX.** Un clic al llegar la moneda.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Es la escena que la v5 se saltaba. Sin esto, nada de lo que sigue se entiende.
 
 ---
 
-#### ESCENA 9 · `quote` azul · [01:01 – 01:08] · dur ~7 s · PLANO: cita centrada, sin elementos
+#### ESCENA 9 · statement · [1:06 – 1:14] · dur ~8 s · PLANO: mesa baja
+
 **NARRACIÓN**
-> «Y la segunda es la fecha límite de pago. CONDUSEF lo dice **así**: entre el corte y esa fecha, los bancos generalmente te dan veinte días **naturales**.»
+> «Esa deuda no cobra intereses de inmediato. El banco te da un plazo para pagarla, y durante ese plazo no te cobra nada de más. Ahí está todo.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.9 "no cobra intereses de inmediato" · 4.9 "un plazo"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| cita | `“Generalmente los bancos otorgan 20 días naturales a partir de la fecha de corte.”` | cuerpo, centrada | arena serif | +0.2 | fin |
-| autor | `— CONDUSEF` | cuerpo | mostaza | +1.4 | fin |
-| fuente | `CONDUSEF · glosario del Simulador de Tarjetas` | pie | arena 75% | +1.6 | fin |
+| Rótulo | `Intereses hoy: $0` | centro | musgo | 1.9 | — |
+| Barra | plazo, vacía, con dos marcas | inferior | negro | 4.9 | — |
 
-**DATOS** — cita literal, verificada en el glosario. Ver `fuentes.md`.
+**ELEMENTOS Y ACCIONES.** El hilo tenso de la escena 8 se vuelve una **barra de plazo** sobre la mesa,
+con dos marcas aún sin nombre.
 
-**POR QUÉ EXISTE** — Es un dato que el espectador puede ir a comprobar con su banco, y dicho por la autoridad pesa más que dicho por nosotros.
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Fija.
+
+**SFX.** Ninguno.
+
+**DATOS DE ESTA ESCENA.** `$0` de intereses es cierto solo si se paga el total; se dice completo en E16.
+
+**POR QUÉ EXISTE.** Prepara las dos fechas sin nombrarlas todavía. Una idea por escena.
 
 ---
 
-#### ESCENA 10 · `timeline` · [01:08 – 01:16] · dur ~8 s
+#### ESCENA 10 · bignum · [1:14 – 1:24] · dur ~10 s · PLANO: medio, el techo del límite
+
 **NARRACIÓN**
-> «Ya compraste, ya te lo entregaron, y el dinero **sigue** en tu cuenta. Eso es lo que **regalas** cuando pagas con débito.»
+> «Ese dinero que te presta **el banco, a través de tu tarjeta**, tiene un techo. Se llama **límite de crédito**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.0 "el banco, a través de tu tarjeta" · 5.2 "techo" · 6.4 "límite de crédito"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Tu dinero todavía es tuyo` | cuerpo | tinta | +0.3 | fin |
-| hito 1 | `Ya compraste · Y ya te lo entregaron` | línea | verde | +0.9 | fin |
-| hito 2 | `20 días · El dinero sigue en tu cuenta` | línea | verde | en **sigue** | fin |
-| hito 3 | `Con débito · Salió el mismo día` | línea | terracota | en **regalas** | fin |
+| Rótulo | `Límite de crédito` | sobre el techo | negro | 6.4 | — |
+| Cifras | `Clásica $42,715 · Oro $76,899 · Platino $204,621` | inferior | negro | 7.6 | — |
+| Sub | `Límite promedio en México` | bajo las cifras | negro 70% | 7.6 | — |
+| Fuente | `Banxico · RIB tarjetas de crédito, jun 2025` | pie | negro 60% | 7.6 | — |
 
-**POR QUÉ EXISTE** — Cierra el gancho: aquí es donde "pagar con débito es renunciar" deja de ser una frase y se vuelve un calendario.
+**ELEMENTOS Y ACCIONES.** Una **placa sólida horizontal** baja y se queda flotando sobre su cabeza:
+es el techo. Debajo, monedas que se apilan y **chocan con la placa** sin atravesarla (ley 1). Las tres
+cifras salen como tres alturas distintas de techo.
+
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Sube con la placa.
+
+**SFX.** Golpe sordo cuando la pila toca el techo.
+
+**DATOS DE ESTA ESCENA.** `$42,715` · `$76,899` · `$204,621` — Banxico RIB jun 2025, verificados.
+
+**POR QUÉ EXISTE.** Tu nota 10, literal: el sujeto de la frase es el banco, y el nombre del concepto
+se dice después de explicarlo, no antes.
 
 ---
 
-#### ESCENA 11 · `compare` · [01:16 – 01:23] · dur ~7 s
+#### ESCENA 11 · statement · [1:24 – 1:33] · dur ~9 s · PLANO: mostrador de la tienda
+
 **NARRACIÓN**
-> «Cuando llega esa fecha tienes dos caminos, y son dos tarjetas **distintas**. O pagas el **total**, o pagas **menos**.»
+> «Pongamos un ejemplo. Compras una lavadora de **tres mil pesos** el 5 de enero, con la tarjeta.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.2 "lavadora" · 3.0 "tres mil pesos" · 5.1 "5 de enero"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Dos caminos, dos tarjetas distintas` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `PAGAS EL TOTAL` · `Totalero` · sub `Tu tasa es cero.` | cuerpo | azul, resaltada | en **total** | fin |
-| tarjeta der. | `PAGAS MENOS` · `Con saldo` · sub `El resto genera intereses.` | cuerpo | arena | en **menos** | fin |
+| Rótulo | `$3,000` | sobre la caja | negro | 3.0 | — |
+| Rótulo | `5 de enero` | inferior | mostaza | 5.1 | — |
+| Supuesto | `Ejemplo. Supone corte el 20 de cada mes` | pie | negro 60% | 5.1 | — |
 
-**POR QUÉ EXISTE** — Es la bifurcación del video entero. Todo lo que sigue cuelga de aquí.
+**ELEMENTOS Y ACCIONES.** Volvemos a la tienda. Hay **una lavadora** de verdad en el pasillo, con su
+etiqueta de $3,000. Él la paga en el mostrador con la tarjeta amarilla. La terminal muestra `$3,000`
+en su cara **vertical**, de frente a cámara.
+
+**MUNDO VIVO.** Tienda, con sus figurantes cruzando.
+
+**CÁMARA.** Fija.
+
+**SFX.** Beep de terminal.
+
+**DATOS DE ESTA ESCENA.** `$3,000` y las fechas son un **ejemplo**, rotulado con su supuesto en pantalla
+(regla 8 de CLAUDE.md). No es un dato de fuente.
+
+**POR QUÉ EXISTE.** Tu nota 14: la escena vieja decía "ya compraste" sin decir qué. Aquí se compra
+una cosa concreta, por un monto concreto, en una fecha concreta.
 
 ---
 
-#### ESCENA 12 · `bignum` · [01:23 – 01:31] · dur ~8 s
+#### ESCENA 12 · statement · [1:33 – 1:41] · dur ~8 s · PLANO: la caja saliendo de la tienda
+
 **NARRACIÓN**
-> «Si pagas el total eres lo que Banxico llama totalero, y tu tasa es **cero**. No baja: Banxico mide la tasa efectiva de la clientela totalera en **nula**.»
+> «Te la llevas hoy. Y de tu cuenta de banco, hoy, no sale **nada**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.5 "te la llevas hoy" · 4.2 "nada"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `La clientela totalera` | rótulo | tinta 70% | +0.1 | fin |
-| cifra | `0%` | cuerpo, centro | **verde** | en **cero** | fin |
-| etiqueta | `Tasa efectiva de quienes pagan el total cada mes. Así la mide Banxico: nula.` | cuerpo | tinta | +0.4 | fin |
-| fuente | `Banxico · RIB, datos a junio de 2025` | pie | tinta 62% | +1.0 | fin |
+| Rótulo | `Tu cuenta hoy: −$0` | derecha | musgo | 4.2 | — |
 
-**DATOS** — nota 24 del RIB: *"La clientela totalera es aquella que, en el periodo considerado, no generó intereses a tasa ordinaria ni a tasa preferencial."*
+**ELEMENTOS Y ACCIONES.** Él sale del cuadro cargando la caja de la lavadora. Al mismo tiempo, a la
+derecha, un **saldo de cuenta** que no se mueve.
 
-**POR QUÉ EXISTE** — El cero es el dato más contraintuitivo del video y el que justifica todo el capítulo 2.
+**MUNDO VIVO.** Tienda.
+
+**CÁMARA.** Panorámica corta siguiéndolo.
+
+**SFX.** Pasos.
+
+**DATOS DE ESTA ESCENA.** Ninguno de fuente.
+
+**POR QUÉ EXISTE.** Cierra el ejemplo en lo concreto antes de meter las fechas.
 
 ---
 
-#### ESCENA 13 · `donut` · [01:31 – 01:39] · dur ~8 s
+#### ESCENA 13 · timeline · [1:41 – 1:52] · dur ~11 s · PLANO: calendario de pared en la casa
+
 **NARRACIÓN**
-> «Y en México eso es mayoría: cincuenta y **siete** punto nueve por ciento de las tarjetas no pagan un solo peso de **intereses**.»
+> «El banco cierra la cuenta del mes en una fecha: la **fecha de corte**. Digamos, el **20 de enero**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 3.0 "fecha de corte" · 5.5 "20 de enero"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Casi 6 de cada 10 no pagan intereses` | cuerpo | tinta | +0.3 | fin |
-| dona | centro `57.9%` | cuerpo izq. | verde / terracota | en **siete** | fin |
-| leyenda | `Totalera 58%` · `Con intereses 42%` | cuerpo der., x ≤ 930 | tinta | +1.2 | fin |
+| Calendario | enero, con el 5 y el 20 marcados | centro | negro | 0.5 | — |
+| Rótulo | `Fecha de corte · 20 de enero` | sobre el 20 | mostaza | 5.5 | — |
+| Rótulo | `Lo que compraste entra en este corte` | inferior | negro | 7.8 | — |
 
-**ELEMENTOS Y ACCIONES** — **Sin anfitrión.** En la v4 estaba en `br` y se comía la leyenda; está anotado en `defectos.md`.
+**ELEMENTOS Y ACCIONES.** Un **calendario físico** colgado en la pared de la sala. El 5 ya tiene la
+lavadora dibujada. Una marca mostaza cae sobre el 20. Entre el 5 y el 20 se ilumina una franja.
 
-**POR QUÉ EXISTE** — Convierte el cero en algo normal, no en una rareza de disciplinados.
+**MUNDO VIVO.** Casa, con el ventanal vivo detrás.
+
+**CÁMARA.** Empuje al calendario.
+
+**SFX.** Un sello al marcar el 20.
+
+**DATOS DE ESTA ESCENA.** Fechas de ejemplo, ya rotuladas como supuesto en E11.
+
+**POR QUÉ EXISTE.** Tu nota 15: se dice **cuál** fecha, con nombre y número, y se señala en pantalla.
 
 ---
 
-#### ESCENA 14 · `bars` · [01:39 – 01:50] · dur ~11 s
+#### ESCENA 14 · timeline · [1:52 – 2:04] · dur ~12 s · PLANO: el mismo calendario, dos meses
+
 **NARRACIÓN**
-> «Banxico mide la tasa de todo el mercado en **veintitrés** punto nueve por ciento. Pero contando solo a los que sí pagan intereses, sube a **treinta** y siete punto uno.»
+> «Después del corte te da unos días más para pagar lo del mes. Ese último día tiene nombre: es la **fecha límite de pago**. Digamos, el **9 de febrero**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.4 "unos días más" · 4.6 "fecha límite de pago" · 7.5 "9 de febrero"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `El mismo producto, tres números` | cuerpo | tinta | +0.3 | fin |
-| columna 1 | `23.9%` · `Todo el mercado` | gráfica | azul | en **veintitrés** | fin |
-| columna 2 | `37.1%` · `Solo quien paga intereses` | gráfica | terracota | en **treinta** | fin |
-| columna 3 | `52.7%` · `Sin promociones` | gráfica | terracota | escena 15 | fin |
+| Calendario | enero **y** febrero, lado a lado | centro | negro | 0.0 | — |
+| Rótulo | `Fecha límite de pago · 9 de febrero` | sobre el 9 de feb | terracota | 7.5 | — |
+| Rótulo | `El último día para pagar sin intereses` | inferior | negro | 9.0 | — |
 
-**POR QUÉ EXISTE** — Enseña que "la tasa de la tarjeta" no es un número, y que el promedio esconde al que de verdad paga.
+**ELEMENTOS Y ACCIONES.** El calendario se vuelve doble: enero y febrero juntos. Del 20 de enero al
+9 de febrero se dibuja un **puente** que une las dos hojas. Los días se cuentan uno por uno en voz baja
+(solo visual) mientras el puente crece.
+
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Se abre para que quepan los dos meses.
+
+**SFX.** Tic por día contado, bajito.
+
+**DATOS DE ESTA ESCENA.** Fechas de ejemplo. El concepto de fecha límite de pago está en `fuentes.md`
+con la definición de CONDUSEF; **no se cita en la voz** (tu nota 13), va en la firma de pantalla.
+
+**POR QUÉ EXISTE.** Tu nota 12: la v5 nunca explicó qué es la fecha límite de pago. Aquí es el
+corazón del acto.
 
 ---
 
-#### ESCENA 15 · `statement` · [01:50 – 01:57] · dur ~7 s
+#### ESCENA 15 · bignum · [2:04 – 2:14] · dur ~10 s · PLANO: el puente del calendario completo
+
 **NARRACIÓN**
-> «Y si esa **deuda** no trae ninguna promoción, llega a cincuenta y dos punto **siete**.»
+> «Del 5 de enero al 9 de febrero son **35 días** usando tres mil pesos que todavía no salen de tu cuenta.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.6 "35 días" · 5.0 "tres mil pesos"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `52.7% al año.` | cuerpo | arena, *52.7%* en mostaza | +0.3 | fin |
-| subtítulo | `Esa es la tasa cuando la deuda no trae ninguna promoción.` | cuerpo | arena 70% | +1.0 | fin |
+| Cifra | `35 días` | centro | negro | 2.6 | — |
+| Sub | `Del 5 de enero al 9 de febrero` | bajo la cifra | negro 70% | 2.6 | — |
+| Rótulo | `$3,000 todavía en tu cuenta` | inferior | musgo | 5.0 | — |
 
-**ELEMENTOS Y ACCIONES** — JP 3D en `br`, acto `explica`, ánimo `neutral`, size 380. Es lámina de puro texto: no tapa nada.
+**ELEMENTOS Y ACCIONES.** El puente se mide: una regla corre sobre él y se detiene en 35. Debajo,
+los $3,000 siguen apilados del lado de "tu cuenta".
 
-**POR QUÉ EXISTE** — Aísla el número que va a volver dos veces más (escenas 16 y 46). Se dice solo, en su propia pantalla, para que pegue.
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Fija.
+
+**SFX.** Clic de la regla.
+
+**DATOS DE ESTA ESCENA.** `35 días` = del 5 de enero al 9 de febrero, contados. Aritmética propia,
+con el supuesto en pantalla desde E11. **Comprobación:** enero tiene 31 días → 31 − 5 = 26, más 9 de
+febrero = **35**. ✓
+
+**POR QUÉ EXISTE.** Es el primero de los tres beneficios, demostrado con el ejemplo que ya venimos
+siguiendo, no enunciado.
 
 ---
 
-#### ESCENA 16 · `compare` · [01:57 – 02:05] · dur ~8 s
+#### ESCENA 16 · donut · [2:14 – 2:25] · dur ~11 s · PLANO: la mesa baja
+
 **NARRACIÓN**
-> «**Cero**, o más de la **mitad** de lo que debes al año. El mismo plástico, el mismo banco. La diferencia la pone el día que pagas.»
+> «Si el 9 de febrero pagas los tres mil completos, no pagas **un solo peso** de intereses. Así lo hace el **57.9%**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.2 "los tres mil completos" · 4.0 "un solo peso" · 6.2 "57.9%"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `El mismo plástico, el mismo banco` | rótulo | tinta 70% | +0.1 | fin |
-| título | `La diferencia la pone el día que pagas` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `PAGAS EL TOTAL` · `0%` | cuerpo | azul, resaltada | en **Cero** | fin |
-| tarjeta der. | `NO LO PAGAS` · `52.7%` | cuerpo | arena | en **mitad** | fin |
+| Rótulo | `Pagas el total → intereses $0` | superior | musgo | 4.0 | — |
+| Dona | `57.9%` paga el total · `42.1%` no | centro | musgo / terracota | 6.2 | — |
+| Fuente | `Banxico · RIB tarjetas de crédito, jun 2025` | pie | negro 60% | 6.2 | — |
 
-**POR QUÉ EXISTE** — Cierra el capítulo de las tasas con la única idea que el espectador tiene que llevarse: la decide él.
+**ELEMENTOS Y ACCIONES.** Una dona de volumen, en dos gajos sólidos que no se enciman, con el 57.9%
+en mostaza y el 42.1% en terracota. **Sin anfitrión en esta escena**: el 10 dic el personaje se comió
+la leyenda de la dona.
+
+**MUNDO VIVO.** Casa.
+
+**CÁMARA.** Fija y frontal.
+
+**SFX.** Un tono al cerrarse la dona.
+
+**DATOS DE ESTA ESCENA.** `57.9%` y `42.1%` · Banxico RIB jun 2025, nota 24 (los "totaleros" tienen
+tasa efectiva nula). Verificado.
+
+**POR QUÉ EXISTE.** Tu nota 9: nunca se dice "devolver". Se dice **pagar el total**, con la fecha
+concreta. Y el dato le da respaldo sin amarillismo.
 
 ---
 
-#### ESCENA 17 · `quote` azul · [02:05 – 02:16] · dur ~11 s
+#### ESCENA 17 · bignum · [2:25 – 2:35] · dur ~10 s · PLANO: mundo `pizarra`
+
 **NARRACIÓN**
-> «Falta un **concepto**, el que te va a servir para comparar: el CAT, el Costo Anual Total. CONDUSEF lo define como una cifra en porcentaje anual que incorpora la totalidad de costos y gastos del **crédito**.»
+> «Ahora el costo. Casi todas cobran una **anualidad**: un cobro fijo al año por tener la tarjeta.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "el costo" · 2.8 "anualidad" · 4.6 "un cobro fijo al año"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| cita | `“Cifra expresada en porcentaje anual que, para fines informativos y de comparación, incorpora la totalidad de costos y gastos inherentes al crédito.”` | cuerpo, centrada, tamaño 56 | arena serif | +0.2 | fin |
-| autor | `— CONDUSEF` | cuerpo | mostaza | +1.8 | fin |
+| Rótulo | `Anualidad` | pizarra, arriba | negro | 2.8 | — |
+| Definición | `Cobro fijo, una vez al año, por tener la tarjeta` | pizarra | negro | 4.6 | — |
+| Cifra | `$567 al año` | pizarra, centro | terracota | 7.4 | — |
+| Sub | `Promedio en México` | bajo la cifra | negro 70% | 7.4 | — |
+| Fuente | `Banxico · RIB tarjetas de crédito, jun 2025` | pie | negro 60% | 7.4 | — |
 
-**DATOS** — cita literal del glosario. **En la v4 yo había parafraseado y lo puse como cita.** Corregido.
+**ELEMENTOS Y ACCIONES.** Cambio de mundo: el escenario de la presentación. Él escribe en la pizarra
+la palabra, la definición debajo y luego la cifra. **La palabra y su definición conviven en pantalla**;
+no se borra una para poner la otra.
 
-**POR QUÉ EXISTE** — El CAT es la herramienta del capítulo 3; sin definirlo, la tabla de Banxico es un montón de números.
+**MUNDO VIVO.** Auditorio con butacas ocupadas, gente que se mueve en sus asientos, luces de techo,
+un proyector encendido, alguien que cruza el pasillo lateral.
+
+**CÁMARA.** Plano americano de él junto a la pizarra.
+
+**SFX.** Marcador sobre la pizarra.
+
+**DATOS DE ESTA ESCENA.** `$567` · Banxico RIB jun 2025, anualidad promedio. Verificado.
+
+**POR QUÉ EXISTE.** Tu nota 17. La anualidad se define en palabras llanas **antes** de ponerle número.
 
 ---
 
-#### ESCENA 18 · `formula` · [02:16 – 02:24] · dur ~8 s
+#### ESCENA 18 · bars · [2:35 – 2:45] · dur ~10 s · PLANO: la pizarra con tres columnas
+
 **NARRACIÓN**
-> «Mete todo en un **número**: tasa, anualidad y comisiones. Por eso dos tarjetas con la **misma tasa** pueden tener CAT muy distintos.»
+> «No es la misma para todas: **415 pesos** una clásica, **525** una oro, **mil 646** una platino.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.0 "415 pesos" · 3.4 "525" · 4.8 "mil 646"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| fórmula | `Tasa + Anualidad + Comisiones = CAT` | cuerpo, centrada | tinta; `CAT` en azul | por partes, +0.4 en adelante | fin |
-| subtítulo | `Dos tarjetas con la misma tasa pueden tener CAT muy distintos.` | cuerpo | tinta 70% | en **misma tasa** | fin |
+| Barras | `Clásica $415` · `Oro $525` · `Platino $1,646` | centro | terracota | 2.0 / 3.4 / 4.8 | — |
+| Eje | eje X con los tres nombres, eje Y en pesos | centro | negro | 1.5 | — |
+| Fuente | `Banxico · RIB tarjetas de crédito, jun 2025` | pie | negro 60% | 2.0 | — |
 
-**POR QUÉ EXISTE** — Es la bisagra entre el capítulo 1 y la tabla del capítulo 3.
+**ELEMENTOS Y ACCIONES.** **Columnas verticales** con los dos ejes visibles (regla del 20 nov: comparar
+dos o más cantidades son columnas verticales, nunca barras horizontales). Cada columna sube cuando la
+voz dice su número.
+
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija y frontal.
+
+**SFX.** Un tono por columna, subiendo de tono.
+
+**DATOS DE ESTA ESCENA.** `$415` · `$525` · `$1,646` · Banxico RIB jun 2025. Verificados.
+
+**POR QUÉ EXISTE.** Pone escala a la anualidad y prepara la tabla comparativa del acto 3.
 
 ---
 
-### CAPÍTULO 2 · QUÉ GANAS DE VERDAD · escenas 19–27 · [02:24 – 03:55]
+#### ESCENA 19 · statement · [2:45 – 2:55] · dur ~10 s · PLANO: pizarra, él señalando
 
-#### ESCENA 19 · `chapter` · [02:24 – 02:29] · dur ~5 s · PLANO: portadilla con foto
 **NARRACIÓN**
-> «Ya sabes cómo **funciona**. Ahora, qué te devuelve de **verdad**.»
+> «Y si el 9 de febrero **no** pagas los tres mil completos, lo que te queda debiendo empieza a generar intereses.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "no" (acentuado) · 4.4 "lo que te queda debiendo" · 6.8 "intereses"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `CAPÍTULO 2` | rótulo | arena 70% | +0.1 | fin |
-| título | `Qué ganas de verdad` | cuerpo | arena | +0.3 | fin |
-| subtítulo | `Tiempo, recompensas y beneficios` | cuerpo | mostaza serif | +0.8 | fin |
+| Rótulo | `Pagaste $1,000 de $3,000` | superior | negro | 3.0 | — |
+| Rótulo | `Te quedan debiendo $2,000` | centro | terracota | 4.4 | — |
+| Rótulo | `Sobre esos $2,000 corren los intereses` | inferior | terracota | 6.8 | — |
 
-**ELEMENTOS Y ACCIONES** — `foto_compras` de fondo, duotono azul, alpha .5.
+**ELEMENTOS Y ACCIONES.** La pila de $3,000 se parte en dos bloques sólidos: uno de $1,000 que se va
+al banco y uno de $2,000 que **se queda**. Sobre el bloque que se queda empieza a crecer una capa
+terracota, delgada.
 
-**POR QUÉ EXISTE** — Mini-promesa del capítulo: tres cosas concretas, no una arenga sobre lo buena que es la tarjeta.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija.
+
+**SFX.** Un corte seco al partir la pila.
+
+**DATOS DE ESTA ESCENA.** Montos del mismo ejemplo, ya rotulado con su supuesto.
+
+**POR QUÉ EXISTE.** Tu nota 18, primera parte: antes de decir "la tasa", hay que decir **sobre qué**
+se cobra. La v5 hablaba de la tasa sin decir nunca sobre qué dinero corría.
 
 ---
 
-#### ESCENA 20 · `timeline` · [02:29 – 02:41] · dur ~12 s
+#### ESCENA 20 · formula · [2:55 – 3:05] · dur ~10 s · PLANO: pizarra, fórmula en volumen
+
 **NARRACIÓN**
-> «Lo primero es el tiempo, y CONDUSEF pone el ejemplo completo: si compras justo **después** de tu corte, dispones de **cincuenta** días para saldar ese adeudo sin tener que pagar intereses.»
+> «La **tasa de interés** es el porcentaje al año que el banco te cobra sobre ese dinero que le quedaste debiendo. Sobre los dos mil, no sobre los tres mil.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 0.9 "tasa de interés" · 3.6 "porcentaje al año" · 6.5 "que le quedaste debiendo"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Hasta 50 días sin intereses` | cuerpo | tinta | +0.3 | fin |
-| hito 1 | `Compras · Justo después de tu corte` | línea | verde | en **después** | fin |
-| hito 2 | `30 días · Hasta el siguiente corte` | línea | azul | +3.0 | fin |
-| hito 3 | `+20 días · Para pagar, sin intereses` | línea | verde | en **cincuenta** | fin |
-| pie | `Fuente: CONDUSEF · nota 905 · ejemplo de compras` | pie | tinta 62% | +1.0 | fin |
+| Rótulo | `Tasa de interés` | pizarra, arriba | negro | 0.9 | — |
+| Fórmula | `Lo que debes × tasa al año = lo que pagas de más` | centro | negro | 3.6 | — |
 
-**DATOS** — *"dispones de 50 días para saldar este adeudo sin tener que pagar intereses"*, nota 905. **El pie dice "ejemplo de compras" desde el primer cuadro**, porque el retiro de efectivo no funciona igual y eso se retoma en la escena 51.
+**ELEMENTOS Y ACCIONES.** Los tres términos de la fórmula entran uno por uno, como piezas sólidas que
+encajan. El término "lo que debes" se dibuja como el bloque de $2,000 de la escena anterior, el mismo.
 
-**POR QUÉ EXISTE** — Es el beneficio que más se menciona y el peor explicado. Aquí se ve el calendario completo.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija y frontal.
+
+**SFX.** Un clic por término.
+
+**DATOS DE ESTA ESCENA.** Ninguno numérico. Es la definición.
+
+**POR QUÉ EXISTE.** Tu nota 18: "¿cuál tasa?". Aquí la tasa tiene nombre, unidad (al año) y base
+(lo que quedaste debiendo). Nada se da por entendido.
 
 ---
 
-#### ESCENA 21 · `metric` · [02:41 – 02:51] · dur ~10 s
+#### ESCENA 21 · bignum · [3:05 – 3:15] · dur ~10 s · PLANO: pizarra
+
 **NARRACIÓN**
-> «Cincuenta días en los que tu dinero sigue **trabajando**. Con seis mil quinientos en bonos del gobierno al seis punto dos, son unos **cuatrocientos** pesos al año.»
+> «En las tarjetas clásicas de México, esa tasa promedio es de **52.7% al año**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 3.4 "52.7% al año"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `Lo que rinde tu dinero mientras no sale` | rótulo | tinta 70% | +0.1 | fin |
-| cifra | `$403` | cuerpo | azul | en **cuatrocientos** | fin |
-| etiqueta | `Al año, por el dinero que se queda en tu cuenta` | cuerpo | tinta | +0.4 | fin |
-| **supuesto** | `Supone un saldo promedio de $6,500 en bonos del gobierno al 6.20%.` | cuerpo | tinta 70% | +1.2 | fin |
-| fuente | `Cálculo propio · Cetes 28 días, Banxico` | pie | tinta 62% | +1.4 | fin |
+| Cifra | `52.7%` | centro | terracota | 3.4 | — |
+| Sub | `Tasa efectiva promedio · tarjetas clásicas · al año` | bajo la cifra | negro 70% | 3.4 | — |
+| Fuente | `Banxico · RIB tarjetas de crédito, jun 2025` | pie | negro 60% | 3.4 | — |
 
-**DATOS** — cálculo propio. `$6,500 × 6.20% = $403`. **Lleva su supuesto escrito, nunca la palabra `ilustrativo`** (prohibida).
+**ELEMENTOS Y ACCIONES.** La cifra se arma en volumen sobre la pizarra. La capa terracota de la
+escena 19 crece hasta la mitad del bloque de $2,000 y se detiene. **Sin anfitrión en esta escena**
+(el 10 dic tapó una leyenda igual).
 
-**POR QUÉ EXISTE** — Pone número a "tu dinero sigue siendo tuyo". Sin el número es una frase bonita.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija.
+
+**SFX.** Un tono grave al fijarse la cifra.
+
+**DATOS DE ESTA ESCENA.** `52.7%` · Banxico RIB jun 2025, tasa efectiva promedio ponderada (TEPP) de
+las clásicas. Verificado. *(Las otras dos del reporte, 23.9% y 37.1%, no se dicen: una idea por escena.)*
+
+**POR QUÉ EXISTE.** Le pone número a la definición de la escena 20, en el mismo mundo y con la misma
+pieza en pantalla.
 
 ---
 
-#### ESCENA 22 · `metric` · [02:51 – 03:00] · dur ~9 s
+#### ESCENA 22 · statement · [3:15 – 3:25] · dur ~10 s · PLANO: pizarra, tres piezas separadas
+
 **NARRACIÓN**
-> «Lo segundo, las **recompensas**. Con ocho mil pesos de gasto al mes y un punto por cada cien, son **novecientos** sesenta pesos al año.»
+> «Pero la tasa no es el costo completo. Falta la anualidad, y faltan las comisiones.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.3 "no es el costo completo" · 5.2 "la anualidad" · 6.8 "las comisiones"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `Lo que te regresan por lo que ya compras` | rótulo | tinta 70% | +0.1 | fin |
-| cifra | `$960` | cuerpo | azul | en **novecientos** | fin |
-| etiqueta | `Al año, en puntos` | cuerpo | tinta | +0.4 | fin |
-| **supuesto** | `Supone $8,000 de gasto al mes y 1 punto por cada $100.` | cuerpo | tinta 70% | +1.2 | fin |
+| Pieza 1 | `Tasa de interés` | izquierda | terracota | 0.5 | — |
+| Pieza 2 | `Anualidad` | centro | terracota | 5.2 | — |
+| Pieza 3 | `Comisiones` | derecha | terracota | 6.8 | — |
 
-**DATOS** — cálculo propio. `$8,000 × 12 ÷ $100 = 960 puntos ≈ $960`.
+**ELEMENTOS Y ACCIONES.** Tres bloques sólidos del mismo tamaño, **separados**, sobre la mesa de la
+pizarra. Ninguno encima de otro.
 
-**POR QUÉ EXISTE** — Es la cifra del short del jueves. Quien lo vio la reconoce; aquí se le suma la de arriba.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Se abre un poco para que quepan los tres.
+
+**SFX.** Un golpe por bloque.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Tu nota 19: prepara el costo total anual enseñando primero sus tres partes,
+sueltas, para que la suma de la escena siguiente se vea.
 
 ---
 
-#### ESCENA 23 · `cascade` · [03:00 – 03:11] · dur ~11 s
-**NARRACIÓN**
-> «**Súmalos**: mil trescientos sesenta y tres pesos. La anualidad promedio que reporta Banxico es de **quinientos** sesenta y siete. Te quedan setecientos noventa y **seis** a favor.»
+#### ESCENA 23 · formula · [3:25 – 3:36] · dur ~11 s · PLANO: los tres bloques juntándose
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.6 | Entra la columna de puntos | en **Súmalos** |
-| +1.4 | Entra el rendimiento, encadenado | |
-| +3.2 | Baja la anualidad, en terracota, entre paréntesis | en **quinientos** |
-| +5.6 | Entra el total a favor, en verde | en **seis** |
+**NARRACIÓN**
+> «Las tres juntas tienen un nombre: el **costo anual total** de la tarjeta, en un solo porcentaje. Es la tasa, más la anualidad, más las comisiones, sumadas.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.8 "un nombre" · 3.9 "costo anual total" · 6.9 "un solo porcentaje"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Lo que ganas menos lo que cuesta` | cuerpo | tinta | +0.3 | fin |
-| escalones | `$960` · `$403` · `($567)` · `$796` | gráfica | azul · azul · terracota · verde | por cue | fin |
-| nota | `Anualidad promedio del mercado, Banxico, junio de 2025` | pie | tinta 62% | +1.0 | fin |
+| Fórmula | `Tasa + Anualidad + Comisiones = CAT` | centro | negro | 3.9 | — |
+| Rótulo | `CAT · Costo Anual Total` | bajo la fórmula | mostaza | 5.4 | — |
+| Rótulo | `Un número para comparar tarjetas entre sí` | inferior | negro | 6.9 | — |
+| Fuente | `Definición: CONDUSEF · Comparativo de costos: Banxico` | pie | negro 60% | 3.9 | — |
 
-**DATOS** — el negativo va **entre paréntesis y sin signo**, como manda la regla de los números.
+**ELEMENTOS Y ACCIONES.** Los tres bloques se **deslizan** hasta tocarse y forman una sola barra, que
+se gira y se convierte en la placa `CAT`. Es un movimiento de piezas sólidas: se tocan, no se funden
+ni se atraviesan.
 
-**ELEMENTOS Y ACCIONES** — **Sin anfitrión.** En la v4 tapaba el último escalón, que es justo el que importa.
+**MUNDO VIVO.** Auditorio.
 
-**POR QUÉ EXISTE** — Es la resta que decide si una tarjeta vale la pena, y es el argumento del capítulo 4, recomendación dos.
+**CÁMARA.** Empuje a la barra que se forma.
+
+**SFX.** Tres golpes al encajar, uno más grave al final.
+
+**DATOS DE ESTA ESCENA.** El CAT incluye la totalidad de costos y gastos del crédito, expresado en
+porcentaje anual (definición de CONDUSEF, verbatim en `fuentes.md`). **No se cita en la voz**: va
+en la firma de pantalla, que es tu nota 13.
+
+**POR QUÉ EXISTE.** Tu nota 20: "el CAT incluye la tasa, la anualidad, las comisiones… que quede muy
+claro y también visualmente muy fácil de entender". Por eso es una suma de tres bloques, no un texto.
 
 ---
 
-#### ESCENA 24 · `list` azul · [03:11 – 03:18] · dur ~7 s
+#### ESCENA 24 · statement · [3:36 – 3:44] · dur ~8 s · PLANO: la placa CAT sola
+
 **NARRACIÓN**
-> «Lo tercero son los beneficios que ya vienen incluidos y que casi nadie usa, y esos no los pone tu banco: los pone la **red**.»
+> «Entre más bajo el CAT, más barata la tarjeta. Es el número con el que se comparan.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.4 "más bajo" · 2.6 "más barata" · 4.6 "se comparan"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Lo pone la red` | cuerpo | arena | +0.3 | fin |
-| ítems | `Visa` · `Mastercard` · `American Express` | cuerpo | arena | desde **red** | fin |
+| Flecha | `CAT bajo → barata` | izquierda | musgo | 1.4 | — |
+| Flecha | `CAT alto → cara` | derecha | terracota | 2.6 | — |
 
-**ELEMENTOS Y ACCIONES** — **Solo texto: ningún logotipo real.** Regla 5 del canal. En la v4 esto era un `compare` y las tres palabras "Beneficios" se cortaban y se encimaban entre columnas; está en `defectos.md`.
+**ELEMENTOS Y ACCIONES.** La placa CAT se coloca sobre una **balanza física** de dos platos: el plato
+de la izquierda baja con un CAT bajo, el de la derecha sube. Es geometría, no rótulo.
 
-**POR QUÉ EXISTE** — Separa lo que da el banco de lo que da la red, que es una distinción que casi nadie hace y explica por qué dos tarjetas del mismo banco traen cosas distintas.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija.
+
+**SFX.** Crujido de la balanza.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Deja lista la lectura de la tabla del acto 3: sin esta frase, la tabla es ruido.
 
 ---
 
-#### ESCENA 25 · `photo` · [03:18 – 03:29] · dur ~11 s · PLANO: foto a pantalla completa con texto abajo
+### ACTO 2 · QUÉ TE DA (3:44 – 4:40) · mundos `camino` y `sala`
+
+#### ESCENA 25 · escalera · [3:44 – 3:55] · dur ~11 s · PLANO: el camino con escalones
+
 **NARRACIÓN**
-> «Visa, por ejemplo, tiene **concierge** para tus reservaciones y una **sala** en la Terminal 1 del aeropuerto capitalino, con **diez** accesos al año. Solo en ciertos niveles.»
+> «Lo primero que te da es **tiempo**. Y a meses sin intereses, ese tiempo se estira.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.8 "tiempo" · 4.2 "meses sin intereses" · 6.3 "se estira"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `Visa · solo en ciertos niveles` | rótulo | arena 70% | +0.1 | fin |
-| título | `Una sala de aeropuerto que ya pagaste` | cuerpo sobre la foto | arena | +0.4 | fin |
-| pie de foto | crédito de la imagen (de `credits.json`) | pie | arena 62% | +1.0 | fin |
+| Placa | `1 · Tiempo` | superior | mostaza | 1.8 | — |
+| Escalones | `1` … `12`, uno por mes | centro | negro | 4.2 | — |
 
-**ELEMENTOS Y ACCIONES**
-| Elemento | Entra | Qué hace | Sale | Capa |
-|---|---|---|---|---|
-| `foto_sala` | +0.0 | fija, a sangre, layout `full` | fin | fondo |
+**ELEMENTOS Y ACCIONES.** Cambio de mundo al camino de la historia de los 5 pesos. Él **sube
+escalones**, uno por mes, y cada escalón lleva su número. Los escalones son piezas sólidas: el pie
+aterriza encima, no dentro.
 
-**POR QUÉ EXISTE** — Es la regla *"lo narrado se ve"*. En la v4 yo narraba la sala del aeropuerto sobre una lámina de texto: el espectador oía "sala" y veía una lista. Aquí la sala se ve.
+**MUNDO VIVO.** Exterior: cielo con nubes que cruzan, sol, pasto a los lados, un pájaro, y al fondo
+la ciudad con coches que pasan en los dos sentidos.
+
+**CÁMARA.** Lateral, acompañándolo mientras sube.
+
+**SFX.** Un paso por escalón.
+
+**DATOS DE ESTA ESCENA.** `12` meses es el plazo típico que se nombra; es el número de escalones,
+no un dato de fuente.
+
+**POR QUÉ EXISTE.** Es el beneficio 1, demostrado con la regla del 20 nov (algo que crece = el
+personaje sube escaleras), no con una línea que se mueve sola.
 
 ---
 
-#### ESCENA 26 · `compare` · [03:29 – 03:40] · dur ~11 s
+#### ESCENA 26 · bignum · [3:55 – 4:04] · dur ~9 s · PLANO: arriba de la escalera
+
 **NARRACIÓN**
-> «Y luego está lo que cambia por **nivel**: seguro de auto de **renta**, protección de compras, garantía **extendida**. Entre más alto el nivel, más beneficios y más anualidad.»
+> «Esos tres mil pesos se vuelven **doce pagos de 250**, sin un peso de interés encima.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.8 "doce pagos de 250" · 4.6 "sin un peso de interés"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Más beneficios, más anualidad` | cuerpo | tinta | +0.3 | fin |
-| tarjeta 1 | `CLÁSICA` · `Básico` · sub `Protección de compras.` | cuerpo | arena | en **nivel** | fin |
-| tarjeta 2 | `ORO` · `Medio` · sub `Seguro de auto de renta.` | cuerpo | arena | en **renta** | fin |
-| tarjeta 3 | `PLATINO` · `Alto` · sub `Garantía extendida y salas.` | cuerpo | azul, resaltada | en **extendida** | fin |
+| Cifra | `12 × $250 = $3,000` | centro | negro | 1.8 | — |
+| Rótulo | `Intereses: $0` | bajo la cifra | musgo | 4.6 | — |
+| Supuesto | `Ejemplo. Supone 12 meses sin intereses sobre $3,000` | pie | negro 60% | 1.8 | — |
 
-**ELEMENTOS Y ACCIONES** — **Sin anfitrión** y valores de una sola palabra: en la v4 decían "Lo básico / Intermedio / Completo" y el motor los recortaba a `Intermed` y `Complet`. Tres columnas no admiten más de seis caracteres a ese tamaño. Anotado en `defectos.md`.
+**ELEMENTOS Y ACCIONES.** El bloque de $3,000 de los actos anteriores se **parte en doce cubos
+iguales**, uno por escalón, y cada cubo se posa en su escalón.
 
-**POR QUÉ EXISTE** — Prepara la tabla del capítulo 3: sin entender que el nivel trae beneficios, la anualidad de la Platino parece un robo.
+**MUNDO VIVO.** Camino.
+
+**CÁMARA.** Fija, plano general de la escalera completa.
+
+**SFX.** Doce clics rápidos.
+
+**DATOS DE ESTA ESCENA.** `12 × $250 = $3,000`. **Comprobación:** 3,000 ÷ 12 = **250**. ✓ Ejemplo,
+rotulado con su supuesto en pantalla.
+
+**POR QUÉ EXISTE.** Cierra el beneficio 1 con el mismo monto del ejemplo que venimos siguiendo desde
+la escena 11. Es la misma lavadora.
 
 ---
 
-#### ESCENA 27 · `personal` · [03:40 – 03:55] · dur ~15 s · PLANO: lámina azul, frase grande en serif, con anfitrión
-**NARRACIÓN**
-> «Ahora **piénsalo** tú: de todo esto que vimos —los días, los puntos, las salas—, ¿cuántos de verdad **usas**? Yo creo que la mayoría paga por tres y usa uno. **Dímelo** en los comentarios: esa respuesta decide tu tarjeta.»
+#### ESCENA 27 · statement · [4:04 – 4:12] · dur ~8 s · PLANO: el camino, él arriba
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.5 | Entra la pregunta, grande, en serif | `rise`, línea por línea |
-| +1.0 | Entra JP en 3D abajo a la derecha | acto `explica`, `neutral`, size 300 |
-| +6.0 | Entra el subtítulo | en **Dímelo** |
+**NARRACIÓN**
+> «A meses sin intereses no pagas de más: pagas lo mismo, repartido.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "no pagas de más" · 3.6 "lo mismo, repartido"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `A la mitad del video` | rótulo | arena 70% | +0.1 | fin |
-| pregunta | `¿Cuántos de esos beneficios usas de verdad?` | cuerpo, serif grande | arena | +0.5 | fin |
-| subtítulo | `Te leo en los comentarios.` | cuerpo | mostaza | +6.0 | fin |
+| Rótulo | `De contado: $3,000` | izquierda | negro | 3.6 | — |
+| Rótulo | `A 12 meses: $3,000` | derecha | negro | 4.4 | — |
 
-**DATOS** — ninguna cifra. **Ningún dato personal inventado de JP**: no dice su edad, ni cuánto gasta, ni anécdotas. Solo su opinión sobre lo que hace la gente, dicha como opinión.
+**ELEMENTOS Y ACCIONES.** Dos pilas, una de un solo bloque y otra de doce cubos, **de la misma
+altura**, lado a lado. Es la prueba visual de la frase.
 
-**POR QUÉ EXISTE** — Es la escena `personal` obligatoria de la skill, que la v4 no tenía. Va a la mitad exacta, pide comentario, y la respuesta alimenta el capítulo siguiente.
+**MUNDO VIVO.** Camino.
+
+**CÁMARA.** Fija.
+
+**SFX.** Ninguno.
+
+**DATOS DE ESTA ESCENA.** Mismos montos del ejemplo.
+
+**POR QUÉ EXISTE.** Es la aclaración que hace falta para que "meses sin intereses" no suene a truco.
+Descriptiva: dice qué pasa, sin suponer qué cree el espectador.
 
 ---
 
-### CAPÍTULO 3 · QUÉ HAY EN MÉXICO · escenas 28–39 · [03:55 – 06:05]
+#### ESCENA 28 · list · [4:12 – 4:22] · dur ~10 s · PLANO: la sala de aeropuerto
 
-#### ESCENA 28 · `chapter` · [03:55 – 04:02] · dur ~7 s · PLANO: portadilla con foto
 **NARRACIÓN**
-> «Hasta aquí la **mecánica**. Ahora los números reales de las tarjetas que puedes contratar en **México**.»
+> «Lo segundo son **puntos**. Despensa, gasolina, café: cada compra te suma recompensas.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.4 "puntos" · 3.0 "despensa" · 3.8 "gasolina" · 4.5 "café"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `CAPÍTULO 3` | rótulo | arena 70% | +0.1 | fin |
-| título | `Qué hay en México` | cuerpo | arena | +0.3 | fin |
-| subtítulo | `El cuadro oficial de Banxico` | cuerpo | mostaza serif | +0.8 | fin |
+| Placa | `2 · Puntos` | superior | mostaza | 1.4 | — |
+| Lista | `Despensa` · `Gasolina` · `Café` | izquierda | negro | 3.0 / 3.8 / 4.5 | — |
+| Contador | puntos que suben de `0` a `3` | derecha | mostaza | 3.0 | — |
 
-**ELEMENTOS Y ACCIONES** — `foto_banxico` de fondo, duotono, alpha .5.
+**ELEMENTOS Y ACCIONES.** Cambio al mundo de la sala: ventanal de piso a techo, aviones afuera. En
+una mesa, tres objetos de verdad: una **bolsa de despensa**, una **pistola de gasolina** y un **vaso
+de café**. Cada uno, al tocarse, suelta una ficha que cae en un contador.
 
-**POR QUÉ EXISTE** — Avisa que lo que viene son datos duros con nombre y apellido, no generalidades.
+**MUNDO VIVO.** Sala: un avión que rueda detrás del vidrio, gente sentada que se mueve, un carrito
+de maletas que cruza, pantalla de vuelos que cambia.
+
+**CÁMARA.** Empuje corto hacia la mesa.
+
+**SFX.** Un tintineo por ficha.
+
+**DATOS DE ESTA ESCENA.** **Ningún número de puntos por peso**: no se pudo verificar y no se publica.
+El contador es cualitativo, va de 0 a 3 fichas, una por compra.
+
+**POR QUÉ EXISTE.** Beneficio 2. Las tres categorías son las del short, que ya aprobaste.
 
 ---
 
-#### ESCENA 29 · `statement` azul · [04:02 – 04:13] · dur ~11 s
+#### ESCENA 29 · statement · [4:22 – 4:31] · dur ~9 s · PLANO: la sala, el canje
+
 **NARRACIÓN**
-> «Ahora los números **reales**. Banxico publica un comparativo de tarjetas con la anualidad y el CAT de cada una, reportados por los propios bancos. Estos son los datos a junio de dos mil **veintiséis**.»
+> «Y esos puntos se canjean por vuelos, por ropa, o por un concierto.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.2 "vuelos" · 3.2 "ropa" · 4.3 "un concierto"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `Comparativo de tarjetas de Banxico` | cuerpo | arena, *Banxico* en mostaza | +0.4 | fin |
-| subtítulo | `Anualidad y CAT de cada tarjeta, reportados por los propios bancos · datos a junio de 2026` | cuerpo | arena 70% | en **veintiséis** | fin |
+| Rótulo | `Vuelos · Ropa · Conciertos` | inferior | negro | 2.2 | — |
 
-**DATOS** — los tres comparativos (Clásicas, Oro, Platino), bajados y leídos el 11 dic. Ver `fuentes.md`.
+**ELEMENTOS Y ACCIONES.** Las fichas del contador se convierten en tres objetos sólidos sobre la mesa:
+un **pase de abordar**, una **playera doblada** y un **boleto**. Entran uno por uno y quedan separados.
 
-**POR QUÉ EXISTE** — Declara la fuente **antes** de los números, para que la tabla no parezca una recopilación nuestra.
+**MUNDO VIVO.** Sala.
+
+**CÁMARA.** Fija.
+
+**SFX.** Tres apariciones suaves.
+
+**DATOS DE ESTA ESCENA.** Ninguno numérico, por la misma razón que la escena 28.
+
+**POR QUÉ EXISTE.** Cierra el beneficio 2 mostrando el canje, que es la parte que la gente no ve.
 
 ---
 
-#### ESCENA 30 · `table` · [04:13 – 04:27] · dur ~14 s
-**NARRACIÓN**
-> «Empiezo por las **Clásicas**, que son las de entrada. La Walmart de INVEX no cobra anualidad y trae un CAT de treinta y uno punto dos. La **Azul** de BBVA cobra setecientos cuarenta y ocho y su CAT es de noventa y ocho punto **seis**.»
+#### ESCENA 30 · list · [4:31 – 4:40] · dur ~9 s · PLANO: la sala completa
 
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.5 | Encabezados y regla horizontal | |
-| +1.0 | Fila 1 | en **Clásicas** |
-| +4.0 | Filas 2 y 3 | encadenadas, 0.5 s |
-| +7.0 | Fila 4 | en **seis** |
+**NARRACIÓN**
+> «Y lo tercero son los **beneficios**: seguros de viaje, descuentos en restaurantes y tiendas, y salas de aeropuerto. Dependen del nivel de la tarjeta, no de todas.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "beneficios" · 3.0 "seguros de viaje" · 4.2 "descuentos" · 5.1 "salas de aeropuerto"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| encabezados | `TARJETA` · `ANUALIDAD` · `CAT` | cuerpo | tinta 70% | +0.5 | fin |
-| filas | `Walmart INVEX $0 31.2%` · `Inbursa Clásica $390 83.5%` · `Azul BBVA $748 98.6%` · `Clásica Banorte $720 108.0%` | cuerpo | tinta | por cue | fin |
-| pie | `Fuente: Banxico · Comparativo de tarjetas, datos a junio de 2026` | pie | tinta 62% | +1.0 | fin |
+| Placa | `3 · Beneficios` | superior | mostaza | 1.6 | — |
+| Lista | `Seguros de viaje` · `Descuentos` · `Salas de aeropuerto` | izquierda | negro | 3.0 / 4.2 / 5.1 | — |
+| Rótulo | `Solo en ciertos niveles de tarjeta` | inferior | negro 70% | 6.2 | — |
 
-**DATOS** — los cuatro renglones salen del comparativo de Clásicas con límite de $8,001 a $15,000. **Ningún logotipo de banco**: los nombres van en la tipografía del canal.
+**ELEMENTOS Y ACCIONES.** Él ya está **sentado** en la sala, con el pase de abordar en la mesa. Los
+tres renglones entran a la izquierda, sin tapar el ventanal.
 
-**POR QUÉ EXISTE** — Primera tabla: enseña el formato (anualidad y CAT lado a lado) con el nivel que más gente tiene.
+**MUNDO VIVO.** Sala, con todo lo de la escena 28 todavía activo.
+
+**CÁMARA.** Plano general, fijo.
+
+**SFX.** Ambiente de sala, bajo.
+
+**DATOS DE ESTA ESCENA.** Ninguno numérico. El rótulo "solo en ciertos niveles" es la acotación
+honesta: los beneficios dependen del nivel, y no tenemos fuente para decir cuáles en cada uno.
+
+**POR QUÉ EXISTE.** Beneficio 3 y cierre del acto 2. Termina el ciclo que abrió la escena 6.
 
 ---
 
-#### ESCENA 31 · `table` · [04:27 – 04:38] · dur ~11 s
+### ACTO 3 · LAS TARJETAS DE MÉXICO (4:40 – 5:40) · mundo `stage`
+
+#### ESCENA 31 · personal · [4:40 – 4:49] · dur ~9 s · PLANO: él entrando al escenario
+
 **NARRACIÓN**
-> «Y en el **mismo** nivel, la de Ualá llega a ciento setenta y nueve, y la de Banco Plata a doscientos diecisiete. Misma categoría, siete veces el **costo**.»
+> «Ahora piénsalo tú: ¿tu tarjeta te da más de lo que te cuesta? Déjamelo en los comentarios.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.0 "piénsalo tú" · 2.4 la pregunta · 5.6 "comentarios"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Siete veces el costo` | cuerpo | tinta | +0.3 | fin |
-| filas | `Walmart INVEX $0 31.2%` · `Azul BBVA $748 98.6%` · `Tarjeta de Crédito Ualá $0 179.0%` · `Plata (Banco Plata) $0 217.1%` | cuerpo | tinta; **última fila resaltada** | por cue | fin |
+| Pregunta | `¿Tu tarjeta te da más de lo que te cuesta?` | centro | negro | 2.4 | — |
+| Rótulo | `Te leo en los comentarios` | inferior | mostaza | 5.6 | — |
 
-**DATOS** — `217.1 ÷ 31.2 = 6.96` ≈ **siete veces**. La cuenta está hecha y da; por eso se puede decir en voz.
+**ELEMENTOS Y ACCIONES.** Él camina hacia el centro del escenario. La pregunta aparece **proyectada
+en la pantalla de atrás**, no flotando: es parte del mundo.
 
-**POR QUÉ EXISTE** — Es el dato de la miniatura. Demuestra que "sin anualidad" no dice nada por sí solo.
+**MUNDO VIVO.** Auditorio lleno: butacas ocupadas, gente que se mueve, luces de techo, el haz del
+proyector con polvo, alguien que cruza el pasillo.
+
+**CÁMARA.** Lo sigue mientras entra, y se detiene.
+
+**SFX.** Ambiente de sala.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Es la escena de pregunta a la audiencia que pide el formato, puesta justo a la
+mitad del video y usada como transición al acto de la tabla. Es la misma pregunta con que cerró el
+short del jueves, que ya aprobaste.
 
 ---
 
-#### ESCENA 32 · `table` · [04:38 – 04:49] · dur ~11 s
+#### ESCENA 32 · table · [4:49 – 5:01] · dur ~12 s · PLANO: la pantalla del escenario, frontal
+
 **NARRACIÓN**
-> «En las **Oro** cambia el panorama. La Win de Banregio no cobra anualidad y su CAT es de **cuarenta** punto dos, el más bajo de las que cobran cero.»
+> «Estas son tarjetas clásicas que se venden hoy en México, con su anualidad y su costo anual total.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "clásicas" · 4.4 "su anualidad" · 6.0 "costo anual total"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Aquí cambia el panorama` | cuerpo | tinta | +0.3 | fin |
-| filas | `Tarjeta Win Banregio $0 40.2%` (resaltada) · `Inbursa Óptima $650 48.4%` · `Oro BBVA $1,151 66.8%` | cuerpo | tinta | por cue | fin |
+| Encabezados | `Tarjeta` · `Anualidad` · `CAT` | tabla | negro | 1.6 | — |
+| Fila 1 | `Walmart · INVEX` · `$0` · `31.2%` | tabla | musgo | 4.4 | — |
+| Fila 2 | `Inbursa Clásica` · `$390` · `83.5%` | tabla | negro | 5.2 | — |
+| Fila 3 | `Azul · BBVA` · `$748` · `98.6%` | tabla | negro | 6.0 | — |
+| Fila 4 | `Clásica · Banorte` · `$720` · `108.0%` | tabla | negro | 6.8 | — |
+| Fuente | `Banxico · Comparativo de costos de tarjetas de crédito · datos a junio de 2026` | pie | negro 60% | 1.6 | — |
 
-**POR QUÉ EXISTE** — Es el contraejemplo honesto: sí existe el cero de anualidad con CAT bajo, y hay que decirlo antes de hablar de la trampa.
+**ELEMENTOS Y ACCIONES.** La tabla se **proyecta** en la pantalla del escenario, renglón por renglón.
+Él está a un lado, sin taparla. **Nombres de banco en texto, nunca logos** (regla 5 de CLAUDE.md).
+
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Frontal a la pantalla, fija. Es la escena que hay que leer.
+
+**SFX.** Un clic por renglón.
+
+**DATOS DE ESTA ESCENA.** Las cuatro filas, verbatim del comparativo de Banxico con datos a junio de
+2026. La columna "Anualidad" es, en el documento original, *"Comisión por administración de tarjeta
+del titular"*. Verificadas en `fuentes.md`.
+
+**POR QUÉ EXISTE.** Es lo que pediste: casos concretos de tarjetas mexicanas, casi hasta el final.
+Cuatro filas, no seis: a más de cuatro no se lee en 12 segundos.
 
 ---
 
-#### ESCENA 33 · `table` · [04:49 – 05:01] · dur ~12 s
+#### ESCENA 33 · compare · [5:01 – 5:11] · dur ~10 s · PLANO: dos columnas en la pantalla
+
 **NARRACIÓN**
-> «Y arriba de **ellas**: la LikeU de Santander no cobra anualidad pero su CAT es de ochenta y ocho punto **nueve**. La Por Ti de Banorte cobra mil ciento cincuenta y llega a noventa y cinco punto cinco.»
+> «La más barata de la tabla cuesta **31.2%** al año. La más cara que encontré, **217.1%**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.4 "31.2%" · 5.2 "217.1%"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Cero de anualidad no es cero de costo` | cuerpo | tinta | +0.3 | fin |
-| filas | `Tarjeta Win Banregio $0 40.2%` · `Oro BBVA $1,151 66.8%` · `LikeU (Santander) $0 88.9%` (resaltada) · `Banorte Por Ti $1,150 95.5%` | cuerpo | tinta | por cue | fin |
+| Columna izq. | `31.2%` · `Walmart · INVEX` | izquierda | musgo | 2.4 | — |
+| Columna der. | `217.1%` · `Plata` | derecha | terracota | 5.2 | — |
+| Rótulo | `Siete veces más cara` | centro | negro | 7.4 | — |
+| Fuente | `Banxico · Comparativo de costos · datos a junio de 2026` | pie | negro 60% | 2.4 | — |
 
-**POR QUÉ EXISTE** — Monta la comparación de la escena siguiente dejando las dos tarjetas en pantalla al mismo tiempo.
+**ELEMENTOS Y ACCIONES.** **Dos columnas verticales** con eje X y eje Y visibles. La de la derecha
+sube hasta salirse del alto de la pantalla del escenario y tiene que doblarse: el gesto es el dato.
+
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija.
+
+**SFX.** Un tono que sube con cada columna.
+
+**DATOS DE ESTA ESCENA.** `31.2%` y `217.1%` · Banxico, comparativo jun 2026. **Comprobación:**
+217.1 ÷ 31.2 = **6.96**, que se dice como "siete veces". ✓
+
+**POR QUÉ EXISTE.** Es el dato que justifica todo el acto: sin comparar, el CAT es una palabra.
 
 ---
 
-#### ESCENA 34 · `compare` · [05:01 – 05:12] · dur ~11 s
+#### ESCENA 34 · table · [5:11 – 5:21] · dur ~10 s · PLANO: la pantalla
+
 **NARRACIÓN**
-> «Ahí está la trampa de "sin anualidad". Cero de anualidad con un CAT de ochenta y **nueve** te sale más caro que mil ciento cincuenta con un CAT de **cuarenta**, si traes **saldo**.»
+> «En las oro, el rango va de **40.2%** a **95.5%**.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.6 "40.2%" · 3.2 "95.5%"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `La trampa de “sin anualidad”` | rótulo | tinta 70% | +0.1 | fin |
-| título | `¿Traes saldo?` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `LIKEU (SANTANDER)` · `$0 · 88.9%` · sub `Sin anualidad, CAT alto.` | cuerpo | arena | en **nueve** | fin |
-| tarjeta der. | `ORO BBVA` · `$1,151 · 66.8%` · sub `Con anualidad, CAT más bajo.` | cuerpo | azul, resaltada | en **cuarenta** | fin |
+| Fila 1 | `Win · Banregio` · `$0` · `40.2%` | tabla | musgo | 1.6 | — |
+| Fila 2 | `Óptima · Inbursa` · `$650` · `48.4%` | tabla | negro | 2.4 | — |
+| Fila 3 | `Oro · BBVA` · `$1,151` · `66.8%` | tabla | negro | 3.2 | — |
+| Fila 4 | `LikeU · Santander` · `$0` · `88.9%` | tabla | negro | 4.0 | — |
+| Fila 5 | `Por Ti · Banorte` · `$1,150` · `95.5%` | tabla | terracota | 4.8 | — |
+| Fuente | `Banxico · Comparativo de costos · datos a junio de 2026` | pie | negro 60% | 1.6 | — |
 
-**DATOS** — la frase dice "con un CAT de cuarenta" refiriéndose a la Win de Banregio, pero la tarjeta en pantalla es la Oro BBVA con 66.8%. **Corrección obligatoria antes de grabar:** la voz debe decir **"sesenta y seis"**, no "cuarenta". Queda anotado aquí para no repetir el error de la v4.
+**ELEMENTOS Y ACCIONES.** La tabla de clásicas se **desliza fuera** por la izquierda y entra la de
+oro por la derecha, en la misma pantalla. No se encima una sobre otra.
 
-**POR QUÉ EXISTE** — Es la conclusión práctica de todo el capítulo: la pregunta no es cuánto cuesta, es si traes saldo.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija y frontal.
+
+**SFX.** Un deslizamiento.
+
+**DATOS DE ESTA ESCENA.** Las cinco filas, verbatim de Banxico jun 2026. Verificadas.
+
+**POR QUÉ EXISTE.** Cubre los seis bancos que nombraste: BBVA, Santander, Inbursa, Banorte, Banregio
+y, en la escena 35, American Express.
 
 ---
 
-#### ESCENA 35 · `table` · [05:12 – 05:25] · dur ~13 s
+#### ESCENA 35 · table · [5:21 – 5:30] · dur ~9 s · PLANO: la pantalla
+
 **NARRACIÓN**
-> «Y en las **Platino** se invierte todo. La Infinite de BBVA cobra seis mil doscientos cuarenta y siete de anualidad y tiene el CAT más bajo de su tabla: treinta y uno punto **seis**.»
+> «Y en las platino, que cobran la anualidad más alta, el costo anual total es de los más bajos.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.2 "la anualidad más alta" · 5.0 "de los más bajos"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Aquí se invierte todo` | cuerpo | tinta | +0.3 | fin |
-| filas | `Infinite BBVA $6,247 31.6%` (resaltada) · `Inbursa Black American Express $2,500 31.9%` · `Platinum (Banregio) $0 34.2%` | cuerpo | tinta | por cue | fin |
+| Fila 1 | `Infinite · BBVA` · `$6,247` · `31.6%` | tabla | negro | 1.2 | — |
+| Fila 2 | `Black · American Express` · `$2,500` · `31.9%` | tabla | negro | 2.2 | — |
+| Fila 3 | `Platinum · Banregio` · `$0` · `34.2%` | tabla | musgo | 3.2 | — |
+| Rótulo | `Anualidad alta, CAT bajo` | inferior | negro | 5.0 | — |
+| Fuente | `Banxico · Comparativo de costos · datos a junio de 2026` | pie | negro 60% | 1.2 | — |
 
-**POR QUÉ EXISTE** — Rompe la intuición de que caro es malo, y es lo que hace memorable la frase de la escena siguiente.
+**ELEMENTOS Y ACCIONES.** Tercera tabla, mismo deslizamiento. En la columna de anualidad, las cifras
+se dibujan además como **alturas**, para que se vea que $6,247 es mucho y el CAT es poco.
+
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Fija.
+
+**SFX.** Un deslizamiento.
+
+**DATOS DE ESTA ESCENA.** Las tres filas, verbatim de Banxico jun 2026. Verificadas.
+
+**POR QUÉ EXISTE.** Es el contraintuitivo del video, dicho sin amarillismo: la que más cobra al año
+puede ser la más barata de usar. Prepara la escena 36.
 
 ---
 
-#### ESCENA 36 · `statement` · [05:25 – 05:34] · dur ~9 s
+#### ESCENA 36 · statement · [5:30 – 5:40] · dur ~10 s · PLANO: dos tarjetas en la mesa del escenario
+
 **NARRACIÓN**
-> «Las más **caras** de mantener son las más baratas de **deber**. Y la Platinum de Banregio hace las dos cosas: cero de anualidad y treinta y cuatro punto **dos**.»
+> «Por eso **sin anualidad no quiere decir sin costo**. Hay tarjetas de cero pesos al año con un costo anual total de 217%. Lo que se compara es el CAT, no la anualidad.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.2 "sin anualidad no quiere decir sin costo" · 5.0 "cero pesos al año" · 6.6 "217%"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `Las más caras de mantener son las más baratas de deber.` | cuerpo | arena, *más baratas de deber* en mostaza | +0.4 | fin |
-| subtítulo | `Y la Platinum de Banregio hace las dos cosas: $0 de anualidad y 34.2% de CAT.` | cuerpo | arena 70% | en **dos** | fin |
+| Rótulo | `Anualidad $0` | izquierda | negro | 5.0 | — |
+| Rótulo | `CAT 217.1%` | derecha | terracota | 6.6 | — |
+| Rótulo | `Sin anualidad ≠ sin costo` | superior | negro | 1.2 | — |
+| Fuente | `Banxico · Comparativo de costos · datos a junio de 2026` | pie | negro 60% | 5.0 | — |
 
-**ELEMENTOS Y ACCIONES** — JP 3D en `br`, `explica`, `neutral`, size 380. Lámina de texto: no hay cifras a la derecha que tapar.
+**ELEMENTOS Y ACCIONES.** Dos tarjetas sólidas sobre la mesa. La de la izquierda lleva pegada una
+etiqueta `$0`; al decir el CAT, sobre ella crece una **columna terracota** que la empequeñece.
 
-**POR QUÉ EXISTE** — Es la frase que la gente repite. Resume tres tablas en nueve palabras.
+**MUNDO VIVO.** Auditorio.
+
+**CÁMARA.** Empuje a las dos tarjetas.
+
+**SFX.** Un tono grave al crecer la columna.
+
+**DATOS DE ESTA ESCENA.** `$0` de anualidad con `217.1%` de CAT corresponden a **la misma tarjeta**
+(Plata) del comparativo de Banxico jun 2026. ⚠️ **Esta es la casilla que cachó el error de la v5**,
+donde la voz decía 40% y la pantalla mostraba otra tarjeta. Aquí los dos números son de la misma fila.
+
+**POR QUÉ EXISTE.** Es la conclusión práctica de toda la tabla, y es lo que la miniatura promete.
 
 ---
 
-#### ESCENA 37 · `quote` azul · [05:34 – 05:43] · dur ~9 s
+### ACTO 4 · QUÉ HACER Y QUÉ NO (5:40 – 6:30) · mundo `calle`
+
+#### ESCENA 37 · chapter · [5:40 – 5:47] · dur ~7 s · PLANO: salida a la calle
+
 **NARRACIÓN**
-> «Dos **advertencias** que pone Banxico y que son parte del dato. La primera: el CAT de publicidad no considera los otros beneficios que el producto pueda **ofrecer**.»
+> «Cerramos con lo práctico: qué hacer y qué no hacer con tu tarjeta.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.8 "qué hacer" · 2.8 "qué no hacer"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| cita | `“El CAT de publicidad no considera otros beneficios para las personas usuarias que el producto pudiera ofrecer.”` | cuerpo, centrada | arena serif | +0.2 | fin |
-| autor | `— Banxico · nota 4 del comparativo` | cuerpo | mostaza | +1.6 | fin |
+| Rótulo | `Parte 3 · Qué hacer y qué no` | centro | negro | 0.6 | — |
+| Columnas | `✓` y `✕`, vacías | centro | musgo / terracota | 1.8 | — |
 
-**POR QUÉ EXISTE** — Sin esta cita, la tabla parece decir "contrata la del CAT más bajo", y no es lo que dice. Compara costo, no valor.
+**ELEMENTOS Y ACCIONES.** Cambio de mundo a la calle. Las dos columnas de la escena 4 **vuelven**,
+todavía vacías, ahora montadas en un panel de la banqueta.
+
+**MUNDO VIVO.** Exterior: coches que pasan en los dos sentidos, semáforo que cambia, peatones que
+cruzan en direcciones distintas, edificios con ventanas encendidas, nubes y sol.
+
+**CÁMARA.** Se abre al salir a la calle.
+
+**SFX.** Ola de transición de mundo (la única del video, además de la de la escena 5).
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Cumple la promesa de la escena 4 y abre el último acto.
 
 ---
 
-#### ESCENA 38 · `quote` azul · [05:43 – 05:55] · dur ~12 s
+#### ESCENA 38 · rows · [5:47 – 5:55] · dur ~8 s · PLANO: el panel de la banqueta
+
 **NARRACIÓN**
-> «Y la segunda, que casi **nadie** sabe: si cancelas tu tarjeta antes de cumplir el año, el banco está obligado a reembolsarte la parte proporcional de la anualidad que ya **pagaste**.»
+> «Uno: paga el **total** antes de la fecha límite. Ahí los intereses son cero.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 0.8 "uno" · 1.8 "el total" · 3.4 "fecha límite" · 5.0 "cero"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| cita | `“Si decides cancelar tu tarjeta antes de cumplir el año, las instituciones están obligadas a reembolsarte la parte proporcional de la comisión por administración que ya pagaste.”` | cuerpo, centrada, tamaño 56 | arena serif | +0.2 | fin |
-| autor | `— Banxico · nota 5 del comparativo` | cuerpo | mostaza | +2.2 | fin |
+| ✓ 1 | `Paga el total antes de la fecha límite` | columna ✓ | musgo | 1.8 | — |
+| Rótulo | `Intereses: $0` | derecha | musgo | 5.0 | — |
 
-**POR QUÉ EXISTE** — Es el dato accionable del capítulo: el espectador puede recuperar dinero hoy. De aquí sale el comentario fijado alterno.
+**ELEMENTOS Y ACCIONES.** El primer renglón se escribe en la columna verde. Al lado, el calendario
+de la escena 14 **vuelve en miniatura** con el 9 de febrero marcado.
+
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Fija.
+
+**SFX.** Una palomita.
+
+**DATOS DE ESTA ESCENA.** Ninguno nuevo; reusa la fecha del ejemplo.
+
+**POR QUÉ EXISTE.** Es la recomendación número uno y la única que de verdad decide si la tarjeta es
+gratis o carísima.
 
 ---
 
-#### ESCENA 39 · `statement` azul · [05:55 – 06:05] · dur ~10 s
+#### ESCENA 39 · rows · [5:55 – 6:02] · dur ~7 s · PLANO: el panel
+
 **NARRACIÓN**
-> «Y **ojo**: este es el CAT de publicidad. El tuyo depende de tu **perfil**, y el banco no está obligado a darte estas condiciones.»
+> «Dos: no uses más de la tercera parte de tu límite.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 0.8 "dos" · 2.0 "la tercera parte"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `El CAT de publicidad no es tu CAT.` | cuerpo | arena, *no es tu CAT* en mostaza | +0.4 | fin |
-| subtítulo | `Depende de tu perfil, y las instituciones no están obligadas a otorgar esas condiciones.` | cuerpo | arena 70% | en **perfil** | fin |
+| ✓ 2 | `Usa menos de la tercera parte de tu límite` | columna ✓ | musgo | 2.0 | — |
+| Medidor | `$10,000 de $30,000` con la barra a un tercio | derecha | mostaza | 3.2 | — |
+| Supuesto | `Ejemplo. Supone un límite de $30,000` | pie | negro 60% | 3.2 | — |
 
-**DATOS** — nota 2 del comparativo. Es la que protege al canal de que alguien vaya al banco y le den otra cosa.
+**ELEMENTOS Y ACCIONES.** La placa del techo de la escena 10 **vuelve**, y debajo una barra que llega
+solo a un tercio de la altura, con el hueco visible por encima.
 
-**POR QUÉ EXISTE** — Cierra el capítulo con la letra chica dicha por nosotros, antes de que la descubra en la sucursal.
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Fija.
+
+**SFX.** Una palomita.
+
+**DATOS DE ESTA ESCENA.** `$10,000 de $30,000` es ejemplo, rotulado. **Comprobación:** 10,000 ÷ 30,000
+= 33.3% ≈ la tercera parte. ✓ *(No se dice "el 30% que recomiendan": eso era una afirmación sin fuente
+en la v5.)*
+
+**POR QUÉ EXISTE.** Es tu punto 6 de la lista original, dicho en lenguaje llano y demostrado con la
+misma pieza que explicó el límite.
 
 ---
 
-### CAPÍTULO 4 · CÓMO USARLA · escenas 40–56 · [06:05 – 08:25]
+#### ESCENA 40 · rows · [6:02 – 6:09] · dur ~7 s · PLANO: el panel
 
-#### ESCENA 40 · `chapter` · [06:05 – 06:11] · dur ~6 s · PLANO: portadilla con foto
 **NARRACIÓN**
-> «Y ahora sí, lo **práctico**: siete recomendaciones y tres errores que salen **caros**.»
+> «Tres: compra justo **después** de tu fecha de corte. Ahí ganas los días más.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 0.8 "tres" · 2.2 "después" · 4.2 "los días más"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| kicker | `CAPÍTULO 4` | rótulo | arena 70% | +0.1 | fin |
-| título | `Cómo usarla` | cuerpo | arena | +0.3 | fin |
-| subtítulo | `Qué hacer y qué no` | cuerpo | mostaza serif | +0.8 | fin |
+| ✓ 3 | `Compra justo después de tu fecha de corte` | columna ✓ | musgo | 2.2 | — |
+| Calendario | el 21 marcado, y el puente más largo | derecha | mostaza | 4.2 | — |
 
-**ELEMENTOS Y ACCIONES** — `foto_calendario` de fondo, duotono, alpha .5.
+**ELEMENTOS Y ACCIONES.** El calendario doble vuelve. Una compra el 21 de enero dibuja un puente
+**más largo** que la del 5; los dos puentes se ven uno sobre otro, separados, para comparar.
 
-**POR QUÉ EXISTE** — Es el capítulo que responde al título del video. Anuncia el número exacto de cosas, que es lo que hace que la gente se quede.
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Fija.
+
+**SFX.** Una palomita.
+
+**DATOS DE ESTA ESCENA.** Mismo supuesto de corte el 20 de cada mes, ya rotulado.
+
+**POR QUÉ EXISTE.** Es la aplicación práctica del beneficio 1, y la única forma de que "ganar tiempo"
+deje de ser abstracto.
 
 ---
 
-#### ESCENA 41 · `quote` azul · [06:11 – 06:20] · dur ~9 s
+#### ESCENA 41 · rows · [6:09 – 6:16] · dur ~7 s · PLANO: el panel, columna roja
+
 **NARRACIÓN**
-> «**Uno**: compara el CAT. No lo digo yo, lo dice CONDUSEF con todas sus letras: te recomienda utilizar la tarjeta de crédito que tenga el CAT más **bajo**.»
+> «Y lo que no: no pagues solo el mínimo, y no saques efectivo de tu tarjeta de crédito.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.4 "no pagues solo el mínimo" · 4.6 "no saques efectivo"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| cita | `“CONDUSEF te recomienda utilizar la tarjeta de crédito que tenga el CAT más bajo.”` | cuerpo, centrada | arena serif | +0.2 | fin |
-| autor | `— CONDUSEF` | cuerpo | mostaza | +1.6 | fin |
+| ✕ 1 | `Pagar solo el mínimo` | columna ✕ | terracota | 1.4 | — |
+| ✕ 2 | `Sacar efectivo con la tarjeta` | columna ✕ | terracota | 4.6 | — |
+| Rótulo | `El efectivo cobra intereses desde el primer día` | inferior | terracota | 5.6 | — |
 
-**POR QUÉ EXISTE** — La primera recomendación viene citada, no opinada. Marca el tono del capítulo.
+**ELEMENTOS Y ACCIONES.** Dos tachas terracota caen en la columna derecha. Junto a la segunda, un
+**cajero automático** escupe billetes y, al instante, sobre ellos crece una capa terracota: el interés
+que empieza el mismo día.
+
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Fija.
+
+**SFX.** Dos golpes secos.
+
+**DATOS DE ESTA ESCENA.** La disposición de efectivo genera intereses desde el primer día y no tiene
+periodo sin intereses. Está en `fuentes.md`; **no se cita en la voz**, va en la firma de pantalla.
+
+**POR QUÉ EXISTE.** Son los dos errores que cuestan dinero de verdad. Dichos como hechos, sin decir
+que nadie los sabe.
 
 ---
 
-#### ESCENA 42 · `compare` · [06:20 – 06:31] · dur ~11 s
+#### ESCENA 42 · rows · [6:16 – 6:23] · dur ~7 s · PLANO: el panel, columna verde
+
 **NARRACIÓN**
-> «Con un **matiz** que pone la misma CONDUSEF: si eres **totalero** y liquidas cada mes, la tasa de interés no es un factor que te afecte. Entonces compara anualidad y **beneficios**.»
+> «Y para comprar en línea, usa la **tarjeta digital** de tu app, con número que cambia.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 1.8 "tarjeta digital" · 4.2 "número que cambia"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| título | `Con un matiz de la propia CONDUSEF` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `SI TRAES SALDO` · `Mira el CAT` · sub `La tasa te pega todos los meses.` | cuerpo | arena | en **matiz** | fin |
-| tarjeta der. | `SI ERES TOTALERO` · `Mira la anualidad` · sub `“La tasa de interés no es un factor que te afecte.”` | cuerpo | azul, resaltada | en **totalero** | fin |
+| ✓ 4 | `Tarjeta digital para comprar en línea` | columna ✓ | musgo | 1.8 | — |
+| Rótulo | `El número cambia en cada compra` | derecha | negro | 4.2 | — |
 
-**POR QUÉ EXISTE** — Evita el consejo genérico. La recomendación cambia según quién seas, y eso casi nadie lo dice.
+**ELEMENTOS Y ACCIONES.** Un **teléfono sólido** en su mano, con una tarjeta en la pantalla cuyos
+cuatro últimos dígitos cambian a la vista. La tarjeta física queda guardada en la cartera, cerrada.
+*(La app es una maqueta propia: nunca una captura de app real ni de la app de JP.)*
+
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Empuje corto al teléfono.
+
+**SFX.** Un tono de app.
+
+**DATOS DE ESTA ESCENA.** Ninguno numérico.
+
+**POR QUÉ EXISTE.** Es tu punto de seguridad de la lista original, y cierra la columna verde con algo
+que se puede hacer hoy mismo.
 
 ---
 
-#### ESCENA 43 · `formula` · [06:31 – 06:40] · dur ~9 s
+#### ESCENA 43 · statement · [6:23 – 6:28] · dur ~5 s · PLANO: el panel completo
+
 **NARRACIÓN**
-> «**Dos**: que la anualidad se pague sola. No busques **cero** a toda costa. Busca que los beneficios que de verdad vas a usar valgan más que lo que te **cobran**.»
+> «Usada así, una tarjeta de crédito no te cuesta: te paga. Usada mal, es el crédito más caro que vas a tener.»
+
+**GUION DE TIEMPOS** · 0.0 voz · 2.4 "no cuesta" · 3.4 "paga"
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| fórmula | `Beneficios que uso > Anualidad` | cuerpo, centrada | tinta; `Anualidad` en azul | por partes | fin |
-| subtítulo | `No busques cero a toda costa.` | cuerpo | tinta 70% | en **cero** | fin |
+| Panel | las dos columnas completas, las cuatro ✓ y las dos ✕ | centro | musgo / terracota | 0.0 | — |
 
-**POR QUÉ EXISTE** — Es la resta de la escena 23 convertida en regla. Las dos escenas se citan entre sí a propósito.
+**ELEMENTOS Y ACCIONES.** El panel entero, legible de un vistazo. Él de pie junto a él, sin taparlo.
+
+**MUNDO VIVO.** Calle.
+
+**CÁMARA.** Plano general, fijo.
+
+**SFX.** Ninguno.
+
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Es el resumen que la gente va a pausar y capturar.
 
 ---
 
-#### ESCENA 44 · `statement` azul · [06:40 – 06:48] · dur ~8 s
+#### ESCENA 44 · outro · [6:28 – 6:30] · dur ~2 s · PLANO: la calle, él de frente
+
 **NARRACIÓN**
-> «**Tres**: si estás empezando, arranca sin anualidad. Mientras construyes **historial** no tiene sentido pagar por salas de aeropuerto que no vas a **pisar**.»
+> «Nos vemos el próximo domingo.»
+
+**GUION DE TIEMPOS** · 0.0 voz
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
-| frase | `Primero historial, luego beneficios.` | cuerpo | arena, *Primero historial* en mostaza | +0.4 | fin |
-| subtítulo | `Tres · si estás empezando, arranca sin anualidad.` | cuerpo | arena 70% | +1.2 | fin |
+| Firma | logo + FINANCE + @jparmendariz | centro | negro | 0.0 | — |
+| Aviso | `Contenido educativo. No es asesoría financiera.` | inferior | negro 70% | 0.0 | — |
+| Fuentes | `Fuentes: Banxico · CONDUSEF` | pie | negro 60% | 0.0 | — |
 
-**POR QUÉ EXISTE** — Es la recomendación para el espectador más joven, que es el que más busca este video.
+**ELEMENTOS Y ACCIONES.** Él camina hacia el fondo de la calle. La firma entra al centro.
 
----
+**MUNDO VIVO.** Calle, con todo activo.
 
-#### ESCENA 45 · `statement` · [06:48 – 06:56] · dur ~8 s
-**NARRACIÓN**
-> «**Cuatro**: trátala como dinero **prestado**. No es una extensión de tu sueldo. Más que un consejo, es la definición del **producto**.»
+**CÁMARA.** Fija.
 
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `Cuatro: trátala como dinero prestado.` | cuerpo | arena, *dinero prestado* en mostaza | +0.4 | fin |
-| subtítulo | `Más que un consejo, es la definición del producto.` | cuerpo | arena 70% | en **producto** | fin |
-| icono | la misma flecha de ida y vuelta de la escena 6 | cuerpo der. | arena 15% | +0.8 | fin |
+**SFX.** Cierre musical.
 
-**POR QUÉ EXISTE** — Cierra el círculo con la escena 6 reusando su icono: el espectador lo reconoce aunque no sepa por qué.
+**DATOS DE ESTA ESCENA.** Ninguno.
+
+**POR QUÉ EXISTE.** Cierre de la casa. Sin presentación, sin pedir suscripción a gritos.
 
 ---
 
-#### ESCENA 46 · `bignum` · [06:56 – 07:06] · dur ~10 s
-**NARRACIÓN**
-> «**Cinco**: sé totalero. Paga el total cada mes. Es la recomendación más aburrida del video y es la única que, sola, te mueve del cincuenta y dos punto siete al **cero**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `Cinco · sé totalero` | rótulo | tinta 70% | +0.1 | fin |
-| cifra | `0%` | cuerpo, centro | **verde** | en **cero** | fin |
-| etiqueta | `La recomendación más aburrida del video, y la única que sola te mueve del 52.7% al cero.` | cuerpo | tinta | +0.4 | fin |
-
-**POR QUÉ EXISTE** — Repite a propósito el `0%` de la escena 12, ahora como instrucción y no como dato. Misma lámina, otro significado.
-
----
-
-#### ESCENA 47 · `statement` azul · [07:06 – 07:14] · dur ~8 s
-**NARRACIÓN**
-> «**Seis**: cuida cuánto de tu **límite** traes usado. Y aquí hace falta una **aclaración**, porque este punto arrastra un número que vas a oír en todos lados.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `Seis: cuida cuánto de tu límite traes usado.` | cuerpo | arena, *cuánto de tu límite* en mostaza | +0.4 | fin |
-| subtítulo | `Y aquí hace falta una aclaración.` | cuerpo | arena 70% | en **aclaración** | fin |
-
-**POR QUÉ EXISTE** — Anuncia la recomendación **antes** de desmontar su número. Sin esta escena, la siguiente parecería que la recomendación no existe.
-
----
-
-#### ESCENA 48 · `compare` · [07:14 – 07:25] · dur ~11 s
-**NARRACIÓN**
-> «Vas a oír **que no** uses más del treinta por ciento. Lo busqué, y no encontré ni una sola fuente oficial mexicana que lo publique. Unos dicen **treinta**, **otros** cincuenta.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `El número que anda suelto` | rótulo | tinta 70% | +0.1 | fin |
-| título | `¿30% o 50%?` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `UNOS DICEN` · `30%` | cuerpo | arena | en **treinta** | fin |
-| tarjeta der. | `OTROS DICEN` · `50%` | cuerpo | arena | en **otros** | fin |
-
-**DATOS** — **ninguna cifra se publica como hecho.** Las dos van rotuladas como lo que son: lo que dicen fuentes que no coinciden. Es la aplicación directa de "un número que no se puede verificar no se publica".
-
-**POR QUÉ EXISTE** — Es la escena más honesta del video y la que más nos distingue: enseñar que un dato famoso no tiene fuente.
-
----
-
-#### ESCENA 49 · `statement` azul · [07:25 – 07:36] · dur ~11 s
-**NARRACIÓN**
-> «Así que no te voy a dar un número que no puedo **respaldar**. El principio sí es cierto: cuánto de tu línea traes usada es una de las cosas que miran las sociedades de información **crediticia**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `El principio sí es cierto: menos usado, mejor.` | cuerpo | arena, *menos usado, mejor* en mostaza | +0.4 | fin |
-| subtítulo | `El número exacto no lo publica ninguna fuente oficial mexicana.` | cuerpo | arena 70% | en **crediticia** | fin |
-
-**POR QUÉ EXISTE** — Deja al espectador con algo útil en lugar de con un hueco. Sin esta escena, la anterior solo destruye.
-
----
-
-#### ESCENA 50 · `timeline` · [07:36 – 07:47] · dur ~11 s
-**NARRACIÓN**
-> «**Siete**: gestiona tus fechas. Si tu corte es el día **diez**, lo que compras el **once** te lo cobran hasta el siguiente ciclo. Ahí viven los cincuenta días.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `Siete · gestiona tus fechas` | rótulo | tinta 70% | +0.1 | fin |
-| título | `Ahí viven los 50 días` | cuerpo | tinta | +0.3 | fin |
-| hito 1 | `Día 10 · Tu fecha de corte` | línea | verde | en **diez** | fin |
-| hito 2 | `Día 11 · Compras` + sub `Pasa al ciclo siguiente` | línea | verde | en **once** | fin |
-| hito 3 | `+50 días · Para pagar sin intereses` | línea | verde | +5.0 | fin |
-
-**POR QUÉ EXISTE** — Es la recomendación más fácil de aplicar mañana, y por eso va de última: la gente se queda hasta aquí.
-
----
-
-#### ESCENA 51 · `statement` · [07:47 – 07:55] · dur ~8 s
-**NARRACIÓN**
-> «Y **ojo** con un detalle del que casi nadie habla: ese ejemplo de los cincuenta días es de **compras**. Sacar efectivo con la tarjeta es otra **cosa**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `Los 50 días son para compras.` | cuerpo | arena, *para compras* en mostaza | +0.4 | fin |
-| subtítulo | `Sacar efectivo con la tarjeta es otra cosa.` | cuerpo | arena 70% | en **cosa** | fin |
-
-**POR QUÉ EXISTE** — Corrige un malentendido muy extendido, y el pie de la escena 20 ya lo había anticipado.
-
----
-
-#### ESCENA 52 · `quote` azul · [07:55 – 08:04] · dur ~9 s
-**NARRACIÓN**
-> «CONDUSEF lo **dice** en su glosario: por disponer de efectivo se cobra una comisión. Una compra normal no la **tiene**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| cita | `“Obtener dinero en efectivo de la línea autorizada de crédito… en ocasiones se cobra una comisión en porcentaje o una cantidad fija.”` | cuerpo, centrada | arena serif | +0.2 | fin |
-| autor | `— CONDUSEF` | cuerpo | mostaza | +2.0 | fin |
-
-**DATOS** — **No se dice que los intereses del retiro corran desde el día uno**: eso no está en el glosario ni en las dos notas leídas, así que no se publica. Ver `fuentes.md`, sección de lo no verificado.
-
-**POR QUÉ EXISTE** — Da la razón documentada de por qué el retiro es caro, sin inventar la parte que no pudimos verificar.
-
----
-
-#### ESCENA 53 · `statement` azul · [08:04 – 08:12] · dur ~8 s
-**NARRACIÓN**
-> «Y si quieres saber exactamente qué te cobra tu banco por eso, viene en la **carátula** de tu contrato, que es el documento donde están todas las **comisiones**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `Revisa la carátula de tu contrato.` | cuerpo | arena, *la carátula* en mostaza | +0.4 | fin |
-| subtítulo | `Es el documento donde están todas las comisiones.` | cuerpo | arena 70% | en **comisiones** | fin |
-
-**POR QUÉ EXISTE** — Manda al espectador a su propia fuente primaria en vez de darle un número de banco que caduca.
-
----
-
-#### ESCENA 54 · `donut` · [08:12 – 08:21] · dur ~9 s
-**NARRACIÓN**
-> «Lo que **no** hay que hacer, en tres. Uno: el pago mínimo. El **veinticuatro** por ciento de los que no pagan el total paga exactamente el mínimo.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `Lo que no hay que hacer · uno` | rótulo | tinta 70% | +0.1 | fin |
-| título | `El pago mínimo` | cuerpo | tinta | +0.3 | fin |
-| dona | centro `24.2%` | cuerpo izq. | terracota / azul | en **veinticuatro** | fin |
-| nota | `De quienes no pagan el total` | pie | tinta 62% | +1.2 | fin |
-
-**DATOS** — nota 26 del RIB jun 2025. El 24.2% es **sobre los no-totaleros**, no sobre todas las tarjetas, y el rótulo lo dice. Ningún número sin su sujeto.
-
-**POR QUÉ EXISTE** — Cuantifica el error más común antes de citarlo, para que la cita caiga sobre un hecho medido.
-
----
-
-#### ESCENA 55 · `quote` azul · [08:21 – 08:30] · dur ~9 s
-**NARRACIÓN**
-> «CONDUSEF dice que **debe** ser una práctica excepcional o para casos de emergencia. Pagas, y tu saldo casi no se **mueve**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| cita | `“El recurrir al pago mínimo debe considerarse como una práctica excepcional o para casos de emergencia.”` | cuerpo, centrada | arena serif | +0.2 | fin |
-| autor | `— CONDUSEF` | cuerpo | mostaza | +1.8 | fin |
-
-**POR QUÉ EXISTE** — Es el único error del video que tiene una condena explícita de la autoridad. Se cita, no se opina.
-
----
-
-#### ESCENA 56 · `photo` layout `split` · [08:30 – 08:42] · dur ~12 s · PLANO: texto a la izquierda, foto a la derecha
-**NARRACIÓN**
-> «**Dos**: sacar efectivo, que ya vimos. Y **tres**: comprar en línea con el número de tu tarjeta física. Varios bancos ya te dan una tarjeta **digital**, con otro número y un código que cambia cada pocos minutos. Y no cuesta **nada**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `Lo que no hay que hacer · dos y tres` | rótulo | arena 70% | +0.1 | fin |
-| título | `Una tarjeta digital, con otro número` | cuerpo izq. | arena, *otro número* en mostaza | en **digital** | fin |
-| subtítulo | `Y un código de seguridad que cambia cada pocos minutos. Sin costo.` | cuerpo izq. | arena 70% | en **nada** | fin |
-| pie de foto | crédito de la imagen | pie | arena 62% | +1.0 | fin |
-
-**ELEMENTOS Y ACCIONES**
-| Elemento | Entra | Qué hace | Sale | Capa |
-|---|---|---|---|---|
-| `foto_celular` | +0.0 | fija, mitad derecha | fin | fondo derecho |
-
-**DATOS** — verificado en BBVA y Santander el 11 dic 2026. **En pantalla se dice "varios bancos", sin nombrarlos**, porque el video no compara emisores en este punto.
-
-**POR QUÉ EXISTE** — Es el consejo gratis del video y el que más gente puede aplicar hoy mismo. Y la foto hace que se vea lo que se narra.
-
----
-
-### EL CIERRE · escenas 57–59 · [08:42 – 09:05]
-
-#### ESCENA 57 · `compare` · [08:42 – 08:53] · dur ~11 s
-**NARRACIÓN**
-> «**Bien** usada, una tarjeta te devuelve tiempo, recompensas y beneficios por el gasto que ya hacías. **Mal** usada, te cobra la mitad de lo que debes al año. Y lo que decide de qué lado caes es una sola cosa: si pagas el **total**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| kicker | `Resumiendo` | rótulo | tinta 70% | +0.1 | fin |
-| título | `El mismo plástico, dos resultados` | cuerpo | tinta | +0.3 | fin |
-| tarjeta izq. | `BIEN USADA` · `Te devuelve` · sub `Tiempo, recompensas y beneficios.` | cuerpo | azul, resaltada | en **Bien** | fin |
-| tarjeta der. | `MAL USADA` · `Te cobra` · sub `La mitad de lo que debes, al año.` | cuerpo | arena | en **Mal** | fin |
-
-**POR QUÉ EXISTE** — Es el resumen obligatorio del cierre, en dos bloques en vez de tres puntos porque el video entero es una bifurcación.
-
----
-
-#### ESCENA 58 · `statement` · [08:53 – 08:59] · dur ~6 s
-**NARRACIÓN**
-> «Esto es contenido **educativo**, no es asesoría financiera, y nada de lo que viste es una recomendación de contratar ningún **producto**.»
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| frase | `Contenido educativo. No es asesoría financiera.` | cuerpo, tamaño 56 | arena | +0.3 | fin |
-| subtítulo | `Nada de lo que viste es una recomendación para contratar ningún producto.` | cuerpo | arena 70% | en **producto** | fin |
-
-**POR QUÉ EXISTE** — Obligatorio del canal, y con una tabla que nombra bancos lo es más que nunca.
-
----
-
-#### ESCENA 59 · `outro` · [08:59 – 09:10] · dur ~11 s
-**NARRACIÓN**
-> «Y te quiero preguntar una cosa: ¿sabes cuál es tu fecha de **corte**? Si no la sabes, no estás usando ni la mitad del producto. Te **leo** en los comentarios. Y el **siguiente** video: cómo construir tu historial crediticio desde cero.»
-
-**GUION DE TIEMPOS**
-| t | Qué pasa | Cómo |
-|---|---|---|
-| +0.4 | Entra la pregunta | en **corte** |
-| +3.5 | Entra la segunda línea | en **leo** |
-| +5.5 | Entra el CTA al siguiente video | en **siguiente** |
-| +1.0 | Entra JP en 3D abajo a la izquierda | acto `cierre`, size 320 |
-
-**EN PANTALLA**
-| Elemento | Texto literal | Banda | Color | Entra | Sale |
-|---|---|---|---|---|---|
-| pregunta | `¿Sabes cuál es tu fecha de corte?` | cuerpo | arena serif | +0.4 | fin |
-| segunda línea | `Te leo en los comentarios.` | cuerpo | mostaza serif | +3.5 | fin |
-| **CTA** | `El siguiente: cómo construir tu historial crediticio desde cero` | cuerpo | arena 70% | +5.5 | fin |
-| fuentes | `Banxico (RIB jun 2025 · Comparativos jun 2026) · CONDUSEF (glosario, notas 642 y 905) · BBVA · Santander` | pie | arena 62% | +6.5 | fin |
-
-**SFX** — `0.00` · *swoosh* de cierre · −14 dB. (6 de 7) · `0.55` · *tick* al entrar el CTA · −18 dB. (7 de 7)
-
-**POR QUÉ EXISTE** — Pregunta de cierre **y** CTA al siguiente video de la serie, que es lo que pide la anatomía del formato y lo que a la v4 le faltaba.
-
----
-
-## 5 · Decisiones de estilo
-
-- **Una sola paleta en todo el video:** azul profundo de fondo, arena para el texto sobre azul, tinta sobre
-  arena, **mostaza** para el acento y **terracota solo para lo que cuesta caro** (el 37.1%, el 52.7%, los CAT
-  de tres dígitos, el 24.2% del pago mínimo). **Verde solo para el cero del totalero**, dos veces en todo el
-  video (escenas 12 y 46), para que signifique siempre lo mismo.
-- **Ningún logotipo real, de ningún banco ni de ninguna red.** Regla 5 del canal. BBVA, Santander, Banorte,
-  Inbursa, Banregio, INVEX, Ualá, Banco Plata, Visa, Mastercard y American Express aparecen **solo como texto**,
-  en la tipografía del canal.
-- **Ninguna foto de agencia.** Las 12 previstas son de licencia libre vía Openverse/Flickr/Wikimedia, con su
-  crédito en `credits.json` y en `youtube.md`.
-- **Fotos previstas (12):** `foto_terminal` (pago con tarjeta en una terminal, escena 1) · `foto_billetes`
-  (billetes mexicanos, 2) · `foto_tarjetas` (tarjetas sobre una mesa, portadilla 5) · `foto_compras`
-  (supermercado, portadilla 19) · `foto_sala` (sala de aeropuerto, 25) · `foto_banxico` (edificio o fachada
-  institucional, portadilla 28) · `foto_calendario` (calendario o agenda, portadilla 40) · `foto_celular`
-  (teléfono con banca en pantalla, 56) · y cuatro de reserva por si alguna no pasa la revisión visual:
-  `foto_gasolina`, `foto_cafe`, `foto_avion`, `foto_contrato`. **Cada una se mira antes de usarse.**
-- **Anfitrión: 6 apariciones**, nunca en escenas seguidas, nunca encima de una cifra: escena 1 (`saluda`, bl,
-  320), 4 (`senala`, br, 300), 15 (`explica`, br, 380), 27 (`explica`, br, 300), 36 (`explica`, br, 380) y
-  59 (`cierre`, bl, 320). **Se quitó de la dona (13) y de la cascada (23)**, donde en la v4 tapaba datos.
-- **SFX: 7 en toda la pieza**, dentro del máximo de 6–8, ninguno repetido seguido, y la *ola* **solo en la
-  primera portadilla de capítulo**, no en las cuatro. Todos escritos en **fracción de escena (0..1)**, nunca
-  en segundos, que es lo que mandó 9 de 11 efectos a la escena equivocada en la historia del compuesto.
-- **Los primeros 15 segundos llevan tres planos distintos**, con corte cada ~6 s: foto de terminal → foto de
-  billetes → lámina de lista. Es la regla del 29 nov, que nació de un gancho de 23 segundos en una sola lámina.
-- **El `%` se narra siempre como "por ciento"** y los decimales se escriben con palabras ("seis punto dos"),
-  porque el motor de voz lee el punto como pausa. Lección de la historia del jueves.
-- **Registro limpio, sin muletillas de JP.** `plan/voz-jp.md`: con voz de IA las muletillas suenan actuadas.
-  Lo humano se consigue con frases de largo desigual y preguntas genuinas, no con "o sea" y "a ver".
-
-### Reglas de la casa que se rompen a propósito
-
-| Regla | Qué se hace | Por qué |
-|---|---|---|
-| 720–850 palabras (6–7 min) | **1,622 palabras, ≈8:50** | Excepción aprobada por JP el 11 dic. Su estructura son 5 conceptos + 7 recomendaciones + 3 errores + una tabla comparativa, y eso no cabe en 850 palabras. El bloque que sale si se quiere recortar está señalado en la cabecera. |
-| Resumen de cierre en 3 puntos (`list`) | **2 bloques (`compare`)** | El video entero es una bifurcación (pagas el total o no). Tres puntos inventarían un tercer eje que no existe. |
-
----
-
-## 6 · Título y descripción, listos para copiar
-
-**Búsqueda objetivo:** `cómo usar tarjeta de crédito` — volumen 68, competencia 34, **33,580 búsquedas/mes,
-+64.3%** (vidIQ `keyword_research`, MX, 11 dic 2026).
-
-**Título (62 caracteres):**
+## 6 · Decisiones de estilo
+
+- **Una sola paleta en todo el video:** arena de fondo, negro para el texto, **mostaza para lo que la
+  voz está diciendo en ese segundo**, **musgo para lo que te conviene**, **terracota para lo que te
+  cuesta**. Ningún otro color entra. *(Tu nota del 11 dic: el rojo se fue, el amarillo vuelve, las
+  líneas en negro.)*
+- **Seis efectos de sonido en toda la pieza**, ninguno repetido seguido, y la ola **solo** en los dos
+  cambios de mundo que importan (escena 5 y escena 37).
+- **El anfitrión 3D no sale en las escenas 16, 21, 32, 33, 34 ni 35**: son las que llevan dona, tabla
+  o leyenda, y es exactamente donde el 10 de diciembre se comió los datos.
+- **Nombres de banco en texto, nunca logos.** Regla 5 de CLAUDE.md, sin excepción en 3D.
+- **Toda frase en pantalla empieza con mayúscula** y ningún número va sin su unidad y su sujeto.
+- **Cada cifra de ejemplo lleva su SUPUESTO en pantalla**, nunca la palabra "ilustrativo".
+
+## 7 · Título y descripción
+
+**Título** (≤ 70 caracteres, la búsqueda objetivo al inicio):
 ```
-Cómo usar tu tarjeta de crédito en México (guía completa)
+Cómo usar una tarjeta de crédito en México (sin pagar intereses)
 ```
 
-**Alternativos:**
-1. `Cómo usar tu tarjeta de crédito y no perder dinero (México 2027)` — 64 car.
-2. `Tarjeta de crédito: cómo usarla, qué ganas y cuál elegir` — 56 car.
+**Alternativos:** `Cómo usar tu tarjeta de crédito: lo que cobra y lo que te da` ·
+`Tarjetas de crédito en México: cuánto cuestan de verdad`
 
-**Descripción:**
-```
-Pagar con débito o con efectivo no es gratis: es renunciar a tiempo, a recompensas y a beneficios que ya
-vienen incluidos. En este video: qué es realmente una tarjeta de crédito, qué ganas con ella, qué tarjetas
-hay en México y cuánto cuestan de verdad, y qué hacer y qué no hacer con la tuya.
+**Miniatura:** `SIN ANUALIDAD / NO ES / SIN COSTO` + `217%` en terracota. Ya está hecha; se rehace a
+16:9 cuando apruebes la maqueta.
 
-Capítulos
-00:00 Lo que pierdes cada vez que pagas con débito
-00:27 Los conceptos básicos: límite, corte, fecha límite y CAT
-02:24 Qué ganas de verdad: tiempo, recompensas y beneficios
-03:55 Qué hay en México: el comparativo de Banxico
-06:05 Cómo usarla: siete recomendaciones y tres errores
-08:42 El resumen y la pregunta
+## 8 · Registro de cambios
 
-Fuentes
-· Banxico — Indicadores Básicos de Tarjetas de Crédito, datos a junio de 2025
-· Banxico — Comparativos de tarjetas Clásicas, Oro y Platino, datos a junio de 2026
-· CONDUSEF — glosario del Simulador de Tarjetas, notas 642 y 905
-· BBVA y Santander — páginas de tarjeta digital y código de seguridad dinámico
-
-El CAT que aparece en los comparativos es el CAT de publicidad; el de cada persona depende de su perfil y
-las instituciones no están obligadas a otorgar esas condiciones. Banxico advierte además que el CAT de
-publicidad no considera los otros beneficios del producto.
-
-Contenido educativo. No es asesoría financiera ni una recomendación para contratar ningún producto.
-Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa Studio.
-Contenido alterado o sintético: sí, la narración es una voz de IA.
-
-#TarjetaDeCredito #FinanzasPersonales #Banxico #Condusef #EducacionFinanciera
-```
-
-**Comentario fijado:** ¿Sabes cuál es tu fecha de corte? Porque si no la sabes, no estás usando ni la mitad del producto.
-
-**Pantalla final:** el siguiente video del pilar — cómo construir historial crediticio desde cero.
-
----
-
-## 7 · Registro de cambios
-
-| v | Fecha | Qué cambió |
+| Versión | Fecha | Qué pasó |
 |---|---|---|
-| 1 | 11 dic 2026 | Primera versión, con mi estructura. Sustituye al guion de la burbuja puntocom (`guion-puntocom-banco.md`). |
-| 2 | 11 dic 2026 | Reescrito con la estructura de JP: 5 conceptos → 7 recomendaciones → 3 errores. |
-| 3 | 11 dic 2026 | Ajustado a voz de IA (~184 ppm) tras la corrección de JP. |
-| 4 | 11 dic 2026 | Reescrito con el orden de JP y la tabla de Banxico. **Rechazado por JP.** |
-| **5** | **11 dic 2026** | **Reescrito en la plantilla obligatoria `plan/guion-de-rodaje.md`**, que las v1–v4 no usaban. Se corrigen los ocho incumplimientos del reglamento: (1) el formato del guion; (2) **se elimina la presentación de JP**, prohibida desde el 28 nov y que la v4 traía en la escena 6; (3) **entran 12 imágenes reales** donde no había ninguna, con una `photo` por capítulo y `bg_image` en las cuatro portadillas; (4) **entra la escena `personal`** (27) con pregunta a la audiencia; (5) el cierre gana **CTA al siguiente video**; (6) se escriben los **7 SFX** en fracción; (7) se corre **`keyword_research`**, que cambia el título de "cómo elegir" (volumen 0) a "**cómo usar**" (33,580 búsquedas/mes, +64.3%); (8) queda pendiente `youtube.md` como entregable de la fase 4. Además se arrastran los arreglos visuales de la v4 (anfitrión fuera de la dona y de la cascada, valores de tres columnas acortados, lista de redes en vez de `compare`) y **se corrige un error de datos**: la escena 34 decía "un CAT de cuarenta" mientras enseñaba la Oro BBVA de 66.8%. |
+| v1–v3 | 11 dic | Estructura propia mía. **Rechazada entera** por JP. |
+| v4 | 11 dic | Estructura de JP (gancho → conceptos → beneficios → tabla → uso), en 2D. |
+| v5 | 12–13 dic | 59 escenas, 8:54. JP la revisó escena por escena: 20 notas. |
+| **v6** | **13 dic** | **Esta.** 44 escenas, 6:34, **en 3D** con siete mundos reutilizados. Aplica las 20 notas, las dos reglas editoriales nuevas y las tres leyes del 3D. |
