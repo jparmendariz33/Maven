@@ -133,7 +133,7 @@ export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
     [-1.3, 1.3].forEach(sx => [-1, 1].forEach(sz => {
       const ru = mesh(new THREE.CylinderGeometry(.44, .44, .3, 14), clay2('#1E2024', .7));
       ru.rotation.x = Math.PI / 2; ru.position.set(sx, .44, sz * .95); c.add(ru); }));
-    c.userData = { dir: i % 2 ? 1 : -1, z: i % 2 ? 26 : -26, v: 9 + (i % 4) * 3, off: i * 31 };
+    Object.assign(c.userData, { dir: i % 2 ? 1 : -1, z: i % 2 ? 26 : -26, v: 9 + (i % 4) * 3, off: i * 31 });
     g.add(c); w.coches.push(c);
   }
   w.ciudadVive = (t) => {
@@ -155,12 +155,12 @@ export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 export function aula(L) {
   const { THREE, mesh, rbox, clay2 } = L;
-  const PARED = '#8C6A4A';        // pared de madera cálida, oscura
-  const PISO = '#3E3A33';         // piso tipo cine, mucho más oscuro que la pared (regla 3)
-  const w = L.cineWorld({ bg: PARED, bg2: '#6E5238', floor: PISO, fog: [60, 220],
-    hemi: 1.05, key: 3.2, keyPos: [-8, 18, 16], keyCol: '#FFF4E0',
-    rim: 1.8, rimPos: [10, 11, -12], rimCol: '#FFE9C6', fill: .6, shadow: 26 });
-  w.vig = .28;
+  const PARED = '#B08A5E';        // pared de madera cálida (aclarada: el primer render salió de noche)
+  const PISO = '#4C4740';         // piso tipo cine, claramente distinto de la pared (regla 3)
+  const w = L.cineWorld({ bg: PARED, bg2: '#8E6E48', floor: PISO, fog: [70, 260],
+    hemi: 1.75, key: 4.2, keyPos: [-8, 18, 16], keyCol: '#FFF4E0',
+    rim: 2.4, rimPos: [10, 11, -12], rimCol: '#FFE9C6', fill: .9, shadow: 26 });
+  w.vig = .20;
   w.pared = { material: { color: new THREE.Color(PARED) } };   // declarado para que el QC lo mida
   w.floor.material.map = madera(L, '#3E3A33', '#4A453B', '#241F19', 22);
   w.floor.material.needsUpdate = true;
@@ -191,9 +191,9 @@ export function aula(L) {
 
   // ---- EL PIZARRÓN. Es `w.lienzo`: el QC exige que toda gráfica caiga dentro de este rectángulo.
   const marco = rbox(19.2, 9.2, .4, .1, clay2('#2E2A24', .7, .5));
-  marco.position.set(0, 8.4, -14.9); w.scene.add(marco);
-  const lienzo = mesh(new THREE.PlaneGeometry(18.4, 8.4), new THREE.MeshStandardMaterial({ color: '#F4F0D8', roughness: .96 }), false);
-  lienzo.position.set(0, 8.4, -14.66); w.scene.add(lienzo); w.lienzo = lienzo;
+  marco.position.set(-1.6, 8.0, -14.9); w.scene.add(marco);
+  const lienzo = mesh(new THREE.PlaneGeometry(14.6, 7.0), new THREE.MeshStandardMaterial({ color: '#F4F0D8', roughness: .96 }), false);
+  lienzo.position.set(-1.6, 8.0, -14.66); w.scene.add(lienzo); w.lienzo = lienzo;
   // canaleta con gises, para que el pizarrón se lea como pizarrón
   const canal = rbox(19.2, .3, .7, .06, clay2('#4A4238', .8)); canal.position.set(0, 3.9, -14.5); w.scene.add(canal);
   ['#E8E4D2', '#C7A317', '#A8503A'].forEach((c, i) => {
@@ -221,7 +221,7 @@ export function aula(L) {
       const p = new THREE.Group(), m = clay2(['#3A4A6E', '#5C4A3A', '#4A5A44', '#6E4A58'][(i + fila) % 4], .9);
       const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
       const bd = mesh(new THREE.CapsuleGeometry(.46, .55, 6, 14), m); bd.position.y = .72;
-      p.add(hd, bd); p.userData = { hd, ph: r() * 7, asiente: r() > .55, x };
+      p.add(hd, bd); Object.assign(p.userData, { hd, ph: r() * 7, asiente: r() > .55, x });
       p.position.set(x, yF + 1.14, zF + .9); w.scene.add(p); w.publico.push(p);
       // el brazo levantado de quien pregunta (uno por fila, el del centro)
       if (i === Math.floor(n / 2)) {
@@ -288,15 +288,16 @@ export function aula(L) {
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 export function coaster(L) {
   const { THREE, mesh, rbox, clay2 } = L;
-  const PISO = '#6E8C4E';         // pasto
+  const PISO = '#8A8470';         // explanada, no pasto (JP: "hay que ponerlo justo sobre piso")
   const w = L.cineWorld({ bg: '#BFD9F2', bg2: '#8FBCE4', floor: PISO, fog: [90, 300],
     hemi: 1.15, key: 3.1, keyPos: [-12, 20, 16], keyCol: '#FFF4E0',
     rim: 1.7, rimPos: [12, 10, -14], rimCol: '#FFE9C6', fill: .6, shadow: 30 });
-  w.vig = .22;
+  w.vig = .20;
+  w.dof = false; w.maxblur = 0;   // el desenfoque borraba la ciudad entera en el primer render
   w.pared = { material: { color: new THREE.Color('#BFD9F2') } };
   w.graficaMundo = true;          // la gráfica ES el mundo: el carrito la recorre
   cieloVivo(L, w, { noche: false });
-  ciudad(L, w, { z: -120, escala: 1.25, noche: false });
+  ciudad(L, w, { z: -62, escala: 1.9, noche: false });   // JP: "se ve demasiado alejada y muy pequeña"
 
   // ---- LA CURVA: 12 tramos, uno por mes. La altura baja porque la deuda se reparte.
   const N = 12, X0 = -26, X1 = 26, ALTO = 13;
@@ -313,6 +314,16 @@ export function coaster(L) {
     p.position.set(CX(i), h / 2, 0); w.scene.add(p); w.postes.push(p);
     // la cruceta, para que se lea como estructura de montaña rusa y no como columna suelta
     const cr = rbox(.26, .26, 1.9, .05, clay2('#8E4231', .7)); cr.position.set(CX(i), h * .55, 0); w.scene.add(cr);
+    // las cruces en X que unen poste con poste: sin ellas se leían como columnas sueltas (JP, v1)
+    if (i < N - 1) {
+      const dx = CX(i + 1) - CX(i);
+      [[CY(i), CY(i + 1)], [CY(i + 1), CY(i)]].forEach(([ya, yb], d2) => {
+        const len = Math.hypot(dx, ya * .6 - yb * .6);
+        const asp = rbox(len, .13, .13, .04, clay2('#8E4231', .75));
+        asp.position.set(CX(i) + dx / 2, (ya * .6 + yb * .6) / 2, 0);
+        asp.rotation.z = Math.atan2((d2 ? -1 : 1) * (yb * .6 - ya * .6), dx); w.scene.add(asp);
+      });
+    }
     // EL RÓTULO DEL MES, en el poste: la ley 3, el número que dice la voz está en pantalla
     const et = L.canvasTex ? null : null;
   }
@@ -406,7 +417,7 @@ export function mercado(L) {
   // ---- gente que cruza en los dos sentidos, SIEMPRE por detrás de la línea del protagonista
   w.ZLINEA = 2.2;                 // el protagonista va aquí; nadie camina más cerca de cámara
   w.gente = [0, 1, 2, 3].map(i => { const p = L.actor({ shirt: ['#4173D1', '#A8503A', '#5E6B3A', '#6E4A58'][i] });
-    w.scene.add(p); p.userData = { dir: i % 2 ? 1 : -1, v: 1.1 + (i % 3) * .35, z: -6 + i * 1.9, off: i * 9 }; return p; });
+    w.scene.add(p); Object.assign(p.userData, { dir: i % 2 ? 1 : -1, v: 1.1 + (i % 3) * .35, z: -6 + i * 1.9, off: i * 9 }); return p; });
 
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
   w.per.position.set(-2, 0, w.ZLINEA); w.scene.add(w.per);
@@ -421,7 +432,11 @@ export function mercado(L) {
     w.toldos.forEach((tl, i) => { tl.rotation.z = Math.sin(t * 1.3 + i) * .012; });
     w.gente.forEach(p => {
       const u = ((t * p.userData.v + p.userData.off) % 44) / 44;
-      p.position.set(p.userData.dir * (-22 + u * 44), 0, p.userData.z);
+      let px = p.userData.dir * (-22 + u * 44);
+      // ley 1: nadie ocupa la columna del protagonista. Si el paseo lo lleva ahí, pasa por detrás.
+      const dxp = px - w.per.position.x;
+      const z = Math.abs(dxp) < 1.6 ? w.per.position.z - 3.2 : p.userData.z;
+      p.position.set(px, 0, z);
       p.rotation.y = p.userData.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
       L.pose(p, { walk: q * 6.2, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
     });
@@ -450,9 +465,9 @@ export function cajero(L) {
   const banqueta = rbox(60, .45, 9, .05, clay2('#9A9480', .9, .6));
   banqueta.position.set(0, .22, 1.5); w.scene.add(banqueta);
   const calle = mesh(new THREE.PlaneGeometry(60, 14), clay2('#3F4144', .95, .4), false);
-  calle.rotation.x = -Math.PI / 2; calle.position.set(0, .02, 11); w.scene.add(calle);
+  calle.rotation.x = -Math.PI / 2; calle.position.set(0, .02, -9.5); w.scene.add(calle);
   for (let i = -6; i <= 6; i++) { const raya = mesh(new THREE.PlaneGeometry(2.6, .4), clay2('#E8E4D2', .8, 0), false);
-    raya.rotation.x = -Math.PI / 2; raya.position.set(i * 5, .06, 11); w.scene.add(raya); }
+    raya.rotation.x = -Math.PI / 2; raya.position.set(i * 5, .06, -9.5); w.scene.add(raya); }
 
   // ---- EL CAJERO: una caseta iluminada, sólida, con su pantalla y su ranura
   const g = new THREE.Group(); g.position.set(3.4, .45, -2.2); w.scene.add(g); w.cajero = g;
@@ -491,7 +506,7 @@ export function cajero(L) {
       ru.rotation.x = Math.PI / 2; ru.position.set(sx, .45, sz * 1.0); c.add(ru); }));
     [-1, 1].forEach(sz => { const far = mesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshBasicMaterial({ color: '#FFF4D8', fog: false }), false);
       far.position.set(2.2, .9, sz * .7); c.add(far); });
-    c.userData = { dir: i % 2 ? 1 : -1, v: 11 + i * 4, off: i * 17 };
+    Object.assign(c.userData, { dir: i % 2 ? 1 : -1, v: 11 + i * 4, off: i * 17 });
     w.scene.add(c); return c;
   });
 
@@ -508,7 +523,8 @@ export function cajero(L) {
     w.coches.forEach(c => {
       const u = ((t * c.userData.v + c.userData.off) % 80) / 80;
       // y sobre la cara del asfalto (.02) + el radio de la rueda: las ruedas ruedan, no se hunden
-      c.position.set(c.userData.dir * (-40 + u * 80), .04, 11 + (c.userData.dir > 0 ? -3 : 3));
+      // la calle queda DETRÁS de la banqueta: delante tapaban al protagonista de cuerpo entero
+      c.position.set(c.userData.dir * (-40 + u * 80), .04, c.userData.dir > 0 ? -7.5 : -11.5);
       c.rotation.y = c.userData.dir > 0 ? 0 : Math.PI;
     });
   };
