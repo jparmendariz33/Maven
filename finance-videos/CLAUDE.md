@@ -1292,6 +1292,27 @@ correcciones. Si quieres renderiza y súbelo ya directo."*
 - Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
   La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
 
+### El silencio de JP ya NO detiene una publicación (JP, 13 dic 2026)
+
+*"Si no te contesto porque estoy ocupado, tú sube el video. Si llega la hora de la publicación
+y no te he contestado acerca de comentarios, súbelo directo a YouTube."*
+
+La puerta de la maqueta sigue existiendo, pero **dejó de ser un bloqueo**: ahora bloquea una
+corrección suya, no su silencio. Y como `publishAt` deja cambiar el video hasta el minuto
+anterior, no hay que elegir entre esperarlo y llegar a la hora:
+1. En cuanto la pieza pasa `script_check.py` y `ritmo_check.py --real`, se le manda la maqueta
+   **y se programa** para su hora (16:30 o 19:30), diciéndole las dos cosas en el mismo mensaje.
+2. **Si contesta con correcciones antes de esa hora:** se corrigen y se reemplaza el video
+   programado (`vidiq_social_post_draft_update` con `replaceScheduled: true`, luego
+   `vidiq_social_post_publish`). Comprobado el 11 dic 2026: funciona, y el video viejo se queda
+   privado y sin hora.
+3. **Si no contesta:** sale a su hora. Eso es lo que pidió, no un descuido.
+4. **Si dice que no lo suba:** se cancela y se queda privado.
+Lo que el silencio NO autoriza: saltarse las reglas duras. Una pieza que no pasa el mínimo de
+7 s por escena, el visual en todas o el barrido del MP4 sin encimados **no se programa**; ahí se
+le avisa que ese slot se queda vacío y por qué. El permiso es para no esperarlo, no para bajar
+el listón.
+
 ## Subir a YouTube: la ruta y la hora las pone `publishAt` (11 dic 2026)
 
 `vidiq_video_upload` **no publica**: solo mete el MP4 en la biblioteca de vidIQ y devuelve un

@@ -473,8 +473,15 @@ python3 scripts/script_check.py videos/$ID
 ```
 Debe salir ✅: **650–950 caracteres** (≈45–60 s y 14 créditos). Si sale ❌, ajusta y repite.
 
-Muéstrale al usuario el guion (la narración por escena) y un resumen de las escenas, y **pide su OK**. No generes la voz
+Muéstrale al usuario el guion (la narración por escena) y un resumen de las escenas. No generes la voz
 sin su aprobación (cuesta créditos de vidIQ). Si pide cambios, edita y vuelve a correr `script_check.py`.
+
+**Su silencio no detiene la publicación (JP, 13 dic 2026).** Mándale la maqueta y, en cuanto la pieza
+pase `ritmo_check.py --real` y el barrido del MP4, **prográmala con `publishAt`** para su hora (16:30
+o 19:30) en el mismo mensaje en que se la enseñas. Si contesta con correcciones antes de esa hora, se
+corrigen y se reemplaza el video programado (`vidiq_social_post_draft_update` con
+`replaceScheduled: true`). Si no contesta, sale. Si dice que no, se cancela.
+Una pieza que NO pasa las reglas duras no se programa: se le avisa que ese slot queda vacío y por qué.
 
 ### Estructura recomendada (8–10 escenas, una idea por pantalla)
 | # | type | Qué cuenta | ~seg |
