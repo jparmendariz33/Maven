@@ -52,6 +52,7 @@ function draw(canvas, i, t) {
 }
 
 function renderAt(t) {
+  if (window.__QC) window.__QC.txt = [];
   let i = SC.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SC.length - 1;
   const s = SC[i], TR = .7, k = i > 0 && s.trans !== 'cont' ? L.seg(t, s.t0, s.t0 + TR) : 1;
   draw(LA, i, t);
@@ -61,6 +62,7 @@ function renderAt(t) {
   const fo = L.seg(t, DUR - .5, DUR); if (fo > 0) { X.fillStyle = `rgba(10,10,10,${fo * .9})`; X.fillRect(0, 0, W, H); }
 }
 window.renderAt = renderAt; window.DUR = DUR; window.WORLDS = worlds; window.L = L;
+window.SC = SC;   // el QC necesita saber qué mundo usa cada escena y en qué orden
 // sfx de cada escena: [[fracción 0..1 de la escena, nombre, volumen?, duración como fracción?], ...] → tiempos absolutos para make_audio.py
 window.TIMELINE = SC.map(s => ({ id: s.id, t0: s.t0, t1: s.t1, trans: s.trans || null, sfx: (s.sfx || []).map(([f, name, g, dur]) => [+(s.t0 + f * (s.t1 - s.t0)).toFixed(3), name, g == null ? 1 : g, dur ? +(dur * (s.t1 - s.t0)).toFixed(3) : 0]) }));
 window.ENGINE_READY = true;

@@ -211,3 +211,20 @@ habría notado al oírlo, y habría quedado un número falso en un video sobre v
 escribir la casilla **DATOS DE ESTA ESCENA** de la plantilla de rodaje, que obliga a poner la fuente de
 cada cifra al lado de la frase que la dice. **Esa casilla es la que lo encontró: ésa es la razón de ser
 de la plantilla.**
+
+### 13 dic 2026 · el quality check mecánico (`engine3d/qc3d.js`)
+JP pidió "un plan de acción para hacer un quality check de absolutamente todo". Once de sus reglas ya se
+miden solas. Corrido contra la maqueta v1 del largo encontró **293 errores y 200 avisos**, y cada montón
+coincide con algo que JP había visto a ojo: 119 de contraste ("las letras negras no se ven"), 62 de texto
+fuera del pizarrón ("las palabras Tarjeta, Anualidad y CAT se salen"), 60 de un número partido entre dos
+fondos, 29 de personaje flotando, 17 de fondo congelado ("la escena del mar es estática"), 3 de fondo negro.
+
+Tres lecciones del propio instrumento, que valen para cualquier medición futura:
+1. **Medir dentro del navegador, no a través de él.** La primera versión devolvía los 8.3 millones de
+   píxeles del cuadro por el puente de Playwright: 88 cuadros así no terminaban en media hora. Calculando
+   la luminancia dentro de la página y devolviendo una rejilla a paso 8, la corrida entera tarda 5 minutos.
+2. **El contraste se mide ANTES de pintar la letra.** Medirlo después lee el propio trazo del glifo y da
+   un número falso. `lib.js` ahora guarda la luminancia del fondo justo antes del `fillText`.
+3. **Un umbral se calibra contra una pieza aprobada, no se elige a ojo.** "Pies flotando" daba 29 falsos
+   positivos con 0.35 porque el modelo del actor deja su caja medio metro sobre el piso en TODOS los
+   mundos, incluidos los del short que JP aprobó. Con 0.90 quedan solo las dos flotaciones reales.

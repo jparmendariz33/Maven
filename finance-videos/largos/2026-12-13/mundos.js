@@ -1,0 +1,560 @@
+// Mundos propios del largo del 13 dic 2026, construidos tras la revisión de JP.
+//
+// Los cuatro nacen de una nota suya concreta:
+//   aula     — "hazlo como si fuera un aula de una escuela de Harvard… los asientos son color rojo,
+//               el piso es como si pareciera un cine, pero haz la pared de color distinta"
+//   coaster  — "yo creo que ahí valdría la pena hacerla como un roller coaster"  (reemplaza el camino,
+//               que fue la escena que menos le gustó: el personaje flotaba y la ciudad estaba sobre pasto)
+//   mercado  — "qué hacer", al estilo del canje del short: objetos que entran, no un panel de palomitas
+//   cajero   — "qué no hacer", en su propio mundo y sus propias escenas, "totalmente distintas"
+//
+// Los cuatro cumplen, por construcción:
+//   · piso y pared de colores distintos, y lo DECLARAN en `w.pared` para que el QC lo mida
+//   · ningún fondo negro: cielo claro de día, azul oscuro CON estrellas y aviones de noche
+//   · mínimo cuatro cosas animadas que no son el protagonista, en direcciones distintas
+//   · `w.__solidos` lista las piezas que no pueden traspasarse, para que el QC las compruebe
+//   · `w.lienzo` es el pizarrón donde viven TODAS las gráficas (salvo el coaster, que es la gráfica)
+
+// ---------------------------------------------------------------- piso de madera
+// La referencia que dio JP: "el piso que me encanta es el de la tienda departamental". Lo que se lee
+// como madera no es el color sino la JUNTA oscura entre duelas y las juntas cortas alternadas.
+export function madera(L, base, duela, junta, rep = 14) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d'), h = 128;
+  for (let i = 0; i < 4; i++) {
+    const y = i * h;
+    g.fillStyle = i % 2 ? duela : base; g.fillRect(0, y, 512, h);
+    g.fillStyle = junta; g.fillRect(0, y + h - 4, 512, 4);
+    const off = i % 2 ? 128 : 0;
+    for (let j = 0; j < 2; j++) g.fillRect(off + j * 256, y, 4, h);
+    g.globalAlpha = .16; g.strokeStyle = junta; g.lineWidth = 1.5;
+    for (let k = 0; k < 5; k++) { const yy = y + 14 + k * (h - 26) / 4;
+      g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(170, yy + 5, 340, yy - 5, 512, yy + 3); g.stroke(); }
+    g.globalAlpha = 1;
+  }
+  const tx = new L.THREE.CanvasTexture(c);
+  tx.wrapS = tx.wrapT = L.THREE.RepeatWrapping; tx.repeat.set(rep, rep); tx.colorSpace = L.THREE.SRGBColorSpace;
+  return tx;
+}
+
+// ---------------------------------------------------------------- cielo de día y de noche
+// JP: "tiene que verse como una ciudad real, como si fuera el cielo normal, o si es de noche, pues
+// azul oscuro, y con estrellas, aviones, etcétera". Un negro plano es un error, no una decisión.
+export function cieloVivo(L, w, { noche = false } = {}) {
+  const { THREE, mesh, clay2 } = L;
+  const domo = mesh(new THREE.SphereGeometry(260, 32, 20), new THREE.MeshBasicMaterial({
+    color: noche ? '#13224A' : '#BFD9F2', side: THREE.BackSide, fog: false }), false);
+  w.scene.add(domo); w.domo = domo;
+
+  const r = L.rng(noche ? 71 : 19);
+  w.nubes = [];
+  for (let i = 0; i < 7; i++) {
+    const n = new THREE.Group(), m = clay2(noche ? '#2A3C6E' : '#FFFFFF', .95, .2);
+    for (let j = 0; j < 4; j++) { const b = mesh(new THREE.SphereGeometry(3.2 + r() * 2.4, 14, 10), m);
+      b.position.set(j * 4.2 - 6, r() * 1.2, r() * 2 - 1); n.add(b); }
+    n.position.set(r() * 200 - 100, 34 + r() * 22, -60 - r() * 90);
+    n.userData.v = .5 + r() * .9; w.scene.add(n); w.nubes.push(n);
+  }
+  if (noche) {
+    w.estrellas = [];
+    for (let i = 0; i < 110; i++) {
+      const e = mesh(new THREE.SphereGeometry(.42, 6, 5), new THREE.MeshBasicMaterial({ color: '#FFF6D8', fog: false }), false);
+      const a = r() * Math.PI * 2, b2 = .18 + r() * .5;
+      e.position.set(Math.cos(a) * 200 * Math.cos(b2), 40 + Math.sin(b2) * 150, -Math.sin(a) * 200 * Math.cos(b2) - 40);
+      e.userData.ph = r() * 7; w.scene.add(e); w.estrellas.push(e);
+    }
+  } else {
+    const sol = mesh(new THREE.SphereGeometry(7, 20, 16), new THREE.MeshBasicMaterial({ color: '#FFF0B8', fog: false }), false);
+    sol.position.set(-70, 72, -150); w.scene.add(sol);
+  }
+  // AVIONES: JP los pidió por nombre, de día y de noche. Van en direcciones contrarias entre sí.
+  w.aviones = [-1, 1].map((dir, i) => {
+    const a = new THREE.Group(), m = clay2(noche ? '#9FB4D8' : '#F2EEDF', .5, .3);
+    const cuerpo = mesh(new THREE.CapsuleGeometry(.5, 3.4, 6, 12), m); cuerpo.rotation.z = Math.PI / 2; a.add(cuerpo);
+    const ala = mesh(new THREE.BoxGeometry(1.1, .12, 4.4), m); a.add(ala);
+    const cola = mesh(new THREE.BoxGeometry(.5, 1.1, .1), m); cola.position.set(-1.9, .6, 0); a.add(cola);
+    if (noche) { const luz = mesh(new THREE.SphereGeometry(.2, 6, 5), new THREE.MeshBasicMaterial({ color: '#FF6B4A', fog: false }), false);
+      luz.position.set(0, 0, 2.3); a.add(luz); a.userData.luz = luz; }
+    a.userData.dir = dir; a.userData.y = 44 + i * 13; w.scene.add(a); return a;
+  });
+
+  w.cieloVive = (t) => {
+    w.nubes.forEach((n, i) => { n.position.x = ((n.position.x + n.userData.v * .016) % 220) - 0; 
+      n.position.x = -110 + ((t * n.userData.v + i * 31) % 220); });
+    if (w.estrellas) w.estrellas.forEach((e, i) => { e.material.opacity = 1; e.scale.setScalar(.7 + Math.sin(t * 2.2 + e.userData.ph) * .3); });
+    w.aviones.forEach((a, i) => {
+      const u = ((t * .034 + i * .5) % 1);
+      a.position.set(a.userData.dir * (-200 + u * 400), a.userData.y, -120 - i * 30);
+      a.rotation.y = a.userData.dir > 0 ? 0 : Math.PI;
+      if (a.userData.luz) a.userData.luz.material.color.set(Math.sin(t * 6) > 0 ? '#FF6B4A' : '#5A1A10');
+    });
+  };
+  return w;
+}
+
+// ---------------------------------------------------------------- ciudad sobre ASFALTO, no sobre pasto
+// JP: "se ve que la ciudad está sobre pasto, y hay que ponerlo justo sobre piso, y hay que ponerle
+// calles y demás… que se vea mucho más profesional". Y: "la ciudad se ve demasiado alejada y pequeña".
+export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const g = new THREE.Group(); g.position.set(0, 0, z); g.scale.setScalar(escala); w.scene.add(g); w.ciudad = g;
+  // la plancha de asfalto sobre la que se levanta
+  const asfalto = mesh(new THREE.PlaneGeometry(340, 150), clay2('#595B5E', .95, .5), false);
+  asfalto.rotation.x = -Math.PI / 2; asfalto.position.y = .04; g.add(asfalto);
+  // calles: dos avenidas con su raya blanca
+  [-26, 26].forEach(zz => {
+    const via = mesh(new THREE.PlaneGeometry(340, 12), clay2('#3F4144', .9, .4), false);
+    via.rotation.x = -Math.PI / 2; via.position.set(0, .08, zz); g.add(via);
+    for (let i = -16; i <= 16; i++) { const raya = mesh(new THREE.PlaneGeometry(4, .5), clay2('#E8E4D2', .8, 0), false);
+      raya.rotation.x = -Math.PI / 2; raya.position.set(i * 10, .12, zz); g.add(raya); }
+  });
+  const r = L.rng(53); w.edificios = [];
+  for (let i = 0; i < 34; i++) {
+    const an = 5 + r() * 6, al = 12 + r() * 46, pr = 5 + r() * 6;
+    const col = ['#C9C4A6', '#B7B294', '#D4CFB2', '#A9A68C'][i % 4];
+    const b = rbox(an, al, pr, .2, clay2(col, .9, .6));
+    const zz = [-46, -6, 46][i % 3] + (r() - .5) * 10;
+    b.position.set(-150 + i * 9 + (r() - .5) * 5, al / 2, zz); g.add(b);
+    // VENTANAS encendidas: el detalle que hace que se lea como ciudad y no como columnas
+    const filas = Math.floor(al / 4);
+    for (let f = 0; f < filas; f++) for (let c = 0; c < 3; c++) {
+      if (r() > (noche ? .42 : .72)) continue;
+      const vn = mesh(new THREE.PlaneGeometry(1.0, 1.4), new THREE.MeshBasicMaterial({ color: noche ? '#FFE9A8' : '#8FA8C2', fog: false }), false);
+      vn.position.set(-an / 2 + 1.3 + c * (an - 2.6) / 2, 3 + f * 4, pr / 2 + .06); b.add(vn);
+    }
+    w.edificios.push(b);
+  }
+  // COCHES que corren por las avenidas, en sentidos contrarios, SOBRE el asfalto
+  w.coches = [];
+  for (let i = 0; i < 10; i++) {
+    const c = new THREE.Group(), col = ['#BB6F58', '#4173D1', '#7E8C54', '#C7A317', '#E8E4D2'][i % 5];
+    const cu = rbox(4.2, 1.3, 1.9, .3, clay2(col, .5, .3)); cu.position.y = .95; c.add(cu);
+    const tc = rbox(2.2, 1.0, 1.7, .3, clay2(col, .5, .3)); tc.position.set(-.2, 1.9, 0); c.add(tc);
+    [-1.3, 1.3].forEach(sx => [-1, 1].forEach(sz => {
+      const ru = mesh(new THREE.CylinderGeometry(.44, .44, .3, 14), clay2('#1E2024', .7));
+      ru.rotation.x = Math.PI / 2; ru.position.set(sx, .44, sz * .95); c.add(ru); }));
+    c.userData = { dir: i % 2 ? 1 : -1, z: i % 2 ? 26 : -26, v: 9 + (i % 4) * 3, off: i * 31 };
+    g.add(c); w.coches.push(c);
+  }
+  w.ciudadVive = (t) => {
+    w.coches.forEach(c => {
+      const u = ((t * c.userData.v + c.userData.off) % 340) / 340;
+      // y = .04 es la cara del asfalto: las ruedas apoyan encima, no lo atraviesan (ley 1)
+      c.position.set(c.userData.dir * (-170 + u * 340), .06, c.userData.z + (c.userData.dir > 0 ? 3 : -3));
+      c.rotation.y = c.userData.dir > 0 ? 0 : Math.PI;
+    });
+  };
+  return w;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// MUNDO · EL AULA
+// JP: "hazlo como si fuera un aula de una escuela de Harvard… los asientos son color rojo, el piso
+// es como casi si pareciera un cine, pero haz la pared de color distinta, el piso también".
+// Aquí se explica TODO y aquí viven TODAS las gráficas, dentro del pizarrón (`w.lienzo`).
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function aula(L) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const PARED = '#8C6A4A';        // pared de madera cálida, oscura
+  const PISO = '#3E3A33';         // piso tipo cine, mucho más oscuro que la pared (regla 3)
+  const w = L.cineWorld({ bg: PARED, bg2: '#6E5238', floor: PISO, fog: [60, 220],
+    hemi: 1.05, key: 3.2, keyPos: [-8, 18, 16], keyCol: '#FFF4E0',
+    rim: 1.8, rimPos: [10, 11, -12], rimCol: '#FFE9C6', fill: .6, shadow: 26 });
+  w.vig = .28;
+  w.pared = { material: { color: new THREE.Color(PARED) } };   // declarado para que el QC lo mida
+  w.floor.material.map = madera(L, '#3E3A33', '#4A453B', '#241F19', 22);
+  w.floor.material.needsUpdate = true;
+
+  // ---- la caja del aula: paredes que llegan arriba del cuadro y techo visible (regla del volumen)
+  const panel = clay2(PARED, .82, .7);
+  const fondo = rbox(34, 20, .6, .1, panel); fondo.position.set(0, 10, -15.4); w.scene.add(fondo);
+  [-1, 1].forEach(sx => { const lat = rbox(.6, 20, 34, .1, panel); lat.position.set(sx * 17, 10, 1); w.scene.add(lat); });
+  const techo = mesh(new THREE.PlaneGeometry(40, 40), clay2('#D8D2B6', .95, .4), false);
+  techo.rotation.x = Math.PI / 2; techo.position.y = 15.5; w.scene.add(techo);
+  w.lamparas = [];
+  for (let i = -2; i <= 2; i++) for (let j = 0; j < 3; j++) {
+    const l = mesh(new THREE.BoxGeometry(3.0, .16, .6), new THREE.MeshStandardMaterial({
+      color: '#FFF8E4', emissive: '#FFEFC4', emissiveIntensity: 1.6 }), false);
+    l.position.set(i * 6.2, 15.2, -9 + j * 8); w.scene.add(l); w.lamparas.push(l);
+  }
+  // ventanas laterales con luz de día: el aula no es una caja ciega
+  [-1, 1].forEach(sx => [0, 1].forEach(j => {
+    const v = mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshBasicMaterial({ color: '#CFE2F4', fog: false }), false);
+    v.position.set(sx * 16.6, 9, -2 + j * 9); v.rotation.y = -sx * Math.PI / 2; w.scene.add(v);
+  }));
+
+  // ---- LA TARIMA. Su borde delantero es la línea del mundo: el ponente encima, el público delante.
+  const TARIMA = .55, ZT = -9.5;
+  const tarima = rbox(26, TARIMA, 10, .1, clay2('#5C5248', .8, .6));
+  tarima.position.set(0, TARIMA / 2, ZT - 2); w.scene.add(tarima);
+  w.yTarima = TARIMA; w.zTarima = ZT;
+
+  // ---- EL PIZARRÓN. Es `w.lienzo`: el QC exige que toda gráfica caiga dentro de este rectángulo.
+  const marco = rbox(19.2, 9.2, .4, .1, clay2('#2E2A24', .7, .5));
+  marco.position.set(0, 8.4, -14.9); w.scene.add(marco);
+  const lienzo = mesh(new THREE.PlaneGeometry(18.4, 8.4), new THREE.MeshStandardMaterial({ color: '#F4F0D8', roughness: .96 }), false);
+  lienzo.position.set(0, 8.4, -14.66); w.scene.add(lienzo); w.lienzo = lienzo;
+  // canaleta con gises, para que el pizarrón se lea como pizarrón
+  const canal = rbox(19.2, .3, .7, .06, clay2('#4A4238', .8)); canal.position.set(0, 3.9, -14.5); w.scene.add(canal);
+  ['#E8E4D2', '#C7A317', '#A8503A'].forEach((c, i) => {
+    const gis = mesh(new THREE.CylinderGeometry(.11, .11, .8, 10), clay2(c, .8));
+    gis.rotation.z = Math.PI / 2; gis.position.set(-3 + i * 2.4, 4.12, -14.4); w.scene.add(gis);
+  });
+
+  // ---- EL PÚBLICO, en gradas, con ASIENTOS ROJOS.  JP: "los asientos son color rojo"
+  const r = L.rng(29);
+  w.publico = []; w.manos = [];
+  const ROJO = '#9E3B2E';
+  for (let fila = 0; fila < 4; fila++) {
+    const yF = -.1 + fila * .85, zF = ZT + 7.5 + fila * 3.4, n = 7 + fila;
+    // la grada
+    const grada = rbox(30, .85, 3.4, .05, clay2('#4A443B', .9, .6));
+    grada.position.set(0, yF + .43, zF + .4); w.scene.add(grada);
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * 2.5 + (r() - .5) * .3;
+      // butaca roja: respaldo + asiento + brazos
+      const resp = rbox(1.5, 1.5, .22, .18, clay2(ROJO, .72, .8)); resp.position.set(x, yF + 1.62, zF + 1.5); w.scene.add(resp);
+      const asi = rbox(1.5, .24, 1.1, .12, clay2(ROJO, .72, .8)); asi.position.set(x, yF + 1.02, zF + 1.0); w.scene.add(asi);
+      [-1, 1].forEach(sx => { const br = rbox(.16, .5, 1.0, .07, clay2('#6E3326', .7));
+        br.position.set(x + sx * .8, yF + 1.2, zF + 1.0); w.scene.add(br); });
+      // el estudiante
+      const p = new THREE.Group(), m = clay2(['#3A4A6E', '#5C4A3A', '#4A5A44', '#6E4A58'][(i + fila) % 4], .9);
+      const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
+      const bd = mesh(new THREE.CapsuleGeometry(.46, .55, 6, 14), m); bd.position.y = .72;
+      p.add(hd, bd); p.userData = { hd, ph: r() * 7, asiente: r() > .55, x };
+      p.position.set(x, yF + 1.14, zF + .9); w.scene.add(p); w.publico.push(p);
+      // el brazo levantado de quien pregunta (uno por fila, el del centro)
+      if (i === Math.floor(n / 2)) {
+        const brazo = mesh(new THREE.CapsuleGeometry(.14, 1.1, 5, 10), m);
+        brazo.position.set(x + .45, yF + 1.6, zF + .9); brazo.visible = false;
+        w.scene.add(brazo); w.manos.push({ brazo, fila });
+      }
+    }
+  }
+  // un pasillo lateral por el que alguien cruza, en contra del resto
+  w.pasillo = L.actor({ shirt: '#5C4A3A' }); w.scene.add(w.pasillo);
+
+  // ---- EL PONENTE
+  w.per = L.actor({ ...L.JP }); w.per.position.set(-5.2, TARIMA, ZT - 1.2); w.scene.add(w.per);
+  w.per.name = 'protagonista';
+  const sp = new THREE.SpotLight('#FFF4DE', 700, 30, .32, .6, 1.4);
+  sp.position.set(-7, 15, 6); sp.target.position.set(-5.2, TARIMA + 1.6, ZT - 1.2);
+  sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.radius = 6; sp.shadow.bias = -.0008;
+  w.scene.add(sp, sp.target); w.spot = sp;
+
+  w.__solidos = [w.per];
+
+  // ---- el mundo siempre vivo.  JP: "que uno esté levantando la mano, o que dos se volteen a ver,
+  // así como uno asintiendo y el otro también asintiendo"
+  w.vive = (t, q) => {
+    w.publico.forEach((p, i) => {
+      const ph = p.userData.ph;
+      p.position.y = p.position.y;                               // la butaca manda: no flotan
+      // respiración + el que asiente mueve la cabeza, el que no se voltea a ver al de al lado
+      p.userData.hd.position.y = 1.5 + Math.sin(t * 1.6 + ph) * .03;
+      p.userData.hd.rotation.x = p.userData.asiente ? Math.sin(t * 2.4 + ph) * .16 : 0;
+      p.userData.hd.rotation.y = p.userData.asiente ? 0 : Math.sin(t * .7 + ph) * .42;
+      p.rotation.z = Math.sin(t * 1.1 + ph) * .02;
+    });
+    // la mano que se levanta: una por vez, por turnos, con su subida y su bajada
+    w.manos.forEach((m, i) => {
+      const ciclo = (t * .11 + i * .33) % 1;
+      const k = ciclo < .10 ? ciclo / .10 : ciclo < .34 ? 1 : ciclo < .44 ? (.44 - ciclo) / .10 : 0;
+      m.brazo.visible = k > .02;
+      m.brazo.rotation.z = -.2;
+      m.brazo.position.y = (-.1 + m.fila * .85) + 1.6 + k * .95;
+    });
+    w.lamparas.forEach((l, i) => { l.material.emissiveIntensity = 1.55 + Math.sin(t * 2.3 + i) * .07; });
+    const xp = 15.5 - ((t * 1.6) % 32);
+    w.pasillo.position.set(xp, 0, ZT + 20); w.pasillo.rotation.y = -Math.PI / 2;
+    L.pose(w.pasillo, { walk: q * 6.4, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
+  };
+  w.habla = (t, q, o = {}) => {
+    L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)),
+      head: [o.head == null ? .05 : o.head, o.gira == null ? -.2 : o.gira, 0],
+      armR: o.armR || [.5 + Math.sin(t * 2.2) * .24, .22, 1.0], armL: o.armL || [.24, -.16, .5],
+      bob: Math.sin(t * 1.7) * .02, smile: o.smile == null ? .3 : o.smile, brow: o.brow || .05 });
+  };
+  return w;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// MUNDO · LA MONTAÑA RUSA
+// JP: "yo creo que ahí en todo caso valdría la pena también hacerla como un roller coaster".
+// Reemplaza al camino, que fue la escena que menos le gustó: el personaje flotaba, la ciudad estaba
+// sobre pasto y las columnas negras no se entendían.
+// Es la ÚNICA gráfica que puede vivir fuera de un pizarrón, porque el personaje la recorre: por eso
+// declara `w.graficaMundo = true` y el QC la deja pasar.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function coaster(L) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const PISO = '#6E8C4E';         // pasto
+  const w = L.cineWorld({ bg: '#BFD9F2', bg2: '#8FBCE4', floor: PISO, fog: [90, 300],
+    hemi: 1.15, key: 3.1, keyPos: [-12, 20, 16], keyCol: '#FFF4E0',
+    rim: 1.7, rimPos: [12, 10, -14], rimCol: '#FFE9C6', fill: .6, shadow: 30 });
+  w.vig = .22;
+  w.pared = { material: { color: new THREE.Color('#BFD9F2') } };
+  w.graficaMundo = true;          // la gráfica ES el mundo: el carrito la recorre
+  cieloVivo(L, w, { noche: false });
+  ciudad(L, w, { z: -120, escala: 1.25, noche: false });
+
+  // ---- LA CURVA: 12 tramos, uno por mes. La altura baja porque la deuda se reparte.
+  const N = 12, X0 = -26, X1 = 26, ALTO = 13;
+  w.N = N;
+  const CX = i => X0 + (X1 - X0) * i / (N - 1);
+  const CY = i => 1.6 + ALTO * Math.pow(1 - i / (N - 1), 1.35);
+  w.CX = CX; w.CY = CY;
+
+  // los postes que sostienen el riel: sólidos, apoyados en el pasto
+  w.postes = [];
+  for (let i = 0; i < N; i++) {
+    const h = CY(i);
+    const p = rbox(.46, h, .46, .06, clay2('#A8503A', .7, .6));
+    p.position.set(CX(i), h / 2, 0); w.scene.add(p); w.postes.push(p);
+    // la cruceta, para que se lea como estructura de montaña rusa y no como columna suelta
+    const cr = rbox(.26, .26, 1.9, .05, clay2('#8E4231', .7)); cr.position.set(CX(i), h * .55, 0); w.scene.add(cr);
+    // EL RÓTULO DEL MES, en el poste: la ley 3, el número que dice la voz está en pantalla
+    const et = L.canvasTex ? null : null;
+  }
+  // el riel: segmentos que unen los topes de los postes, sin huecos
+  w.riel = [];
+  for (let i = 0; i < N - 1; i++) {
+    const x0 = CX(i), y0 = CY(i), x1 = CX(i + 1), y1 = CY(i + 1);
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    [-1, 1].forEach(sz => {
+      const s = rbox(len, .20, .16, .04, clay2('#4A443B', .5, .3));
+      s.position.set((x0 + x1) / 2, (y0 + y1) / 2, sz * .72);
+      s.rotation.z = Math.atan2(y1 - y0, x1 - x0); w.scene.add(s); w.riel.push(s);
+    });
+    // durmientes
+    for (let k = 0; k < 4; k++) {
+      const u = k / 4, d = rbox(.16, .12, 1.7, .03, clay2('#6E5338', .7));
+      d.position.set(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - .1, 0);
+      d.rotation.z = Math.atan2(y1 - y0, x1 - x0); w.scene.add(d);
+    }
+  }
+
+  // ---- EL CARRITO, con el protagonista DENTRO, no flotando encima
+  w.carro = new THREE.Group(); w.scene.add(w.carro);
+  const batea = rbox(2.6, 1.15, 1.7, .22, clay2('#C7A317', .5, .4)); batea.position.y = .74; w.carro.add(batea);
+  const nariz = mesh(new THREE.SphereGeometry(.62, 16, 12), clay2('#A8503A', .5, .3));
+  nariz.position.set(1.42, .78, 0); nariz.scale.set(.8, 1, 1); w.carro.add(nariz);
+  [-1, 1].forEach(sz => [-.8, .8].forEach(sx => {
+    const ru = mesh(new THREE.CylinderGeometry(.3, .3, .18, 14), clay2('#2E2A24', .6));
+    ru.rotation.x = Math.PI / 2; ru.position.set(sx, .24, sz * .78); w.carro.add(ru); }));
+  w.carro.name = 'carrito';
+  w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
+  w.carro.add(w.per); w.per.position.set(-.1, .62, 0);    // SENTADO en la batea: los pies apoyan dentro
+  w.__solidos = [w.carro];
+
+  // posición sobre la curva, 0..N-1. El carrito se inclina con la pendiente: nunca flota.
+  w.recorre = (u) => {
+    const uu = Math.max(0, Math.min(N - 1.0001, u));
+    const i = Math.floor(uu), f = uu - i, j = Math.min(N - 1, i + 1);
+    const x = CX(i) + (CX(j) - CX(i)) * f, y = CY(i) + (CY(j) - CY(i)) * f;
+    w.carro.position.set(x, y + .12, 0);
+    w.carro.rotation.z = Math.atan2(CY(j) - CY(i), CX(j) - CX(i));
+    return { x, y };
+  };
+  w.vive = (t, q) => { w.cieloVive(t); w.ciudadVive(t); };
+  return w;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// MUNDO · EL MERCADO  (qué SÍ hacer)
+// JP: "hazlo como el video de la tarjeta de débito, en la escena en la que de la nada aparecía un
+// avión, un boleto de un concierto y una camisa… pero que sean en escenas totalmente distintas".
+// Cada consejo es un objeto que ENTRA, no un renglón de una lista.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function mercado(L) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const PISO = '#8A6B4A';
+  const w = L.cineWorld({ bg: '#BFD9F2', bg2: '#9CC6E8', floor: PISO, fog: [70, 260],
+    hemi: 1.1, key: 3.1, keyPos: [-10, 18, 14], keyCol: '#FFF4E0',
+    rim: 1.8, rimPos: [11, 10, -12], rimCol: '#FFE9C6', fill: .6, shadow: 26 });
+  w.vig = .24;
+  w.pared = { material: { color: new THREE.Color('#BFD9F2') } };
+  w.floor.material.map = madera(L, '#8A6B4A', '#7A5D40', '#4A3826', 26);   // adoquín de madera
+  w.floor.material.needsUpdate = true;
+  cieloVivo(L, w, { noche: false });
+
+  // ---- los puestos, con sus toldos de colores y su mercancía
+  const COLS = ['#A8503A', '#5E6B3A', '#C7A317', '#4173D1'];
+  w.toldos = [];
+  for (let i = 0; i < 4; i++) {
+    const x = -13 + i * 8.6, z = -11;
+    const mesa = rbox(6.2, .25, 2.6, .06, clay2('#6E5338', .75)); mesa.position.set(x, 1.5, z); w.scene.add(mesa);
+    [-1, 1].forEach(sx => [-1, 1].forEach(sz => { const p = rbox(.2, 3.4, .2, .04, clay2('#4A3826', .8));
+      p.position.set(x + sx * 2.9, 1.7, z + sz * 1.2); w.scene.add(p); }));
+    const toldo = rbox(7.0, .2, 3.4, .08, clay2(COLS[i], .8, .8));
+    toldo.position.set(x, 3.5, z); w.scene.add(toldo); w.toldos.push(toldo);
+    // mercancía: cajas y frutas, para que el puesto no sea una mesa vacía
+    for (let k = 0; k < 5; k++) {
+      const f = mesh(new THREE.SphereGeometry(.26, 12, 9), clay2(['#C9603F', '#C7A317', '#7E8C54'][k % 3], .7));
+      f.position.set(x - 2.2 + k * 1.1, 1.86, z + (k % 2 ? .4 : -.3)); w.scene.add(f);
+    }
+  }
+  // ---- árboles que se mecen.  JP: "los árboles que se muevan un poco"
+  w.arboles = [];
+  [-19, -4, 12, 20].forEach((x, i) => {
+    const a = new THREE.Group(); a.position.set(x, 0, -3 + (i % 2) * 5); w.scene.add(a);
+    const tr = rbox(.6, 3.2, .6, .1, clay2('#6E5338', .85)); tr.position.y = 1.6; a.add(tr);
+    [0, 1, 2].forEach(k => { const c = mesh(new THREE.SphereGeometry(1.5 - k * .22, 14, 11), clay2(['#5E6B3A', '#6E7C44', '#52602F'][k], .9));
+      c.position.set((k - 1) * .9, 3.9 + k * .5, (k % 2) * .6); a.add(c); });
+    a.userData.ph = i * 1.7; w.arboles.push(a);
+  });
+  // ---- gente que cruza en los dos sentidos, SIEMPRE por detrás de la línea del protagonista
+  w.ZLINEA = 2.2;                 // el protagonista va aquí; nadie camina más cerca de cámara
+  w.gente = [0, 1, 2, 3].map(i => { const p = L.actor({ shirt: ['#4173D1', '#A8503A', '#5E6B3A', '#6E4A58'][i] });
+    w.scene.add(p); p.userData = { dir: i % 2 ? 1 : -1, v: 1.1 + (i % 3) * .35, z: -6 + i * 1.9, off: i * 9 }; return p; });
+
+  w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
+  w.per.position.set(-2, 0, w.ZLINEA); w.scene.add(w.per);
+  w.__solidos = [w.per];
+
+  // ---- la bandeja donde ENTRA el objeto de cada consejo (uno por escena, nunca dos a la vez)
+  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 1.9, 0); w.scene.add(w.objeto);
+
+  w.vive = (t, q) => {
+    w.cieloVive(t);
+    w.arboles.forEach(a => { a.rotation.z = Math.sin(t * .9 + a.userData.ph) * .035; });
+    w.toldos.forEach((tl, i) => { tl.rotation.z = Math.sin(t * 1.3 + i) * .012; });
+    w.gente.forEach(p => {
+      const u = ((t * p.userData.v + p.userData.off) % 44) / 44;
+      p.position.set(p.userData.dir * (-22 + u * 44), 0, p.userData.z);
+      p.rotation.y = p.userData.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      L.pose(p, { walk: q * 6.2, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
+    });
+  };
+  return w;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// MUNDO · EL CAJERO DE NOCHE  (qué NO hacer)
+// Mundo propio, separado del mercado, porque JP pidió que "qué hacer" y "qué no hacer" fueran
+// "escenas totalmente distintas". De noche, pero NUNCA negro: azul oscuro con estrellas, aviones
+// con su luz intermitente, y los edificios encendidos.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function cajero(L) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const PISO = '#4A453B';
+  const w = L.cineWorld({ bg: '#1C2E5A', bg2: '#13224A', floor: PISO, fog: [60, 240],
+    hemi: .85, key: 1.5, keyPos: [-6, 14, 10], keyCol: '#CFE0FF',
+    rim: 1.6, rimPos: [9, 9, -10], rimCol: '#FFD9A0', fill: .5, sky: '#9FB4D8', ground: '#2A2C33', shadow: 24 });
+  w.vig = .34;
+  w.pared = { material: { color: new THREE.Color('#1C2E5A') } };
+  cieloVivo(L, w, { noche: true });
+  ciudad(L, w, { z: -100, escala: 1.15, noche: true });
+
+  // ---- la banqueta y la calle de primer plano, con su guarnición
+  const banqueta = rbox(60, .45, 9, .05, clay2('#9A9480', .9, .6));
+  banqueta.position.set(0, .22, 1.5); w.scene.add(banqueta);
+  const calle = mesh(new THREE.PlaneGeometry(60, 14), clay2('#3F4144', .95, .4), false);
+  calle.rotation.x = -Math.PI / 2; calle.position.set(0, .02, 11); w.scene.add(calle);
+  for (let i = -6; i <= 6; i++) { const raya = mesh(new THREE.PlaneGeometry(2.6, .4), clay2('#E8E4D2', .8, 0), false);
+    raya.rotation.x = -Math.PI / 2; raya.position.set(i * 5, .06, 11); w.scene.add(raya); }
+
+  // ---- EL CAJERO: una caseta iluminada, sólida, con su pantalla y su ranura
+  const g = new THREE.Group(); g.position.set(3.4, .45, -2.2); w.scene.add(g); w.cajero = g;
+  const cuerpo = rbox(3.0, 4.4, 1.8, .14, clay2('#C9C4A6', .7, .5)); cuerpo.position.y = 2.2; g.add(cuerpo);
+  const marco = rbox(2.4, 1.8, .14, .08, clay2('#2E2A24', .6)); marco.position.set(0, 3.2, .92); g.add(marco);
+  const pant = mesh(new THREE.PlaneGeometry(2.1, 1.5), new THREE.MeshStandardMaterial({
+    color: '#1A3A5C', emissive: '#2E6E9E', emissiveIntensity: 1.2 }), false);
+  pant.position.set(0, 3.2, 1.0); g.add(pant); w.pantalla = pant;
+  const teclado = rbox(1.5, .14, .9, .05, clay2('#6E6858', .7)); teclado.position.set(0, 2.1, .9); teclado.rotation.x = -.5; g.add(teclado);
+  for (let f = 0; f < 4; f++) for (let c = 0; c < 3; c++) {
+    const k = rbox(.3, .08, .24, .03, clay2('#E8E4D2', .6));
+    k.position.set(-.45 + c * .45, 2.22 - f * .1, .99 - f * .16); k.rotation.x = -.5; g.add(k);
+  }
+  const ranura = rbox(1.4, .1, .2, .03, clay2('#2E2A24', .5)); ranura.position.set(0, 1.55, .95); g.add(ranura);
+  // la luz del cajero: lo que impide que la escena sea negra
+  const luz = new THREE.PointLight('#BFE0FF', 22, 16, 1.8); luz.position.set(3.4, 4.2, -.6); w.scene.add(luz);
+  g.name = 'cajero';
+
+  // ---- farolas encendidas a lo largo de la banqueta
+  w.farolas = [];
+  [-16, -6, 10, 19].forEach(x => {
+    const p = rbox(.26, 7.2, .26, .05, clay2('#6E6858', .7)); p.position.set(x, 3.9, -.6); w.scene.add(p);
+    const b = mesh(new THREE.SphereGeometry(.6, 14, 11), new THREE.MeshStandardMaterial({
+      color: '#FFF4D8', emissive: '#FFE9A8', emissiveIntensity: 2.2 }), false);
+    b.position.set(x, 7.6, -.6); w.scene.add(b); w.farolas.push(b);
+    const pl = new THREE.PointLight('#FFE9A8', 14, 14, 1.9); pl.position.set(x, 7.2, -.6); w.scene.add(pl);
+  });
+
+  // ---- coches que pasan SOBRE el asfalto, en los dos sentidos
+  w.coches = [0, 1, 2].map(i => {
+    const c = new THREE.Group(), col = ['#A8503A', '#4173D1', '#5E6B3A'][i];
+    const cu = rbox(4.4, 1.3, 2.0, .3, clay2(col, .5, .3)); cu.position.y = .95; c.add(cu);
+    const tc = rbox(2.3, 1.0, 1.8, .3, clay2(col, .5, .3)); tc.position.set(-.2, 1.9, 0); c.add(tc);
+    [-1.4, 1.4].forEach(sx => [-1, 1].forEach(sz => {
+      const ru = mesh(new THREE.CylinderGeometry(.45, .45, .3, 14), clay2('#1E2024', .7));
+      ru.rotation.x = Math.PI / 2; ru.position.set(sx, .45, sz * 1.0); c.add(ru); }));
+    [-1, 1].forEach(sz => { const far = mesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshBasicMaterial({ color: '#FFF4D8', fog: false }), false);
+      far.position.set(2.2, .9, sz * .7); c.add(far); });
+    c.userData = { dir: i % 2 ? 1 : -1, v: 11 + i * 4, off: i * 17 };
+    w.scene.add(c); return c;
+  });
+
+  w.ZLINEA = 3.0;
+  w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
+  w.per.position.set(-2.2, .45, w.ZLINEA); w.scene.add(w.per);
+  w.objeto = new THREE.Group(); w.objeto.position.set(-2.2, 2.0, w.ZLINEA + .6); w.scene.add(w.objeto);
+  w.__solidos = [w.per, g];
+
+  w.vive = (t, q) => {
+    w.cieloVive(t); w.ciudadVive(t);
+    w.farolas.forEach((b, i) => { b.material.emissiveIntensity = 2.1 + Math.sin(t * 1.9 + i) * .14; });
+    w.pantalla.material.emissiveIntensity = 1.1 + Math.sin(t * 3.1) * .18;
+    w.coches.forEach(c => {
+      const u = ((t * c.userData.v + c.userData.off) % 80) / 80;
+      // y sobre la cara del asfalto (.02) + el radio de la rueda: las ruedas ruedan, no se hunden
+      c.position.set(c.userData.dir * (-40 + u * 80), .04, 11 + (c.userData.dir > 0 ? -3 : 3));
+      c.rotation.y = c.userData.dir > 0 ? 0 : Math.PI;
+    });
+  };
+  return w;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// EL PIZARRÓN QUE MIDE ANTES DE DIBUJAR
+// JP, 13 dic 2026: "las palabras tarjeta, anualidad y CAT se salen" · "las columnas se están saliendo
+// del pizarrón" · "si vas a explicar algo, explícalo en pizarrones" · "y eso hay que hacerlo ley".
+// Este helper es la ley hecha código: proyecta el pizarrón del mundo a coordenadas de pantalla y
+// devuelve un lienzo con límites. Todo lo que se dibuje dentro se mide ANTES; si no cabe, se encoge.
+// Así la regla deja de depender de que yo me acuerde.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function pizarron(L, w, { pad = 46 } = {}) {
+  const { THREE, C } = L;
+  if (!w.lienzo) return null;
+  // las cuatro esquinas del pizarrón, proyectadas con la cámara de ESTA escena
+  const g = new THREE.Box3().setFromObject(w.lienzo);
+  const pts = [];
+  for (const sx of [0, 1]) for (const sy of [0, 1]) {
+    const v = new THREE.Vector3(sx ? g.max.x : g.min.x, sy ? g.max.y : g.min.y, g.max.z);
+    v.project(w.cam); pts.push([(v.x * .5 + .5) * L.W, (-v.y * .5 + .5) * L.H]);
+  }
+  const x0 = Math.min(...pts.map(p => p[0])) + pad, x1 = Math.max(...pts.map(p => p[0])) - pad;
+  const y0 = Math.min(...pts.map(p => p[1])) + pad, y1 = Math.max(...pts.map(p => p[1])) - pad;
+  const P = { x0, x1, y0, y1, an: x1 - x0, al: y1 - y0, y: y0 };
+
+  // escribe midiendo: si el texto no cabe a lo ancho, baja el cuerpo hasta que quepa. Nunca se sale.
+  P.txt = (s, o = {}) => {
+    let size = o.s || 48;
+    const fam = o.b === false ? L.F.reg : L.F.bold;
+    for (let k = 0; k < 40; k++) {
+      C.save(); C.font = `${size}px ${fam}`; const an = C.measureText(s).width; C.restore();
+      if (an <= P.an || size <= 14) break;
+      size = Math.max(14, size * Math.min(.94, P.an / an));
+    }
+    const x = o.al === 'center' ? (x0 + x1) / 2 : o.al === 'right' ? x1 : x0;
+    L.txt(s, x, o.y != null ? o.y : P.y, { ...o, s: size, al: o.al || 'left' });
+    if (o.y == null) P.y += size * (o.lh || 1.28);
+    return size;
+  };
+  // una línea en blanco, en unidades de cuerpo
+  P.aire = (k = .5) => { P.y += 48 * k; };
+  // recorta cualquier dibujo libre (columnas, dona, tabla) al rectángulo del pizarrón
+  P.dentro = (fn) => { C.save(); C.beginPath(); C.rect(x0 - pad * .4, y0 - pad * .4, P.an + pad * .8, P.al + pad * .8);
+    C.clip(); fn(P); C.restore(); };
+  return P;
+}

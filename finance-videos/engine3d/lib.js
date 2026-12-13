@@ -186,8 +186,28 @@ export function txt(s, x, y, o = {}) {
   // DELINEADO (JP, 11 dic 2026): el acento de los títulos va SIEMPRE en oro y se despega del fondo
   // con un contorno oscuro, no cambiando de color por mundo. `lineJoin round` evita las púas en las
   // diagonales de la A y la V. Sin `o.borde` el dibujo es idéntico al de siempre.
+  // INSTRUMENTO DE QC (13 dic 2026): con ?qc=1 cada texto deja su caja, su color, si lleva contorno y
+  // LA LUMINANCIA DEL FONDO QUE HABÍA DETRÁS. Se mide ANTES de pintar la letra: medirlo después lee el
+  // propio trazo del glifo y da un contraste falso (eso pasó en la primera corrida de hoy).
+  // Cuesta cero cuando el flag está apagado, que es siempre menos durante el QC.
+  let __qc = null;
+  if (typeof window !== 'undefined' && window.__QC) {
+    const an = C.measureText(s).width, al = (o.s || 40);
+    const x0 = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
+    __qc = { s, x: x0, y: y - al * .78, w: an, h: al * 1.05, c: o.c || B.negro, borde: !!o.borde, size: al, cap: !!o.cap, lum: [] };
+    try {
+      const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - al * .3)));
+      for (let k = 0; k <= 10; k++) {
+        const xx = Math.max(0, Math.min(C.canvas.width - 1, Math.round(x0 + an * k / 10)));
+        const d = C.getImageData(xx, yy, 1, 1).data;
+        __qc.lum.push(Math.round(.2126 * d[0] + .7152 * d[1] + .0722 * d[2]));
+      }
+    } catch (e) { __qc.lum = null; }
+    window.__QC.txt.push(__qc);
+  }
   if (o.borde) { C.lineJoin = 'round'; C.miterLimit = 2; C.lineWidth = (o.s || 40) * .14; C.strokeStyle = o.borde; C.strokeText(s, x, y); }
-  C.fillText(s, x, y); C.restore();
+  C.fillText(s, x, y);
+  C.restore();
 }
 export function tw(s, o) { C.save(); C.font = `${o.it ? 'italic ' : ''}${o.w || 500} ${o.s}px ${o.f || F.b}`; const w = C.measureText(s).width; C.restore(); return w; }
 export function rise(s, x, y, k, o = {}) {           // texto que sube desde una máscara
@@ -255,7 +275,7 @@ export function captions(CAPS, t) {
   let x = W / 2 - total / 2; const y = H * (1650 / 1920);
   C.save(); C.globalAlpha *= a; C.beginPath(); C.roundRect(W / 2 - total / 2 - 32, y - 60, total + 64, 86, 43); C.fillStyle = 'rgba(10,10,10,.86)'; C.fill();
   c.forEach((w, i) => { const on = t >= w[0] - .05, cur = on && (t < w[1] + .05 || (i === c.length - 1 && t < w[1] + .4));
-    txt(w[2], x, y, { w: 700, s: S, c: cur ? B.mostaza : on ? B.arena : 'rgba(235,230,186,.4)' }); x += ws[i] + gap; });
+    txt(w[2], x, y, { w: 700, s: S, cap: true, borde: 'rgba(10,10,10,.9)', c: cur ? B.mostaza : on ? B.arena : 'rgba(235,230,186,.4)' }); x += ws[i] + gap; });
   C.restore();
 }
 // reparte palabras en el tiempo (animatic, antes de tener la voz): pausa tras cada punto/?/:/… y al final de la escena
