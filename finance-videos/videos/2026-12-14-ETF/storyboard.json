@@ -1,0 +1,185 @@
+{
+  "ticker": "ETF",
+  "title": "Con 1,000 pesos puedes ser dueño de 500 empresas",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "lentes"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "full",
+      "image": "images/nyse_piso.jpg",
+      "kicker": "educativo · qué es un ETF",
+      "title": "500 empresas. Una compra.",
+      "caption": "No una por una.",
+      "host": {
+        "act": "gancho",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "say": "Con 1,000 pesos puedes ser dueño de 500 empresas al mismo tiempo. No necesitas ser rico ni elegir bien: necesitas entender qué es un ETF."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "qué trae por dentro",
+      "title": "Un ETF es una canasta",
+      "sub": "Reparto por sector · ilustrativo",
+      "slices": [
+        {
+          "name": "Tecnología",
+          "value": 34,
+          "tone": "accent",
+          "text": "34"
+        },
+        {
+          "name": "Finanzas",
+          "value": 14,
+          "tone": "up",
+          "text": "14"
+        },
+        {
+          "name": "Salud",
+          "value": 10,
+          "tone": "neutral",
+          "text": "10"
+        },
+        {
+          "name": "Todo lo demás",
+          "value": 42,
+          "tone": "down",
+          "text": "42"
+        }
+      ],
+      "center": "1,000",
+      "center_sub": "pesos repartidos",
+      "cue_pie": "canasta",
+      "source": "Reparto ilustrativo por sector · cálculo propio",
+      "say": "Un ETF es una canasta. Compras una sola cosa y por dentro te llevas un pedacito de cada empresa que está en el índice."
+    },
+    {
+      "type": "formula",
+      "theme": "sand",
+      "kicker": "lo único que te cobran",
+      "title": "La comisión, en una línea",
+      "num": "lo que pagas al año",
+      "den": "tu dinero invertido",
+      "result": "la comisión",
+      "example": {
+        "num": "100 pesos",
+        "den": "100,000",
+        "result": "0.1%"
+      },
+      "cue_num": "cobran",
+      "cue_result": "dinero",
+      "cue_example": "año",
+      "source": "Aritmética · cálculo propio",
+      "say": "No es un producto raro: se compra como cualquier acción. Y lo que te cobran por tenerlo es solo un porcentaje de tu dinero, cada año.",
+      "cue_den": "solo"
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "por qué importa ese numerito",
+      "title": "El mismo rendimiento, 20 años después",
+      "sub": "100,000 pesos al 8% anual · ilustrativo",
+      "rows": [
+        {
+          "name": "Comisión 0.1%",
+          "value": 458,
+          "text": "$458 mil",
+          "tone": "up",
+          "cue": "millón"
+        },
+        {
+          "name": "Comisión 1.5%",
+          "value": 352,
+          "text": "$352 mil",
+          "tone": "down",
+          "cue": "alta"
+        }
+      ],
+      "source": "Cálculo propio · supone 8% anual constante · ilustrativo",
+      "say": "Y ese numerito pesa muchíiisimo: con el mismo rendimiento, cien mil pesos a 20 años se vuelven casi medio millón. Con una comisión alta, cien mil menos."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "lo que un ETF NO hace",
+      "title": "No te protege de las caídas",
+      "sub": "Si el índice baja, el ETF baja igual · ilustrativo",
+      "points": [
+        100,
+        104,
+        101,
+        107,
+        110,
+        106,
+        99,
+        92,
+        86,
+        82,
+        80,
+        84,
+        90,
+        96,
+        103,
+        109,
+        114,
+        118
+      ],
+      "base": 1300,
+      "zones": [
+        {
+          "i0": 0,
+          "i1": 10,
+          "tone": "down",
+          "label": "−20%",
+          "sub": "cae tu ETF igual",
+          "cue": "protegerte"
+        },
+        {
+          "i0": 10,
+          "i1": 17,
+          "tone": "up",
+          "label": "+48%",
+          "sub": "sube tu ETF igual",
+          "cue": "paciencia"
+        }
+      ],
+      "source": "Curva ilustrativa · cálculo propio",
+      "say": "Lo que un ETF no hace es protegerte: si el índice baja, el tuyo baja igual, y ahí lo único que sirve es la paciencia, no la suerte."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "bg_image": "images/graficas.jpg",
+      "kicker": "lo que sí te quita",
+      "text": "Te quita la decisión más difícil de todas.",
+      "emphasis": "difícil",
+      "say": "Lo que sí te quita es la decisión más difícil de todas: adivinar cuál de esas 500 empresas va a ser la que gane."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.8,
+        0.4
+      ],
+      "question_a": "¿Elegir una…",
+      "question_b": "…o llevártelas todas?",
+      "cue_a": "prefieres",
+      "cue_b": "todas",
+      "host": {
+        "act": "cierre",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "sources": "Cálculos propios · ejemplos ilustrativos",
+      "say": "¿Y tú qué prefieres: elegir una empresa, o llevártelas todas de una vez? Déjamelo en los comentarios, que de eso aprendemos todos."
+    }
+  ]
+}

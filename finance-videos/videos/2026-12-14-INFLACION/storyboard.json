@@ -1,0 +1,173 @@
+{
+  "ticker": "INFLACION",
+  "title": "El dinero quieto no se queda igual: se encoge",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "lentes"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/alcancia.jpg",
+      "kicker": "educativo · la inflación",
+      "title": "Guardarlo también cuesta.",
+      "caption": "El dinero quieto pierde.",
+      "host": {
+        "act": "gancho",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "say": "Guardaste diez mil pesos y no los tocaste en diez años. Siguen siendo diez mil, y aun así perdiste una tercera parte sin que nadie te robara."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "lo que de verdad pasa",
+      "title": "El billete no cambia. Lo que compra, sí",
+      "sub": "Poder de compra de 10,000 pesos · supone 4% anual · ilustrativo",
+      "points": [
+        100,
+        98,
+        96,
+        94,
+        92,
+        90,
+        88,
+        86,
+        84,
+        82,
+        80,
+        79,
+        77,
+        75,
+        74,
+        72,
+        70,
+        69,
+        68
+      ],
+      "base": 1300,
+      "zones": [
+        {
+          "i0": 0,
+          "i1": 18,
+          "tone": "down",
+          "label": "−32%",
+          "sub": "en diez años",
+          "cue": "encoge"
+        }
+      ],
+      "source": "Cálculo propio · supone 4% anual constante · ilustrativo",
+      "say": "El billete no cambia: lo que cambia es lo que puedes comprar con él. Con una inflación de 4% al año, tu dinero se encoge aunque esté quieto."
+    },
+    {
+      "type": "formula",
+      "theme": "sand",
+      "kicker": "la cuenta, en una línea",
+      "title": "Lo que tienes, entre lo que subieron los precios",
+      "num": "lo que guardaste",
+      "den": "cuánto subieron los precios",
+      "result": "lo que de verdad te queda",
+      "example": {
+        "num": "10,000",
+        "den": "1.48",
+        "result": "6,756"
+      },
+      "cue_num": "guardaste",
+      "cue_den": "precios",
+      "cue_result": "queda",
+      "cue_example": "hoy",
+      "source": "Cálculo propio · supone 4% anual · ilustrativo",
+      "say": "La cuenta cabe en una línea: lo que guardaste, dividido entre cuánto subieron los precios. Eso es lo que de verdad te queda hoy."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "entre más tiempo, más hondo",
+      "title": "Qué compran hoy tus 10,000 pesos",
+      "sub": "Supone 4% anual constante · ilustrativo",
+      "rows": [
+        {
+          "name": "A 5 años",
+          "value": 8219,
+          "text": "$8,219",
+          "tone": "neutral",
+          "cue": "cinco"
+        },
+        {
+          "name": "A 10 años",
+          "value": 6756,
+          "text": "$6,756",
+          "tone": "accent",
+          "cue": "diez"
+        },
+        {
+          "name": "A 20 años",
+          "value": 4564,
+          "text": "$4,564",
+          "tone": "down",
+          "cue": "veinte"
+        }
+      ],
+      "source": "Cálculo propio · supone 4% anual constante · ilustrativo",
+      "say": "A cinco años te quedan como ocho mil. A diez, menos de siete mil. Y a veinte años, esos diez mil compran lo que hoy cuesta cuatro mil quinientos."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "lo mismo, visto de otra forma",
+      "title": "De cada 100 pesos guardados",
+      "sub": "Diez años después · ilustrativo",
+      "slices": [
+        {
+          "name": "Lo que todavía compra",
+          "value": 68,
+          "tone": "up",
+          "text": "68"
+        },
+        {
+          "name": "Lo que se evaporó",
+          "value": 32,
+          "tone": "down",
+          "text": "32"
+        }
+      ],
+      "center": "68",
+      "center_sub": "pesos de verdad",
+      "cue_pie": "cien",
+      "source": "Cálculo propio · supone 4% anual · ilustrativo",
+      "say": "Dicho de otra forma: de cada cien pesos que guardaste, hoy solo compran como sesenta y ocho. Los otros treinta y dos se evaporaron."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "bg_image": "images/super.jpg",
+      "kicker": "la conclusión incómoda",
+      "text": "No hacer nada también es una decisión.",
+      "emphasis": "decisión",
+      "say": "Por eso no hacer nada con tu dinero también es una decisión, y es la única en la que pierdes poquito a poquito, todos los años."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.8,
+        0.4
+      ],
+      "question_a": "¿Tu dinero trabaja…",
+      "question_b": "…o está esperando?",
+      "cue_a": "trabaja",
+      "cue_b": "esperando",
+      "host": {
+        "act": "cierre",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "sources": "Cálculos propios · ejemplos ilustrativos",
+      "say": "¿Y tu dinero qué está haciendo: trabaja para ti, o nada más está esperando? Déjamelo en los comentarios, que de eso aprendemos todos."
+    }
+  ]
+}

@@ -772,12 +772,15 @@ R.pie = (s, t) => {
   // El pastel se ENCOGE hasta que la leyenda quepa encima del pie de fuente (y=1508).
   // Con radio fijo, la primera fila de la leyenda caía justo sobre "Fuente: ..." (JP, 11 dic 2026:
   // cada cosa necesita su espacio medido), y el radio no es un dato: es lo que sobra.
-  const LEG_BOT = 1460, cx = 540;
-  let R_ = s.radius || 285, cy = Math.max(y + 180 + R_, 940);
-  if (!s.radius) for (; R_ > 150; R_ -= 5) {
-    cy = Math.max(y + 180 + R_, 940);
-    if (cy + R_ + 96 + sl.length * 68 <= LEG_BOT) break;
-  }
+  // La leyenda se ANCLA ABAJO (su última fila termina en LEG_BOT, muy por encima del pie de
+  // fuente de y=1508) y el pastel vive en lo que queda entre el subtítulo y la leyenda. Antes se
+  // encogía el pastel contra un tope de 1460 y la última fila seguía cayendo sobre "Fuente: ..."
+  // (visto el 14 dic 2026 en el cuadro completo, no en la hoja de contacto).
+  const LEG_BOT = 1396, ROW = 64, cx = 540;
+  const legTop = LEG_BOT - sl.length * ROW;                          // dónde empieza la leyenda
+  const top = y + 110;                                               // debajo del subtítulo
+  let R_ = s.radius || Math.min(285, Math.max(120, Math.floor((legTop - 40 - top) / 2)));
+  let cy = Math.max(top + R_, (top + legTop - 40) / 2);
   const hole = s.hole == null ? .52 : s.hole;                        // dona por defecto: deja sitio al total
   const PAL = [dk ? B0.azulClaro : B0.azul, B.mostaza, B.terracota, B.musgo, dk ? rgba(B.arena, .5) : B.g4];
   const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 1.5));   // el pastel se BARRE, no aparece
@@ -798,7 +801,7 @@ R.pie = (s, t) => {
   }
   // Leyenda DEBAJO, una fila por porción: en 1080 px de ancho no caben etiquetas alrededor del pastel
   // sin encimarse, que es justo lo que JP marcó el 11 dic.
-  let ly = cy + R_ + 96;
+  let ly = legTop + ROW - 24;
   sl.forEach((r, i) => {
     const kk = seg(t, t0 + .8 + i * .22, t0 + 1.4 + i * .22); if (kk <= 0) return;
     C.save(); C.globalAlpha *= kk;
@@ -808,7 +811,7 @@ R.pie = (s, t) => {
     txt(val, 990, ly + 4, { f: F.d, w: 800, s: 42, al: 'right', c: ink });
     const nm = r.name || '';
     txt(nm, 146, ly + 4, { f: F.b, w: 500, s: fit(nm, F.b, 500, 38, 990 - vw - 190, 24), c: soft });
-    C.restore(); ly += 68;
+    C.restore(); ly += ROW;
   });
   // La nota solo se dibuja si queda sitio por encima del pie de fuente: antes se estampaba
   // a 1660 px, encima de la píldora del subtítulo.
@@ -905,8 +908,13 @@ R.metric = (s, t) => {
 // "logo" (logo grande en ficha blanca)
 R.photo = (s, t) => {
   const im = img(s.image), [fx, fy] = focus(s), lay = s.layout || 'full';
+  // Si JP en 3D está en la escena, el texto se queda en SU columna: el muñeco vive en la
+  // mitad derecha de la banda baja y se comía la última palabra del titular y del pie
+  // (JP, 11 dic 2026: cada palabra necesita su espacio medido). Es la regla que ya tenía
+  // engine/long.js para viñetas y objetos 3D, que aquí no estaba cableada.
+  const AW = s.host ? 620 : 900;
   if (lay === 'framed') {
-    const size = s.size || 72, tl = wrap(s.title || '', F.d, 800, size, 900), lh = size * 1.16;
+    const size = s.size || 72, tl = wrap(s.title || '', F.d, 800, size, AW), lh = size * 1.16;
     const textH = (s.kicker ? 70 : 0) + tl.length * lh + (s.caption ? 84 : 0) + 40;
     const ar = im ? im.naturalWidth / im.naturalHeight : 1.5, maxH = 1530 - 290 - 60 - textH;
     const ph = Math.max(380, Math.min(900 / ar * 1.35, maxH));                  // fotos horizontales: algo más altas (recorta los lados)
@@ -918,10 +926,10 @@ R.photo = (s, t) => {
     y += size * .9;
     riseLines(tl, 90, y, lh, cueT(s, 'cue_title', .35), t, { f: F.d, w: 800, s: size });
     if (s.caption) rise(s.caption, 90, y + (tl.length - 1) * lh + 84, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6),
-      { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 60, 900, 36), c: BR ? B.marca : B.azul });
+      { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 60, AW, 36), c: BR ? B.marca : B.azul });
   } else if (lay === 'full') {
     const wide = im && im.naturalWidth / im.naturalHeight > .8 && s.fit !== 'cover';
-    const tl = wrap(s.title || '', F.d, 800, s.size || 80, 860), lh = (s.size || 80) * 1.16;
+    const tl = wrap(s.title || '', F.d, 800, s.size || 80, Math.min(AW, 860)), lh = (s.size || 80) * 1.16;
     const y0 = (wide ? 1470 : 1430) - (tl.length - 1) * lh - (s.caption ? 70 : 0), top = y0 - (s.size || 80) - (s.kicker ? 120 : 30);
     if (im && wide) { // foto horizontal: completa arriba del texto, sobre la misma foto desenfocada (sin recortes extremos)
       C.save(); C.filter = 'blur(38px) brightness(.5) saturate(.8)'; cover(im, -80, -80, W + 160, H + 160, 1.1, fx, fy); C.restore();
@@ -936,11 +944,13 @@ R.photo = (s, t) => {
     const ink = photoInk();
     if (s.kicker) kicker(s.kicker, 90, y0 - 110, s.t0 + .2, t, ink);
     riseLines(tl, 90, y0, lh, cueT(s, 'cue_title', .35), t, { f: F.d, w: 800, s: s.size || 80, c: ink });
-    if (s.caption) rise(s.caption, 90, y0 + (tl.length - 1) * lh + 86, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6), { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 62, 900, 38), c: B.mostaza });
-    credit(s, s.image, 990, 1555, ink, 'right', .7 * seg(t, s.t0 + .5, s.t0 + 1));
+    if (s.caption) rise(s.caption, 90, y0 + (tl.length - 1) * lh + 86, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6), { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 62, AW, 38), c: B.mostaza });
+    // Con JP en 3D (siempre en br en una escena con foto) el crédito de la derecha le queda
+    // debajo: se pasa a la izquierda, que es donde vive en el resto de las escenas.
+    credit(s, s.image, s.host ? 90 : 990, 1555, ink, s.host ? 'left' : 'right', .7 * seg(t, s.t0 + .5, s.t0 + 1));
   } else if (lay === 'card') {
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);
-    const tf = fitLines(s.title || '', F.d, 800, 70, 900, 2, 44), tl = tf.lines, tlh2 = Math.round(tf.size * 1.17);
+    const tf = fitLines(s.title || '', F.d, 800, 70, AW, 2, 44), tl = tf.lines, tlh2 = Math.round(tf.size * 1.17);
     riseLines(tl, 90, 470, tlh2, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size });
     const y = 470 + tl.length * tlh2 + 10, h = 1440 - y - (s.caption ? 120 : 40), k = seg(t, s.t0 + .3, s.t0 + 1.1);
     if (im) { C.save(); rr(90, y, 900, h * ex(k), 30); C.clip(); cover(im, 90, y, 900, h, kb(s, t), fx, fy); C.restore(); }
