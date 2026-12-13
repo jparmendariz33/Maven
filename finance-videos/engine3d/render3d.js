@@ -18,11 +18,16 @@ const ROOT = path.resolve(__dirname, '..');
   if (!fs.existsSync(path.join(__dirname, 'node_modules', 'three'))) execFileSync('npm', ['i', '--silent'], { cwd: __dirname, stdio: 'inherit' });
   const build = path.join(vdir, 'build'); fs.mkdirSync(build, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
-  const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  // formato: el story puede declarar `export const FORMATO = 'largo'` (16:9). Por defecto, vertical.
+  const src = fs.readFileSync(path.join(vdir, 'story.js'), 'utf8');
+  const LARGO = /export\s+const\s+FORMATO\s*=\s*['"]largo['"]/.test(src);
+  const CW = LARGO ? 1920 : 1080, CH = LARGO ? 1080 : 1920;
+  if (LARGO) console.log('formato: largo 16:9 (1920x1080)');
+  const pg = await b.newPage({ viewport: { width: CW, height: CH } });
   pg.on('pageerror', e => console.log('ERROR en el motor:', e.message));
   pg.on('console', m => { if (m.type() === 'error') console.log('consola:', m.text()); });
   // calidad: por defecto el 3D se renderiza al 75% y con sombras PCF (≈2.5x más rápido; el texto sigue a 1080x1920). --hq = 100% + sombras VSM.
-  const HQ = process.argv.includes('--hq'), qs = HQ ? '' : '&rs=.75&shadow=pcf';
+  const HQ = process.argv.includes('--hq'), qs = (HQ ? '' : '&rs=.75&shadow=pcf') + '&w=' + CW + '&h=' + CH;
   await pg.goto('file://' + path.join(__dirname, 'index.html') + '?render=1' + qs + '&v=' + encodeURIComponent('file://' + path.join(vdir, 'story.js')));
   await pg.waitForFunction(() => window.ENGINE_READY, null, { timeout: 120000 });
   const DUR = await pg.evaluate(() => window.DUR), TL = await pg.evaluate(() => window.TIMELINE);
@@ -36,8 +41,8 @@ const ROOT = path.resolve(__dirname, '..');
     for (const [i, t] of times.entries()) { const f = path.join(build, mode === '--qa' ? `qa_${String(i).padStart(2, '0')}.jpg` : `frame_${t}.png`);
       fs.writeFileSync(f, await frame(t, mode === '--qa' ? 'jpeg' : 'png', .88)); files.push(f); }
     if (mode === '--qa') {
-      const cols = 8, rows = Math.ceil(files.length / cols);
-      execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(build, 'qa_%02d.jpg'), '-vf', `scale=360:640,tile=${cols}x${rows}`, '-frames:v', '1', path.join(build, 'qa.jpg')]);
+      const cols = LARGO ? 4 : 8, rows = Math.ceil(files.length / cols), esc = LARGO ? '480:270' : '360:640';
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(build, 'qa_%02d.jpg'), '-vf', `scale=${esc},tile=${cols}x${rows}`, '-frames:v', '1', path.join(build, 'qa.jpg')]);
       files.forEach(f => fs.unlinkSync(f)); console.log('hoja de revisión: ' + path.join(build, 'qa.jpg') + '  tiempos: ' + times.join(', '));
     } else console.log(files.join('\n'));
     await b.close(); return;
@@ -52,7 +57,7 @@ const ROOT = path.resolve(__dirname, '..');
     await pg.evaluate(() => { window.SIN_SUBS = true; });
     const png = path.join(build, 'mini_full.png'); fs.writeFileSync(png, await frame(t, 'png'));
     const out = path.join(vdir, 'miniatura.jpg');
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', 'scale=1080:1920:flags=lanczos', '-q:v', '2', out]);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', `scale=${CW}:${CH}:flags=lanczos`, '-q:v', '2', out]);
     fs.unlinkSync(png);
     console.log(`miniatura (gancho a ${t} s) → ${out}`);
     await b.close(); return;

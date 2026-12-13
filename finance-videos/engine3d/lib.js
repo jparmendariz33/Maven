@@ -3,7 +3,11 @@
 import * as THREE from 'three';
 export { THREE };
 
-export const W = 1080, H = 1920;
+// Tamaño del lienzo. Vertical (1080x1920) por defecto, para que ninguna historia existente cambie.
+// El largo 16:9 lo pide con ?w=1920&h=1080 (render3d.js lo pasa cuando el story declara FORMATO='largo').
+const _q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+export const W = +(_q.get('w') || 1080), H = +(_q.get('h') || 1920);
+export const VERT = H >= W;                       // true en los shorts/historias, false en el largo
 export const B = { arena: '#EBE6BA', arenaOsc: '#DCCF8E', azul: '#4173D1', azulClaro: '#C3D8EC', azulNoche: '#2F5CB4',
   terracota: '#BB6F58', terracotaClaro: '#E8CDB0', musgo: '#7E8C54', mostaza: '#C7A317', negro: '#0A0A0A', blanco: '#FFFFFF', gris: '#F5F5F5' };
 export const F = { d: 'Unbounded', b: '"Space Grotesk"', s: '"Instrument Serif"' };
@@ -226,7 +230,7 @@ export function chrome(ink) {
 }
 // ficha del año (línea del tiempo viva), arriba a la derecha
 export function yearChip(year, prev, k, ink) {
-  const x = 1000, y = 205; C.save(); C.beginPath(); C.rect(700, y - 44, 330, 60); C.clip();
+  const x = W - 80, y = 205; C.save(); C.beginPath(); C.rect(W - 380, y - 44, 330, 60); C.clip();
   if (prev && k < 1) txt(prev, x, y - ex(k) * 50, { f: F.d, w: 600, s: 34, c: ink, al: 'right', a: 1 - k });
   txt(year, x, y + (1 - ex(k)) * 50, { f: F.d, w: 600, s: 34, c: ink, al: 'right' });
   C.restore();
@@ -237,7 +241,7 @@ export function fmt(n, dec = 0) { return n.toLocaleString('en-US', { minimumFrac
 export function bigWord(s, t, t0, col = B.negro, d = 1.1) {
   const k = seg(t, t0, t0 + d); if (k <= 0 || k >= 1) return;
   const sc = k < .25 ? lerp(1.35, 1, ex(k / .25)) : 1, a = k < .12 ? k / .12 : k > .8 ? (1 - k) / .2 : 1;
-  C.save(); C.globalAlpha = a; C.translate(W / 2, 1060); C.scale(sc, sc);
+  C.save(); C.globalAlpha = a; C.translate(W / 2, H * (1060 / 1920)); C.scale(sc, sc);
   C.font = `800 170px ${F.d}`; C.textAlign = 'center'; C.lineJoin = 'round'; C.lineWidth = 22; C.strokeStyle = B.arena; C.strokeText(s, 0, 0);
   C.fillStyle = col; C.fillText(s, 0, 0); C.restore();
 }
@@ -248,7 +252,7 @@ export function captions(CAPS, t) {
   if (ci < 0) return; const c = CAPS[ci], nextT = CAPS[ci + 1] ? CAPS[ci + 1][0][0] - .08 : Infinity, endT = Math.min(nextT, c[c.length - 1][1] + 1.0);
   if (t > endT) return; const a = seg(t, c[0][0] - .08, c[0][0] + .05) * (1 - seg(t, endT - .1, endT));
   const S = 52, gap = 20, ws = c.map(w => tw(w[2], { w: 700, s: S })), total = ws.reduce((p, q) => p + q, 0) + gap * (c.length - 1);
-  let x = W / 2 - total / 2; const y = 1650;
+  let x = W / 2 - total / 2; const y = H * (1650 / 1920);
   C.save(); C.globalAlpha *= a; C.beginPath(); C.roundRect(W / 2 - total / 2 - 32, y - 60, total + 64, 86, 43); C.fillStyle = 'rgba(10,10,10,.86)'; C.fill();
   c.forEach((w, i) => { const on = t >= w[0] - .05, cur = on && (t < w[1] + .05 || (i === c.length - 1 && t < w[1] + .4));
     txt(w[2], x, y, { w: 700, s: S, c: cur ? B.mostaza : on ? B.arena : 'rgba(235,230,186,.4)' }); x += ws[i] + gap; });

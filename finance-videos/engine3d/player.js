@@ -33,7 +33,8 @@ EXTRA.CAPS = CAPS;
 const worlds = {};
 for (const s of SC) if (!worlds[s.world]) worlds[s.world] = story.worlds[s.world](L);
 
-const out = document.getElementById('c'), X = out.getContext('2d');
+const out = document.getElementById('c'); out.width = W; out.height = H;   // el lienzo toma el formato del story (vertical por defecto, 1920x1080 en el largo)
+const X = out.getContext('2d');
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
 const LA = mk(), LB = mk();
 
