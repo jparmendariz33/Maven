@@ -191,7 +191,7 @@ node scripts/render.js largos/$D --thumb        # miniatura.jpg 1280x720 (revís
 .venv/bin/python scripts/make_audio.py largos/$D
 node scripts/render.js largos/$D                # <slug>_largo.mp4 (≈15–20 min, en paralelo; córrelo en segundo plano)
 ```
-Verifica con `ffprobe` (1920x1080, h264 + aac, duración 9.5–12.5 min) y mira 3 cuadros del MP4.
+Verifica con `ffprobe` (1920x1080, h264 + aac, duración 6–7 min) y mira 3 cuadros del MP4.
 
 Si JP sube su audio (`largos/$D/audio/voice_raw.*`): quita `audio/NO_VOICE`, corre `.venv/bin/python scripts/process_voice.py largos/$D`
 (nota: ajusta tempo solo si hace falta), `build_timeline.py`, `make_audio.py` y `render.js`: los visuales se sincronizan con su voz.
@@ -203,8 +203,9 @@ Si JP sube su audio (`largos/$D/audio/voice_raw.*`): quita `audio/NO_VOICE`, cor
 - **Solo si JP pide voz de IA** (cuesta créditos de vidIQ; pide su OK con el costo exacto): `python3 scripts/tts_prep.py largos/$D <créditos>`
   → envía cada pieza de `tts_chunks.json` con la voz Daniel (`onwK4e9ZLuTAKqWW03F9`), primero la pieza 1 como prueba; revisa la
   pronunciación transcribiendo con whisper; guarda `audio/voice_part1.mp3`, `voice_part2.mp3`…; borra `audio/NO_VOICE`; corre
-  `process_voice.py` (une piezas, sin acelerar), `build_timeline.py`, QA, `make_audio.py`, `render.js`. La voz de IA nunca dice
-  "soy JP": usa "Bienvenido a Costa Studio Finance, de Jota Pe Armendáriz". En `youtube.md`: contenido alterado o sintético = **Sí**.
+  `process_voice.py` (une piezas, sin acelerar), `build_timeline.py`, QA, `make_audio.py`, `render.js`. La voz de IA **tampoco se presenta**:
+  la regla de "nada de presentación al inicio" (arriba) vale igual con voz de IA. El video arranca con el gancho.
+  *(Corregido el 13 dic 2026: este párrafo pedía justo la frase que la otra regla prohíbe.)* En `youtube.md`: contenido alterado o sintético = **Sí**.
 
 ## 4. Entregables
 1. `largos/$D/youtube.md`, empezando con **`## ✅ Para copiar y pegar`** (igual que los shorts): **Título** listo en un bloque de

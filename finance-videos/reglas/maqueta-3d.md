@@ -713,3 +713,36 @@ gancho en el motor (no extrayéndolo del MP4 ya comprimido, que llega lavado). D
   los personajes están en cuadro. Para elegir otro: `node engine3d/render3d.js <carpeta> --mini <segundos> --hq`.
 Shorts y largos ya la tenían con `scripts/render.js <carpeta> --thumb` (1280x720, lámina diseñada con `renderThumb()`);
 esa sigue igual y se corre aparte.
+
+---
+
+## Las tres leyes del 3D (JP, 13 dic 2026 — "sí o sí siempre")
+
+Dichas palabra por palabra al autorizar el largo en 3D. Mandan sobre cualquier otra nota de maqueta.
+
+### 1 · Todo objeto es sólido: nada se traspasa, nada se encima
+*"Todos los objetos en el video 3D deben de ser sólidos. Entonces no deben de traspasarse, no deben
+de encimarse."*
+
+No se resuelve a ojo cuadro por cuadro: **se resuelve con geometría**. Cada mundo declara sus líneas
+(el mostrador, la pared, el borde del tapete) y los personajes se colocan **respecto a esa línea**,
+no en coordenadas sueltas. Una tarjeta en la mano se escala contra el ancho de la mano, no contra la
+pantalla. Si dos piezas comparten plano, una se separa en Z lo suficiente para que la sombra lo diga.
+
+### 2 · Cada mundo lleno, y la mayoría de sus elementos en movimiento
+*"Si el mundo es una ciudad, que haya los edificios con luces y luego coches pasando por la
+carretera y se ve el asfalto, pero luego también se ve el pasto, las nubes, el sol, personas
+pasando, pero pasando de un lado y al otro en direcciones totalmente distintas."*
+
+Mínimo por mundo: **fondo que continúa** (no pared ciega), **techo o cielo**, **tres capas de
+profundidad** y **al menos cuatro cosas animadas que no sean el protagonista**, con direcciones y
+velocidades distintas entre sí. Un figurante que camina en la misma dirección que otro no cuenta
+como dos.
+
+### 3 · El video demuestra literalmente lo que dice la narración
+*"Siempre la narración debe demostrar lo que dice el video. O al revés… si estás explicando algo de
+la tasa de interés, por favor acuérdate que siempre debe de aparecer literal lo que dice."*
+
+Si la voz dice un número, **ese número está en pantalla**. Si la voz dice "cuarenta y cinco días",
+se ven los días contándose. Si dice "el límite", se ve el techo del límite. La prueba es tapar el
+audio: un cuadro suelto tiene que decir la misma frase que la narración de ese segundo.

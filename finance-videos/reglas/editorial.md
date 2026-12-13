@@ -312,3 +312,36 @@ La publicación del debut de Anthropic la redactó Claude, que es un producto de
 escribir una línea y quedó anotado en `summary.md` y en `publicacion.md`. La regla del canal ya exige declarar las
 empresas que son clientes de la agencia; esto es lo mismo por el otro lado: **cualquier relación entre quien escribe
 y la empresa analizada se dice, y la decisión de publicarla o no es de JP.**
+
+---
+
+## No le atribuyas pensamientos al espectador (JP, 13 dic 2026)
+
+En el guion v5 del largo del 13 dic escribí *"y no te estoy diciendo que gastes más"*. JP:
+*"¿por qué la gente pensaría eso? … tú simplemente sé descriptivo, narrativo. O sea, no te metas
+tanto en assumptions."*
+
+> **La regla.** El guion describe y explica; **nunca supone lo que el espectador cree, teme o va a
+> objetar.** Fuera: "seguro piensas que…", "no te estoy diciendo que…", "sé lo que estás pensando",
+> "tranquilo, no es lo que crees". Si una objeción es real y vale la pena responderla, se responde
+> **explicando el hecho**, sin ponerle la objeción en la boca a nadie.
+
+**Cómo se arregla una frase así:** se borra la mitad que supone y se queda la que informa.
+*"Y no te estoy diciendo que gastes más: la tarjeta no cambia cuánto gastas"* → *"La tarjeta no
+cambia cuánto gastas. Cambia de dónde sale el dinero y cuándo."*
+
+## El amarillismo vive en el título y en el gancho, nunca en el cuerpo (JP, 13 dic 2026)
+
+Del mismo guion: *"no me gusta cuando mencionas frases como 'casi nadie usa bien', 'casi nadie sabe
+de esto' o 'aquí es donde la gente lo hace mal' … sí hay que ser a veces amarillistas, pero eso en
+los títulos o en los hooks. Ya en todo lo demás no hay que ser tan amarillistas."*
+
+> **La regla.** La exageración y el morbo son herramientas **del título, de la miniatura y de los
+> primeros 3 segundos**. A partir de ahí el video es descriptivo. Prohibidas en el cuerpo:
+> "casi nadie…", "el 99% lo hace mal", "aquí es donde la gente se equivoca", "lo que nadie te dice",
+> "el error que todos cometen".
+
+**Por qué.** En el gancho esas frases compran 3 segundos de atención. En el minuto cuatro ya no
+compran nada: le dicen al espectador que es tonto, y el tono del canal es el contrario — explicar
+las cosas como son, para alguien que llega sin contexto.
+
