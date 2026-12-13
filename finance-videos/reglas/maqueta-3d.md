@@ -746,3 +746,78 @@ la tasa de interés, por favor acuérdate que siempre debe de aparecer literal l
 Si la voz dice un número, **ese número está en pantalla**. Si la voz dice "cuarenta y cinco días",
 se ven los días contándose. Si dice "el límite", se ve el techo del límite. La prueba es tapar el
 audio: un cuadro suelto tiene que decir la misma frase que la narración de ese segundo.
+
+---
+
+## Las nueve de la revisión del 13 dic 2026 (JP, sobre la maqueta v1 del largo)
+
+La primera maqueta 3D del largo se llevó **40 correcciones en una sola vuelta**. Al clasificarlas salió
+el mismo dato del 21 de noviembre: **31 de las 40 son mecánicas y medibles**. Por eso cada una de estas
+nueve reglas está escrita para que `scripts/qc3d.py` pueda comprobarla sola.
+
+### 1 · Todas las gráficas van en un pizarrón
+*"Todas las gráficas y todo eso siempre tienen que aparecer en un pizarrón, y eso hay que hacerlo ley
+porque se ve muy mal cuando están así como en alguna escena como esta."*
+
+Dona, columnas, tablas, fórmulas, balanzas: **dentro del lienzo de un pizarrón o una pantalla que exista
+en el mundo**. Nunca flotando sobre una sala, una calle o un ventanal.
+
+**La única excepción**, dicha por JP: la gráfica que el personaje **recorre**, como el carrito sobre la
+curva de la historia de SpaceX. Ahí la gráfica es el mundo, y entonces sí se vale.
+
+**Corolario:** el texto **nunca se sale del pizarrón**. Si no cabe, se parte en dos láminas o se achica
+la fuente, nunca se desborda.
+
+### 2 · Un mundo, un bloque. Dos bloques como máximo
+*"Si ya usaste esa escena de la tienda departamental, no hay que repetirla… máximo debe de reutilizarse
+dos veces."*
+
+Un mundo entra, cuenta su parte y se va. Volver a él una tercera vez es error. Y volver a él **después de
+otro mundo** ya cuenta como segundo uso.
+
+### 3 · Piso y pared, siempre de colores distintos
+*"Siempre el piso y la pared tienen que ser de colores totalmente distintos para que contraste."*
+
+La referencia que JP nombró: **el piso de madera de la tienda departamental**. En el aula, asientos rojos,
+piso oscuro tipo cine y pared de otro color — un aula de universidad, no un cuarto de un solo tono.
+
+### 4 · Ningún fondo negro
+*"Si es de noche, pues está bien, pero añádele estrellas a la vista o igual aviones pasando."*
+
+De día: cielo azul claro con nubes y sol. De noche: azul oscuro **con estrellas, luces y aviones**. Un
+fondo negro plano es un error, no una decisión de luz.
+
+### 5 · Todo el fondo en movimiento, en todas las escenas
+*"Siempre tiene que haber movimiento y actividad, siempre, siempre, en todas las escenas."*
+
+Mínimo cuatro cosas animadas que no sean el protagonista, en direcciones distintas. Lo que JP nombró:
+aviones que pasan, coches que se mueven, árboles que se mecen, el mar, las estrellas, **el pizarrón que
+cambia de contenido**, y el público que **levanta la mano o asiente**, no que está quieto mirando.
+
+### 6 · Los pasos numerados van ARRIBA
+*"Los iconos de 1, 2 y 3 tienen que ir más bien arriba. Siempre cuando queramos decir como los pasos o
+cosas así, todo eso tiene que ir arriba."*
+
+### 7 · Ningún texto encima del personaje
+*"Están por encima del personaje, se están poniendo enfrente, cuando tienes todo un espacio al ladito."*
+
+Si hay cuadro libre, el rótulo va ahí. El personaje no es fondo de pantalla.
+
+### 8 · Un número, UN SOLO fondo
+*"Ese número está dividido en dos partes: los primeros dígitos tienen de fondo el mar y los otros la pared.
+Siempre tiene que estar en un mismo fondo."*
+
+Una cifra no puede quedar partida entre dos superficies de distinto color. Y las cifras en mostaza
+**llevan delineado negro**, porque sobre fondo claro se pierden.
+
+### 9 · Los figurantes nunca cruzan delante del protagonista
+*"Un personaje con playera amarilla pasa enfrente de la escena y eso se ve muy mal, se ve muy raro."*
+
+Igual que la regla del mostrador del 10 de diciembre, pero al revés: la línea del protagonista es la que
+manda, y los figurantes caminan **detrás** de ella. Y ningún figurante aparece dos veces seguidas en
+escenas contiguas.
+
+### Y la que ya estaba, que se volvió a romper
+**Nada se traspasa.** En esta vuelta: la lavadora cruzaba el cuerpo del protagonista, los coches
+atravesaban el asfalto y el personaje del camino **flotaba** sin tocar el escalón. Los pies tocan el
+suelo que les toca, siempre.

@@ -345,3 +345,17 @@ los títulos o en los hooks. Ya en todo lo demás no hay que ser tan amarillista
 compran nada: le dicen al espectador que es tonto, y el tono del canal es el contrario — explicar
 las cosas como son, para alguien que llega sin contexto.
 
+
+---
+
+## Los subtítulos se leen SIEMPRE: color contra el fondo y contorno (JP, 13 dic 2026)
+
+*"Las letras negras no se ven. Si el fondo es negro o algo así, hay que usar colores claros, y siempre
+las letras deben de estar subrayadas. Así que de todos los subtítulos, pon ese cambio."*
+
+> **La regla.** Todo texto en pantalla —subtítulo, rótulo, cifra— lleva **contorno** (el `borde` de
+> `txt()`), y su color se elige **contra el fondo de ESA escena**, no por paleta fija: texto claro sobre
+> fondo oscuro, texto oscuro sobre fondo claro. El contorno va del color contrario al relleno.
+
+Vale para los cuatro formatos. El caso que lo disparó: en el largo del 13 dic, "qué es una tarjeta /
+por dentro" iba en negro sobre la pared oscura de la tienda y no se leía nada.
