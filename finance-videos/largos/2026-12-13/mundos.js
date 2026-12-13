@@ -244,7 +244,9 @@ export function aula(L) {
     for (let k = 0; k < 4; k++) {
       const a = rbox(2.9, .07, .62, .06, clay2('#8E7A5E', .75));
       a.position.set(Math.cos(k * Math.PI / 2) * 1.6, -.14, Math.sin(k * Math.PI / 2) * 1.6);
-      a.rotation.y = -k * Math.PI / 2; a.rotation.z = .12; aspas.add(a);
+      a.rotation.y = -k * Math.PI / 2; a.rotation.z = .12;
+      a.castShadow = false;      // si proyectan, dibujan aspas gigantes en la pared del fondo
+      aspas.add(a);
     }
     w.ventiladores.push(aspas);
   });
