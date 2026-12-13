@@ -525,7 +525,10 @@ scenes.push(
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 function enSala(w, t, q, L, { servicio = 1 } = {}) {
   w.servicio(servicio, t, q);
-  if (w.transeuntes) detras(w, w.transeuntes, w.per.position.z, w.per.position.z - 3.5);
+  if (w.ventanal) w.ventanal(t);          // el ventanal con la pista y sus luces
+  if (w.vuelos) w.vuelos(t);              // los aviones que despegan al fondo
+  if (w.transeuntes) w.transeuntes(t, q); // la gente que cruza la sala
+  if (w.concierge) w.concierge(1);
 }
 
 scenes.push(

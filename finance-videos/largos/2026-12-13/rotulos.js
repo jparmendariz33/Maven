@@ -242,7 +242,7 @@ export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
 export function calendario(L, { compra = 0, corte = 0, limite = 0, dias = null } = {}) {
   if (!Z) return;
   Z.dentro(P => {
-    const C = L.C, y = P.y0 + P.al * .52, x0 = P.x0 + 20, x1 = P.x0 + P.an - 20;
+    const C = L.C, y = P.y0 + P.al * .54, x0 = P.x0 + 96, x1 = P.x0 + P.an - 96;
     C.save();
     C.strokeStyle = NEGRO; C.lineWidth = 5; C.lineCap = 'round';
     C.beginPath(); C.moveTo(x0, y); C.lineTo(x1, y); C.stroke();

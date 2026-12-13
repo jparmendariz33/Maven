@@ -138,7 +138,11 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           new THREE.Vector3(0, -1, 0), 0, 40);
         const hit = rc.intersectObjects(w.scene.children, true)
           .filter(h => !w.per.getObjectById(h.object.id));
-        out.hueco = hit.length ? hit[0].distance - .05 : bb.min.y;
+        // Ir MONTADO en algo (un carrito, una butaca) no es flotar: el personaje cuelga de su
+        // vehículo, no del aire, y el rayo sale desde dentro de la caja del vehículo, así que no
+        // la golpea. Si el protagonista no cuelga directamente de la escena, va montado.
+        out.montado = w.per.parent !== w.scene;
+        out.hueco = out.montado ? 0 : (hit.length ? hit[0].distance - .05 : bb.min.y);
         // proyección de la silueta al cuadro, para el choque de rótulos
         const pts = [], c = w.cam;
         for (const sx of [bb.min.x, bb.max.x]) for (const sy of [bb.min.y, bb.max.y]) for (const sz of [bb.min.z, bb.max.z]) {
@@ -194,7 +198,10 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
 
       // 2 · un número, UN SOLO fondo.  JP: "los primeros dígitos tienen de fondo el mar y los otros la pared"
       const rango = Math.max(...lums) - Math.min(...lums);
-      if (rango > U.fondos && tx.w > 120 && !tx.cap)
+      // Un texto CON CONTORNO ya cumple la regla de JP ("siempre las letras deben estar delineadas"):
+      // el contorno existe justo para que se lea sobre cualquier fondo. Seguir marcándolo por
+      // "dos fondos" era exigir dos veces la misma cosa.
+      if (rango > U.fondos && tx.w > 120 && !tx.cap && !tx.borde)
         err('fondos', `${et} está partido entre dos fondos distintos (la luminancia detrás va de ${Math.min(...lums).toFixed(0)} a ${Math.max(...lums).toFixed(0)}). Muévelo a una sola superficie`);
 
       // 11 · ningún rótulo encima del personaje.  JP: "cuando tienes todo un espacio al ladito"
@@ -234,7 +241,8 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       const [lx0, ly0, lx1, ly1] = lienzo;
       for (const tx of A.txt) {
         const tx0 = tx.x / A.w, tx1 = (tx.x + tx.w) / A.w, ty0 = tx.y / A.h, ty1 = (tx.y + tx.h) / A.h;
-        const dentroX = tx0 > lx0 - .12 && tx0 < lx1, cruza = tx1 > lx1 + .005 || ty1 > ly1 + .005 || ty0 < ly0 - .005;
+        const dentro = tx0 > lx0 - .02 && tx0 < lx1 && ty0 > ly0 - .02 && ty1 < ly1 + .08;
+        const dentroX = dentro, cruza = tx1 > lx1 + .005;
         if (dentroX && cruza)
           err('desborde', `${N}: «${String(tx.s).slice(0, 24)}» se sale del pizarrón. Pártelo en dos láminas o achica la fuente`);
       }

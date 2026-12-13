@@ -79,11 +79,11 @@ export function cieloVivo(L, w, { noche = false } = {}) {
   });
 
   w.cieloVive = (t) => {
-    w.nubes.forEach((n, i) => { n.position.x = ((n.position.x + n.userData.v * .016) % 220) - 0; 
-      n.position.x = -110 + ((t * n.userData.v + i * 31) % 220); });
+    w.nubes.forEach((n, i) => { n.position.x = -110 + ((t * n.userData.v * 5.5 + i * 31) % 220);
+      n.position.y = n.userData.y0 == null ? n.position.y : n.userData.y0 + Math.sin(t * .5 + i) * .8; });
     if (w.estrellas) w.estrellas.forEach((e, i) => { e.material.opacity = 1; e.scale.setScalar(.7 + Math.sin(t * 2.2 + e.userData.ph) * .3); });
     w.aviones.forEach((a, i) => {
-      const u = ((t * .034 + i * .5) % 1);
+      const u = ((t * .075 + i * .5) % 1);
       a.position.set(a.userData.dir * (-200 + u * 400), a.userData.y, -120 - i * 30);
       a.rotation.y = a.userData.dir > 0 ? 0 : Math.PI;
       if (a.userData.luz) a.userData.luz.material.color.set(Math.sin(t * 6) > 0 ? '#FF6B4A' : '#5A1A10');
@@ -133,7 +133,7 @@ export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
     [-1.3, 1.3].forEach(sx => [-1, 1].forEach(sz => {
       const ru = mesh(new THREE.CylinderGeometry(.44, .44, .3, 14), clay2('#1E2024', .7));
       ru.rotation.x = Math.PI / 2; ru.position.set(sx, .44, sz * .95); c.add(ru); }));
-    Object.assign(c.userData, { dir: i % 2 ? 1 : -1, z: i % 2 ? 26 : -26, v: 9 + (i % 4) * 3, off: i * 31 });
+    Object.assign(c.userData, { dir: i % 2 ? 1 : -1, z: i % 2 ? 26 : -26, v: 22 + (i % 4) * 7, off: i * 31 });
     g.add(c); w.coches.push(c);
   }
   w.ciudadVive = (t) => {
@@ -222,7 +222,8 @@ export function aula(L) {
       const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
       const bd = mesh(new THREE.CapsuleGeometry(.46, .55, 6, 14), m); bd.position.y = .72;
       p.add(hd, bd); Object.assign(p.userData, { hd, ph: r() * 7, asiente: r() > .55, x });
-      p.position.set(x, yF + 1.14, zF + .9); w.scene.add(p); w.publico.push(p);
+      p.position.set(x, yF + 1.14, zF + .9); p.userData.y0 = yF + 1.14;
+      w.scene.add(p); w.publico.push(p);
       // el brazo levantado de quien pregunta (uno por fila, el del centro)
       if (i === Math.floor(n / 2)) {
         const brazo = mesh(new THREE.CapsuleGeometry(.14, 1.1, 5, 10), m);
@@ -232,6 +233,21 @@ export function aula(L) {
     }
   }
   // un pasillo lateral por el que alguien cruza, en contra del resto
+  // EL VENTILADOR DE TECHO: la mitad alta del cuadro es pared y pizarrón, los dos quietos. Sin algo
+  // que gire ahí arriba, el aula se lee como una foto por mucho que el público se mueva abajo.
+  w.ventiladores = [];
+  [-7.5, 7.5].forEach(x => {
+    const g = new THREE.Group(); g.position.set(x, 13.6, -6); w.scene.add(g);
+    const tubo = rbox(.2, 1.5, .2, .05, clay2('#5A5248', .7)); tubo.position.y = .9; g.add(tubo);
+    const cubo = mesh(new THREE.CylinderGeometry(.42, .5, .36, 14), clay2('#6E6858', .6)); g.add(cubo);
+    const aspas = new THREE.Group(); g.add(aspas);
+    for (let k = 0; k < 4; k++) {
+      const a = rbox(2.9, .07, .62, .06, clay2('#8E7A5E', .75));
+      a.position.set(Math.cos(k * Math.PI / 2) * 1.6, -.14, Math.sin(k * Math.PI / 2) * 1.6);
+      a.rotation.y = -k * Math.PI / 2; a.rotation.z = .12; aspas.add(a);
+    }
+    w.ventiladores.push(aspas);
+  });
   w.pasillo = L.actor({ shirt: '#5C4A3A' }); w.scene.add(w.pasillo);
 
   // ---- EL PONENTE
@@ -254,7 +270,12 @@ export function aula(L) {
       p.userData.hd.position.y = 1.5 + Math.sin(t * 1.6 + ph) * .03;
       p.userData.hd.rotation.x = p.userData.asiente ? Math.sin(t * 2.4 + ph) * .16 : 0;
       p.userData.hd.rotation.y = p.userData.asiente ? 0 : Math.sin(t * .7 + ph) * .42;
-      p.rotation.z = Math.sin(t * 1.1 + ph) * .02;
+      // JP: "de fondo siempre tiene que haber mucho movimiento, en todas las escenas". Asentir con
+      // la cabeza movía cuatro píxeles y el QC marcaba el aula como congelada: ahora el público se
+      // mueve en el asiento, de verdad.
+      p.rotation.z = Math.sin(t * 1.1 + ph) * .07;
+      p.position.x = p.userData.x + Math.sin(t * 1.25 + ph) * .11;
+      p.position.y = p.userData.y0 + Math.abs(Math.sin(t * .85 + ph)) * .07;
     });
     // la mano que se levanta: una por vez, por turnos, con su subida y su bajada
     w.manos.forEach((m, i) => {
@@ -264,9 +285,11 @@ export function aula(L) {
       m.brazo.rotation.z = -.2;
       m.brazo.position.y = (-.1 + m.fila * .85) + 1.6 + k * .95;
     });
-    w.lamparas.forEach((l, i) => { l.material.emissiveIntensity = 1.55 + Math.sin(t * 2.3 + i) * .07; });
+    w.lamparas.forEach((l, i) => { l.material.emissiveIntensity = 1.55 + Math.sin(t * 2.3 + i) * .22; });
+    w.ventiladores.forEach((v, i) => { v.rotation.y = t * (2.1 + i * .35); });
+    // el que cruza el pasillo pasa POR DELANTE de las gradas, donde la cámara lo ve
     const xp = 15.5 - ((t * 1.6) % 32);
-    w.pasillo.position.set(xp, 0, ZT + 20); w.pasillo.rotation.y = -Math.PI / 2;
+    w.pasillo.position.set(xp, 0, ZT + 9); w.pasillo.rotation.y = -Math.PI / 2;
     L.pose(w.pasillo, { walk: q * 6.4, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
   };
   w.habla = (t, q, o = {}) => {
@@ -355,7 +378,7 @@ export function coaster(L) {
     ru.rotation.x = Math.PI / 2; ru.position.set(sx, .24, sz * .78); w.carro.add(ru); }));
   w.carro.name = 'carrito';
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
-  w.carro.add(w.per); w.per.position.set(-.1, .62, 0);    // SENTADO en la batea: los pies apoyan dentro
+  w.carro.add(w.per); w.per.position.set(-.1, 1.30, 0);   // SENTADO en el borde de la batea, no dentro
   w.__solidos = [w.carro];
 
   // posición sobre la curva, 0..N-1. El carrito se inclina con la pendiente: nunca flota.

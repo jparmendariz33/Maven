@@ -246,7 +246,8 @@ export function chrome(ink) {
   if (logo) { if (!tinted[ink]) { const c = document.createElement('canvas'); c.width = logo.width; c.height = logo.height; const g = c.getContext('2d');
     g.drawImage(logo, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height); tinted[ink] = c; }
     C.save(); C.globalAlpha = .9; C.drawImage(tinted[ink], 60, 150, 102, 90); C.restore(); }
-  txt('@jparmendariz', 180, 205, { s: 28, c: ink, a: .8 });
+  // contorno: el QC del 13 dic la midió a 2.2:1 contra la pared del aula, o sea ilegible.
+  txt('@jparmendariz', 180, 205, { s: 28, c: ink, a: .85, borde: ink === '#0A0A0A' ? 'rgba(235,230,186,.85)' : 'rgba(10,10,10,.75)' });
 }
 // ficha del año (línea del tiempo viva), arriba a la derecha
 export function yearChip(year, prev, k, ink) {
