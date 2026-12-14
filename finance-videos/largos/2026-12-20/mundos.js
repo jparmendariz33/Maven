@@ -1216,6 +1216,13 @@ export function cajero(L) {
   // ---- la banqueta y la calle de primer plano, con su guarnición
   const banqueta = rbox(60, .45, 9, .05, clay2('#9A9480', .9, .6));
   banqueta.position.set(0, .22, 1.5); w.scene.add(banqueta);
+  // EL PRIMER PLANO SE IBA A NEGRO. La luz principal entra desde (-6, 14, 10) y la franja de
+  // banqueta más cercana a cámara quedaba a contraluz: en el cuadro 391 era una barra negra de
+  // 4.7% del encuadre, que el QC canta y que a ojo parece un error de render, no una noche. Una
+  // farola de verdad rebota en el suelo, así que va un relleno bajo y frío, el reflejo del alumbrado
+  // en el asfalto. No aclara la escena: solo impide que el borde de abajo sea un agujero.
+  const rellenoSuelo = new THREE.PointLight('#8FA8C8', 26, 28, 1.6);
+  rellenoSuelo.position.set(0, 3.0, 10.5); w.scene.add(rellenoSuelo);
   const calle = mesh(new THREE.PlaneGeometry(60, 14), clay2('#3F4144', .95, .4), false);
   calle.rotation.x = -Math.PI / 2; calle.position.set(0, .02, -9.5); w.scene.add(calle);
   for (let i = -6; i <= 6; i++) { const raya = mesh(new THREE.PlaneGeometry(2.6, .4), clay2('#E8E4D2', .8, 0), false);
