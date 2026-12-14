@@ -1320,6 +1320,16 @@ correcciones. Si quieres renderiza y súbelo ya directo."*
 - Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
   La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
 
+### Las dos tareas diarias están APAGADAS hasta el 17 dic (14 dic 2026)
+
+`PIEZA 1` (`trig_01MjUJ7byifqmqBMCrtV3CaW`, 7:43 CDMX) y `PIEZA 2`
+(`trig_016D8kyskBTwrvNy7uedm7QT`, 15:26 CDMX) se apagaron el 14 dic con el OK de JP, por dos
+razones que se acaban juntas: los cuatro slots del 14 y el 15 ya están llenos con las piezas
+re-renderizadas, y del 15 al 16 no hay créditos para una voz. **Hay que volver a encenderlas el
+jueves 17 de diciembre**, cuando el plan ya renovó; si no, el canal se queda sin piezas nuevas.
+Apagar una tarea no borra su prompt ni su historial: `update_trigger` con `enabled: true` la
+devuelve a su horario.
+
 ### Un slot vacío es preferible a gastar (JP, 14 dic 2026)
 
 *"Dejémoslo vacío ese día y retoma a las 7:30 con el plan ya renovado. O sea, no quiero gastar."*
