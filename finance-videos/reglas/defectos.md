@@ -228,3 +228,30 @@ Tres lecciones del propio instrumento, que valen para cualquier medición futura
 3. **Un umbral se calibra contra una pieza aprobada, no se elige a ojo.** "Pies flotando" daba 29 falsos
    positivos con 0.35 porque el modelo del actor deja su caja medio metro sobre el piso en TODOS los
    mundos, incluidos los del short que JP aprobó. Con 0.90 quedan solo las dos flotaciones reales.
+
+### 14 dic 2026 · el largo de tarjetas, segunda vuelta (los diez pasos del plan v4)
+Trece defectos nuevos. Lo que los une: **casi ninguno se veía en el código y todos se veían en un cuadro
+suelto**, que cuesta 20 segundos y cero créditos. Las causas reales, que es lo que sirve para la próxima:
+
+| Lo que se veía | La causa de verdad |
+|---|---|
+| El ponente flotaba sobre la tarima | `enClase` lo plantaba en `zTarima + 3.4`, y la tarima acaba en `zTarima + 3.0` |
+| Una sombra en forma de guitarra tras el ponente | la **pared lateral** del aula (20 de alto) con la luz principal a 18 |
+| «El pizarrón no parece pizarrón» | el texto iba en Unbounded 800, tipo de cartel. Es **Patrick Hand** (OFL), y solo dentro del pizarrón |
+| Una orla sucia alrededor de la tiza | una copia desenfocada que yo mismo pintaba: `filter: blur()` **no existe** en este canvas, así que quedaba un calco sólido desplazado 1 px |
+| Los aviones de la sala VIP no aparecían | estaban en z −16.5, **detrás** del lienzo del cielo, que está en z −12.6 |
+| Las manos del público flotaban sueltas | `armL/armR: [.05, .10, 1.45]`; con `[.46, .03, 1.18]` descansan en las piernas |
+| El ladrón del mundo partido se salía del cuadro | `vive()` **reescribía su `position.x` cada cuadro**: moverlo en la construcción no servía de nada |
+| El ladrón y su víctima, de espaldas | el actor mira a **+Z local**: `rotation.y = -PI/2` lo pone mirando a −X, no a +X |
+| La mitad de noche, negra sobre negro | la **viñeta** (`w.vig = .22`) apagaba justo la esquina donde estaba la ciudad. En una toma partida va a .07 |
+| Los signos de duda salían diminutos | `label3d` pinta **siempre** sobre un canvas de 1024 px de ancho: el `font` va en píxeles de ESE canvas, no del mundo |
+| …y torcidos en diagonal | `vive()` corre **antes** que la cámara, así que un `lookAt` usa la cámara de la escena anterior |
+| …y grises, sin signo | `label3d` marca `receiveShadow`: entre las cabezas la burbuja quedaba en sombra |
+| «Flota 1.19» en una sola escena del aula | el **canto redondeado** de `rbox` no devolvía el rayo del QC; el rayo seguía hasta el piso y daba justo la altura de la tarima |
+
+**La lección que vale más que las trece:** cuando el QC marca un número que coincide *exactamente* con una
+medida del mundo (1.19 ≈ la tarima de 1.2), no es ruido: es que el rayo atravesó esa pieza. Una caja
+redondeada necesita su **tablero plano** en la cara que se pisa.
+
+**Y la segunda:** el orden dentro de un cuadro es `update` → `overlay` → `chrome`. Todo lo que dependa de
+dónde está la cámara tiene que calcularse en `update` **después** de colocarla, nunca en `vive()`.

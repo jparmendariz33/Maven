@@ -821,3 +821,53 @@ escenas contiguas.
 **Nada se traspasa.** En esta vuelta: la lavadora cruzaba el cuerpo del protagonista, los coches
 atravesaban el asfalto y el personaje del camino **flotaba** sin tocar el escalón. Los pies tocan el
 suelo que les toca, siempre.
+
+---
+
+## Lo que entró el 14 dic 2026 (el largo de tarjetas, 16:9)
+
+### 10 · En 16:9 el cuadro es 3.16 veces más ancho que en vertical
+Con `fov` 30 vertical, `media_altura = 0.268 × d` en los dos formatos, pero `media_anchura = 0.4765 × d`
+en 16:9 contra `0.1508 × d` en vertical. **Ésa es la causa raíz** de los muros cortados y de los aviones
+que se salen: un mundo construido para el vertical enseña de golpe tres veces más mundo a los lados.
+Todo mundo importado se revisa a lo ancho antes de usarlo, y lo que aparezca de más o se quita o se llena.
+
+### 11 · Los planos del aula: `pos.x === tgt.x`, siempre
+*"Como que va cambiando de ángulo la toma del pizarrón. Yo preferiría que se mantuviera siempre mirando
+hacia el frente… si quieres hacer zoom in o zoom out, perfecto."*
+
+Cinco encuadres fijos —`general`, `pizarra`, `ponente`, `publico`, `escribe`— y en todos la cámara mira en
+−Z o +Z **puro**. El zoom se hace acercando la cámara en z (`cerca`), nunca girándola. Y los planos que
+miran al pizarrón llevan la firma **abajo** (`w.firmaAbajo`), porque arriba se encima con el marco.
+
+### 12 · Una toma partida tiene la raya en el píxel 960 y no se mueve
+Cámara en `x = 0` mirando a `x = 0`: así la línea que separa las dos mitades cae en el centro exacto del
+cuadro y `noche()` puede teñir siempre a partir de ahí. La cámara es **fija**: si se mueve, la raya del
+3D y la del 2D se separan. Un título centrado en una toma partida cruza dos fondos, así que va sobre su
+propia banda (`tituloPartido`), nunca suelto.
+
+### 13 · Un rótulo nunca se pone donde actúa alguien
+En la toma partida las dos etiquetas empezaron abajo (chocaban con el teleprompter), pasaron a media
+altura (cortaban por la cintura a los dos de la calle y tapaban las manos arriba de la víctima) y
+acabaron en el tercio alto. **El orden de prueba es ése: teleprompter primero, actores después.**
+
+### 14 · `label3d` pinta sobre un canvas de 1024 px de ancho
+El `font` va en píxeles de ESE canvas, no del mundo: `800 64px` en una burbuja de 1 unidad es una mota, y
+lo que se lee es `800 760px`. Además marca `receiveShadow`, así que un cartel entre figuras queda en
+sombra: se le pone el mismo mapa como `emissiveMap` al **.30** (más alto quema el texto). Y si lo van a
+ver cámaras que miran a +Z y a −Z, `side: DoubleSide`, no un `lookAt`.
+
+### 15 · Una caja redondeada necesita su tablero
+`rbox` no devuelve el rayo que el QC lanza hacia abajo desde los pies del protagonista. Toda superficie
+que alguien pise —tarima, escalón, andén— lleva encima un `PlaneGeometry` horizontal a su altura exacta.
+Sin él, el QC dice "flota" con un número que es, clavada, la altura de la pieza.
+
+### 16 · Lo divertido se programa, no se improvisa
+*"Hazlo divertido… la gente en el salón de aulas, cuando no entienden algo, salen signos de exclamación o
+signos de interrogación. Como call outs."*
+
+En el aula: seis burbujas `?` y `!`, repartidas **a propósito** entre las filas de abajo y las de arriba
+de la grada (en un plano casi horizontal, una burbuja de la última fila se sale por arriba y una de la
+primera se la come la cabeza de quien está más cerca), cada una 2.2 s de cada 7.5, desfasadas 1.27 s. En
+los demás mundos el gag es de acción, no de rótulo: los niños columpiándose, el perro que cruza el parque,
+el ladrón que se asoma detrás de la farola, el farol que parpadea.

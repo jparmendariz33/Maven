@@ -122,6 +122,24 @@ video para la audiencia. Incluye siempre:
   hace Costa Studio Finance (división de finanzas de la agencia Costa Studio) y que comparte lo que aprende sobre inversiones.
 - Protección contra la política de contenido no auténtico: su voz real, guiones originales y variedad de pantallas entre semanas.
 
+### Si el largo va en maqueta 3D (motor `engine3d/`): lo divertido y las bandas (JP, 14 dic 2026)
+Un largo de 6–7 minutos en 3D se cae por aburrimiento antes que por un error de dato. Dos cosas lo sostienen:
+
+**Lo divertido se programa, escena por escena, antes de renderizar.** *"Hazlo divertido… la gente en el salón de
+aulas, cuando no entienden algo, salen signos de exclamación o signos de interrogación. Como call outs."* Cada
+mundo lleva **su propio gag**, y los gags de rótulo (`?`, `!`) solo donde hay público; en los demás el gag es de
+acción: alguien que se columpia, un perro que cruza, alguien que se asoma detrás de un poste, una luz que falla.
+Un mundo sin nada que se mueva por su cuenta se lee como una foto por mucho que el protagonista hable.
+
+**Las bandas del cuadro se declaran, no se improvisan.** Arriba el título, en medio el dato o la gráfica, abajo el
+teleprompter, y la firma donde no choque (`w.firmaAbajo` cuando la cámara mira a un marco). El orden para probar
+dónde cae un rótulo es siempre: **primero que no choque con el teleprompter, después que no corte a quien actúa.**
+Y si una banda del pizarrón se queda vacía escena tras escena, el pizarrón se ve desértico: o entra ahí la gráfica,
+o entra el dato, o se cierra el encuadre.
+
+**Y antes de cada render: `node engine3d/qc3d.js <carpeta>` en CERO errores.** Un cuadro suelto
+(`--at <seg>`) cuesta 20 segundos y cero créditos; el render completo, casi una hora.
+
 ### Tipos de escena (motor `engine/long.js`, 1920x1080)
 Comunes: `kicker`, `title`, `subtitle`, `theme` ("blue" | "sand" | "white"), `say`, `cue*`.
 - `hook` (azul): `title`, `value` (número o texto), `prefix`, `unit`, `decimals`, `signed`, `tone`, `caption`, `question`, `cue_value`, `cue_question`.
