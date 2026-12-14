@@ -669,6 +669,26 @@ export function mercado(L) {
 // "escenas totalmente distintas". De noche, pero NUNCA negro: azul oscuro con estrellas, aviones
 // con su luz intermitente, y los edificios encendidos.
 // ════════════════════════════════════════════════════════════════════════════════════════════════
+// ── EL PASAMONTAÑAS. JP, 13 dic 2026: "alguien con una máscara negra y con nada más hoyos en los
+// ojos y en la boca". Va de HIJO de userData.head, así que se mueve con la cabeza del actor: una
+// capucha de radio .67 que tapa pelo (.655) y cara (.62), y encima los tres huecos.
+// Sin pistola, aquí tampoco: el canal no pone un arma en pantalla.
+function pasamontanas(L, act) {
+  const { THREE, mesh } = L;
+  const H = act.userData.head, negro = new THREE.MeshStandardMaterial({ color: '#15171B', roughness: .95 });
+  H.add(mesh(new THREE.SphereGeometry(.672, 40, 28), negro, false));
+  const piel = new THREE.MeshStandardMaterial({ color: '#D8CFC0', roughness: .8 });
+  [-1, 1].forEach(s => {
+    const o2 = mesh(new THREE.SphereGeometry(.14, 20, 14), piel, false);
+    o2.scale.set(1.30, .76, .24); o2.position.set(s * .205, .035, .636); H.add(o2);
+    const pu = mesh(new THREE.SphereGeometry(.072, 14, 12), new THREE.MeshStandardMaterial({ color: '#0B0C0F' }), false);
+    pu.scale.set(1, 1.15, .4); pu.position.set(s * .205, .03, .658); H.add(pu);
+  });
+  const bo = mesh(new THREE.SphereGeometry(.13, 20, 14), new THREE.MeshStandardMaterial({ color: '#4A2626', roughness: .9 }), false);
+  bo.scale.set(1.15, .50, .22); bo.position.set(0, -.27, .628); H.add(bo);
+  return act;
+}
+
 export function cajero(L) {
   const { THREE, mesh, rbox, clay2 } = L;
   const PISO = '#4A453B';
@@ -729,15 +749,28 @@ export function cajero(L) {
     w.scene.add(c); return c;
   });
 
+  // ---- EL LADRÓN, asomado detrás de la farola. No ataca a nadie: mira el cajero y espera. Lo que
+  // cuenta la escena es el riesgo de sacar efectivo de noche, no un asalto.
+  w.ladron = pasamontanas(L, L.actor({ seed: 411, shirt: '#1A1C20', pants: '#16181C',
+    shoes: '#121418', hair: '#15171B', hairStyle: 'bald', collar: 'hoodie', skin: '#D8CFC0' }));
+  w.ladron.position.set(-7.9, .45, -.9); w.ladron.rotation.y = .62; w.scene.add(w.ladron);
+  const luzL = new THREE.PointLight('#CFE0FF', 34, 13, 1.5); luzL.position.set(-7.2, 3.2, 3.2); w.scene.add(luzL);
+
   w.ZLINEA = 3.0;
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
   w.per.position.set(-2.2, .45, w.ZLINEA); w.scene.add(w.per);
   w.objeto = new THREE.Group(); w.objeto.position.set(-2.2, 2.0, w.ZLINEA + .6); w.scene.add(w.objeto);
-  w.__solidos = [w.per, g];
+  w.__solidos = [w.per, g, w.ladron];
 
   w.vive = (t, q) => {
     w.cieloVive(t); w.ciudadVive(t);
     w.farolas.forEach((b, i) => { b.material.emissiveIntensity = 2.1 + Math.sin(t * 1.9 + i) * .14; });
+    // el ladrón se asoma y se vuelve a esconder detrás del poste, sin moverse del sitio
+    const as = (Math.sin(t * .62) + 1) / 2;
+    w.ladron.position.x = -8.15 + as * .55;
+    L.pose(w.ladron, { walk: null, lid: .22, smile: -.5, brow: -.6, lean: .10 + as * .08,
+      head: [.04, .30 + as * .16, 0], armR: [.34, .18, .34], armL: [.30, -.14, .30],
+      bob: Math.sin(t * 1.3) * .015 });
     w.pantalla.material.emissiveIntensity = 1.1 + Math.sin(t * 3.1) * .18;
     w.coches.forEach(c => {
       const u = ((t * c.userData.v + c.userData.off) % 80) / 80;
