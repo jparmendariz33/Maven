@@ -174,7 +174,16 @@ export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
       for (let f = 0; f < filas; f++) for (let c = 0; c < cols; c++) {
         if (r() > (noche ? .52 : .70)) continue;
         const vn = mesh(new THREE.PlaneGeometry(.9, 1.3), new THREE.MeshBasicMaterial({ color: noche ? '#FFE9A8' : '#8FA8C2', fog: false }), false);
-        vn.position.set(-an / 2 + 1.2 + c * (an - 2.4) / Math.max(1, cols - 1), 3 + f * 4, pr / 2 + .06); b.add(vn);
+        // LAS VENTANAS FLOTABAN SOBRE EL TECHO (JP, 14 dic 2026): "de entrada los vidrios están
+        // salidos de los edificios" (3:48) y "las ventanas como que se están saliendo de los
+        // edificios" (el cajero). La y iba a `3 + f * 4` como si el origen local del edificio
+        // estuviera en su base, pero `rbox` lo centra: el box va de -al/2 a +al/2, así que en una
+        // torre de 20 la última fila caía en y local 19, nueve unidades POR ENCIMA del techo, en el
+        // aire. Con 72 edificios el cielo se llenaba de cuadritos sueltos. Ahora cuelga del suelo
+        // real del edificio, -al/2, y el margen de 0.06 en z baja a 0.02: lo justo para no pelearse
+        // con el z-buffer sin asomar por la cara.
+        vn.position.set(-an / 2 + 1.2 + c * (an - 2.4) / Math.max(1, cols - 1),
+          -al / 2 + 3 + f * 4, pr / 2 + .02); b.add(vn);
       }
     }
     w.edificios.push(b);
@@ -761,7 +770,9 @@ export function coaster(L) {
     });
     return { x, y };
   };
-  w.vive = (t, q) => { w.cieloVive(t); w.ciudadVive(t); };
+  // el aire del exterior, igual que en el mercado: el coaster corre sobre pasto y bajo cielo
+  exteriores(L, w, { alto: 30, ancho: 70, pasto: [[-30, -16, 6], [-8, -19, 5], [16, -17, 6], [32, -14, 5]] });
+  w.vive = (t, q) => { w.cieloVive(t); w.ciudadVive(t); w.aireVive(t); };
   return w;
 }
 
@@ -771,6 +782,90 @@ export function coaster(L) {
 // avión, un boleto de un concierto y una camisa… pero que sean en escenas totalmente distintas".
 // Cada consejo es un objeto que ENTRA, no un renglón de una lista.
 // ════════════════════════════════════════════════════════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// EXTERIORES · JP, 14 dic 2026: "agrega pasto, agrega, en todo lo que sea aire libre, pues agrega
+// pájaros, agrega aviones, agrega como rayitas del viento".
+// Son las cuatro cosas que hacen que un exterior se lea como exterior y no como un decorado con
+// el cielo pintado: algo vivo arriba (pájaros), algo lejano (un avión con su estela), algo que
+// cruza el aire (el viento) y algo que crece en el suelo (el pasto). Todo depende solo de `t`, no
+// guarda estado y no toca el reparto: se le cuelga a cualquier mundo y se anima con `w.aireVive`.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function exteriores(L, w, { pasto = [], y = 0, alto = 26, ancho = 60, viento = true } = {}) {
+  const { THREE, mesh, rbox, clay2 } = L;
+
+  // --- las matas de pasto, en los bordes del suelo y nunca donde se camina
+  const rp = L.rng(71);
+  pasto.forEach(([px, pz, n]) => {
+    for (let k = 0; k < n; k++) {
+      const x = px + (rp() - .5) * 7, z = pz + (rp() - .5) * 4.4;
+      const mata = new THREE.Group(); mata.position.set(x, y, z); w.scene.add(mata);
+      for (let b = 0; b < 5; b++) {
+        const h = .34 + rp() * .46;
+        const br = rbox(.075, h, .075, .03, clay2(['#6E8A4E', '#5E7A42', '#7E9A58'][b % 3], .9));
+        br.position.set((rp() - .5) * .34, h / 2, (rp() - .5) * .34);
+        br.rotation.z = (rp() - .5) * .5; br.castShadow = false; mata.add(br);
+      }
+    }
+  });
+
+  // --- los pájaros: tres bandadas en V, cada una con su altura y su paso
+  w.aves = [];
+  for (let b = 0; b < 3; b++) {
+    const g = new THREE.Group(); w.scene.add(g);
+    for (let k = 0; k < 5; k++) {
+      const ave = new THREE.Group();
+      [-1, 1].forEach(sx => {
+        const ala = rbox(.62, .055, .18, .02, clay2('#3B4349', .5));
+        ala.position.set(sx * .32, 0, 0); ala.castShadow = false; ave.add(ala);
+      });
+      const fila = k % 2 ? 1 : -1, col = Math.ceil(k / 2);
+      ave.position.set(-col * .9, 0, fila * col * .8);
+      ave.userData.ph = k * .7; g.add(ave);
+    }
+    g.userData = { ph: b * 2.3, alt: alto * (.62 + b * .14), v: .9 + b * .25, z: -22 - b * 9 };
+    w.aves.push(g);
+  }
+
+  // --- el avión lejano, con su estela: cruza una vez cada 40 segundos
+  const avion = new THREE.Group(); w.scene.add(avion);
+  const fus = rbox(3.0, .34, .34, .14, clay2('#E8E4D2', .4, .7)); avion.add(fus);
+  const alas = rbox(.7, .09, 3.0, .06, clay2('#D4CFB2', .4)); alas.position.x = -.2; avion.add(alas);
+  const cola = rbox(.5, .8, .08, .05, clay2('#D4CFB2', .4)); cola.position.set(-1.3, .4, 0); avion.add(cola);
+  const estela = rbox(5.0, .14, .14, .07, clay2('#FFFFFF', .2, .9));
+  estela.position.x = -3.6; estela.material.transparent = true; estela.material.opacity = .34; avion.add(estela);
+  avion.children.forEach(o => { o.castShadow = false; });
+  w.avionAlto = avion;
+
+  // --- las rayitas del viento: planos finos y claros que cruzan y se apagan
+  w.viento = [];
+  if (viento) for (let k = 0; k < 7; k++) {
+    const r = rbox(2.2 + (k % 3) * 1.1, .035, .035, .02,
+      new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0, fog: false }));
+    r.castShadow = false; w.scene.add(r); w.viento.push(r);
+  }
+
+  w.aireVive = (t) => {
+    w.aves.forEach(g => {
+      const u = g.userData, ph = ((t * u.v + u.ph) % 26) / 26;
+      g.position.set(-ancho + ancho * 2 * ph, u.alt, u.z);
+      g.children.forEach((ave, k) => {
+        const bat = Math.sin(t * 7.5 + ave.userData.ph);
+        ave.children.forEach((ala, i) => { ala.rotation.z = (i ? -1 : 1) * bat * .55; });
+      });
+    });
+    const pa = ((t + 11) % 40) / 40;
+    w.avionAlto.position.set(-ancho * 1.6 + ancho * 3.2 * pa, alto * 1.5, -78);
+    w.avionAlto.rotation.y = Math.PI;
+    w.viento.forEach((r, k) => {
+      const ph = ((t * (1.6 + (k % 3) * .5) + k * 2.9) % 9) / 9;
+      r.position.set(-ancho + ancho * 2 * ph, 1.6 + (k % 4) * 2.1, -5 - (k % 5) * 3.4);
+      // se enciende en medio del recorrido y se apaga en los extremos: no aparece ni desaparece
+      r.material.opacity = Math.sin(ph * Math.PI) * .22;
+    });
+  };
+  return w;
+}
+
 export function mercado(L) {
   const { THREE, mesh, rbox, clay2 } = L;
   const PISO = '#8A6B4A';
@@ -783,18 +878,79 @@ export function mercado(L) {
   w.floor.material.needsUpdate = true;
   cieloVivo(L, w, { noche: false });
 
-  // ---- los puestos, con sus toldos de colores y su mercancía
+  // ---- LOS PUESTOS. JP, 14 dic 2026: "haz las tiendas también diferentes, agrega diferentes
+  // tipos de changarros". Eran cuatro copias exactas —misma mesa, mismos cuatro postes, mismo
+  // toldo plano— y lo único que cambiaba era el color de la lona y la palabra del cartel. En un
+  // plano abierto se leen como una tira repetida, no como un mercado. Ahora cada uno tiene su
+  // oficio: la frutería con su toldo a dos aguas, la verdulería con sus huacales y su lona con
+  // flecos, la tienda de abarrotes CERRADA con ventanilla, y el puesto de antojitos, que es un
+  // carrito con plancha, sombrilla y dos banquitos.
   const COLS = ['#A8503A', '#5E6B3A', '#C7A317', '#4173D1'];
+  const TIPO = ['dosaguas', 'flecos', 'caseta', 'carrito'];
   w.toldos = [];
   for (let i = 0; i < 4; i++) {
-    const x = -13 + i * 8.6, z = -11;
-    const mesa = rbox(6.2, .25, 2.6, .06, clay2('#6E5338', .75)); mesa.position.set(x, 1.5, z); w.scene.add(mesa);
-    [-1, 1].forEach(sx => [-1, 1].forEach(sz => { const p = rbox(.2, 3.4, .2, .04, clay2('#4A3826', .8));
-      p.position.set(x + sx * 2.9, 1.7, z + sz * 1.2); w.scene.add(p); }));
-    const toldo = rbox(7.0, .2, 3.4, .08, clay2(COLS[i], .8, .8));
-    toldo.position.set(x, 3.5, z); w.scene.add(toldo); w.toldos.push(toldo);
-    // mercancía: cajas y frutas, para que el puesto no sea una mesa vacía
-    for (let k = 0; k < 24; k++) {
+    const x = -13 + i * 8.6, z = -11, tipo = TIPO[i];
+    if (tipo === 'caseta') {
+      // una tienda de abarrotes de verdad: cuatro paredes, mostrador y ventanilla
+      const cuerpo = rbox(6.0, 3.3, 2.8, .1, clay2('#C9C4A6', .9));
+      cuerpo.position.set(x, 1.65, z); w.scene.add(cuerpo);
+      const hueco = rbox(4.4, 1.5, .14, .04, clay2('#2E2A24', .95));
+      hueco.position.set(x, 2.1, z + 1.42); w.scene.add(hueco);
+      const repisa = rbox(5.0, .22, .9, .06, clay2('#6E5338', .75));
+      repisa.position.set(x, 1.34, z + 1.72); w.scene.add(repisa);
+      // los estantes de dentro, que es lo que se ve por la ventanilla
+      [0, 1].forEach(k => { const es = rbox(4.2, .12, .5, .04, clay2('#8A6B4A', .8));
+        es.position.set(x, 1.95 + k * .62, z + .4); w.scene.add(es); });
+      for (let k = 0; k < 14; k++) {
+        const lata = mesh(new THREE.CylinderGeometry(.14, .14, .34, 10),
+          clay2(['#A8503A', '#C7A317', '#5E6B3A', '#4173D1'][k % 4], .6));
+        lata.position.set(x - 1.9 + (k % 7) * .64, 2.18 + Math.floor(k / 7) * .62, z + .4);
+        w.scene.add(lata);
+      }
+      const toldo = rbox(6.6, .18, 1.5, .07, clay2(COLS[i], .8, .8));
+      toldo.position.set(x, 3.42, z + 1.5); toldo.rotation.x = -.22; w.scene.add(toldo); w.toldos.push(toldo);
+    } else if (tipo === 'carrito') {
+      // el puesto de antojitos: un carrito con su plancha, su sombrilla y sus banquitos
+      const caja = rbox(3.6, 1.2, 1.6, .1, clay2('#B7B294', .7)); caja.position.set(x, 1.0, z); w.scene.add(caja);
+      const plancha = rbox(2.4, .14, 1.2, .04, clay2('#4A4238', .35, .9));
+      plancha.position.set(x - .3, 1.67, z); w.scene.add(plancha);
+      const campana = rbox(2.6, .5, 1.3, .12, clay2('#8E9AA4', .4, .8));
+      campana.position.set(x - .3, 3.0, z); w.scene.add(campana);
+      [-1, 1].forEach(sx => { const rue = mesh(new THREE.CylinderGeometry(.38, .38, .18, 14), clay2('#3B4349', .5));
+        rue.rotation.x = Math.PI / 2; rue.position.set(x + sx * 1.3, .38, z + .78); w.scene.add(rue); });
+      const mastil = mesh(new THREE.CylinderGeometry(.07, .07, 3.4, 8), clay2('#6E5338', .8));
+      mastil.position.set(x + 1.5, 1.7, z - .5); w.scene.add(mastil);
+      const toldo = mesh(new THREE.ConeGeometry(2.6, .9, 8), clay2(COLS[i], .8, .8));
+      toldo.position.set(x + 1.5, 3.7, z - .5); w.scene.add(toldo); w.toldos.push(toldo);
+      [-1.0, .4].forEach((dx, k) => { const ban = mesh(new THREE.CylinderGeometry(.3, .3, .1, 12), clay2('#A8503A', .7));
+        ban.position.set(x + dx, .62, z + 2.3); w.scene.add(ban);
+        [0, 1, 2].forEach(q2 => { const pa = rbox(.08, .6, .08, .03, clay2('#6E5338', .8));
+          const a2 = q2 / 3 * Math.PI * 2; pa.position.set(x + dx + Math.cos(a2) * .2, .3, z + 2.3 + Math.sin(a2) * .2);
+          w.scene.add(pa); }); });
+    } else {
+      // frutería y verdulería: la mesa de siempre, pero con cubierta distinta
+      const mesa = rbox(6.2, .25, 2.6, .06, clay2('#6E5338', .75)); mesa.position.set(x, 1.5, z); w.scene.add(mesa);
+      [-1, 1].forEach(sx => [-1, 1].forEach(sz => { const p = rbox(.2, 3.4, .2, .04, clay2('#4A3826', .8));
+        p.position.set(x + sx * 2.9, 1.7, z + sz * 1.2); w.scene.add(p); }));
+      if (tipo === 'dosaguas') {
+        // dos faldones inclinados que se encuentran en el caballete
+        [-1, 1].forEach(sz => { const fa = rbox(7.0, .18, 2.1, .07, clay2(COLS[i], .8, .8));
+          fa.position.set(x, 3.42, z + sz * .9); fa.rotation.x = sz * .30; w.scene.add(fa);
+          if (sz === 1) w.toldos.push(fa); });
+        const cab = rbox(7.0, .16, .22, .06, clay2('#4A3826', .8)); cab.position.set(x, 3.78, z); w.scene.add(cab);
+      } else {
+        const toldo = rbox(7.0, .2, 3.4, .08, clay2(COLS[i], .8, .8));
+        toldo.position.set(x, 3.5, z); w.scene.add(toldo); w.toldos.push(toldo);
+        // los flecos de la lona, que es lo que la hace lona y no tabla
+        for (let k = 0; k < 15; k++) { const fl = rbox(.34, .34, .05, .03, clay2(COLS[i], .8, .8));
+          fl.position.set(x - 3.3 + k * .48, 3.25, z + 1.72); fl.castShadow = false; w.scene.add(fl); }
+      }
+    }
+    // la mercancía suelta es solo de los dos puestos de mesa: la caseta la tiene en sus estantes
+    // y el carrito, en su plancha. El CARTEL, en cambio, lo lleva cada uno: el de la caseta es el
+    // que JP leyó cortado ("dice nada más barrotes").
+    const sobreMesa = tipo === 'dosaguas' || tipo === 'flecos';
+    if (sobreMesa) for (let k = 0; k < 24; k++) {
       const col = k % 4, hil = Math.floor(k / 8);
       const f = mesh(new THREE.SphereGeometry(.22 + (k % 3) * .04, 12, 9),
         clay2(['#C9603F', '#C7A317', '#7E8C54', '#A8503A', '#D4883A'][(k + i) % 5], .7));
@@ -802,14 +958,18 @@ export function mercado(L) {
       w.scene.add(f);
     }
     // las cajas de abajo, donde está la mercancía que no cabe en la mesa
-    [0, 1, 2].forEach(k => {
+    if (sobreMesa) [0, 1, 2].forEach(k => {
       const cj = rbox(1.1, .7, .9, .05, clay2(['#9A7A52', '#8A6B4A', '#A98A62'][k], .85));
       cj.position.set(x - 2.0 + k * 2.0, .35 + (k === 1 ? .7 : 0), z + .9); w.scene.add(cj);
     });
     // el cartel de precios, escrito a mano, colgado del toldo
     const cart = L.label3d(['FRUTA', 'VERDURA', 'ABARROTES', 'ANTOJITOS'][i], 2.6, .62,
       { bg: '#F4F1E8', ink: '#2E2A24', font: '800 170px Unbounded' });
-    cart.position.set(x, 3.08, z + 1.68); cart.castShadow = false; w.scene.add(cart);
+    // cada changarro cuelga el cartel donde le cabe: la caseta bajo su marquesina, el carrito
+    // del mástil de la sombrilla, y los dos de mesa del borde del toldo, como antes.
+    const cz = tipo === 'caseta' ? [3.00, z + 2.22] : tipo === 'carrito' ? [3.18, z + .9] : [3.08, z + 1.68];
+    cart.position.set(tipo === 'carrito' ? x + 1.5 : x, cz[0], cz[1]);
+    cart.castShadow = false; w.scene.add(cart);
   }
   // ---- árboles que se mecen.  JP: "los árboles que se muevan un poco"
   w.arboles = [];
@@ -834,8 +994,18 @@ export function mercado(L) {
   // cajón debajo para que se apoyara y fue peor: el reloj mide 3 de diámetro y el cajón lo partía.
   w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 2.9, 0); w.scene.add(w.objeto);
 
+  // ---- EL FONDO. JP, 14 dic 2026: "en el fondo pon edificios". El mercado acababa en cuatro
+  // árboles y después en el cielo liso, así que se leía como una maqueta sobre una mesa. La
+  // ciudad va lejos y pequeña, detrás de los árboles, con la niebla del mundo (70-260) haciendo
+  // el trabajo de profundidad.
+  ciudad(L, w, { z: -74, escala: .72, noche: false });
+  // ---- Y EL AIRE: pasto en los bordes, pájaros, un avión alto y las rayitas del viento.
+  exteriores(L, w, { alto: 24, ancho: 52, pasto: [[-26, -19, 5], [-9, -22, 4], [12, -20, 5], [26, -17, 4]] });
+
   w.vive = (t, q) => {
     w.cieloVive(t);
+    w.ciudadVive(t);
+    w.aireVive(t);
     w.arboles.forEach(a => { a.rotation.z = Math.sin(t * .9 + a.userData.ph) * .035; });
     w.toldos.forEach((tl, i) => { tl.rotation.z = Math.sin(t * 1.3 + i) * .012; });
     w.gente.forEach(p => {
@@ -1265,7 +1435,11 @@ export function partido(L) {
       if (((c * 7 + f * 3 + i) % 8) === 0) continue;                    // una de cada ocho, apagada
       const vv = rbox(.56, .68, .06, .01, new THREE.MeshStandardMaterial({
         color: '#FFE2A0', emissive: ['#FFD98A', '#FFE9BE', '#CFE0FF'][(c + f + i) % 3], emissiveIntensity: 3.6 }));
-      vv.position.set(x - an / 2 + .6 + c * (an - 1.2) / Math.max(1, cols - 1), 1.2 + f * (al - 2) / fil, zz + an * .42);
+      // a ras de la cara, no asomando: la torre llega a zz + an * .40 y el bloque de la ventana
+      // mide .06 de grueso, así que centrado en .42 sobresalía todo su canto (JP: "las ventanas
+      // como que se están saliendo de los edificios", escena del cajero).
+      vv.position.set(x - an / 2 + .6 + c * (an - 1.2) / Math.max(1, cols - 1),
+        1.2 + f * (al - 2) / fil, zz + an * .40 - .02);
       vv.castShadow = false; w.scene.add(vv);
     }
   }

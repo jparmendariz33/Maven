@@ -70,6 +70,83 @@ function salaAbierta(fab) {
       const g = o.geometry && o.geometry.parameters;
       if (g && Math.abs(Math.abs(o.position.x) - 9.6) < .1 && g.height === 16) w.scene.remove(o);
     });
+    // 1b · EL FONDO, CERRADO, Y UN SOLO PISO (JP, 14 dic 2026, sobre el 4:16: "se ve muy mal esa
+    //      sala VIP; le falta la pared de la izquierda, le falta la pared de la derecha, luego el
+    //      piso, hay dos tonalidades de piso"). JP decidió cerrar el FONDO y dejar los lados
+    //      abiertos, que es lo que le gustaba de la sala vieja. Así que:
+    //
+    //      · El segundo tono de piso era el tapete: un rbox de 6.4 x 4.2 en '#8E6540' tumbado sobre
+    //        un piso '#C8A271'. Dos marrones casi iguales, sin ribete y sin nada encima, no se leen
+    //        como alfombra; se leen como un material mal puesto. Fuera.
+    //      · El ventanal se lee partido porque sus cuatro parteluces estaban en z -9.2 y el vidrio
+    //        en z -12.6: flotaban tres metros y medio POR DELANTE del cristal. Se pegan al vidrio y
+    //        se extienden a todo el ancho, con dintel y zócalo, para que sea un ventanal corrido.
+    //      · Y los lados se cierran con cosas, no con muros: jardineras con palmeras y una zona de
+    //        butacas. Van en z -6.0 y -4.0, FUERA del carril por donde cruzan los transeúntes
+    //        (z -8.6 a -10.4), para no repetir el defecto de los que se traspasan.
+    {
+      const T3 = L.THREE;
+      // El tapete hay que medirlo, no leerlo de la geometría: `rbox` es un ExtrudeGeometry y sus
+      // `parameters` son {shapes, options}, sin width ni height. Los parteluces sí son BoxGeometry.
+      const tam = new T3.Vector3();
+      w.scene.children.slice().forEach(o => {
+        if (!o.geometry) return;
+        const g = o.geometry.parameters || {};
+        // los parteluces viejos: .18 x 7.8 x .2 en z -9.2, tres metros y medio delante del vidrio
+        if (g.height === 7.8 && Math.abs(o.position.z + 9.2) < .1) { w.scene.remove(o); return; }
+        // el tapete: lo plano y ancho que está tumbado a ras de suelo
+        if (Math.abs(o.position.y - .03) > .03) return;
+        new T3.Box3().setFromObject(o).getSize(tam);
+        if (tam.y < .2 && tam.x > 4 && tam.z > 2.5) w.scene.remove(o);
+      });
+      const Z_VIDRIO = -12.6, Z_MARCO = Z_VIDRIO + .22;
+      // los parteluces, pegados al cristal y a todo lo ancho del ventanal (el lienzo mide 34)
+      for (let x = -15.4; x <= 15.4; x += 4.4) {
+        const m = L.mesh(new T3.BoxGeometry(.20, 10, .22), L.clay2('#B7B19A', .7));
+        m.position.set(x, 3.4, Z_MARCO); w.scene.add(m);
+      }
+      // dintel y zócalo: lo que convierte cuatro postes en un ventanal
+      const dintel = L.mesh(new T3.BoxGeometry(32, .5, .34), L.clay2('#A8A292', .7));
+      dintel.position.set(0, 8.2, Z_MARCO); w.scene.add(dintel);
+      const zocalo = L.mesh(new T3.BoxGeometry(32, .42, .34), L.clay2('#A8A292', .7));
+      zocalo.position.set(0, .21, Z_MARCO); w.scene.add(zocalo);
+      // las jardineras de los lados, con su palmera: cierran el cuadro sin ser pared
+      // Z_JARD: pegadas al ventanal. A z -6.0 se comían el paso de la gente —en el cuadro de
+      // prueba del segundo 276 un transeúnte salía DENTRO de la maceta izquierda, que es
+      // exactamente el defecto que JP marcó en la tienda. Contra el cristal no estorban a nadie
+      // y enmarcan el ventanal, que es lo que se les pide.
+      const Z_JARD = -11.3;
+      [-8.8, 9.2].forEach((x, j) => {
+        const maceta = L.rbox(1.5, 1.1, 1.5, .12, L.clay2('#9E7F5E', .8));
+        maceta.position.set(x, .55, Z_JARD); w.scene.add(maceta);
+        const tierra = L.mesh(new T3.CylinderGeometry(.62, .62, .08, 14), L.clay2('#4A3A2A', .95));
+        tierra.position.set(x, 1.12, Z_JARD); w.scene.add(tierra);
+        const tronco = L.mesh(new T3.CylinderGeometry(.13, .18, 2.6, 10), L.clay2('#7A6246', .8));
+        tronco.position.set(x, 2.4, Z_JARD); w.scene.add(tronco);
+        for (let k = 0; k < 7; k++) {
+          const hoja = L.rbox(2.0, .09, .52, .22, L.clay2(k % 2 ? '#6E8A4E' : '#7E9A58', .85));
+          const a = k / 7 * Math.PI * 2 + j;
+          hoja.position.set(x + Math.cos(a) * .92, 3.62 + (k % 3) * .14, Z_JARD + Math.sin(a) * .92);
+          hoja.rotation.y = -a; hoja.rotation.z = .30;
+          w.scene.add(hoja);
+        }
+      });
+      // la zona de butacas de la derecha, para que ese lado no acabe en piso vacío
+      [[6.6, -4.2, .26], [8.4, -2.0, -.42]].forEach(([x, z, ry]) => {
+        const asi = L.rbox(1.5, .42, 1.4, .16, L.clay2('#8E7A5E', .8));
+        asi.position.set(x, .54, z); asi.rotation.y = ry; w.scene.add(asi);
+        const resp = L.rbox(1.5, 1.1, .3, .14, L.clay2('#8E7A5E', .8));
+        resp.position.set(x - Math.sin(ry) * .55, 1.18, z - Math.cos(ry) * .55);
+        resp.rotation.y = ry; w.scene.add(resp);
+      });
+      const mesita = L.rbox(1.1, .1, 1.1, .06, L.clay2('#6B5740', .6));
+      mesita.position.set(7.6, .52, -3.1); w.scene.add(mesita);
+      [[-.3, -.3], [.3, .3]].forEach(([dx, dz]) => {
+        const pata = L.mesh(new T3.CylinderGeometry(.05, .05, .5, 8), L.clay2('#5A4A36', .6));
+        pata.position.set(7.6 + dx, .25, -3.1 + dz); w.scene.add(pata);
+      });
+    }
+
     // 2 · el protagonista, SENTADO en el sofá. Estaba DE PIE SOBRE EL COJÍN: la postura `sit` no
     //     aparecía en ninguna de las 44 escenas del largo. El cojín está a .88, y con sit la cadera
     //     queda a origen + .52 - .20. A .56 se hundía en el sofá; a .80 se apoya en el cojín.
@@ -575,8 +652,16 @@ const PLANOS = {
   pizarra_der: { pos: [6.2, 7.1, 8.6], tgt: [-2.4, 6.9, -14.66], firma: 'abajo' },
   // Escorzo desde la izquierda, simétrico del anterior.
   pizarra_izq: { pos: [-9.4, 6.9, 7.2], tgt: [-0.8, 6.8, -14.66], firma: 'abajo' },
-  // Sobre el hombro del ponente (está en x 3.2, z -10.5) hacia el pizarrón.
-  hombro: { pos: [5.4, 4.3, -6.0], tgt: [-2.0, 6.4, -14.66], firma: 'abajo' },
+  // Un plano medio del ponente, de lado (el ponente está en x 3.2, z -11.41).
+  // `hombro` era un plano imposible y salía VACÍO: un pizarrón verde liso de 10 segundos, que es
+  // justo lo que JP marcó ("filas enteras de verde"). La causa no es el encuadre, es la maqueta:
+  // el lienzo del pizarrón va de y 4.5 a 11.5 y el ponente, de pie en la tarima, de 1.2 a 3.0.
+  // No comparten ni un centímetro de altura, así que ninguna cámara apuntada al pizarrón mete al
+  // ponente en cuadro, y apuntada al ponente el pizarrón se va por arriba. Mover el pizarrón a
+  // seis días de la entrega reencuadraría las 24 escenas del aula, así que el plano cambia de
+  // trabajo: ahora es un plano medio del ponente, de lado, con la pared y el filo del pizarrón al
+  // fondo. Por eso sale de `__enPizarron`: su rótulo va a la placa de la columna.
+  junto: { pos: [6.8, 3.0, -7.6], tgt: [3.0, 2.2, -11.41] },
   // Desde la primera fila (está en z -2.0): entran las coronillas en primer término y el aula
   // se ve desde donde la ve quien está sentado.
   fila1: { pos: [-1.0, 2.3, -0.6], tgt: [-1.6, 7.0, -14.66], firma: 'abajo' },
@@ -595,7 +680,7 @@ const PLANO_DE = {
   // solo llevan una cifra grande aguantan el escorzo, y las tres que no dibujan nada —`permiso`,
   // `quien_paga` y `cat_lee`— son las que pueden irse al público y al hombro del ponente.
   // Y nunca dos escenas seguidas con el mismo plano (14 dic 2026).
-  permiso: 'general', quien_paga: 'hombro', plazo: 'pizarra', limite: 'escribe',
+  permiso: 'general', quien_paga: 'junto', plazo: 'pizarra', limite: 'escribe',
   compra: 'pizarra_alta', nosale: 'pizarra_der', corte: 'pizarra', limite_pago: 'pizarra_lejos',
   dias: 'escribe', totalera: 'pizarra_alta', anualidad: 'pizarra_izq', anual_tipos: 'escribe',
   sobre_que: 'pizarra_lejos', tasa: 'pizarra_der', tasa_num: 'escribe', faltan: 'reaccion',
@@ -612,7 +697,7 @@ function camAula(w, { id = '', cerca = 0 } = {}) {
   // el rótulo va en el pizarrón solo cuando el pizarrón manda en el cuadro; en los demás planos
   // cae a la placa de la columna izquierda, que es lo que la capa de rotulación ya sabe hacer
   w.__enPizarron = ['pizarra', 'escribe', 'pizarra_lejos', 'pizarra_alta',
-                      'pizarra_der', 'pizarra_izq', 'hombro'].includes(nom);
+                      'pizarra_der', 'pizarra_izq'].includes(nom);
   w.__plano = nom;
   w.firmaAbajo = P.firma === 'abajo';
   return nom;
@@ -899,7 +984,12 @@ scenes.push(
       const p = P(lt, this); zona(L, w, { piz: false });
       head(L, 'Lo mismo', ['No pagas de más.', 'Pagas repartido.'], L.seg(p, .04, .56), NEGRO, MUSGO, 1);
       marcador(L, `Mes ${w.mes} de 12`, '$' + w.falta.toLocaleString('en-US'), 1);
-      cifra(L, '$3,000', L.seg(p, .46, .86), NEGRO, 'Lo mismo que de contado', 1430, 300);
+      // TAPABA EL MARCADOR (JP, 14 dic 2026, sobre el 4:10): "cuando aparece el mensaje de los
+      // 3,000 está tapando otro mensaje que hay detrás, donde dice mes 11 de 12". Medido: el
+      // marcador es fijo y ocupa x 1440-1860, y 150-282; la cifra en y 300 levanta su placa hasta
+      // `300 - size * .86 * 1.18` = y 170 y la caja llega a x 1727. Se encimaban 90 px de alto por
+      // 287 de ancho. Bajada a 470, su placa arranca en 340 y no toca el marcador.
+      cifra(L, '$3,000', L.seg(p, .46, .86), NEGRO, 'Lo mismo que de contado', 1430, 470);
     } },
 );
 

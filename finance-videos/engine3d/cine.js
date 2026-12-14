@@ -254,7 +254,21 @@ export function tree(x, z, s = 1, col = B.musgo) {
 export function label3d(text, w, h, { bg = '#F4F1E8', ink = B.negro, font = '800 64px Unbounded', pw = 1024, ls = 0 } = {}) {
   const ph = Math.round(pw * h / w), m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ roughness: .85, transparent: bg === null, map: canvasTex((g, W2, H2) => {
     if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W2, H2); } g.fillStyle = ink; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; if (ls) g.letterSpacing = ls + 'px';
-    String(text).split('\n').forEach((ln, i, a) => g.fillText(ln, W2 / 2, H2 / 2 + (i - (a.length - 1) / 2) * parseInt(font.match(/(\d+)px/)[1]) * 1.15)); }, pw, ph) }));
+    // EL TEXTO SE CORTABA (JP, 14 dic 2026, sobre el mercado): "por cierto dice nada más barrotes
+    // y se ve muy mal eso". El cartel pedía ABARROTES a '800 170px Unbounded' y el canvas de un
+    // label3d mide siempre `pw` de ancho (1024 por defecto), midiera lo que midiera el plano en
+    // metros: nueve letras de Unbounded a 170 px piden unos 1100, así que se salían las de los
+    // extremos y quedaba "BARROTES". El tamaño se escribía a mano en cada llamada y nadie lo
+    // comprobaba. Ahora se mide y, SOLO si no cabe, se baja hasta que quepa con un 6% de margen:
+    // lo que ya cabía se dibuja igual que antes, en esta pieza y en todas las anteriores.
+    const lineas = String(text).split('\n');
+    const px0 = parseInt(font.match(/(\d+)px/)[1]);
+    let px = px0, ancho = () => Math.max(...lineas.map(ln => g.measureText(ln).width));
+    while (ancho() > W2 * .94 && px > 8) {
+      px = Math.max(8, Math.floor(px * Math.min(.94, W2 * .94 / ancho())));
+      g.font = font.replace(/\d+px/, px + 'px');
+    }
+    lineas.forEach((ln, i, a) => g.fillText(ln, W2 / 2, H2 / 2 + (i - (a.length - 1) / 2) * px * 1.15)); }, pw, ph) }));
   m.receiveShadow = true; return m;
 }
 export { THREE, clamp, lerp, back };
