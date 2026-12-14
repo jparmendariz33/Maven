@@ -946,15 +946,24 @@ export function exteriores(L, w, { pasto = [], y = 0, alto = 26, ancho = 60, vie
     const g = new THREE.Group(); w.scene.add(g);
     for (let k = 0; k < 5; k++) {
       const ave = new THREE.Group();
+      // EN EL CUADRO 236 PARECÍAN GARABATOS, no pájaros: alas de 62 cm en gris casi negro (#3B4349)
+      // a 22 m de cámara y batiendo medio radián, o sea dos palos oscuros formando una V dura sobre
+      // el cielo claro. Un pájaro lejano se ve pequeño, suave y gris, no como un rayón de plumón.
+      // Alas más cortas, color de silueta a contraluz, y un cuerpecito entre las dos para que lea
+      // como bicho y no como dos trazos sueltos.
       [-1, 1].forEach(sx => {
-        const ala = rbox(.62, .055, .18, .02, clay2('#3B4349', .5));
-        ala.position.set(sx * .32, 0, 0); ala.castShadow = false; ave.add(ala);
+        const ala = rbox(.40, .045, .13, .02, clay2('#7C8794', .35, .2));
+        ala.position.set(sx * .21, 0, 0); ala.castShadow = false; ave.add(ala);
       });
+      const cuerpo = rbox(.17, .075, .10, .035, clay2('#6E7986', .35, .2));
+      cuerpo.castShadow = false; ave.add(cuerpo);
       const fila = k % 2 ? 1 : -1, col = Math.ceil(k / 2);
       ave.position.set(-col * .9, 0, fila * col * .8);
       ave.userData.ph = k * .7; g.add(ave);
     }
-    g.userData = { ph: b * 2.3, alt: alto * (.62 + b * .14), v: .9 + b * .25, z: -22 - b * 9 };
+    // y MÁS LEJOS: a z −22 ocupaban casi un grado de cuadro cada una. De −44 en adelante quedan
+    // del tamaño que tiene un pájaro en el cielo de una foto, que es todo lo que tienen que ser.
+    g.userData = { ph: b * 2.3, alt: alto * (.62 + b * .14), v: .9 + b * .25, z: -44 - b * 13 };
     w.aves.push(g);
   }
 
@@ -982,7 +991,9 @@ export function exteriores(L, w, { pasto = [], y = 0, alto = 26, ancho = 60, vie
       g.position.set(-ancho + ancho * 2 * ph, u.alt, u.z);
       g.children.forEach((ave, k) => {
         const bat = Math.sin(t * 7.5 + ave.userData.ph);
-        ave.children.forEach((ala, i) => { ala.rotation.z = (i ? -1 : 1) * bat * .55; });
+        // el cuerpo es el tercer hijo y no bate: solo las dos alas. Y baten menos (.34 en vez de
+        // .55), porque medio radián a esa distancia es lo que dibujaba la V angulosa.
+        ave.children.forEach((pz, i) => { if (i < 2) pz.rotation.z = (i ? -1 : 1) * bat * .34; });
       });
     });
     const pa = ((t + 11) % 40) / 40;

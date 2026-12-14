@@ -102,10 +102,15 @@ export function kicker(L, s, y, k, ink = NEGRO) {
   // en el pizarrón vive en SU banda, no donde lo mande quien llama
   const B = Z ? Z.banda('kicker') : null;
   const x = B ? B.x0 : X(), yy = B ? B.y1 - 10 : y;
-  const col = Z ? tinta(ink) : claro(ink);
+  // EL KICKER NO VA CLARO. Lo pasé a la familia clara junto con el título y en el cuadro 236 salió
+  // una mancha gris sobre el cielo: a 28 px, un contorno negro de 6 px se come la letra y lo que
+  // queda es un borrón. La regla es de TAMAÑO, no de capa — un titular de 62 px aguanta el contorno
+  // y lo necesita; un antetítulo de 28 px no lo aguanta y se lee mejor en tinta oscura sobre un
+  // contorno claro, que es como estaba. Lo mismo vale para el `sub` y para la línea de fuente.
+  const col = tinta(ink);
   C.save(); C.globalAlpha *= k; C.fillStyle = col; C.fillRect(x, yy - 11, 46 * L.ex(k), 3);
   if (Z) { Z.tiza(s.toUpperCase(), x + 64, yy, { s: 34, c: col, w: 400 }); Z.caja('kicker', x, yy - 30, Z.an * .7, 38); }
-  else L.txt(s.toUpperCase(), x + 64, yy, { s: 28, ls: 4, c: col, borde: NEGRO, bw: .22 });
+  else L.txt(s.toUpperCase(), x + 64, yy, { s: 28, ls: 4, c: col, borde: ARENA });
   C.restore();
 }
 
@@ -191,7 +196,7 @@ export function sub(L, s, y, k, col = NEGRO, size = 34) {
     return;
   }
   // sin placa, igual que el título (JP, 14 dic 2026). El contorno es lo que lo despega del fondo.
-  L.txt(s, X(), y, { s: size, c: claro(col), a: Math.min(1, k * 2), borde: NEGRO, bw: BW, tit: true });
+  L.txt(s, X(), y, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO, tit: true });
 }
 
 // ── LA CIFRA GRANDE. Antes iba suelta sobre la maqueta a x=1300: ahí es donde se partía entre dos

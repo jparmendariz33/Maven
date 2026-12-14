@@ -387,3 +387,20 @@ público, el `clamp` de la sala, y el plano `hombro`). Lo que quedó, con su cau
 **La de fondo, que vale para todo:** antes de arreglar 40 cosas, hay que mirar si son 40 o si son una.
 Y antes de arreglar un error del QC, hay que comprobar si el error es del video o **de la regla**: dos de
 los siete grupos de hoy eran reglas mal puestas, y «arreglar» el video para callarlas lo habría empeorado.
+
+### 14 dic 2026 (noche, segunda vuelta) · tres lecciones de mirar cuadros
+
+**40.** *La hoja de QA toma el primer cuadro de cada escena a ~1.4 s, que es PLENA ENTRADA.* Dos veces
+seguidas di por defecto lo que era el fundido: el kicker «FECHA DE CORTE» a alfa 0.44 y la escena `doce`
+sin titular porque el título entraba. **Antes de llamar defecto a algo que se ve pálido o ausente en la
+hoja, hay que renderizar un cuadro a MITAD de esa escena.** La hoja dice qué mirar; no dice qué está mal.
+
+**41.** *Un contorno grueso sobre letra pequeña no la despega: la borra.* Pasé kicker (28 px), subtítulo
+y título a la familia clara con contorno negro de .22, y el titular de 62 px quedó perfecto mientras el
+kicker quedó en una mancha gris sobre el cielo. **La regla es de TAMAÑO, no de capa:** de 48 px arriba,
+claro con contorno negro grueso; por debajo, tinta oscura con contorno claro, que es como estaba.
+
+**42.** *Un figurante lejano se dibuja por su silueta, no por su detalle.* Los pájaros eran alas de 62 cm
+en gris casi negro a 22 m: dos palos formando una V dura, que en el cuadro leían como garabatos de plumón.
+Pequeños, grises de silueta, con cuerpo y a 44 m, leen como pájaros. **Lo que está lejos se hace más
+suave y más chico, no más detallado.**
