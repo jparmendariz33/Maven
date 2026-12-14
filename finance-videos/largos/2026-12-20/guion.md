@@ -1,5 +1,5 @@
 # Guion de rodaje v6 — "Cómo usar una tarjeta de crédito en México"
-Largo del domingo **13 de diciembre de 2026** · 16:9 · **maqueta 3D** · 44 escenas · **801 palabras · 6:34** · 70 créditos de voz
+Largo del domingo **20 de diciembre de 2026** · 16:9 · **maqueta 3D** · 44 escenas · **801 palabras · 6:32 medidos** · 70 créditos de voz
 
 **Qué cambia respecto a la v5.** Todo. La v5 se descarta entera (queda en el scratchpad). Este guion:
 

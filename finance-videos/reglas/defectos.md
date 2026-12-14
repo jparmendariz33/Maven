@@ -290,3 +290,32 @@ mundo *tenía* pizarrón, no si el plano lo *enfocaba*.
    **mirar cuadros sueltos** de cada familia de plano: cuestan 20 s y cero créditos.
 3. **Una medida de rótulo en píxeles fijos es una bomba de relojería.** En cuanto cambia la distancia de
    cámara, la banda mide otra cosa y el rótulo se sale. Todo en fracciones de su banda.
+
+## 14 dic 2026 · el defecto que casi cuesta 70 créditos: los archivos de la versión anterior
+
+Al cerrar el largo de tarjetas encontré que **`narration.txt`, `capitulos.txt` y `storyboard.json` seguían
+siendo de la v5 del guion**, la que JP rechazó escena por escena con 20 notas. El guion v6 es del 13 dic;
+esos tres archivos son del 11. Nadie los regeneró.
+
+| Archivo | Qué tenía | Qué pasa si se usa |
+|---|---|---|
+| `narration.txt` | Las 7 frases que JP mandó quitar: *"no te estoy diciendo que gastes más"*, *"qué es realmente"*, *"casi nadie"* (×4), *"si la devuelves completa"* | La voz le lee de vuelta lo que pidió borrar |
+| `capitulos.txt` | El título de la v5 (*"Cómo elegir tu tarjeta de crédito"*, volumen de búsqueda **0**) y los tiempos de un video de 8:54 | Capítulos que no caen donde cambia el tema |
+| `storyboard.json` | 59 escenas en 2D con el `say` de la v5 | **Es el que leen `tts_prep.py`, `process_voice.py` y `no_voice.py`.** 70 créditos de voz sobre el guion rechazado |
+
+**Por qué no se notó.** El render 3D **no lee ninguno de los tres**: lee `story.js`. Así que el animatic salió
+correcto y los tres archivos podridos pasaron el QC, la hoja de QA y los cuadros sueltos sin que nada chillara.
+El peligro no estaba en lo que se veía, estaba en el paso siguiente.
+
+**Lo que lo habría cazado antes:** al renombrar la carpeta del 13 al 20 corrí un `sed` sobre `storyboard.json`
+para cambiarle el slug. Tocar un archivo sin mirar lo que dice es creerle la fecha de modificación.
+
+### Reglas nuevas (22 a 24)
+
+22. **Cuando cambia la versión del guion, se regeneran TODOS sus derivados**, no solo el que se está mirando.
+    La lista para un largo en 3D: `narration.txt`, `capitulos.txt`, `storyboard.json`, `youtube.md`.
+    La fuente de verdad es **`story.js`**, que es lo que de verdad se renderizó, no el `guion.md`.
+23. **Antes de pedir la voz, se comprueba que `storyboard.json` coincide con `story.js`:** mismo número de
+    escenas y mismo texto. Son dos tuberías distintas (3D y voz) leyendo dos archivos distintos, y nada las ata.
+24. **Un derivado de una versión muerta no se borra: se renombra a `*-vN-banco.*`** y se le deja dentro la nota
+    de por qué está ahí. Borrarlo pierde la receta; dejarlo con su nombre bueno hace que alguien lo vuelva a leer.

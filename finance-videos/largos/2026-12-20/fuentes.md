@@ -1,6 +1,6 @@
-# Fuentes · Largo del domingo 13 de diciembre de 2026
+# Fuentes · Largo del domingo 20 de diciembre de 2026
 
-**Tema:** Cómo elegir tu tarjeta de crédito y cómo sacarle el mayor provecho.
+**Tema:** Cómo usar una tarjeta de crédito en México: qué es, qué te cobra y qué te devuelve.
 
 ## Fuente primaria principal
 
@@ -61,14 +61,15 @@ junio de 2025, que sí leí completo.
 
 ## Conflicto de interés
 
-La tabla de `plan/clientes-agencia.md` **está vacía** (sigue con el renglón `_(llenar)_`), así que no
-puedo confirmar contra ella que no haya relación comercial con un banco emisor, con Visa o con
-Mastercard: solo puedo decir que no hay ninguna declarada. **JP: si Costa Studio tiene o ha tenido
-como cliente a algún banco, a Visa o a Mastercard, dímelo y lo declaramos en voz y en la descripción.**
+**Resuelto el 11 de diciembre de 2026.** JP confirmó que Costa Studio **no tiene ni ha tenido** como
+cliente a ningún banco, ni a Visa, Mastercard o American Express. Queda asentado en
+`plan/clientes-agencia.md`. **No hay nada que declarar en pantalla.**
 
-A favor: el video no menciona ningún banco por nombre, no compara emisores y no recomienda ninguna
-tarjeta en particular. La única marca que aparece es Visa, y solo como fuente de un beneficio público
-de su propio sitio.
+*(Este párrafo decía antes que la tabla estaba vacía y que el video no nombraba bancos. Las dos cosas
+ya no son ciertas: la tabla trae la confirmación de JP, y la v6 del guion **sí** nombra tarjetas y
+emisores —INVEX, BBVA, Ualá, Banco Plata, Banregio, Santander, Banorte— porque lee el comparativo
+público de Banxico. Precisamente por eso la confirmación importa, y ya está. El video sigue sin
+recomendar ninguna tarjeta: cita la recomendación de CONDUSEF de comparar por CAT, atribuida.)*
 
 ---
 
