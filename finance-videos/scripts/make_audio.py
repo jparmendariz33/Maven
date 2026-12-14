@@ -110,8 +110,36 @@ def sfx_vote(g=1, d=0):       # golpe seco de madera (una paleta, un mazo)
     x = tt(.18); return (np.sin(2 * np.pi * 320 * x) + .5 * np.sin(2 * np.pi * 640 * x)) * env(.18, .001, 14) * .6 * g
 
 
+# ── LOS DOS AMBIENTES DE EXTERIOR (JP, 14 dic 2026) ────────────────────────────────────────────
+# "diferentes sonidos, de que tal vez un coche o tal vez un pájaro". No son camas continuas: son
+# apuntes sueltos que se ponen una vez por mundo abierto, como los demás efectos. Un ambiente
+# continuo competiría con la voz durante seis minutos, que es justo lo que JP no quiere.
+def sfx_ave(g=1, d=0):        # un pájaro: tres trinos cortos, cada uno con su vibrato
+    d = d or .9
+    y = np.zeros(int(d * SR))
+    for k, (t0, f0, dur) in enumerate([(.00, 2300, .11), (.17, 2650, .09), (.38, 2150, .14)]):
+        x = tt(dur)
+        # el trino es un barrido rápido arriba y abajo, no una nota fija
+        f = f0 * (1 + .16 * np.sin(2 * np.pi * 26 * x)) * (1 + .22 * x / dur)
+        c = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(dur, .004, 9) * .17 * g
+        i = int(t0 * SR); y[i:i + len(c)] += c[:len(y) - i]
+    return y
+
+
+def sfx_coche(g=1, d=0):      # un coche que pasa: ruido grave que se acerca, pasa y se va
+    d = d or 1.6
+    n = rng.standard_normal(int(d * SR))
+    y = onepole(n, .035)                       # motor: ruido muy filtrado
+    u = np.linspace(0, 1, len(y))
+    cerca = np.exp(-((u - .5) ** 2) / .035)    # la campana del paso por delante
+    # y un punto de brillo justo al cruzar, que es lo que lo hace "coche" y no "viento"
+    y = y * cerca + onepole(n, .16) * cerca ** 3 * .35
+    return y * .42 * g
+
+
 SFX = {'pop': sfx_pop, 'whoosh': sfx_whoosh, 'door': sfx_door, 'steps': sfx_steps, 'coins': sfx_coins, 'rise': sfx_rise, 'fall': sfx_fall,
-       'shine': sfx_shine, 'ticks': sfx_ticks, 'applause': sfx_applause, 'vote': sfx_vote, 'thud': lambda g=1, d=0: thud(.8 * g), 'wave': lambda g=1, d=0: wave_sfx(.9, g)}
+       'shine': sfx_shine, 'ticks': sfx_ticks, 'applause': sfx_applause, 'vote': sfx_vote, 'thud': lambda g=1, d=0: thud(.8 * g), 'wave': lambda g=1, d=0: wave_sfx(.9, g),
+       'ave': sfx_ave, 'coche': sfx_coche}
 
 
 def main(vdir, MUS=None, OLA='capitulo', PLUCKS=2):

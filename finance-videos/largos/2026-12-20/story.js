@@ -801,7 +801,7 @@ scenes.push(
       calendario(L, { compra: 1, corte: L.seg(p, .52, .86) });
     } },
 
-  { id: 'limite_pago', world: 'aula', d: 12, sfx: [[.30, 'ticks', .5, .4], [.70, 'pop', .6]],
+  { id: 'limite_pago', world: 'aula', d: 12, sfx: [[.30, 'ticks', .5]],
     cap: 'Después del corte te da unos días más para pagar lo del mes. Ese último día tiene nombre: es la fecha límite de pago. Digamos, el 9 de febrero.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .56, .88) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -810,7 +810,7 @@ scenes.push(
       calendario(L, { compra: 1, corte: 1, limite: L.seg(p, .60, .92) });
     } },
 
-  { id: 'dias', world: 'aula', d: 10, sfx: [[.28, 'ticks', .55, .3]],
+  { id: 'dias', world: 'aula', d: 10, sfx: [],
     cap: 'Del 5 de enero al 9 de febrero son 35 días usando tres mil pesos que todavía no salen de tu cuenta.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .22, .56) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -830,7 +830,7 @@ scenes.push(
       fuente(L, 'Banxico · RIB Tarjetas de Crédito, junio 2025', L.seg(p, .55, .85));
     } },
 
-  { id: 'anualidad', world: 'aula', d: 10, sfx: [[.30, 'pop', .5]],
+  { id: 'anualidad', world: 'aula', d: 10, sfx: [[.30, 'coins', .5]],
     cap: 'Ahora el costo. Casi todas cobran una anualidad: un cobro fijo al año por tener la tarjeta.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .26, .60) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -841,7 +841,7 @@ scenes.push(
       fuente(L, 'Banxico · RIB Tarjetas de Crédito, junio 2025', L.seg(p, .55, .85));
     } },
 
-  { id: 'anual_tipos', world: 'aula', d: 10, sfx: [[.22, 'pop', .5], [.40, 'pop', .5], [.58, 'pop', .5]],
+  { id: 'anual_tipos', world: 'aula', d: 10, sfx: [[.30, 'pop', .5]],
     cap: 'No es la misma para todas: 415 pesos una clásica, 525 una oro, mil 646 una platino.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .18, .76) }); camAula(w, { cerca: .3, id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -869,7 +869,7 @@ scenes.push(
       supuesto(L, 'Supone un pago de $1,000 sobre una deuda de $3,000', L.seg(p, .6, .9));
     } },
 
-  { id: 'tasa', world: 'aula', d: 10, sfx: [[.34, 'pop', .5], [.52, 'pop', .5]],
+  { id: 'tasa', world: 'aula', d: 10, sfx: [[.34, 'pop', .5]],
     cap: 'La tasa de interés es el porcentaje al año que el banco te cobra sobre ese dinero que le quedaste debiendo. Sobre los dos mil, no sobre los tres mil.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .50, .86) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -889,7 +889,7 @@ scenes.push(
       fuente(L, 'Banxico · RIB Tarjetas de Crédito, junio 2025', L.seg(p, .45, .75));
     } },
 
-  { id: 'faltan', world: 'aula', d: 10, sfx: [[.46, 'thud', .5], [.64, 'thud', .5]],
+  { id: 'faltan', world: 'aula', d: 10, sfx: [[.30, 'thud', .55]],
     cap: 'Pero la tasa no es el costo completo. Falta la anualidad, y faltan las comisiones.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .40, .80) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -898,7 +898,7 @@ scenes.push(
       formula(L, [L.seg(p, .30, .50), L.seg(p, .50, .70), L.seg(p, .66, .86), 0]);
     } },
 
-  { id: 'cat', world: 'aula', d: 11, sfx: [[.34, 'thud', .5], [.42, 'thud', .5], [.52, 'rise', .6]],
+  { id: 'cat', world: 'aula', d: 11, sfx: [[.34, 'rise', .5]],
     cap: 'Las tres juntas tienen un nombre: el costo anual total de la tarjeta, en un solo porcentaje. Es la tasa, más la anualidad, más las comisiones, sumadas.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .30, .78) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -907,7 +907,7 @@ scenes.push(
       formula(L, [1, 1, 1, L.seg(p, .48, .84)]);
     } },
 
-  { id: 'cat_lee', world: 'aula', d: 8, sfx: [[.40, 'pop', .5]],
+  { id: 'cat_lee', world: 'aula', d: 8, sfx: [],
     cap: 'Entre más bajo el CAT, más barata la tarjeta. Es el número con el que se comparan.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .22, .58) }); camAula(w, { cerca: .35, id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -1013,7 +1013,7 @@ function enSala(w, t, q, L, { servicio = 1 } = {}) {
 }
 
 scenes.push(
-  { id: 'puntos', world: 'sala', d: 10, sfx: [[.30, 'coins', .55, .45]],
+  { id: 'puntos', world: 'sala', d: 10, sfx: [[.30, 'shine', .5]],
     cap: 'Lo segundo son puntos. Despensa, gasolina, café: cada compra te suma recompensas.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1095,7 +1095,7 @@ const ESC = (L, p, n, a = .18, b = .70) =>
   Array.from({ length: n }, (_, i) => L.seg(p, a + i * (b - a) / n, a + (i + 1.6) * (b - a) / n));
 
 scenes.push(
-  { id: 'pregunta', world: 'aula', d: 9, sfx: [[.14, 'rise', .5]],
+  { id: 'pregunta', world: 'aula', d: 9, sfx: [[.18, 'vote', .45]],
     cap: 'Ahora piénsalo tú: ¿tu tarjeta te da más de lo que te cuesta? Déjamelo en los comentarios.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .20, .56), giro: .06 }); camAula(w, { cerca: .4, id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -1104,7 +1104,7 @@ scenes.push(
       balanza(L, L.seg(p, .44, .88), { inclina: Math.sin(t * 1.3) * .5 });
     } },
 
-  { id: 'clasicas', world: 'aula', d: 12, sfx: [[.38, 'pop', .45], [.46, 'pop', .45], [.54, 'pop', .45], [.62, 'pop', .45]],
+  { id: 'clasicas', world: 'aula', d: 12, sfx: [[.38, 'pop', .45]],
     cap: 'Estas son tarjetas clásicas que se venden hoy en México, con su anualidad y su costo anual total.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .24, .82) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -1113,7 +1113,7 @@ scenes.push(
       fuente(L, 'Banxico · comparativo de tarjetas de crédito, junio 2026', L.seg(p, .2, .5));
     } },
 
-  { id: 'rango', world: 'aula', d: 10, sfx: [[.26, 'rise', .5], [.52, 'rise', .6]],
+  { id: 'rango', world: 'aula', d: 10, sfx: [[.26, 'rise', .5]],
     cap: 'La más barata de la tabla cuesta 31.2% al año. La más cara que encontré, 217.1%.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .20, .76) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -1125,7 +1125,7 @@ scenes.push(
       fuente(L, 'Banxico · comparativo de tarjetas de crédito, junio 2026', L.seg(p, .25, .55));
     } },
 
-  { id: 'oro', world: 'aula', d: 10, sfx: [[.14, 'whoosh', .4]],
+  { id: 'oro', world: 'aula', d: 10, sfx: [],
     cap: 'En las oro, el rango va de 40.2% a 95.5%.',
     update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .16, .70) }); camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
@@ -1134,7 +1134,7 @@ scenes.push(
       fuente(L, 'Banxico · comparativo de tarjetas de crédito, junio 2026', L.seg(p, .15, .45));
     } },
 
-  { id: 'platino', world: 'aula', d: 9, sfx: [[.10, 'whoosh', .4]],
+  { id: 'platino', world: 'aula', d: 9, sfx: [],
     cap: 'Y en las platino, que cobran la anualidad más alta, el costo anual total es de los más bajos.',
     update(w, lt, t, L) { const p = P(lt, this);
       enClase(w, t, L.on2(t), L, { señala: L.seg(p, .14, .68), tarjetas: L.seg(p, .10, .72) });
@@ -1252,7 +1252,7 @@ scenes.push(
   // la mitad izquierda del cuadro y la calle de noche la derecha, y la raya de en medio no se
   // mueve ni un píxel de una escena a a otra. Por eso `noche()` puede teñir siempre en 960.
   // d = 21.4 ⇒ ±10.2 de ancho y ±5.7 de alto: el parque de -10 a 0 y la calle de 0 a +10.
-  { id: 'parte3_abre', world: 'partido', d: 7, sfx: [[.08, 'wave', .5]],
+  { id: 'parte3_abre', world: 'partido', d: 7, sfx: [],
     cap: 'Cerramos con lo práctico: qué hacer y qué no hacer con tu tarjeta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1286,7 +1286,7 @@ scenes.push(
       consejo(L, w, 'Paga el total', '✓', L.seg(p, .10, .52), { nota: 'Antes de la fecha límite. Ahí los intereses son cero.' });
     } },
 
-  { id: 'si2', world: 'mercado', d: 7, sfx: [[.38, 'pop', .55]],
+  { id: 'si2', world: 'mercado', d: 7, sfx: [[.34, 'ave', .5]],
     cap: 'Dos: no uses más de la tercera parte de tu límite.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1304,7 +1304,7 @@ scenes.push(
       consejo(L, w, 'Usa un tercio', '✓', L.seg(p, .10, .52), { nota: 'No más de la tercera parte de tu límite.' });
     } },
 
-  { id: 'si3', world: 'mercado', d: 7, sfx: [[.36, 'pop', .55]],
+  { id: 'si3', world: 'mercado', d: 7, sfx: [],
     cap: 'Tres: compra justo después de tu fecha de corte. Ahí ganas los días más.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1323,7 +1323,7 @@ scenes.push(
 );
 
 scenes.push(
-  { id: 'no', world: 'cajero', d: 7, sfx: [[.22, 'thud', .6], [.60, 'thud', .6]],
+  { id: 'no', world: 'cajero', d: 7, sfx: [[.22, 'thud', .6]],
     cap: 'Y lo que no: no pagues solo el mínimo, y no saques efectivo de tu tarjeta de crédito.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
@@ -1339,7 +1339,7 @@ scenes.push(
       consejo(L, w, 'No saques efectivo', '✕', L.seg(p, .10, .52), { nota: 'Y no pagues solo el mínimo.' });
     } },
 
-  { id: 'digital', world: 'cajero', d: 7, sfx: [[.34, 'pop', .5]],
+  { id: 'digital', world: 'cajero', d: 7, sfx: [[.40, 'coche', .45]],
     cap: 'Y para comprar en línea, usa la tarjeta digital de tu app, con número que cambia.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
