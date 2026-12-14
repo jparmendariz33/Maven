@@ -196,7 +196,15 @@ export function sub(L, s, y, k, col = NEGRO, size = 34) {
     return;
   }
   // sin placa, igual que el título (JP, 14 dic 2026). El contorno es lo que lo despega del fondo.
-  L.txt(s, X(), y, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO, tit: true });
+  // EL SUB CON ACENTO SÍ VA CLARO. En el cuadro 241 "Sin un peso de interés encima." salió en musgo
+  // #5E6B3A sobre la fachada beige de un edificio: con contorno negro el QC lo aprueba —el contorno
+  // contrasta— pero a ojo queda apagado, un verde oscuro que casi lee negro y pierde el color que
+  // lo distingue. A 34 px el contorno normal (.14 → 4.8 px) no se come la letra, que es lo que sí
+  // pasaba a 28 px con .22, así que aquí el claro sale gratis. El sub en NEGRO se queda en tinta
+  // oscura: sobre los fondos donde vive ya contrasta, y aclararlo solo lo volvería gris.
+  const esAcento = String(col).toLowerCase() !== NEGRO.toLowerCase();
+  L.txt(s, X(), y, { s: size, a: Math.min(1, k * 2), tit: true,
+    c: esAcento ? claro(col) : col, borde: esAcento ? NEGRO : ARENA });
 }
 
 // ── LA CIFRA GRANDE. Antes iba suelta sobre la maqueta a x=1300: ahí es donde se partía entre dos
