@@ -276,11 +276,25 @@ export function aula(L) {
   const lienzo = mesh(new THREE.PlaneGeometry(14.6, 7.0), new THREE.MeshStandardMaterial({
     color: PIZARRA, roughness: .98, map: borrones(L) }), false);
   lienzo.position.set(-1.6, 8.0, -14.66); w.scene.add(lienzo); w.lienzo = lienzo;
-  // canaleta con gises, para que el pizarrón se lea como pizarrón
-  const canal = rbox(15.8, .3, .7, .06, clay2('#4A4238', .8)); canal.position.set(0, 3.9, -14.5); w.scene.add(canal);
+  // canaleta con gises, para que el pizarrón se lea como pizarrón.
+  // ESTABA DESALINEADA (JP, 14 dic 2026, sobre el segundo 52): "la repisa del pizarrón está más a
+  // la derecha; siempre la repisa o donde están los gises tiene que estar exactamente a la misma
+  // altura y también alineado al pizarrón". Y era literal: el marco y el lienzo van centrados en
+  // x = -1.6 y la canaleta estaba centrada en x = 0, o sea 1.6 m corrida a la derecha, con el
+  // sobrante asomando por el canto derecho del marco. En y tampoco apoyaba: iba centrada en 3.9,
+  // el borde INFERIOR del marco, así que quedaba partida por él y con un hueco de 0.45 hasta donde
+  // empieza el lienzo (4.5). Ahora se deriva toda de la geometría del pizarrón en vez de ir a mano.
+  const PZ = { x: -1.6, an: 15.8, zCara: -14.7, yLienzo: 8.0 - 7.0 / 2 };   // 4.5: donde acaba el lienzo
+  const CANAL = { al: .3, fondo: .7 };
+  const canal = rbox(PZ.an, CANAL.al, CANAL.fondo, .06, clay2('#4A4238', .8));
+  canal.position.set(PZ.x, PZ.yLienzo - CANAL.al / 2, PZ.zCara + CANAL.fondo / 2);
+  w.scene.add(canal);
+  // los gises, apoyados ENCIMA de la canaleta y repartidos respecto del eje del pizarrón
   ['#E8E4D2', '#C7A317', '#A8503A'].forEach((c, i) => {
     const gis = mesh(new THREE.CylinderGeometry(.11, .11, .8, 10), clay2(c, .8));
-    gis.rotation.z = Math.PI / 2; gis.position.set(-3 + i * 2.4, 4.12, -14.4); w.scene.add(gis);
+    gis.rotation.z = Math.PI / 2;
+    gis.position.set(PZ.x + (i - 1) * 2.4, PZ.yLienzo + .11, PZ.zCara + CANAL.fondo * .57);
+    w.scene.add(gis);
   });
 
   // ---- EL PÚBLICO, en gradas, con ASIENTOS ROJOS.  JP: "los asientos son color rojo"
@@ -457,13 +471,19 @@ export function aula(L) {
     const agua = mesh(new THREE.CylinderGeometry(.082, .068, .15, 14), clay2('#7FB6CC', .25, .4));
     agua.position.set(PODIO.x + .52, yb + PODIO.al + .13, PODIO.z - .04); w.scene.add(agua);
     w.podio = cuerpo;
+    // La caja del podio, publicada para que `enClase` plante al ponente DETRÁS y no dentro.
+    // El fondo que cuenta es el de la tapa (.9), que es la pieza que más sobresale.
+    w.podioCaja = { x: PODIO.x, z: PODIO.z, an: 1.66, fondo: .9 };
   }
 
   // ---- EL PONENTE.  Detrás del podio y SOBRE la tarima (de -16.5 a -6.5 en z).
-  w.per = L.actor({ ...L.JP }); w.per.position.set(PODIO.x, TARIMA, ZT - 1.2); w.scene.add(w.per);
+  // Detrás del podio, no dentro: el podio ocupa de z -10.95 a -10.05 y la posición vieja
+  // (ZT - 1.2 = -10.7) caía justo en medio. Es la nota de JP del segundo 58.
+  const Z_PONENTE = PODIO.z - .9 / 2 - .46;                 // -11.41, con la tarima hasta -16.5
+  w.per = L.actor({ ...L.JP }); w.per.position.set(PODIO.x, TARIMA, Z_PONENTE); w.scene.add(w.per);
   w.per.name = 'protagonista';
   const sp = new THREE.SpotLight('#FFF4DE', 700, 30, .32, .6, 1.4);
-  sp.position.set(-1, 15, 7); sp.target.position.set(PODIO.x, TARIMA + 1.6, ZT - 1.2);
+  sp.position.set(-1, 15, 7); sp.target.position.set(PODIO.x, TARIMA + 1.6, Z_PONENTE);
   sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.radius = 6; sp.shadow.bias = -.0008;
   w.scene.add(sp, sp.target); w.spot = sp;
 

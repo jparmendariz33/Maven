@@ -625,7 +625,16 @@ function enClase(w, t, q, L, { señala = 0, giro = .18, x = 3.2 } = {}) {
   // altura sobre el piso, en el aire. Es el mismo defecto que JP marcó en la maqueta v1 ("el tipo
   // está flotando") y que volvió por la puerta de atrás al mover la tarima.
   // Ahora va detrás del podio, bien sobre la tarima, en el eje x=3.2 del plano `ponente`.
-  w.per.position.set(x, w.yTarima, w.zTarima - 1.2);
+  // Y DETRÁS DE VERDAD (JP, 14 dic 2026): "el personaje principal en el segundo 58 está
+  // traspasando el podio". `zTarima - 1.2` es -10.7 y el podio ocupa de -10.95 a -10.05, así que
+  // lo plantaba justo dentro. Se resuelve contra la caja que publica el mundo, no a ojo, y solo
+  // cuando el ponente está en el carril del podio: si una escena lo manda a otro x, no hay nada
+  // que esquivar y se queda donde la escena lo puso.
+  let zp = w.zTarima - 1.2;
+  const pc = w.podioCaja;
+  if (pc && Math.abs(x - pc.x) < pc.an / 2 + .42)
+    zp = Math.min(zp, pc.z - pc.fondo / 2 - .46);
+  w.per.position.set(x, w.yTarima, zp);
   w.per.rotation.y = -giro;
   w.habla(t, q, { señala });
 }

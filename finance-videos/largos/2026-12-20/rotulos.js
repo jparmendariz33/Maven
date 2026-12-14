@@ -381,8 +381,13 @@ export function supuesto(L, s, k = 1) {
 export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja saldo'] } = {}) {
   if (!Z || k <= 0) return;
   Z.dentro(P => {
-    const C = L.C, r = Math.min(P.al * .40, P.an * .20);
-    const cx = P.x0 + P.an * .26, cy = P.y0 + P.al * .50;
+    // EL PORCENTAJE SE SALÍA POR ABAJO (JP, 14 dic 2026): "abajo del pie chart, no se logra ver,
+    // que el 57.9% se tapa con algo". Medido: el rótulo va a `cy + r * 1.52` y con r = P.al * .40
+    // y cy = P.al * .50 eso da P.al * 1.108, es decir 11% POR DEBAJO del suelo de la banda, donde
+    // lo recorta `Z.dentro` y donde además cae la línea de `fuente`. El círculo se achica un poco
+    // y sube, y el rótulo se acota al borde igual que en `columnas`.
+    const C = L.C, r = Math.min(P.al * .32, P.an * .20);
+    const cx = P.x0 + P.an * .26, cy = P.y0 + P.al * .42;
     const a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * (pct / 100) * L.ex(Math.min(1, k * 1.4));
     C.save(); C.globalAlpha *= Math.min(1, k * 2);
     // el círculo completo, trazado a pulso con el gis
@@ -401,7 +406,8 @@ export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja 
     // el borde de la porción, marcado
     C.strokeStyle = GIS.musgo; C.lineWidth = 5;
     C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, r, a0, a1); C.closePath(); C.stroke();
-    P.tiza(pct.toFixed(1) + '%', cx, cy + r * 1.52, { f: L.F.g, w: 400, s: Math.round(r * .46), al: 'center', c: GIS.mostaza });
+    P.tiza(pct.toFixed(1) + '%', cx, Math.min(P.y0 + P.al * .94, cy + r * 1.52),
+      { f: L.F.g, w: 400, s: Math.round(r * .46), al: 'center', c: GIS.mostaza });
     const lx = cx + r * 1.45;
     leyenda.forEach((s, i) => {
       const yy = P.y0 + P.al * .36 + i * 62;

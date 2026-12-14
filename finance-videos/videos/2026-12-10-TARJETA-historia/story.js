@@ -273,11 +273,21 @@ const worlds = {
     // --- el mostrador, la terminal y la banda (primer plano)
     const most = L.rbox(5.4, 1.06, 1.9, .07, L.clay2('#D9D2BE', .9));
     most.position.set(.6, .53, 1.6); w.scene.add(most);
-    const banda = L.mesh(new L.THREE.BoxGeometry(3.2, .05, 1.1), L.clay2('#3B4349', .7));
-    banda.position.set(-.9, 1.09, 1.6); w.scene.add(banda);
+    // LA BANDA VOLABA FUERA DEL TABLERO (JP, 14 dic 2026, sobre el largo de tarjetas, que importa
+    // esta tienda): "de donde se cae el producto, como el barandal negro, por así decirlo, como que
+    // está salido de la mesa; hazlo de tal forma que la medida quede hasta la mesa". Medido: el
+    // tablero va de x -2.1 a 3.3 y la banda iba de -2.5 a 0.7, o sea 40 cm de voladizo en el aire
+    // por el canto IZQUIERDO, que es justo por donde rueda y cae la lata. Al ser casi negra sobre
+    // el mostrador crema, el voladizo cantaba. Ahora se deriva del tablero y no se sale.
+    const MOST = { x0: .6 - 5.4 / 2, x1: .6 + 5.4 / 2, z: 1.6, fondo: 1.9 };   // -2.1 … 3.3
+    const bIzq = MOST.x0 + .12, bDer = .7;
+    const banda = L.mesh(new L.THREE.BoxGeometry(bDer - bIzq, .05, 1.1), L.clay2('#3B4349', .7));
+    banda.position.set((bIzq + bDer) / 2, 1.09, 1.6); w.scene.add(banda);
     w.banda = banda;
     // la terminal: cuerpo inclinado, pantallita y ranura
-    const term = new L.THREE.Group(); term.position.set(2.1, 1.06, 1.9); term.rotation.y = -.35; w.scene.add(term);
+    // La terminal también asomaba: su cuerpo de 1.0 x 1.3 girado 20 grados deja una huella de 1.56
+    // en z, así que centrada en 1.9 llegaba a 2.68 y el tablero acaba en 2.55. Retranqueada a 1.74.
+    const term = new L.THREE.Group(); term.position.set(2.1, 1.06, 1.74); term.rotation.y = -.35; w.scene.add(term);
     const cuerpo = L.rbox(1.0, .2, 1.3, .06, L.clay2('#303840', .55)); cuerpo.position.y = .1; term.add(cuerpo);
     // el alza sube y la pantalla va de FRENTE, no tumbada (JP, 10 dic 2026)
     const alza = L.rbox(1.0, .8, .2, .05, L.clay2('#394149', .55));
