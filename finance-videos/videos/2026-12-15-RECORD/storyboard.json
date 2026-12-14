@@ -1,0 +1,166 @@
+{
+  "ticker": "RECORD",
+  "title": "Reportó récord y la acción cayó",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "lentes"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "full",
+      "image": "images/tablero.jpg",
+      "focus": [
+        0.8,
+        0.4
+      ],
+      "kicker": "educativo · expectativas",
+      "title": "Récord. Y cayó.",
+      "caption": "No es un error.",
+      "host": {
+        "act": "gancho",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "say": "La empresa reporta el mejor trimestre de su historia, récord de ventas y de ganancias, y ese mismo día la acción cae. No es un error."
+    },
+    {
+      "type": "formula",
+      "theme": "sand",
+      "kicker": "lo que de verdad mueve el precio",
+      "title": "La sorpresa, no el número",
+      "num": "lo que reportó",
+      "den": "lo que esperaban",
+      "result": "la sorpresa",
+      "example": {
+        "num": "98",
+        "den": "100",
+        "result": "−2%"
+      },
+      "cue_num": "espera",
+      "cue_den": "esperado",
+      "cue_result": "diferencia",
+      "cue_example": "número",
+      "source": "Aritmética · ejemplo ilustrativo",
+      "say": "El precio de hoy ya trae dentro lo que el mercado espera de mañana. Por eso no mueve la acción el número: mueve la diferencia contra lo esperado."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "récord y decepción a la vez",
+      "title": "Creció 22%. Esperaban 30%",
+      "sub": "Crecimiento de ganancias · ejemplo ilustrativo",
+      "rows": [
+        {
+          "name": "Esperaban",
+          "value": 30,
+          "text": "+30%",
+          "tone": "up",
+          "cue": "esperaba"
+        },
+        {
+          "name": "Reportó",
+          "value": 22,
+          "text": "+22%",
+          "tone": "down",
+          "cue": "récord"
+        }
+      ],
+      "source": "Ejemplo ilustrativo · cálculo propio",
+      "say": "Una empresa puede crecer veintidós por ciento, su mejor año, y aun así decepcionar si el mercado esperaba treinta. Récord y decepción caben en el mismo reporte."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "cómo se ve en la pantalla",
+      "title": "El día del reporte",
+      "sub": "Precio ilustrativo antes y después del reporte",
+      "points": [
+        100,
+        101,
+        103,
+        105,
+        106,
+        108,
+        109,
+        110,
+        96,
+        94,
+        95,
+        97,
+        99,
+        101,
+        103
+      ],
+      "base": 1300,
+      "zones": [
+        {
+          "i0": 7,
+          "i1": 9,
+          "tone": "down",
+          "label": "−12%",
+          "sub": "en un solo día",
+          "cue": "caídas"
+        }
+      ],
+      "source": "Curva ilustrativa · cálculo propio",
+      "say": "Por eso ves caídas de dos dígitos en empresas que ganan más dinero que nunca: no se cayó el negocio, se cayó lo que el mercado pagaba por él."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "de qué está hecho el precio",
+      "title": "Casi todo el precio es futuro",
+      "sub": "Reparto ilustrativo",
+      "slices": [
+        {
+          "name": "Lo que esperan",
+          "value": 80,
+          "tone": "accent",
+          "text": "80"
+        },
+        {
+          "name": "Lo que ya reportó",
+          "value": 20,
+          "tone": "neutral",
+          "text": "20"
+        }
+      ],
+      "center": "100",
+      "center_sub": "pesos de precio",
+      "cue_pie": "futuro",
+      "source": "Reparto ilustrativo · cálculo propio",
+      "say": "Del precio que ves hoy casi todo es futuro: lo que ya pasó pesa poco. Por eso un buen trimestre mueve menos que una mala expectativa."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "bg_image": "images/graficas.jpg",
+      "text": "No le ganas al mercado adivinando el número.",
+      "emphasis": "número",
+      "kicker": "lo que sí sirve",
+      "say": "No le ganas al mercado adivinando el número del trimestre. Le ganas entendiendo qué tan cara está la expectativa que ya trae el precio encima."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.2,
+        0.5
+      ],
+      "question_a": "¿Compraste por un buen reporte…",
+      "question_b": "…y se te vino abajo?",
+      "cue_a": "reporte",
+      "cue_b": "abajo",
+      "host": {
+        "act": "cierre",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "sources": "Ejemplos ilustrativos · cálculos propios",
+      "say": "¿Te ha pasado: compraste por un buen reporte y la acción se te vino abajo? Déjamelo en los comentarios, que de eso aprendemos todos."
+    }
+  ]
+}

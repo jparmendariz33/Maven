@@ -22,6 +22,8 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 | lun 9 nov 2026 · 19:00 | Short reactivo | Nvidia cayó 4.3% mientras las otras 6 grandes tecnológicas subieron: el consejo investiga a su CEO (NVDA; pedido por JP) | `videos/2026-11-09-NVDA/` |
 | mar 10 nov 2026 · 19:00 | Short reactivo | Take-Two, la dueña de GTA, subió 8.3% aunque perdió dinero: preventas de GTA VI "sin precedentes" (TTWO) | `videos/2026-11-10-TTWO/` |
 | vie 13 nov 2026 · 19:00 | Short Análisis + Potencial | Nubank ganó $1,092 M en un trimestre y salió de América Latina (NU) | `videos/2026-11-13-NU/` |
+| **15 dic 2026 16:30 · programado por Claude** | Short educativo | Pagas el mínimo… · https://www.youtube.com/watch?v=-aXxwmHidpo | `videos/2026-12-15-MINIMO/` |
+| **15 dic 2026 19:30 · programado por Claude** | Short educativo | Reportó récord y la acción cayó… · https://www.youtube.com/watch?v=KoChByWpebI | `videos/2026-12-15-RECORD/` |
 | **14 dic 2026 16:30 · programado por Claude** | Short educativo | Qué es un ETF: con $1,000 eres dueño de 500 empresas (66 s, 7 escenas de 8.3–11.2 s, 161 pal/min, voz de IA a velocidad natural) · https://www.youtube.com/watch?v=tyuLEs4uZhw | `videos/2026-12-14-ETF/` |
 | **14 dic 2026 19:30 · programado por Claude** | Short educativo | El dinero quieto: guardas $10,000 diez años y pierdes un tercio (65 s, 7 escenas, 169 pal/min) · https://www.youtube.com/watch?v=0s93aoonTRY | `videos/2026-12-14-INFLACION/` |
 | jue 12 nov 2026 · 19:00 | Short de contexto | AMD se duplicó en un año y Nvidia se quedó sin fundador (AMD) | `videos/2026-11-12-AMD/` |

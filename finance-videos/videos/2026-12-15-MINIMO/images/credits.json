@@ -1,0 +1,24 @@
+{
+ "images/cuenta.jpg": {
+  "title": "Accounting Finance",
+  "creator": "Wilfred Iven",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/accounting-finance-JONMP7TPGK",
+  "provider": "stocksnap"
+ },
+ "images/graficas.jpg": {
+  "title": "Calculator Numbers",
+  "creator": "Negative Space",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/calculator-numbers-Y2GUBQIPXD",
+  "provider": "stocksnap"
+ },
+ "images/tablero.jpg": {
+  "title": "tablero",
+  "credit": "Foto: bfishadow (Flickr) · CC BY 2.0 · Commons",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/NASDAQ_stock_market_display.jpg",
+  "kind": "photo"
+ }
+}
