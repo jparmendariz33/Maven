@@ -151,19 +151,31 @@ export function ciudad(L, w, { z = -95, escala = 1, noche = false } = {}) {
     for (let i = -16; i <= 16; i++) { const raya = mesh(new THREE.PlaneGeometry(4, .5), clay2('#E8E4D2', .8, 0), false);
       raya.rotation.x = -Math.PI / 2; raya.position.set(i * 10, .12, zz); g.add(raya); }
   });
+  // JP, 14 dic 2026: "pon edificios, ya, puros edificios, muchísimos. Y que todos sean de
+  // diferentes colores, diferentes alturas, unos iluminados, otros sin iluminación".
+  // Eran 34 en tres hileras, todos del mismo beige y casi de la misma altura. Ahora son 72 en
+  // cinco hileras, con ocho colores de la familia de la marca y alturas de 9 a 62, y CADA EDIFICIO
+  // decide si está encendido: los apagados dejan los huecos oscuros que hacen que una ciudad
+  // parezca una ciudad y no una gráfica de barras.
   const r = L.rng(53); w.edificios = [];
-  for (let i = 0; i < 34; i++) {
-    const an = 5 + r() * 6, al = 12 + r() * 46, pr = 5 + r() * 6;
-    const col = ['#C9C4A6', '#B7B294', '#D4CFB2', '#A9A68C'][i % 4];
-    const b = rbox(an, al, pr, .2, clay2(col, .9, .6));
-    const zz = [-46, -6, 46][i % 3] + (r() - .5) * 10;
-    b.position.set(-150 + i * 9 + (r() - .5) * 5, al / 2, zz); g.add(b);
-    // VENTANAS encendidas: el detalle que hace que se lea como ciudad y no como columnas
-    const filas = Math.floor(al / 4);
-    for (let f = 0; f < filas; f++) for (let c = 0; c < 3; c++) {
-      if (r() > (noche ? .42 : .72)) continue;
-      const vn = mesh(new THREE.PlaneGeometry(1.0, 1.4), new THREE.MeshBasicMaterial({ color: noche ? '#FFE9A8' : '#8FA8C2', fog: false }), false);
-      vn.position.set(-an / 2 + 1.3 + c * (an - 2.6) / 2, 3 + f * 4, pr / 2 + .06); b.add(vn);
+  const PAL = ['#C9C4A6', '#B7B294', '#D4CFB2', '#A9A68C', '#A8907A', '#9BA48C', '#C2A98E', '#8E9AA4'];
+  const HILERAS = [-70, -42, -14, 16, 48];
+  for (let i = 0; i < 72; i++) {
+    const hil = i % HILERAS.length;
+    // las hileras del fondo son más altas: así la silueta escalona en vez de ser un muro
+    const an = 4 + r() * 7, al = 9 + r() * 30 + (4 - hil) * 7, pr = 4 + r() * 7;
+    const b = rbox(an, al, pr, .2, clay2(PAL[(i * 3 + hil) % PAL.length], .9, .6));
+    const zz = HILERAS[hil] + (r() - .5) * 11;
+    b.position.set(-165 + (i / HILERAS.length | 0) * 22 + hil * 6 + (r() - .5) * 8, al / 2, zz); g.add(b);
+    // uno de cada cuatro está a oscuras: el edificio sin luz es lo que da el contraste
+    const apagado = r() < .26;
+    if (!apagado) {
+      const filas = Math.floor(al / 4), cols = Math.max(2, Math.round(an / 2.4));
+      for (let f = 0; f < filas; f++) for (let c = 0; c < cols; c++) {
+        if (r() > (noche ? .52 : .70)) continue;
+        const vn = mesh(new THREE.PlaneGeometry(.9, 1.3), new THREE.MeshBasicMaterial({ color: noche ? '#FFE9A8' : '#8FA8C2', fog: false }), false);
+        vn.position.set(-an / 2 + 1.2 + c * (an - 2.4) / Math.max(1, cols - 1), 3 + f * 4, pr / 2 + .06); b.add(vn);
+      }
     }
     w.edificios.push(b);
   }
@@ -448,7 +460,10 @@ export function aula(L) {
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 export function coaster(L) {
   const { THREE, mesh, rbox, clay2 } = L;
-  const PISO = '#8A8470';         // explanada, no pasto (JP: "hay que ponerlo justo sobre piso")
+  // explanada, no pasto (JP: "hay que ponerlo justo sobre piso"). El tono se acercó al del asfalto
+  // de la ciudad el 14 dic: con el beige de antes quedaba una raya horizontal dura a media altura,
+  // como si la montaña rusa estuviera montada en un terreno baldío pegado a la avenida.
+  const PISO = '#6A665E';
   const w = L.cineWorld({ bg: '#BFD9F2', bg2: '#8FBCE4', floor: PISO, fog: [90, 300],
     hemi: 1.15, key: 3.1, keyPos: [-12, 20, 16], keyCol: '#FFF4E0',
     rim: 1.7, rimPos: [12, 10, -14], rimCol: '#FFE9C6', fill: .6, shadow: 30 });
@@ -457,7 +472,9 @@ export function coaster(L) {
   w.pared = { material: { color: new THREE.Color('#BFD9F2') } };
   w.graficaMundo = true;          // la gráfica ES el mundo: el carrito la recorre
   cieloVivo(L, w, { noche: false });
-  ciudad(L, w, { z: -62, escala: 1.9, noche: false });   // JP: "se ve demasiado alejada y muy pequeña"
+  // La ciudad va al FONDO, no detrás del riel. A z -62 con escala 1.9 los edificios medían 87 de
+  // alto a 27 de la cámara: la montaña rusa quedaba metida en un cañón y no se veía ni el cielo.
+  ciudad(L, w, { z: -118, escala: 1.0, noche: false });
 
   // ---- LA CURVA: 12 tramos, uno por mes. La altura baja porque la deuda se reparte.
   const N = 12, X0 = -26, X1 = 26, ALTO = 13;
@@ -484,9 +501,28 @@ export function coaster(L) {
         asp.rotation.z = Math.atan2((d2 ? -1 : 1) * (yb * .6 - ya * .6), dx); w.scene.add(asp);
       });
     }
-    // EL RÓTULO DEL MES, en el poste: la ley 3, el número que dice la voz está en pantalla
-    const et = L.canvasTex ? null : null;
+    // ---- LA ESTACIÓN DEL MES. JP, 14 dic 2026: "yo lo haría relacionado con algo del tiempo…
+    // o si la montaña rusa fuera más bien como un timeline, y va recorriendo diferentes etapas".
+    // Cada poste es una etapa con su nombre y lo que queda por pagar, así que la bajada deja de
+    // ser una línea bonita y pasa a ser una cuenta: en el mes 1 debes $3,000 y en el 12 debes $0.
+    const falta = Math.round(3000 * (1 - i / (N - 1)) / 50) * 50;
+    const palo = rbox(.10, 1.75, .10, .03, clay2('#8E4231', .7));
+    palo.position.set(CX(i), h + .90, .2); palo.material.transparent = true; w.scene.add(palo);
+    const sig = L.label3d(`MES ${i + 1}\n$${falta.toLocaleString('en-US')}`, 1.7, 1.0,
+      { bg: '#F4F1E8', ink: '#0A0A0A', font: '800 82px Unbounded' });
+    sig.position.set(CX(i), h + 2.25, .2); sig.material.transparent = true; w.scene.add(sig);
+    w.señales = w.señales || []; w.señales.push({ sig, palo, x: CX(i) });
+    // y la marca en el suelo: el eje del tiempo, que es lo que vuelve la bajada un calendario
+    const tick = rbox(.22, .05, 2.6, .02, clay2('#4A443B', .8));
+    tick.position.set(CX(i), .06, 0); w.scene.add(tick);
+    // el mes pintado en el suelo, en claro: en gris oscuro sobre la explanada no se leía
+    const mes = L.label3d(['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][i],
+      2.4, .9, { bg: null, ink: '#E8E4D2', font: '800 104px Unbounded' });
+    mes.rotation.x = -Math.PI / 2; mes.position.set(CX(i), .10, 2.9); w.scene.add(mes);
   }
+  // la cinta del eje del tiempo, de punta a punta por el suelo
+  const eje = rbox(X1 - X0 + 4, .06, .34, .02, clay2('#4A443B', .85));
+  eje.position.set((X0 + X1) / 2, .05, 1.3); w.scene.add(eje);
   // el riel: segmentos que unen los topes de los postes, sin huecos
   w.riel = [];
   for (let i = 0; i < N - 1; i++) {
@@ -510,21 +546,44 @@ export function coaster(L) {
   const batea = rbox(2.6, 1.15, 1.7, .22, clay2('#C7A317', .5, .4)); batea.position.y = .74; w.carro.add(batea);
   const nariz = mesh(new THREE.SphereGeometry(.62, 16, 12), clay2('#A8503A', .5, .3));
   nariz.position.set(1.42, .78, 0); nariz.scale.set(.8, 1, 1); w.carro.add(nariz);
+  w.ruedas = [];
   [-1, 1].forEach(sz => [-.8, .8].forEach(sx => {
     const ru = mesh(new THREE.CylinderGeometry(.3, .3, .18, 14), clay2('#2E2A24', .6));
-    ru.rotation.x = Math.PI / 2; ru.position.set(sx, .24, sz * .78); w.carro.add(ru); }));
+    ru.rotation.x = Math.PI / 2; ru.position.set(sx, .24, sz * .78); w.carro.add(ru); w.ruedas.push(ru); }));
+  // un rayo en cada rueda: sin él la rueda gira y no se nota, y era medio argumento de JP para
+  // decir que el carrito no avanzaba
+  w.ruedas.forEach(ru => { const ra = rbox(.52, .05, .05, .02, clay2('#C7A317', .5));
+    ra.rotation.x = Math.PI / 2; ru.add(ra); });
   w.carro.name = 'carrito';
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
-  w.carro.add(w.per); w.per.position.set(-.1, 1.30, 0);   // SENTADO en el borde de la batea, no dentro
+  // SENTADO DENTRO, no encima: la batea va de .165 a 1.315 de alto, así que con el origen en .62
+  // la cadera cae en .94 —dentro— y el torso y la cabeza asoman por encima del borde. Antes estaba
+  // a 1.30, o sea justo sobre el filo, y en el cuadro 238 se le veía flotando detrás del carro.
+  // La postura `sit: 1` se la pone cada escena, igual que al público del aula.
+  w.carro.add(w.per); w.per.position.set(-.15, .62, 0);
   w.__solidos = [w.carro];
 
   // posición sobre la curva, 0..N-1. El carrito se inclina con la pendiente: nunca flota.
+  // `u` 0..N-1 sobre la curva. Además de colocar el carrito deja en `w.u`, `w.mes` y `w.falta` en
+  // qué etapa va, que es lo que lee el marcador fijo de pantalla: el dato que dice la voz tiene
+  // que estar en el cuadro (regla 3 de JP), y aquí el dato es cuánto te queda por pagar.
   w.recorre = (u) => {
     const uu = Math.max(0, Math.min(N - 1.0001, u));
     const i = Math.floor(uu), f = uu - i, j = Math.min(N - 1, i + 1);
     const x = CX(i) + (CX(j) - CX(i)) * f, y = CY(i) + (CY(j) - CY(i)) * f;
     w.carro.position.set(x, y + .12, 0);
     w.carro.rotation.z = Math.atan2(CY(j) - CY(i), CX(j) - CX(i));
+    w.u = uu; w.mes = Math.min(N, i + 1);
+    w.falta = Math.round(3000 * (1 - uu / (N - 1)) / 50) * 50;
+    w.ruedas.forEach(ru => { ru.rotation.y = -x * 3.3; });
+    // SOLO SE VEN LAS ESTACIONES CERCANAS. Las doce a la vez cruzaban por detrás de la columna de
+    // texto y chocaban con el titular; además, doce carteles legibles a la vez no es un timeline,
+    // es un muro de letreros. A 7 unidades empieza a aparecer y a 13 ya se fue.
+    (w.señales || []).forEach(S => {
+      const a = Math.max(0, Math.min(1, (13 - Math.abs(S.x - x)) / 6));
+      S.sig.material.opacity = a; S.sig.visible = a > .02;
+      S.palo.material.opacity = a; S.palo.visible = a > .02;
+    });
     return { x, y };
   };
   w.vive = (t, q) => { w.cieloVive(t); w.ciudadVive(t); };

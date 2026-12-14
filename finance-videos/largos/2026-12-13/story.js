@@ -25,7 +25,7 @@ import TARJETA from '../../videos/2026-12-10-TARJETA-historia/story.js';
 import { aula, coaster, mercado, cajero } from './mundos.js';
 import {
   NEGRO, ARENA, MOSTAZA, MUSGO, TERRA, COL, COLW,
-  zona, placa, head, sub, cifra, chip, tabla, consejo, fuente, supuesto,
+  zona, placa, head, sub, cifra, chip, tabla, consejo, fuente, supuesto, marcador,
   dona, columnas, calendario, formula, balanza,
 } from './rotulos.js';
 
@@ -535,9 +535,19 @@ scenes.push(
 // Es la única gráfica que NO vive en un pizarrón, porque el personaje la recorre: la excepción que
 // JP nombró (la escena de SpaceX con los carritos). El mundo la declara con `w.graficaMundo`.
 // ════════════════════════════════════════════════════════════════════════════════════════════════
-function camCoaster(w, u, { ancho = 30 } = {}) {
-  const pos = w.recorre(u);
-  encuadra(w, { cx: 0, yBot: 0, yTop: 15, ancho, texto: .34, cz: 0, tilt: 1.0 });
+// LA CÁMARA VIAJA CON EL CARRITO (14 dic 2026).
+// JP: "no sé si sí está avanzando el carrito, pareciera que no está avanzando". Y no lo parecía:
+// `encuadra` plantaba la cámara fija a 30 unidades, con los 52 de riel dentro del cuadro, así que
+// el carrito recorría la pantalla entera moviéndose cuatro píxeles por cuadro. Es el mismo error
+// que el video de SpaceX ya tenía resuelto: ahí la cámara se pega al carro
+// (`look(w.cam, [c.x - 4.5, c.y + 5, 26], [c.x + 2, c.y + 4, 0])`) y por eso se siente la subida.
+// Aquí se ven 17 unidades de riel —tres o cuatro estaciones— y el fondo corre por detrás.
+function camCoaster(w, { ancho = 17 } = {}) {
+  const d = ancho / (.953 * (1 - .34));            // 27.0 con el ancho de siempre
+  const c = w.carro.position;
+  const cx = c.x - .953 * d * .34 / 2;             // el carrito al 67% del cuadro: texto a la izquierda
+  const cy = c.y * .72 + 3.04;                     // sigue la bajada con retardo: el horizonte no salta
+  cam(w, [cx, cy, d], [cx, cy, 0]);
 }
 
 scenes.push(
@@ -547,13 +557,14 @@ scenes.push(
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
       w.recorre(mix(0, 1.1, L.eio(L.seg(p, .30, .95))));
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)), head: [.06, .1, 0],
-        armR: [1.1, .4, 1.3], armL: [1.0, -.4, 1.2], bob: Math.sin(t * 2.2) * .03, smile: .42 });
-      camCoaster(w, 0);
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 3)), head: [.06, .1, 0],
+        armR: [1.1, .4, 1.3], armL: [1.0, -.4, 1.2], bob: -.2 + Math.sin(t * 2.2) * .03, smile: .42 });
+      camCoaster(w);
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
       head(L, 'Lo primero', ['Tiempo.', 'Y a meses, se estira.'], L.seg(p, .06, .60), NEGRO, MOSTAZA, 1);
+      marcador(L, `Mes ${w.mes} de 12`, '$' + w.falta.toLocaleString('en-US'), L.seg(p, .28, .50));
     } },
 
   { id: 'doce', world: 'coaster', d: 9, sfx: [[.30, 'coins', .55, .4]],
@@ -562,14 +573,15 @@ scenes.push(
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
       w.recorre(mix(1.1, 7.5, L.eio(L.seg(p, .08, .95))));
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)), head: [.04, .08, 0],
-        armR: [1.2, .45, 1.35], armL: [1.1, -.45, 1.25], bob: Math.sin(t * 2.6) * .035, smile: .46 });
-      camCoaster(w, 0);
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 3)), head: [.04, .08, 0],
+        armR: [1.2, .45, 1.35], armL: [1.1, -.45, 1.25], bob: -.2 + Math.sin(t * 2.6) * .035, smile: .46 });
+      camCoaster(w);
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
       head(L, 'A 12 meses', ['12 pagos', 'de $250'], L.seg(p, .04, .50), NEGRO, MOSTAZA, 1);
       sub(L, 'Sin un peso de interés encima.', 560, L.seg(p, .46, .84), MUSGO);
+      marcador(L, `Mes ${w.mes} de 12`, '$' + w.falta.toLocaleString('en-US'), 1);
       supuesto(L, 'Supone $3,000 a 12 meses sin intereses', L.seg(p, .5, .85));
     } },
 
@@ -579,13 +591,14 @@ scenes.push(
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
       w.recorre(mix(7.5, 11, L.eio(L.seg(p, .05, .9))));
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)), head: [.02, .04, 0],
-        armR: [.8, .3, 1.0], armL: [.7, -.3, .9], bob: Math.sin(t * 2.0) * .02, smile: .4 });
-      camCoaster(w, 0);
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 3)), head: [.02, .04, 0],
+        armR: [.8, .3, 1.0], armL: [.7, -.3, .9], bob: -.2 + Math.sin(t * 2.0) * .02, smile: .4 });
+      camCoaster(w);
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
       head(L, 'Lo mismo', ['No pagas de más.', 'Pagas repartido.'], L.seg(p, .04, .56), NEGRO, MUSGO, 1);
+      marcador(L, `Mes ${w.mes} de 12`, '$' + w.falta.toLocaleString('en-US'), 1);
       cifra(L, '$3,000', L.seg(p, .46, .86), NEGRO, 'Lo mismo que de contado', 1430, 300);
     } },
 );

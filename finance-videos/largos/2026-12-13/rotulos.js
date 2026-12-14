@@ -61,7 +61,7 @@ export function placa(L, y0, y1, k = 1, { x = COL - 36, an = COLW + 76 } = {}) {
   const C = L.C;
   C.save(); C.globalAlpha *= Math.min(1, k * 2.2);
   C.beginPath(); C.roundRect(x, y0, an, y1 - y0, 22);
-  C.fillStyle = 'rgba(235,230,186,.93)'; C.fill();
+  C.fillStyle = 'rgba(235,230,186,.985)'; C.fill();   // .93 dejaba ver los carteles de la montaña rusa por detrás
   C.lineWidth = 3; C.strokeStyle = 'rgba(10,10,10,.14)'; C.stroke();
   C.restore();
 }
@@ -125,8 +125,13 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
     L.C.save(); L.C.font = `800 ${s}px ${L.F.d}`;
     while (L.C.measureText(ln).width > ANCHO() && s > 24) { s *= Math.min(.94, ANCHO() / L.C.measureText(ln).width); L.C.font = `800 ${s | 0}px ${L.F.d}`; }
     L.C.restore();
+    // EL DELINEADO NEGRO ES SOLO PARA EL ORO. JP, 13 dic: "las letras amarillas… el delineado
+    // tiene que ser negro", y lo apliqué a todo acento. Sobre la placa arena, un musgo oscuro con
+    // 9 px de contorno negro se vuelve una mancha: en el cuadro 246 "Pagas repartido." no se leía.
+    // Un acento oscuro sobre fondo claro no necesita despegarse de nada.
+    const esOro = (i === acentoEn) && String(acento).toLowerCase() === MOSTAZA.toLowerCase();
     L.rise(ln, X(), base + i * 76, kk,
-      { f: L.F.d, w: 800, s: Math.round(s), c: i === acentoEn ? acento : ink, borde: i === acentoEn ? NEGRO : ARENA });
+      { f: L.F.d, w: 800, s: Math.round(s), c: i === acentoEn ? acento : ink, borde: esOro ? NEGRO : ARENA });
   });
 }
 
@@ -247,6 +252,24 @@ export function consejo(L, w, s, signo, k, { nota = null } = {}) {
   L.txt(s, COL + size * 1.35, y0, { f: L.F.d, w: 800, s: Math.round(size), c: NEGRO, borde: ARENA });
   if (nota) L.txt(nota, COL, y0 + size * .92, { s: 30, c: NEGRO, a: .84, borde: ARENA });
   C.restore();
+}
+
+// ── EL MARCADOR FIJO, arriba a la derecha.
+// JP, 14 dic 2026, sobre la montaña rusa: "yo lo haría relacionado con algo del tiempo… y va
+// recorriendo diferentes etapas". Un carrito que baja no dice en qué etapa va; esto sí, y además
+// cumple la regla 3: el número que dice la voz está en pantalla mientras lo dice.
+// Se queda quieto mientras la cámara viaja, que es lo que lo vuelve un marcador y no un rótulo.
+export function marcador(L, arriba, abajo, k = 1) {
+  if (k <= 0) return;
+  const C = L.C, x = 1860, y = 150, an = 420, al = 132;
+  C.save(); C.globalAlpha *= Math.min(1, k * 2.4);
+  C.beginPath(); C.roundRect(x - an, y, an, al, 20);
+  C.fillStyle = 'rgba(235,230,186,.95)'; C.fill();
+  C.lineWidth = 3; C.strokeStyle = 'rgba(10,10,10,.16)'; C.stroke();
+  C.fillStyle = MOSTAZA; C.fillRect(x - an + 24, y + 30, 40, 4);
+  C.restore();
+  L.txt(String(arriba).toUpperCase(), x - an + 24, y + 62, { s: 26, ls: 3, c: NEGRO, a: .78 * k, borde: ARENA });
+  L.txt(String(abajo), x - 24, y + 112, { f: L.F.d, w: 800, s: 44, c: NEGRO, al: 'right', a: k, borde: ARENA });
 }
 
 // ── la firma de pantalla y el supuesto, siempre abajo y siempre legibles
