@@ -48,6 +48,71 @@ function encuadra(w, { cx, yBot, yTop, ancho, aire = 1.15, texto = .36, tilt = 0
   return d;
 }
 
+// ---------------------------------------------------------------- LA SALA, ABIERTA (14 dic 2026)
+// Las tres cosas que JP marcó de la sala VIP, en una sola envoltura, sin tocar el story.js del
+// short, que sigue sirviendo al video ya publicado:
+//
+//  · "hay un personaje con camisa amarilla que está traspasando la pared, literal. Lo mismo con el
+//    avión". Los dos muros laterales son cajas de .4 × 16 × 22 en x ±9.6, y los aviones vuelan de
+//    x -24 a 24 en z -11.9, o sea DENTRO de la franja que ocupan los muros. En vertical nunca se
+//    vio porque el cuadro era más estrecho; en 16:9 el cuadro es 3.16 veces más ancho y los muros
+//    entran. Esa es la causa de los dos defectos, y es la misma.
+//  · "La otra sala VIP me había gustado mucho más, era más amplia, no habían paredes… quitar las
+//    paredes de los lados". Fuera los dos muros.
+//  · "que se vea el cielo azul con nubes pasando los aviones, pero que se vea a lo lejos". El
+//    `aclara` dejaba el ventanal lavado, casi blanco; se repinta en azul y los aviones se van al
+//    fondo, más chicos.
+function salaAbierta(fab) {
+  return (L) => {
+    const w = fab(L);
+    // 1 · fuera los muros laterales (se reconocen por su sitio: x ±9.6, 16 de alto)
+    w.scene.children.slice().forEach(o => {
+      const g = o.geometry && o.geometry.parameters;
+      if (g && Math.abs(Math.abs(o.position.x) - 9.6) < .1 && g.height === 16) w.scene.remove(o);
+    });
+    // 2 · el protagonista, SENTADO en el sofá. Estaba DE PIE SOBRE EL COJÍN: la postura `sit` no
+    //     aparecía en ninguna de las 44 escenas del largo. El cojín está a .88, y con sit la cadera
+    //     queda a origen + .52 - .20. A .56 se hundía en el sofá; a .80 se apoya en el cojín.
+    w.per.position.set(-1.55, .62, -1.05);
+    w.per.rotation.y = .10;
+    // 3 · los aviones, al fondo y dentro del ventanal
+    const ventanal0 = w.ventanal;
+    w.ventanal = (t) => {
+      ventanal0(t);
+      w.aviones.forEach((a, i) => {
+        const ph = ((t * .5 + i * 3.5) % 7) / 7;
+        // DELANTE del lienzo del cielo, que está en z -12.6: a -16.5 los aviones quedaban detrás
+        // y no se veía ninguno. Y chicos, para que se lean lejos, como pidió JP.
+        a.position.set(-15 + 30 * ph, 5.4 + i * 1.5, -12.3);
+        a.scale.setScalar(.56);
+        a.rotation.z = .13;          // morro arriba: se lee despegando, no flotando de lado
+      });
+      // 4 · y el cielo en AZUL, con sus nubes, que es lo que pidió JP. El `aclara` sube la luz de
+      //     todo el mundo y dejaba el ventanal casi blanco.
+      w.cielo.userData.pinta((g, W2, H2) => {
+        const gr = g.createLinearGradient(0, 0, 0, H2);
+        gr.addColorStop(0, '#5E9BD6'); gr.addColorStop(.55, '#9CC6E8'); gr.addColorStop(.86, '#CFE0F2');
+        gr.addColorStop(.87, '#A9A68C'); gr.addColorStop(1, '#8E8B74');     // la pista, abajo del todo
+        g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
+        g.fillStyle = 'rgba(255,255,255,.62)';
+        for (let i = 0; i < 7; i++) {
+          const x = ((t * 6 + i * 128) % (W2 + 240)) - 120, y = H2 * (.12 + (i % 3) * .09);
+          g.beginPath(); g.ellipse(x, y, 58 + (i % 3) * 24, 17 + (i % 2) * 6, 0, 0, 7); g.fill();
+          g.beginPath(); g.ellipse(x + 34, y - 9, 34, 13, 0, 0, 7); g.fill();
+        }
+      });
+    };
+    // 5 · nadie cruza por delante: los transeúntes se van a su carril del fondo
+    const trans0 = w.transeuntes;
+    w.transeuntes = (t, q) => { trans0(t, q); w.pasa.forEach(([a, m], i) => {
+      a.position.z = -6.4 - i * .9; m.position.z = -6.4 - i * .9;
+      // |x| < 6.5: más allá se metían dentro de la lámpara de pie de la derecha
+      a.position.x = Math.max(-6.5, Math.min(6.5, a.position.x));
+      m.position.x = a.position.x + (i === 1 ? -.62 : .62); }); };
+    return w;
+  };
+}
+
 // ---------------------------------------------------------------- mundos importados, en la luz del canal
 // Los story.js originales siguen sirviendo a los videos ya publicados: esto trabaja sobre el objeto
 // que devuelve la fábrica, sin tocarlos. JP, 13 dic: "la escena inicial está poco iluminada".
@@ -55,6 +120,10 @@ function aclara(fab, { cielo = '#E6E1BB', niebla = '#DCD5AC', luz = 1.9, hemi = 
   return (L) => {
     const w = fab(L);
     if (w.scene.background && w.scene.background.set) w.scene.background.set(cielo);
+    // DECLARAR LA PARED. El QC avisaba "el mundo no declara piso o pared: no pude medir el
+    // contraste" en tienda y sala, o sea que en dos mundos de seis nadie estaba comprobando si el
+    // texto se lee sobre el fondo. Un aviso que sale siempre deja de ser un aviso.
+    if (!w.pared) w.pared = { material: { color: new L.THREE.Color(cielo) } };
     if (w.scene.fog) w.scene.fog.color.set(niebla);
     w.scene.traverse(o => {
       if (!o.isLight) return;
@@ -71,7 +140,7 @@ const worlds = {
   tienda: aclara(TARJETA.worlds.tienda, { luz: 2.4, hemi: 2.1 }),
   aula,
   coaster,
-  sala: aclara(TARJETA.worlds.sala, { luz: 1.8, hemi: 1.5 }),
+  sala: salaAbierta(aclara(TARJETA.worlds.sala, { luz: 1.8, hemi: 1.5 })),
   mercado,
   cajero,
 };
@@ -624,8 +693,8 @@ scenes.push(
       enSala(w, t, q, L);
       w.pantallas(L.seg(p, .10, .40), L.seg(p, .40, .70));
       w.rotulos(L.seg(p, .20, .60), 0);
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.06, 0],
-        armR: [.5, .22, .9], armL: [.24, -.16, .5], bob: Math.sin(t * 1.7) * .02, smile: .36 });
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.06, 0],
+        armR: [.5, .22, .9], armL: [.24, -.16, .5], bob: -.2 + Math.sin(t * 1.7) * .02, smile: .36 });
       encuadra(w, { cx: 1.2, yBot: .4, yTop: 4.4, ancho: 9.5, cz: 1.0, tilt: .4 });
     },
     overlay(lt, t, L, s, w) {
@@ -641,8 +710,8 @@ scenes.push(
       const p = P(lt, this), q = L.on2(t);
       enSala(w, t, q, L);
       w.pantallas(1, 1); w.rotulos(1, L.seg(p, .20, .60));
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, -.1, 0],
-        armR: [.7, .34, 1.2], armL: [.3, -.2, .6], bob: Math.sin(t * 1.9) * .025, smile: .44 });
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.08, -.1, 0],
+        armR: [.7, .34, 1.2], armL: [.3, -.2, .6], bob: -.2 + Math.sin(t * 1.9) * .025, smile: .44 });
       encuadra(w, { cx: 1.2, yBot: .4, yTop: 4.6, ancho: 10, cz: 1.0, tilt: .45 });
     },
     overlay(lt, t, L, s, w) {
@@ -656,8 +725,8 @@ scenes.push(
       const p = P(lt, this), q = L.on2(t);
       enSala(w, t, q, L);
       w.pantallas(1, 1); w.rotulos(1, 1);
-      L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.04, 0],
-        armR: [.6, .3, 1.1], armL: [.3, -.18, .6], bob: Math.sin(t * 1.8) * .02, smile: .4 });
+      L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.04, 0],
+        armR: [.6, .3, 1.1], armL: [.3, -.18, .6], bob: -.2 + Math.sin(t * 1.8) * .02, smile: .4 });
       encuadra(w, { cx: 1.2, yBot: .4, yTop: 4.6, ancho: 10, cz: 1.0, tilt: .45 });
     },
     overlay(lt, t, L, s, w) {
