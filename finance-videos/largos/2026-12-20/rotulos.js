@@ -92,8 +92,11 @@ export function kicker(L, s, y, k, ink = NEGRO) {
 // ── el titular, en una o varias líneas. Se mide: si no cabe a lo ancho de la zona, encoge.
 export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn = -1, y0 = 376) {
   if (k <= 0) return;
-  const yTop = (Z ? Z.y0 : y0 - 76) - 10, yBot = (Z ? Z.y0 : y0) + lineas.length * 76 + 16;
-  placa(L, yTop, yBot, k);
+  // SIN PLACA (JP, 14 dic 2026): "todos los callouts son los que deben de estar en cuadros. Los
+  // títulos y subtítulos, no… como ya estaban antes, sin ningún cuadro de fondo ni nada". La placa
+  // se quedó donde hacía falta de verdad —`cifra`, `chip`, `consejo`, los callouts—, que es donde
+  // JP había señalado el número partido entre dos fondos. Lo que sostiene al título ahora es su
+  // contorno, que ya lo lleva siempre fuera del pizarrón.
   if (kick) kicker(L, kick, Z ? Z.y0 - 18 : 300, L.seg(k, 0, .4), ink);
 
   if (Z) {
@@ -163,7 +166,7 @@ export function sub(L, s, y, k, col = NEGRO, size = 34) {
     Z.caja('sub', B.x0, yy - size, B.an * .9, size + 12);
     return;
   }
-  placa(L, y - size - 12, y + 18, k);
+  // sin placa, igual que el título (JP, 14 dic 2026). El contorno es lo que lo despega del fondo.
   L.txt(s, X(), y, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO });
 }
 

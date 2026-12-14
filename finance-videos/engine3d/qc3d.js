@@ -70,15 +70,16 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
   const porMundo = {};
   escenas.forEach(s => { porMundo[s.world] = (porMundo[s.world] || 0) + 1; });
   Object.entries(porMundo).forEach(([w, n]) => {
-    // QC-G (14 dic 2026): esto era un AVISO y salió en las cuatro pasadas del largo de tarjetas
-    // —"el mundo aula se lleva 24 de 44 escenas"— y se dejó pasar como ruido de fondo cuatro veces.
-    // JP lo vio al primer visionado: "llevas 2 minutos con la misma escena, solamente diciendo
-    // distintas cosas". Tenía razón y era el defecto principal del video, así que es un ERROR.
+    // QC-G (14 dic 2026). Primero puse esto como ERROR por encima del 35% del metraje, y estaba
+    // mal planteado: JP dijo literalmente "sí que sea en el mismo mundo, que es importante, pero
+    // que sean escenas distintas". Lo que le molesta no es volver al aula, es ver la MISMA TOMA.
+    // Así que el reparto por mundo informa, y lo que falla de verdad —la toma repetida— se mide
+    // abajo, en la gramática de plano.
     const seg = escenas.filter(e => e.world === w).reduce((a, e) => a + (e.t1 - e.t0), 0);
     const total = escenas.reduce((a, e) => a + (e.t1 - e.t0), 0) || 1;
     if (seg > total * .35)
-      err('mundos', `el mundo "${w}" se lleva ${n} de ${escenas.length} escenas y ${Math.round(seg)} s de ${Math.round(total)} ` +
-        `(el ${Math.round(seg * 100 / total)}% del video, máximo 35%). Se va a sentir la misma escena repetida`);
+      avi('mundos', `el mundo "${w}" se lleva ${n} de ${escenas.length} escenas y ${Math.round(seg)} s de ${Math.round(total)} ` +
+        `(el ${Math.round(seg * 100 / total)}% del video). No es defecto por sí solo, pero exige que las tomas cambien de verdad`);
   });
 
   // ───────────────────────────────────────────── 7 · piso y pared de colores distintos
@@ -272,12 +273,24 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         }
         const bu = bultos.map(b => {
           const v = new THREE.Vector3(); b.o.getWorldPosition(v);
-          let cerca = 99;
+          let cerca = 99, mirado = false;
           piezas.forEach(p => { if (!p.act) return;
             const q = new THREE.Vector3(); p.o.getWorldPosition(q);
-            cerca = Math.min(cerca, Math.hypot(q.x - v.x, q.z - v.z)); });
+            cerca = Math.min(cerca, Math.hypot(q.x - v.x, q.z - v.z));
+            // La regla que dio JP el 14 dic 2026: un objeto que se mueve, o alguien lo lleva, o
+            // alguien lo está viendo. Un bote que se cae del mostrador y rueda es un gag mientras
+            // la cajera lo siga con la vista; sin nadie mirándolo es un fallo. Así que mirar
+            // cuenta como causa, igual que llevar.
+            const hd = p.o.userData && p.o.userData.head;
+            if (!hd || mirado) return;
+            const o = new THREE.Vector3(); hd.getWorldPosition(o);
+            if (o.distanceTo(v) > 8) return;
+            const qt = new THREE.Quaternion(); hd.getWorldQuaternion(qt);
+            const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(qt).normalize();
+            if (THREE.MathUtils.radToDeg(dir.angleTo(v.clone().sub(o).normalize())) < 50) mirado = true;
+          });
           return { n: b.n, x: +v.x.toFixed(2), y: +v.y.toFixed(2), z: +v.z.toFixed(2),
-                   vis: vivo(b.o), cerca: +cerca.toFixed(2) };
+                   vis: vivo(b.o), cerca: +cerca.toFixed(2), mirado };
         });
         cuadros.push({ t: +t.toFixed(2), n: piezas.length, choques, bu,
           pos: piezas.map(p => { const v = new THREE.Vector3(); p.o.getWorldPosition(v);
@@ -328,12 +341,12 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         b.forEach((x, i) => {
           const y = a[i]; if (!y || !x.vis || !y.vis) return;
           const d = Math.hypot(x.x - y.x, x.z - y.z);
-          if (d > .10 && x.cerca > 2.0 && x.y < 1.6)
+          if (d > .10 && x.cerca > 2.0 && x.y < 1.6 && !x.mirado)
             solos.set(x.n, [+d.toFixed(2), x.cerca, bar[k].t]);
         });
       }
       solos.forEach(([d, c, t], n2) =>
-        err('solo', `${N}: "${n2}" se mueve ${d} m en el segundo ${t} sin nadie a menos de ${c} m. Un objeto no se empuja solo: o va pegado a quien lo lleva, o se queda quieto`));
+        err('solo', `${N}: "${n2}" se mueve ${d} m en el segundo ${t} sin nadie a menos de ${c} m y sin nadie mirándolo. Un objeto que se mueve o lo lleva alguien, o alguien lo está viendo`));
     }
 
     // ── 9 · personaje flotando.  JP: "el tipo está flotando en un punto"
@@ -552,7 +565,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
     }
 
     // ── 17 · el tamaño del plano de esta escena (lo mide `geo`); se juzga al final, por parejas
-    if (geo.plano) planos.push({ ...geo.plano, N, world: s.world, i: s.i });
+    if (geo.plano) planos.push({ ...geo.plano, N, world: s.world, i: s.i, t0: s.t0, t1: s.t1 });
 
     // ── 8 · el fondo siempre se mueve.  JP: "siempre tiene que haber movimiento, siempre"
     const B = await muestra(tB);
@@ -566,20 +579,6 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
     }
     const pc = total ? cambian * 100 / total : 0;
     if (pc < U.quieto) err('quieto', `${N}: el fondo está congelado (${pc.toFixed(1)}% del cuadro cambia en 0.4 s, mínimo ${U.quieto}%). Faltan aviones, coches, gente o el pizarrón cambiando`);
-  }
-
-  // ── QC-G bis · cuántas escenas seguidas sin salir del mundo (14 dic 2026)
-  // El largo de tarjetas encadenaba 18 escenas de aula, de 0:47 a 3:44. Seis es ya mucho.
-  {
-    let ini = 0;
-    for (let i = 1; i <= escenas.length; i++) {
-      if (i < escenas.length && escenas[i].world === escenas[ini].world) continue;
-      const n = i - ini, dur = escenas[i - 1].t1 - escenas[ini].t0;
-      if (n > 6)
-        err('mundos', `${n} escenas seguidas en "${escenas[ini].world}" sin salir (de ${(escenas[ini].t0 / 60 | 0)}:${String(Math.round(escenas[ini].t0 % 60)).padStart(2, '0')} a ` +
-          `${(escenas[i - 1].t1 / 60 | 0)}:${String(Math.round(escenas[i - 1].t1 % 60)).padStart(2, '0')}, ${Math.round(dur)} s). Máximo 6: hay que intercalar otra cosa`);
-      ini = i;
-    }
   }
 
   // ───────────────────────────────────────────── 17 · la gramática de plano
@@ -603,8 +602,21 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
   Object.entries(porBloque).forEach(([k, ps]) => {
     if (k === '__ult' || !Array.isArray(ps) || ps.length < 4) return;
     const fam = new Set(ps.map(p => Math.round(p.d / 4) + ':' + Math.round(p.cy / 2)));
-    if (fam.size < 3)
-      err('plano', `el bloque de "${ps[0].world}" (${ps.length} escenas) usa solo ${fam.size} encuadre(s). En un bloque largo van al menos tres familias de plano`);
+    // Tres familias bastaban para un bloque de cuatro escenas, no para uno de dieciocho. JP, sobre
+    // el bloque de aula: "no puedo creer que hasta el minuto 2:30 siga viendo exactamente la misma
+    // escena". Un bloque necesita una toma nueva cada dos escenas y media, o se siente en bucle.
+    const piden = Math.max(3, Math.ceil(ps.length / 2.5));
+    if (fam.size < piden)
+      err('plano', `el bloque de "${ps[0].world}" (${ps.length} escenas, ${Math.round(ps[ps.length - 1].t1 - ps[0].t0)} s) usa solo ` +
+        `${fam.size} familia(s) de plano y necesita ${piden}. Mismo mundo está bien; la misma toma repetida no`);
+    // y nunca tres seguidas con la misma familia
+    let run = 1;
+    for (let i = 1; i < ps.length; i++) {
+      const a = Math.round(ps[i - 1].d / 4) + ':' + Math.round(ps[i - 1].cy / 2);
+      const c = Math.round(ps[i].d / 4) + ':' + Math.round(ps[i].cy / 2);
+      run = (a === c) ? run + 1 : 1;
+      if (run >= 3) { err('plano', `${ps[i].N}: tercera escena seguida con el mismo encuadre en "${ps[i].world}". Máximo dos`); break; }
+    }
   });
 
   await b.close();

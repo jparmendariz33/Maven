@@ -190,6 +190,34 @@ function conLata(fab) {
       lata.rotation.x = lata.position.x * 5.6;           // gira de verdad mientras avanza
       lata.visible = lata.position.x > -6.2;
     };
+    // JP (14 dic 2026): "se cae un producto de la repisa, eso me gustó, pero que un personaje se le
+    // quede viendo cómo se cae y cómo se va moviendo". Tenía razón por partida doble: sin nadie
+    // que la mire, un bote que se cae solo no se lee como un gag, se lee como un fallo. El QC
+    // nuevo lo cantaba igual —"se mueve sin nadie a menos de 3.5 m"— y la regla que JP dio es
+    // justo esa: o alguien lo lleva, o alguien lo está viendo.
+    //
+    // La mira la CAJERA, que es quien tiene el mostrador delante. Se envuelve su pose en vez de
+    // escribirla aparte, porque `tiendaBase` la posa cada cuadro y la sobrescribiría.
+    const caj0 = w.cajera;
+    if (caj0 && w.caja) w.cajera = (t, q) => {
+      caj0(t, q);
+      const c = t % 12;
+      // de 6.2 a 10.5: el último tramo sobre el mostrador, la caída y lo que rueda por el piso
+      if (c < 6.2 || c > 10.5) return;
+      const ent = Math.min(1, (c - 6.2) / .55), sal = Math.min(1, (10.5 - c) / .9);
+      const k = Math.min(ent, sal);
+      const dx = lata.position.x - w.caja.position.x, dz = lata.position.z - w.caja.position.z;
+      // el actor mira a +Z local, así que el giro de cabeza es el ángulo al bote menos el suyo
+      const ang = Math.atan2(dx, dz) - w.caja.rotation.y;
+      const ry = Math.max(-1.1, Math.min(1.1, Math.atan2(Math.sin(ang), Math.cos(ang))));
+      const abajo = lata.position.y < .6 ? .34 : .08;    // cuando ya está en el piso, baja la vista
+      L.pose(w.caja, { walk: null, lid: Math.max(.10, L.blink(q, 23)),
+        head: [abajo * k, ry * k, 0],
+        // sorpresa en el momento del golpe, y luego se queda siguiéndolo
+        brow: (c > 7 && c < 8.4) ? .85 : .25 * k,
+        smile: (c > 7 && c < 8.4) ? -.2 : .3,
+        armL: [.1, .12, .3], armR: [.1, .12, .3], lean: k * .06 });
+    };
     return w;
   };
 }
@@ -246,9 +274,51 @@ function lavadora(L, g) {
 // reasigna el carril: nadie camina más cerca de cámara que el protagonista.
 // z mayor = más cerca de cámara. "Detrás" no es un paso atrás: es el pasillo del fondo, porque a
 // medio camino está el mostrador y ahí el figurante lo traspasaba (se vio en el primer cuadro de v2).
-function detras(w, extras, zLinea, zFondo = -3.2) {
-  (Array.isArray(extras) ? extras : []).forEach(a => { if (a && a.position && a.position.z > zLinea - 1.2) a.position.z = zFondo; });
+// REPARTE a los que cruzan en carriles propios, y se lleva con cada uno lo que carga.
+//
+// Esto antes se llamaba `detras` y hacía otra cosa: cogía a todo extra con z > zLinea - 1.2 y lo
+// aplanaba a z = -3.2. Tres defectos de los que JP marcó el 14 dic 2026 salían de esa línea:
+//
+//  · "hay 3 personas en el fondo que se mezclan, como que se atraviesan entre sí" (segundo 5). Los
+//    tres extras del short van en carriles separados —z 6.55, 7.35 y 4.55—, y los tres pasaban el
+//    filtro, así que acababan en la MISMA z. Sin separación en z solo les quedaba la x, y el que
+//    cruza pasa justo por x -3.9, que es donde está plantado el tercero. Por eso a los 5.2 s dos
+//    cuerpos compartían el 98% de su caja.
+//  · "una caja con rueditas gris que se está moviendo sola" y "una caja que se empieza a mover
+//    solita". `w.mueve` del short SÍ deja el carrito y la bolsa pegados a su dueño; esto corría
+//    después y movía solo a las personas, así que los bultos se quedaban en el carril viejo, a 9.8
+//    y 4.4 m de quien los llevaba. El mismo defecto que JP ya había cazado el 11 dic con la bolsa.
+//  · y de paso mandaba a los tres detrás del mostrador, que es lo que él prohibió el 10 dic.
+//
+// Ahora no se reubica a nadie a mano: se garantiza la separación. Quien se acerque a menos de
+// `minD` de otro se aparta en z, y su bulto se mueve con él.
+function reparte(w, extras, zLinea, { minD = 1.25, bultos = {} } = {}) {
+  const lista = (Array.isArray(extras) ? extras : []).filter(a => a && a.position);
+  const mueveBulto = (a, dz) => {
+    const b = bultos[lista.indexOf(a)];
+    if (b && b.position) b.position.z += dz;
+  };
+  // nadie cruza el carril del protagonista: si alguien se le echa encima, se va al carril de delante
+  lista.forEach(a => {
+    if (Math.abs(a.position.z - zLinea) < .9 && Math.abs(a.position.x - w.per.position.x) < 1.4) {
+      const dz = (zLinea + 1.9) - a.position.z;
+      a.position.z += dz; mueveBulto(a, dz);
+    }
+  });
+  // y nadie se mete dentro de otro: el de más atrás se aparta, para que el de delante no salte
+  for (let i = 0; i < lista.length; i++) for (let j = i + 1; j < lista.length; j++) {
+    const a = lista[i], b = lista[j];
+    const dx = a.position.x - b.position.x, dz = a.position.z - b.position.z;
+    if (Math.hypot(dx, dz) >= minD) continue;
+    const atras = a.position.z < b.position.z ? a : b;
+    const falta = minD - Math.abs(dz);
+    const paso = (atras === a ? -1 : 1) * (falta + .05);
+    atras.position.z += paso; mueveBulto(atras, paso);
+  }
 }
+
+// se mantiene el nombre viejo por si alguna escena lo llama, pero ya no aplana a nadie
+function detras(w, extras, zLinea) { reparte(w, extras, zLinea); }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 // BLOQUE 1 · LA TIENDA (escenas 1–6) · qué es una tarjeta de crédito
@@ -259,8 +329,9 @@ function tiendaBase(w, t, q, L, { giro = 0, debito = 0 } = {}) {
   if (w.ruedaLata) w.ruedaLata(t);   // la lata que se cae del mostrador: el gag de este mundo
   w.pantallas(0, t, 1);
   w.mueve(t, q); w.cajera(t, q);
-  detras(w, w.extras, Z_LINEA_T);
   w.per.position.set(1.08, 0, Z_LINEA_T);
+  // el reparto va DESPUÉS de colocar al protagonista: los carriles se miden contra él
+  reparte(w, w.extras, Z_LINEA_T, { bultos: { 0: w.carrito, 1: w.bolsa } });
   w.per.rotation.y = giro;
   w.tv.forEach(pz => { pz.material.emissiveIntensity *= .42; });
 }
@@ -474,6 +545,32 @@ const PLANOS = {
   // de la cámara. Son 65 s de video que no enseñaban nada de lo que decía la voz.
   // d=25.7 ⇒ ±12.2 de media anchura: el pizarrón mide 14.6 y entra entero con aire a los lados.
   pizarra_lejos: { pos: [-1.6, 7.8, 12.0], tgt: [-1.6, 6.9, -14.66], firma: 'abajo' },
+
+  // ── SEIS TOMAS MÁS DEL AULA (14 dic 2026)
+  // JP, sobre el bloque del aula: "no puedo creer que hasta el minuto 2:30 siga viendo exactamente
+  // la misma escena… como si fuera una película, que hay muchos cambios de toma, pero que cada
+  // toma es muy distinta a la anterior, aunque sea en el mismo contexto". Y antes dejó claro que
+  // el mundo puede repetirse: lo que no puede repetirse es la toma.
+  //
+  // El límite real: 21 de las 24 escenas del aula DIBUJAN en el pizarrón, y el gis se lee mal en
+  // escorzo fuerte. Así que las tomas nuevas se reparten en dos grupos: cuatro frontales con
+  // alturas y distancias distintas de verdad —que es lo que cuenta como familia distinta—, y dos
+  // que solo se usan donde no hay gráfica que leer o donde el dato es una cifra grande.
+  //
+  // Picado suave: el pizarrón se ve entero desde arriba, con la tarima entrando por abajo.
+  pizarra_alta: { pos: [-1.6, 10.9, 9.2], tgt: [-1.6, 8.0, -14.66], firma: 'abajo' },
+  // Escorzo desde la derecha. El pizarrón va de x -9.5 a 6.6: desde x 6.0 se ve en diagonal pero
+  // todavía de cara, porque el objetivo sigue dentro del marco.
+  pizarra_der: { pos: [6.2, 7.1, 8.6], tgt: [-2.4, 6.9, -14.66], firma: 'abajo' },
+  // Escorzo desde la izquierda, simétrico del anterior.
+  pizarra_izq: { pos: [-9.4, 6.9, 7.2], tgt: [-0.8, 6.8, -14.66], firma: 'abajo' },
+  // Sobre el hombro del ponente (está en x 3.2, z -10.5) hacia el pizarrón.
+  hombro: { pos: [5.4, 4.3, -6.0], tgt: [-2.0, 6.4, -14.66], firma: 'abajo' },
+  // Desde la primera fila (está en z -2.0): entran las coronillas en primer término y el aula
+  // se ve desde donde la ve quien está sentado.
+  fila1: { pos: [-1.0, 2.3, -0.6], tgt: [-1.6, 7.0, -14.66], firma: 'abajo' },
+  // El público de cerca, para las caras: es la toma de reacción que JP pidió intercalar.
+  reaccion: { pos: [0.2, 2.9, -6.6], tgt: [0.4, 2.1, 6.0] },
 };
 // qué plano usa cada escena. Repartido a mano, no por hash: dos seguidas nunca repiten, cada
 // bloque abre en general y el ritmo no pasa de 12 s en el mismo encuadre.
@@ -482,13 +579,18 @@ const PLANOS = {
 // donde se dibuja. Las que solo llevan título y cifra pueden ir en `general`, `ponente` o
 // `publico`, donde el rótulo cae a la placa de la columna izquierda. Y dos seguidas no repiten.
 const PLANO_DE = {
-  permiso: 'general', quien_paga: 'ponente', plazo: 'pizarra', limite: 'escribe',
-  compra: 'pizarra', nosale: 'escribe', corte: 'pizarra', limite_pago: 'pizarra_lejos',
-  dias: 'pizarra', totalera: 'escribe', anualidad: 'pizarra', anual_tipos: 'escribe',
-  sobre_que: 'pizarra_lejos', tasa: 'pizarra', tasa_num: 'escribe', faltan: 'publico',
-  cat: 'pizarra', cat_lee: 'ponente',
-  pregunta: 'pizarra_lejos', clasicas: 'pizarra', rango: 'escribe', oro: 'pizarra',
-  platino: 'escribe', trampa: 'pizarra_lejos',
+  // REGLA: una escena que dibuja una gráfica (calendario, columnas, dona, balanza, tabla, dibujo)
+  // va SIEMPRE en un plano FRONTAL al pizarrón, porque el gis en escorzo fuerte no se lee. Las que
+  // solo llevan una cifra grande aguantan el escorzo, y las tres que no dibujan nada —`permiso`,
+  // `quien_paga` y `cat_lee`— son las que pueden irse al público y al hombro del ponente.
+  // Y nunca dos escenas seguidas con el mismo plano (14 dic 2026).
+  permiso: 'general', quien_paga: 'hombro', plazo: 'pizarra', limite: 'escribe',
+  compra: 'pizarra_alta', nosale: 'pizarra_der', corte: 'pizarra', limite_pago: 'pizarra_lejos',
+  dias: 'escribe', totalera: 'pizarra_alta', anualidad: 'pizarra_izq', anual_tipos: 'escribe',
+  sobre_que: 'pizarra_lejos', tasa: 'pizarra_der', tasa_num: 'escribe', faltan: 'reaccion',
+  cat: 'pizarra_alta', cat_lee: 'fila1',
+  pregunta: 'pizarra', clasicas: 'pizarra_lejos', rango: 'escribe', oro: 'pizarra_alta',
+  platino: 'pizarra', trampa: 'pizarra_lejos',
 };
 function camAula(w, { id = '', cerca = 0 } = {}) {
   const nom = PLANO_DE[id] || 'pizarra';
@@ -498,7 +600,8 @@ function camAula(w, { id = '', cerca = 0 } = {}) {
   cam(w, [P.pos[0], P.pos[1], z(P.pos[2], P.tgt[2])], [P.tgt[0], P.tgt[1], P.tgt[2]]);
   // el rótulo va en el pizarrón solo cuando el pizarrón manda en el cuadro; en los demás planos
   // cae a la placa de la columna izquierda, que es lo que la capa de rotulación ya sabe hacer
-  w.__enPizarron = nom === 'pizarra' || nom === 'escribe' || nom === 'pizarra_lejos';
+  w.__enPizarron = ['pizarra', 'escribe', 'pizarra_lejos', 'pizarra_alta',
+                      'pizarra_der', 'pizarra_izq', 'hombro'].includes(nom);
   w.__plano = nom;
   w.firmaAbajo = P.firma === 'abajo';
   return nom;
