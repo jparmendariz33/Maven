@@ -22,10 +22,17 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 | lun 9 nov 2026 · 19:00 | Short reactivo | Nvidia cayó 4.3% mientras las otras 6 grandes tecnológicas subieron: el consejo investiga a su CEO (NVDA; pedido por JP) | `videos/2026-11-09-NVDA/` |
 | mar 10 nov 2026 · 19:00 | Short reactivo | Take-Two, la dueña de GTA, subió 8.3% aunque perdió dinero: preventas de GTA VI "sin precedentes" (TTWO) | `videos/2026-11-10-TTWO/` |
 | vie 13 nov 2026 · 19:00 | Short Análisis + Potencial | Nubank ganó $1,092 M en un trimestre y salió de América Latina (NU) | `videos/2026-11-13-NU/` |
-| **15 dic 2026 16:30 · programado por Claude** | Short educativo | Pagas el mínimo… · https://www.youtube.com/watch?v=-aXxwmHidpo | `videos/2026-12-15-MINIMO/` |
-| **15 dic 2026 19:30 · programado por Claude** | Short educativo | Reportó récord y la acción cayó… · https://www.youtube.com/watch?v=KoChByWpebI | `videos/2026-12-15-RECORD/` |
-| **14 dic 2026 16:30 · programado por Claude** | Short educativo | Qué es un ETF: con $1,000 eres dueño de 500 empresas (66 s, 7 escenas de 8.3–11.2 s, 161 pal/min, voz de IA a velocidad natural) · https://www.youtube.com/watch?v=tyuLEs4uZhw | `videos/2026-12-14-ETF/` |
-| **14 dic 2026 19:30 · programado por Claude** | Short educativo | El dinero quieto: guardas $10,000 diez años y pierdes un tercio (65 s, 7 escenas, 169 pal/min) · https://www.youtube.com/watch?v=0s93aoonTRY | `videos/2026-12-14-INFLACION/` |
+| **15 dic 2026 16:30 · programado por Claude** | Short educativo | Pagas el mínimo… · https://www.youtube.com/watch?v=7NJVHRRCb5I | `videos/2026-12-15-MINIMO/` |
+| **15 dic 2026 19:30 · programado por Claude** | Short educativo | Reportó récord y la acción cayó… · https://www.youtube.com/watch?v=z68F-kKRI8M | `videos/2026-12-15-RECORD/` |
+| **14 dic 2026 16:30 · programado por Claude** | Short educativo | Qué es un ETF: con $1,000 eres dueño de 500 empresas (66 s, 7 escenas de 8.3–11.2 s, 161 pal/min, voz de IA a velocidad natural) · https://www.youtube.com/watch?v=jdZi66baKJ8 | `videos/2026-12-14-ETF/` |
+| **14 dic 2026 19:30 · programado por Claude** | Short educativo | El dinero quieto: guardas $10,000 diez años y pierdes un tercio (65 s, 7 escenas, 169 pal/min) · https://www.youtube.com/watch?v=IEs2HqCn4bA | `videos/2026-12-14-INFLACION/` |
+
+> **14 dic 2026:** las cuatro piezas de arriba se volvieron a renderizar con el motor de la Fase 1
+> (reveals largos, cámara con paneo, columnas hechas del objeto, carrito en la curva, icono vivo en
+> el rótulo) y se reemplazaron en YouTube sin gastar un crédito de voz. Los videos anteriores
+> (`tyuLEs4uZhw`, `0s93aoonTRY`, `-aXxwmHidpo`, `KoChByWpebI`) quedaron **no listados** y sin hora.
+> Dinamismo (mediana · tramos quietos): ETF 1.02/65% → 3.79/21% · inflación 1.43/76% → 3.27/23% ·
+> récord 0.85/68% → 3.04/28% · pago mínimo 0.89/78% → 2.62/31%.
 | jue 12 nov 2026 · 19:00 | Short de contexto | AMD se duplicó en un año y Nvidia se quedó sin fundador (AMD) | `videos/2026-11-12-AMD/` |
 | mié 11 nov 2026 · 19:00 | Short derivado | De cada $100 que le pagas a Apple, casi $28 son ganancia (adelanto del largo; rehecho el 11 nov con JP en 3D y guion nuevo) | `videos/2026-11-11-APPLE/` |
 | sáb 14 nov 2026 · 12:00 | Historia 3D | Steve Jobs: lo sacaron de su propia empresa (Apple) · con la partitura de órgano y piano | `videos/2026-11-14-JOBS-historia/` |

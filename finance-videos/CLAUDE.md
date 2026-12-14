@@ -962,6 +962,34 @@ iconos en movimiento. **No cuenta el texto**, por bien maquetado que esté.
   global, que fue lo que falló a la primera. Y se extrajo en vez de copiarse: un icono arreglado en
   un formato queda arreglado en el otro.
 
+## JP en 3D también se sube a UNA gráfica del short (14 dic 2026)
+
+La regla del 11 nov dice que en un short JP sale **solo en el gancho y el cierre**. La del 20 nov
+dice que **toda gráfica lleva personaje**: escalera si algo crece, carrito si hay una curva. En los
+shorts 2D las dos no se habían cruzado nunca porque el motor 2D no sabía poner a JP en una gráfica.
+Desde la Fase 1 sí sabe, y el conflicto es real. Queda así: **gancho, cierre y UNA escena de
+gráfica**, la de la curva. Tres apariciones, no más: el protagonista sigue siendo el tema.
+Dos cosas que hay que cuidar al ponerlo ahí:
+- `drawHost` se dibuja **fuera** de la transformación de cámara de `drawScene`, así que una gráfica
+  que coloca a JP tiene que convertir sus coordenadas con `camPt(s, t, x, y)`. Si no, el muñeco se
+  despega del carrito en cuanto la cámara deriva.
+- Con el carrito, la caja de la curva sube a `y0 = 930` y JP se dibuja a 200 px. Sin eso le tapaba
+  el subtítulo, que es la regla de que cada cosa tiene su banda.
+
+## Nada cuelga de una Y fija si arriba hay texto de largo variable (14 dic 2026)
+
+La regla de la maquetación lo decía desde el 13 nov y aun así dos encimados salieron el mismo día,
+los dos por lo mismo, y ninguno se veía en la hoja de QA: aparecieron en los **cuadros del MP4**.
+- El antetítulo de `statement` vivía en `y = 520`. Al darle un icono a la escena el bloque de texto
+  **sube** (`vivo ? 660 : 840`), y con tres líneas el título empezaba en 557: el antetítulo quedaba
+  dentro de la primera línea. Ahora cuelga de ella: `max(330, min(520, y0 - size - 54))`.
+- El velo (`scrim`) de una foto a pantalla completa empezaba en `y = 900`, pero con un título de
+  tres líneas el antetítulo cae en 964, o sea **sobre la foto limpia**: gris sobre una sala de
+  bolsa llena de gente, ilegible. Ahora arranca en `top - 170`, encima del primer elemento.
+**Lo que hay que llevarse:** cada vez que una escena gane un elemento nuevo (un icono, una línea más
+de título), hay que mirar qué bloque se movió y qué seguía anclado. Y mirar los cuadros del MP4, no
+la hoja de QA, que es donde los dos se veían perfectos.
+
 ## Cada palabra y cada número necesitan su espacio medido (JP, 11 dic 2026)
 
 *"Hay muchos números y muchas palabras que se transponen con otras. Cada palabra o cada número o
@@ -1331,6 +1359,35 @@ privado y lo hace público a esa hora. O sea que **la hora de publicación no de
 esté despierta a esa hora**: la pieza se produce cuando se puede y se programa para su hora. No hay
 que amarrar las tareas programadas al minuto de publicación.
 Ojo: `unlisted` no se puede programar, y sin `publishAt` el video sale de inmediato.
+
+## Reemplazar un video YA programado cuando vidIQ no puede (14 dic 2026)
+
+La receta del 11 dic (`vidiq_social_post_draft_update` con `replaceScheduled: true`) **falla cuando
+la publicación ya está `completed`**, que es como queda todo lo que se programa con `publishAt`: el
+video ya está en YouTube, privado y con hora. vidIQ contesta
+`temporarilyUnavailable · "YouTube kept its video's publish time"` y no guarda nada.
+Lo que sí funciona, y son dos pasos:
+1. **`vidiq_update_video` con `privacyStatus: "unlisted"`** sobre el video viejo. YouTube no admite
+   hora de publicación en un video no listado, así que la programación se cancela sola. (Poner
+   `private` NO la cancela: un video programado ya es privado con hora.) **Cuesta 5 créditos.**
+2. Post nuevo de cero (`vidiq_social_post_draft_create` + `publish`) con el MP4 nuevo, el mismo
+   título, la misma descripción y el mismo `publishAt`.
+El video viejo se queda no listado, sin hora, accesible solo por liga. **Y el nuevo no hereda las
+etiquetas**: `draft_create` solo pone las que se le manden en `tags`.
+
+## Las herramientas de video de vidIQ cuestan DECENAS de créditos por llamada (14 dic 2026)
+
+El 14 dic a mediodía el saldo pasó de ~200 a **1 crédito**, y no fue nuestra tubería: en ocho horas
+se cargaron `vidiq_compose` tres veces (47 cada una), `vidiq_audio_generate` (25) y un
+`vidiq_voiceover_generate` de 42 — **208 créditos** —, y nada de eso llegó a YouTube. Son las
+herramientas que arman el video dentro de vidIQ, no las que usa este proyecto.
+- **Este canal NO las usa.** El video lo arma `scripts/render.js` con el motor propio, la música sale
+  de `make_audio.py` y lo único que se le compra a vidIQ es la voz: **14 créditos por cada 1,000
+  caracteres**. Una pieza entera cuesta 14.
+- Si una sesión sin el contexto del repo intenta producir un short con `vidiq_compose`, gasta en una
+  pieza lo que aquí cuesta **ocho**. Las tareas programadas que disparan sesiones nuevas tienen que
+  apuntar al repo y a la skill, no a las herramientas de vidIQ.
+- Antes de cualquier llamada que no sea la voz, `vidiq_balance` (gratis) y decirle el costo a JP.
 
 ## La rama `costa-studio-finance` no existe (11 dic 2026)
 
