@@ -32,7 +32,11 @@ import { pizarron, GIS } from './mundos.js';
 
 export const NEGRO = '#0A0A0A', ARENA = '#EBE6BA', MOSTAZA = '#C7A317',
              MUSGO = '#5E6B3A', TERRA = '#A8503A';
-export const COL = 90, COLW = 560;
+// COL ESTABA 6 PX DENTRO DEL MARGEN SEGURO y por eso el QC cantaba "se sale del cuadro 6 px por
+// la izquierda" en CUARENTA rótulos distintos: el margen del 5% de un lienzo de 1920 cae en x 96 y
+// la columna arrancaba en 90. No es que se saliera del cuadro —se veía— pero sí de la zona que
+// cualquier reproductor puede recortar, y cuarenta errores iguales tapaban los que sí importaban.
+export const COL = 102, COLW = 560;
 
 // Sobre el pizarrón se escribe con gis (claro sobre verde); fuera, con tinta sobre placa arena.
 // `tinta(col)` traduce un color de la paleta al gis que le corresponde, para que el significado
@@ -41,6 +45,22 @@ export const COL = 90, COLW = 560;
 const GISDE = { [NEGRO]: GIS.blanco, [ARENA]: GIS.blanco, [MOSTAZA]: GIS.mostaza,
                 [MUSGO]: GIS.musgo, [TERRA]: GIS.terracota };
 const tinta = (col) => Z ? (GISDE[col] || GIS.blanco) : col;
+
+// LA FAMILIA CLARA, para el texto que va SIN PLACA. Cuando JP quitó el cuadro de fondo de títulos y
+// subtítulos (14 dic 2026) se quedaron con la tinta pensada PARA esa placa: negro, y acentos que yo
+// mismo había oscurecido ese mismo día (#37411F, #6E2C1F) justamente porque el fondo arena era claro.
+// Sin placa el fondo es el mundo, que en este video va del mar a medianoche a una pared encalada, y
+// el QC lo midió: "Pagas repartido." 2.0:1, "y las comisiones" 2.2:1, "el próximo domingo" 2.8:1.
+// Un texto oscuro no puede ganar esa pelea en los dos lados. Uno CLARO con contorno NEGRO grueso sí:
+// el relleno lo despega de lo oscuro y el contorno de lo claro, que es la convención del subtítulo de
+// cine. Y son los mismos colores de la misma paleta —la versión en gis—, así que el significado no
+// cambia: mostaza = el dato, terracota = lo que cuesta, musgo = lo que te devuelve.
+const CLARODE = { [NEGRO.toLowerCase()]: ARENA, [ARENA.toLowerCase()]: ARENA,
+                  [MOSTAZA.toLowerCase()]: GIS.mostaza, [MUSGO.toLowerCase()]: GIS.musgo,
+                  [TERRA.toLowerCase()]: GIS.terracota,
+                  '#37411f': GIS.musgo, '#6e2c1f': GIS.terracota };
+const claro = (col) => CLARODE[String(col).toLowerCase()] || col;
+const BW = .19;                 // grosor del contorno de un título sin placa (lib.js: txt → o.bw)
 
 // ── la zona activa del cuadro. La fija cada overlay en su primera línea.
 let Z = null;           // null = columna izquierda sobre placa · objeto = pizarrón del mundo
@@ -82,10 +102,10 @@ export function kicker(L, s, y, k, ink = NEGRO) {
   // en el pizarrón vive en SU banda, no donde lo mande quien llama
   const B = Z ? Z.banda('kicker') : null;
   const x = B ? B.x0 : X(), yy = B ? B.y1 - 10 : y;
-  const col = tinta(ink);
+  const col = Z ? tinta(ink) : claro(ink);
   C.save(); C.globalAlpha *= k; C.fillStyle = col; C.fillRect(x, yy - 11, 46 * L.ex(k), 3);
   if (Z) { Z.tiza(s.toUpperCase(), x + 64, yy, { s: 34, c: col, w: 400 }); Z.caja('kicker', x, yy - 30, Z.an * .7, 38); }
-  else L.txt(s.toUpperCase(), x + 64, yy, { s: 28, ls: 4, c: col, borde: ARENA });
+  else L.txt(s.toUpperCase(), x + 64, yy, { s: 28, ls: 4, c: col, borde: NEGRO, bw: .22 });
   C.restore();
 }
 
@@ -141,6 +161,8 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
     // tiene que ser negro", y lo apliqué a todo acento. Sobre la placa arena, un musgo oscuro con
     // 9 px de contorno negro se vuelve una mancha: en el cuadro 246 "Pagas repartido." no se leía.
     // Un acento oscuro sobre fondo claro no necesita despegarse de nada.
+    // (El bloque de abajo quedó para la historia: describe cómo se vivía CON placa. Lo que manda
+    // ahora es `claro()`, porque sin placa el fondo ya no es arena.)
     const esOro = (i === acentoEn) && String(acento).toLowerCase() === MOSTAZA.toLowerCase();
     // Y el acento se OSCURECE sobre la placa arena. El 13 dic quité el contorno negro del musgo
     // porque hacía mancha, pero el color de marca sin contorno tampoco se leía: el QC midió
@@ -150,8 +172,10 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
     // se queda como está, porque ése sí lleva su delineado negro y con él llega de sobra.
     const ACENTO_PLACA = { '#5e6b3a': '#37411F', '#a8503a': '#6E2C1F' };
     const acentoCol = ACENTO_PLACA[String(acento).toLowerCase()] || acento;
+    void esOro; void acentoCol;
     L.rise(ln, X(), base + i * 76, kk,
-      { f: L.F.d, w: 800, s: Math.round(s), c: i === acentoEn ? acentoCol : ink, borde: esOro ? NEGRO : ARENA });
+      { f: L.F.d, w: 800, s: Math.round(s), tit: true, bw: BW, borde: NEGRO,
+        c: claro(i === acentoEn ? acento : ink) });
   });
 }
 
@@ -167,7 +191,7 @@ export function sub(L, s, y, k, col = NEGRO, size = 34) {
     return;
   }
   // sin placa, igual que el título (JP, 14 dic 2026). El contorno es lo que lo despega del fondo.
-  L.txt(s, X(), y, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO });
+  L.txt(s, X(), y, { s: size, c: claro(col), a: Math.min(1, k * 2), borde: NEGRO, bw: BW, tit: true });
 }
 
 // ── LA CIFRA GRANDE. Antes iba suelta sobre la maqueta a x=1300: ahí es donde se partía entre dos
@@ -349,7 +373,9 @@ export function dosLados(L, izq, der, k = 1, x0 = 960) {
 // Se queda quieto mientras la cámara viaja, que es lo que lo vuelve un marcador y no un rótulo.
 export function marcador(L, arriba, abajo, k = 1) {
   if (k <= 0) return;
-  const C = L.C, x = 1860, y = 150, an = 420, al = 132;
+  // y lo mismo por la derecha: con la placa en 1860 el número salía a 1836, doce píxeles fuera del
+  // margen seguro (1824). Es el "$3,000 / $2,150 / $550 se sale 12 px por la derecha" del QC.
+  const C = L.C, x = 1844, y = 150, an = 420, al = 132;
   C.save(); C.globalAlpha *= Math.min(1, k * 2.4);
   C.beginPath(); C.roundRect(x - an, y, an, al, 20);
   C.fillStyle = 'rgba(235,230,186,.95)'; C.fill();
@@ -363,7 +389,8 @@ export function marcador(L, arriba, abajo, k = 1) {
 // ── la firma de pantalla y el supuesto, siempre abajo y siempre legibles
 export function fuente(L, t, k = 1) {
   if (k <= 0 || !t) return;
-  L.txt('Fuente: ' + t, COL, 1022, { s: 24, c: NEGRO, a: .72 * k, borde: ARENA });
+  // 1022 dejaba la línea 2 px por debajo del margen inferior (1080 - 54 = 1026 es el suelo útil)
+  L.txt('Fuente: ' + t, COL, 1014, { s: 24, c: NEGRO, a: .72 * k, borde: ARENA });
 }
 export function supuesto(L, s, k = 1) {
   if (k <= 0) return;
@@ -386,8 +413,8 @@ export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja 
     // y cy = P.al * .50 eso da P.al * 1.108, es decir 11% POR DEBAJO del suelo de la banda, donde
     // lo recorta `Z.dentro` y donde además cae la línea de `fuente`. El círculo se achica un poco
     // y sube, y el rótulo se acota al borde igual que en `columnas`.
-    const C = L.C, r = Math.min(P.al * .32, P.an * .20);
-    const cx = P.x0 + P.an * .26, cy = P.y0 + P.al * .42;
+    const C = L.C, r = Math.min(P.al * .32, P.an * .17);
+    const cx = P.x0 + P.an * .20, cy = P.y0 + P.al * .44;
     const a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * (pct / 100) * L.ex(Math.min(1, k * 1.4));
     C.save(); C.globalAlpha *= Math.min(1, k * 2);
     // el círculo completo, trazado a pulso con el gis
@@ -406,14 +433,20 @@ export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja 
     // el borde de la porción, marcado
     C.strokeStyle = GIS.musgo; C.lineWidth = 5;
     C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, r, a0, a1); C.closePath(); C.stroke();
-    P.tiza(pct.toFixed(1) + '%', cx, Math.min(P.y0 + P.al * .94, cy + r * 1.52),
-      { f: L.F.g, w: 400, s: Math.round(r * .46), al: 'center', c: GIS.mostaza });
-    const lx = cx + r * 1.45;
+    // EL DATO, A LA DERECHA Y EN GRANDE. En el cuadro de prueba del 140 la dona ocupaba el tercio
+    // izquierdo del pizarrón y los dos tercios de la derecha quedaban en verde liso, con el
+    // porcentaje escondido debajo del círculo en letra pequeña. Es el defecto que JP viene
+    // marcando desde la hoja de QA ("filas enteras de verde") y, de paso, la razón de que el
+    // 57.9% no se leyera. Ahora el círculo es el dibujo y el número es el titular, al lado.
+    const lx = cx + r * 1.55;
+    P.escribe(pct.toFixed(1) + '%', Math.min(1, k * 1.5), lx, P.y0 + P.al * .46,
+      { f: L.F.g, w: 400, s: Math.round(Math.min(P.al * .30, (P.x0 + P.an - lx) * .34)),
+        al: 'left', c: GIS.mostaza });
     leyenda.forEach((s, i) => {
-      const yy = P.y0 + P.al * .36 + i * 62;
+      const yy = P.y0 + P.al * .62 + i * Math.round(P.al * .14);
       C.fillStyle = i === 0 ? GIS.musgo : GIS.blanco; C.globalAlpha *= i === 0 ? 1 : .45;
-      C.fillRect(lx, yy - 22, 30, 30); C.globalAlpha /= i === 0 ? 1 : .45;
-      P.tiza(s, lx + 46, yy, { s: 30, c: GIS.blanco, w: 600 });
+      C.fillRect(lx, yy - 24, 34, 34); C.globalAlpha /= i === 0 ? 1 : .45;
+      P.tiza(s, lx + 52, yy, { s: 34, c: GIS.blanco, w: 600 });
     });
     C.restore();
   });

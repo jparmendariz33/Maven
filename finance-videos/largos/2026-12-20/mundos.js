@@ -662,9 +662,12 @@ export function aula(L) {
     // "público #1" y "pasillo" compartían el 76% en las diez muestras de la escena 9.
     // Ahora va por el pasillo de verdad, el que queda entre la tarima (z -10.5) y la primera fila,
     // con tres metros largos de aire a cada lado.
-    const xp = 15.5 - ((t * 1.6) % 32);
-    w.pasillo.position.set(xp, 0, ZT + 4.4); w.pasillo.rotation.y = -Math.PI / 2;
-    L.pose(w.pasillo, { walk: q * 6.4, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
+    // Iba con `15.5 - ((t * 1.6) % 32)`: cada 20 s reaparecía 31 m a la derecha, dentro de cuadro.
+    // Ahora recorre el pasillo y se regresa (L.vaiven), que además es lo que hace alguien que entra
+    // tarde a una clase, busca sitio y vuelve sobre sus pasos.
+    const V = L.vaiven(t, { radio: 15.5, periodo: 39 });
+    w.pasillo.position.set(V.x, 0, ZT + 4.4); w.pasillo.rotation.y = V.giro;
+    L.pose(w.pasillo, { walk: V.paso, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
   };
   w.habla = (t, q, o = {}) => {
     L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)),
@@ -1143,14 +1146,17 @@ export function mercado(L) {
     w.arboles.forEach(a => { a.rotation.z = Math.sin(t * .9 + a.userData.ph) * .035; });
     w.toldos.forEach((tl, i) => { tl.rotation.z = Math.sin(t * 1.3 + i) * .012; });
     w.gente.forEach(p => {
-      const u = ((t * p.userData.v + p.userData.off) % 44) / 44;
-      let px = p.userData.dir * (-22 + u * 44);
+      // 43 m de brinco cada 40 s, el mayor de todo el video (QC, 14 dic 2026). Mismo remedio.
+      const V = L.vaiven(t, { radio: 21, periodo: 44 / p.userData.v, fase: p.userData.off / 44 });
+      let px = p.userData.dir * V.x;
       // ley 1: nadie ocupa la columna del protagonista. Si el paseo lo lleva ahí, pasa por detrás.
       const dxp = px - w.per.position.x;
       const z = Math.abs(dxp) < 1.6 ? w.per.position.z - 3.2 : p.userData.z;
       p.position.set(px, 0, z);
-      p.rotation.y = p.userData.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-      L.pose(p, { walk: q * 6.2, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
+      // el sentido ya no es fijo: con el vaivén se da la vuelta, así que mira donde camina. Y el
+      // paso sale de la distancia, no del reloj, o en el extremo se quedaría pataleando sin avanzar.
+      p.rotation.y = p.userData.dir > 0 ? V.giro : -V.giro;
+      L.pose(p, { walk: p.userData.dir * V.paso, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
     });
   };
   return w;
@@ -1727,7 +1733,11 @@ export function partido(L) {
     // el asalto: el encapuchado avanza y la víctima tiene las manos arriba
     const av = .5 + Math.sin(t * .9) * .5;
     w.ladron.position.x = 2.6 + av * .5;
-    L.pose(w.ladron, { walk: t * 1.6, amp: .22, lid: .3, smile: -.4, brow: -.4,
+    // JP, 14 dic 2026 (minuto 4:16): "parece que está caminando, pero como que nada más está dando
+    // pasos sin moverse". Literal: `walk: t * 1.6` le daba una zancada por segundo mientras avanzaba
+    // medio metro en toda la escena. El paso sale ahora de la DISTANCIA, no del reloj, así que medio
+    // metro es medio paso —un paso adelante hacia la víctima, que es lo que hace— y no una caminata.
+    L.pose(w.ladron, { walk: (w.ladron.position.x - 2.6) * 4.0, amp: .22, lid: .3, smile: -.4, brow: -.4,
       armR: [1.5, .25, .5], armL: [.3, .1, .7], head: [0, .1, 0] });
     L.pose(w.victima, { walk: null, lid: .08, smile: -.9, brow: -.8,
       armR: [2.30, .10, .60], armL: [2.30, -.10, .60], head: [-.14, -.10, 0] });

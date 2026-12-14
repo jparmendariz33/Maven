@@ -327,6 +327,25 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       // QC-C/D/E · de un instante al siguiente
       const dt = (s.t1 - s.t0) / PASOS;
       const idos = new Set(), nuevos = new Set(), saltos = [], patinan = new Set();
+      // PRIMERA PASADA: el RITMO de cada pieza. Lo que delata un teletransporte no es la distancia
+      // sino la DISCONTINUIDAD: el del pasillo daba 0.5 m entre muestra y muestra y de pronto 30.7.
+      // Medir solo la distancia acusaba también al protagonista montado en la montaña rusa, que
+      // recorre 5 a 8 m entre muestras porque va en un carrito y eso es exactamente lo que debe
+      // hacer. Se compara pues cada paso con la mediana de los pasos de esa misma pieza: ir rápido
+      // de forma sostenida es ir montado en algo; dar un brinco suelto es cambiar de sitio.
+      const pasos = new Map();
+      for (let k = 1; k < bar.length; k++) {
+        const m0 = new Map(bar[k].pos.filter(p => p.act).map(p => [p.id, p]));
+        for (const a of bar[k - 1].pos.filter(p => p.act)) {
+          const b = m0.get(a.id); if (!b) continue;
+          if (!pasos.has(a.id)) pasos.set(a.id, []);
+          pasos.get(a.id).push(Math.hypot(b.x - a.x, b.z - a.z));
+        }
+      }
+      const ritmo = new Map([...pasos].map(([id, ds]) => {
+        const o = ds.slice().sort((x, y) => x - y);
+        return [id, o[Math.floor(o.length / 2)] || 0];
+      }));
       for (let k = 1; k < bar.length; k++) {
         const antes = bar[k - 1].pos.filter(p => p.act), ahora = bar[k].pos.filter(p => p.act);
         const mapa = new Map(ahora.map(p => [p.id, p])), ids = new Set(antes.map(p => p.id));
@@ -336,7 +355,8 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           const b = mapa.get(a.id); if (!b) continue;
           const d = Math.hypot(b.x - a.x, b.z - a.z);
           // nadie anda más de 1.8 m/s ni corriendo; por encima de eso es cambiar de sitio
-          if (d > 1.8 * dt + .25) saltos.push([a.n, +d.toFixed(1), bar[k].t]);
+          const r = ritmo.get(a.id) || 0;
+          if (d > 1.8 * dt + .25 && d > Math.max(.9, r * 4)) saltos.push([a.n, +d.toFixed(1), bar[k].t]);
           if (a.w && b.w && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
         }
       }
@@ -425,7 +445,14 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       // partida entre el mar y la pared se ve mal aunque se lea. Se limita al texto grande, que es
       // de lo que hablaba la nota ("ese número grandote está dividido en dos partes").
       const rango = Math.max(...lums) - Math.min(...lums);
-      if (rango > U.fondos && tx.w > 120 && !tx.cap && tx.size >= 48)
+      // Y NO SE LE APLICA AL TÍTULO (`tit`). El 14 dic 2026 esta regla cantó 22 veces seguidas, todas
+      // sobre títulos de `head`/`sub`, y no había forma de obedecerla: JP acababa de pedir los títulos
+      // "sin ningún cuadro de fondo ni nada", así que un título en la columna izquierda cruza el piso
+      // y la pared quiera uno o no. Exigirle una sola superficie era pedir de vuelta la placa que JP
+      // quitó. Lo que sí se le exige es lo de arriba —que se lea— y por eso ahora va claro con
+      // contorno negro grueso. La cifra grande, que es de lo que hablaba la nota original ("ese
+      // número grandote está dividido en dos partes"), sigue con placa y sigue bajo esta regla.
+      if (rango > U.fondos && tx.w > 120 && !tx.cap && !tx.tit && tx.size >= 48)
         err('fondos', `${et} está partido entre dos fondos distintos (la luminancia detrás va de ${Math.min(...lums).toFixed(0)} a ${Math.max(...lums).toFixed(0)}). Muévelo a una sola superficie`);
 
       // 11 · ningún rótulo encima del personaje.  JP: "cuando tienes todo un espacio al ladito"

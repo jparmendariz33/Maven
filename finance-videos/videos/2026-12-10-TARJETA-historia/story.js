@@ -443,15 +443,22 @@ const worlds = {
     };
     w.mueve = (t, q) => {
       const a = w.extras[0], b = w.extras[1], c = w.extras[2];
-      const xa = -11.5 + ((t * 1.25 + 1.2) % 9);      // carril izquierdo
-      a.position.set(xa, 0, w.zCliente + 3.4); a.rotation.y = Math.PI / 2;
-      L.pose(a, { walk: q * 7.2, amp: .5, lid: Math.max(.12, L.blink(q, 1)), head: [0, -.2, 0], smile: .3 });
+      // Los dos que cruzan daban un brinco al cerrar su ciclo —9 m el del carrito, 27 m el de la
+      // bolsa— y el QC los cazó en el largo del 20 dic ("el que pasa" 25.6 m). Ahora van y vuelven,
+      // que en una tienda es además lo natural: se entra, se recorre el pasillo y se regresa.
+      // El carril se queda a la IZQUIERDA del tercero, que está plantado en x −3.9: con centro −7
+      // y radio 4.5 llegaba a −2.5 y se le echaba encima. De −11.6 a −4.4 deja medio metro largo.
+      const VA = L.vaiven(t, { centro: -8, radio: 3.6, periodo: 14, fase: .13 });
+      const xa = VA.x;                               // carril izquierdo
+      a.position.set(xa, 0, w.zCliente + 3.4); a.rotation.y = VA.giro;
+      L.pose(a, { walk: VA.paso, amp: .5, lid: Math.max(.12, L.blink(q, 1)), head: [0, -.2, 0], smile: .3 });
       w.carrito.position.set(xa - .75, 0, w.zCliente + 3.4); w.carrito.rotation.y = Math.PI / 2;
       // el de la bolsa entra por la izquierda DESDE EL CUADRO 1 y pasa más al frente (JP, 10 dic)
       const Z_BOLSA = w.zCliente + 4.2;
-      const xb = -13.5 + ((t * 1.75) % 27);
-      b.position.set(xb, 0, Z_BOLSA); b.rotation.y = Math.PI / 2;
-      L.pose(b, { walk: q * 7.6, amp: .58, lid: Math.max(.12, L.blink(q, 2)), head: [0, -.16, 0], armR: [.22, .15, .9, 1], smile: .25 });
+      const VB = L.vaiven(t, { radio: 13.5, periodo: 31, fase: .58 });
+      const xb = VB.x;
+      b.position.set(xb, 0, Z_BOLSA); b.rotation.y = VB.giro;
+      L.pose(b, { walk: VB.paso, amp: .58, lid: Math.max(.12, L.blink(q, 2)), head: [0, -.16, 0], armR: [.22, .15, .9, 1], smile: .25 });
       w.bolsa.position.set(xb - .52, .62, Z_BOLSA);
       c.position.set(-3.9, 0, w.zCliente + 1.4); c.rotation.y = Math.PI - .5;
       L.pose(c, { walk: null, lid: Math.max(.12, L.blink(q, 3)), head: [.06, .3, 0], armL: [.15, .1, .5], bob: Math.sin(t * 1.7) * .02, smile: .25 });

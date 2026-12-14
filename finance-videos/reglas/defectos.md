@@ -319,3 +319,71 @@ para cambiarle el slug. Tocar un archivo sin mirar lo que dice es creerle la fec
     escenas y mismo texto. Son dos tuberías distintas (3D y voz) leyendo dos archivos distintos, y nada las ata.
 24. **Un derivado de una versión muerta no se borra: se renombra a `*-vN-banco.*`** y se le deja dentro la nota
     de por qué está ahí. Borrarlo pierde la receta; dejarlo con su nombre bueno hace que alguien lo vuelva a leer.
+
+---
+
+## 14 dic 2026 (tarde) · las 56 notas de JP sobre el animatic, y lo que enseñaron
+
+El animatic del largo de tarjetas se renderizó entero antes de que nadie mirara un cuadro suelto. JP
+lo vio y dictó ~56 notas con su segundo exacto. **Cuatro de los defectos más visibles los había
+metido yo esa misma mañana**, en líneas escritas para arreglar otra cosa. Ese es el patrón que hay
+que romper: un arreglo sin verificar es un defecto nuevo con mejor coartada.
+
+Lo que cada uno enseñó, en un renglón:
+
+### Reglas nuevas (25 a 31)
+
+25. **`rbox` centra el origen de la pieza, no lo pone en la base.** Las ventanas de los 72 edificios
+    iban a `y = 3 + fila * 4` como si el origen fuera el suelo del edificio: en una torre de 20
+    acababan nueve unidades POR ENCIMA del techo, flotando. JP lo vio dos veces ("los vidrios están
+    salidos de los edificios"). Antes de colgar un hijo de una pieza, mirar dónde está su origen.
+26. **`label3d` no medía el texto.** El canvas es de `pw` px de ancho (1024 por defecto) midiera lo
+    que midiera el plano en metros, y el tamaño de letra se escribía a mano en cada llamada: nueve
+    letras a 170 px piden 1100 y ABARROTES se leía "BARROTES". Ya se mide y se reduce solo. **Un
+    rótulo 3D con texto variable se comprueba con un cuadro, siempre.**
+27. **`rbox` es un `ExtrudeGeometry`: su `geometry.parameters` NO tiene `width` ni `height`.** Para
+    reconocer una pieza de un mundo importado y quitarla o moverla hay que **medirla con `Box3`**.
+    Un filtro que lea `g.width` sobre un `rbox` no falla: no hace nada, en silencio.
+28. **Un plano nuevo se verifica con un cuadro ANTES de meterlo en `PLANO_DE`.** El plano `hombro`
+    salía como diez segundos de pizarrón verde vacío, porque el lienzo va de y 4.5 a 11.5 y el
+    ponente, de pie en la tarima, de 1.2 a 3.0: no comparten ni un centímetro de altura y ninguna
+    cámara mete a los dos. Eso no se ve leyendo las coordenadas; se ve en el cuadro.
+29. **Un objeto decorativo nuevo se comprueba contra los CARRILES del mundo.** Las jardineras que
+    puse para cerrar la sala VIP cayeron en el paso de los transeúntes y en el cuadro de prueba
+    salía uno metido dentro de la maceta: el mismo defecto de traspaso que JP marcó en la tienda.
+30. **Un logo oscuro sobre un plástico oscuro no se ve.** El de Amex, azul sobre una tarjeta negra,
+    era invisible. Las tarjetas de verdad llevan el logo sobre un recuadro claro; la maqueta también.
+31. **Un par de ejemplo tiene que demostrar lo que dice la voz.** Mi primer arreglo de la gráfica de
+    "la trampa del sin anualidad" comparaba 217.1% contra 40.2% llamándole "la que sí cobra", y la
+    de 40.2% es la Win de Banregio, que **tampoco cobra anualidad**; encima le colgué un chip de
+    "$1,150" que no salía de ninguna fuente. El par bueno son dos clásicas del mismo cuadro de
+    Banxico: Plata cobra $0 y llega a 217.1%, la Azul de BBVA cobra $748 y se queda en 98.6%.
+    **Antes de dibujar una comparación, comprobar que las dos patas estén en `fuentes.md`.**
+
+### Y la de fondo
+
+**Un cuadro suelto cuesta ~40 segundos y cero créditos; el render entero, 72 minutos.** Las notas de
+JP de este animatic se habrían cazado casi todas con una docena de cuadros repartidos por el video,
+que es media hora de máquina. La hoja de QA (`--qa`) es gratis y da 88 cuadros de golpe: **se mira
+ANTES de pedir el render, no después.**
+
+### 14 dic 2026 (noche) · el informe del QC, leído y aplicado
+
+El QC de la tarde cantó 144 errores. Casi ninguno era un defecto nuevo: eran **siete causas** repetidas
+decenas de veces, y tres ya estaban resueltas antes de leer el informe (el pasillo que traspasaba al
+público, el `clamp` de la sala, y el plano `hombro`). Lo que quedó, con su causa real:
+
+| # | Lo que cantaba el QC | La causa de verdad | Lo que se hizo |
+|---|---|---|---|
+| 32 | 40 rótulos «se sale 6 px por la izquierda» | `COL = 90` y el margen seguro del 5% de 1920 cae en **96**. Los 6 px eran la resta. | `COL = 102`. Un error repetido 40 veces casi siempre es **una constante**, no 40 defectos. |
+| 33 | `$550`, `$2,150`, `$3,000` se salen 12 px por la derecha | el marcador tiene x FIJO en 1860 y escribe en 1836; el margen acaba en 1824. | marcador a 1844. |
+| 34 | 22 títulos «partido entre dos fondos» | Es una regla de COMPOSICIÓN escrita para la **cifra grande con placa**. JP acababa de quitar la placa de los títulos, así que pedirles una sola superficie era pedir la placa de vuelta. | la regla se limita a lo que no es título (`tit`), y queda escrito por qué. **Un QC que pide algo imposible se corrige a él, no al video — pero se dice.** |
+| 35 | «Pagas repartido.» 2.0:1, «y las comisiones» 2.2:1 | ese mismo día yo había **oscurecido** los acentos (#37411F, #6E2C1F) porque el fondo era la placa arena. Sin placa el fondo es el mundo, que va del mar de noche a una pared encalada. | sin placa, **texto CLARO con contorno NEGRO grueso** (`bw .19`): el relleno lo despega de lo oscuro y el contorno de lo claro. Es la convención del subtítulo de cine. |
+| 36 | 22 escenas con saltos de 25 a 43 m | **todos** los figurantes iban con `x = inicio + ((t * v) % largo)`, que al cerrar el ciclo teletransporta. Es la nota de JP «de la nada aparecen los personajes del fondo». | `L.vaiven()` en lib.js: van, frenan, giran parados y vuelven. Y el **paso sale de la distancia, no del reloj**, así nunca patina. |
+| 37 | el protagonista «salta» 5–8 m en la montaña rusa | **falso positivo**: va montado en un carrito y eso es ir rápido, no teletransportarse. | el QC compara cada paso con la **mediana de los pasos de esa misma pieza**: rápido y sostenido = montado en algo; brinco suelto = cambio de sitio. |
+| 38 | la lata «se mueve sin nadie mirándola» en 4 escenas | rodaba 12 s y la cajera solo la miraba 4.3. Ampliar la mirada a 12 s habría sido peor. | la lata **está quieta hasta que alguien la roza** (c<5) y ella voltea cuatro décimas antes. Primero la causa, luego el efecto. |
+| 39 | el ladrón del cajero «patina» | `walk: t * 1.6` le daba una zancada por segundo mientras avanzaba medio metro. Es literal la nota de JP: «nada más está dando pasos sin moverse». | `walk` proporcional a la distancia: medio metro = medio paso. |
+
+**La de fondo, que vale para todo:** antes de arreglar 40 cosas, hay que mirar si son 40 o si son una.
+Y antes de arreglar un error del QC, hay que comprobar si el error es del video o **de la regla**: dos de
+los siete grupos de hoy eran reglas mal puestas, y «arreglar» el video para callarlas lo habría empeorado.

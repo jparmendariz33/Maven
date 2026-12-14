@@ -202,7 +202,7 @@ export function txt(s, x, y, o = {}) {
     // el contraste del contorno contra el fondo, porque un contorno crema sobre fondo crema no
     // salva nada y durante un día entero estuvo sirviendo de amnistía.
     __qc = { s, x: x0, y: y - al * .78, w: an, h: al * 1.05, c: o.c || B.negro, borde: !!o.borde,
-             bordeCol: o.borde || null, size: al, cap: !!o.cap, lum: [] };
+             bordeCol: o.borde || null, size: al, cap: !!o.cap, tit: !!o.tit, lum: [] };
     try {
       const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - al * .3)));
       for (let k = 0; k <= 10; k++) {
@@ -213,11 +213,34 @@ export function txt(s, x, y, o = {}) {
     } catch (e) { __qc.lum = null; }
     window.__QC.txt.push(__qc);
   }
-  if (o.borde) { C.lineJoin = 'round'; C.miterLimit = 2; C.lineWidth = (o.s || 40) * .14; C.strokeStyle = o.borde; C.strokeText(s, x, y); }
+  // `o.bw` sube el grosor del contorno. Por defecto .14, que es lo que llevaba el acento de oro
+  // sobre la placa. Los títulos, que desde el 14 dic 2026 van SIN placa por decisión de JP, piden
+  // más: el contorno es lo único que los separa del mundo 3D, y a .14 un título de 62 px se
+  // deshilacha sobre un fondo movido.
+  if (o.borde) { C.lineJoin = 'round'; C.miterLimit = 2; C.lineWidth = (o.s || 40) * (o.bw || .14); C.strokeStyle = o.borde; C.strokeText(s, x, y); }
   C.fillText(s, x, y);
   C.restore();
 }
 export function tw(s, o) { C.save(); C.font = `${o.it ? 'italic ' : ''}${o.w || 500} ${o.s}px ${o.f || F.b}`; const w = C.measureText(s).width; C.restore(); return w; }
+// ── UN FIGURANTE QUE NO SE TELETRANSPORTA ────────────────────────────────────────────────────────
+// JP, 14 dic 2026: "de la nada en el segundo 16 aparecen así de la nada los personajes del fondo" y
+// "como que desaparece un cuate y vuelve a aparecer en esa misma escena, pero en otro lugar
+// totalmente distinto". Las dos notas son el mismo defecto: todos los figurantes de este video
+// caminaban con `x = inicio + ((t * v) % largo)`, que al cerrar el ciclo los devuelve al principio
+// DE GOLPE. El QC lo midió en 22 escenas: el del pasillo daba un brinco de 30.7 m entre dos cuadros
+// seguidos, el del mercado 43 m, el de la bolsa 25.6 m.
+// Esto lo sustituye por un VAIVÉN: el figurante va, frena, da la vuelta y vuelve. Nunca salta,
+// porque la posición es continua, y el giro cae justo donde la velocidad es cero, así que gira
+// parado, como gira una persona. `paso` sale de la DISTANCIA recorrida y no del reloj: en el
+// extremo no avanza, luego tampoco mueve las piernas, y así no patina (comprobación nº5 del QC).
+export function vaiven(t, { centro = 0, radio = 10, periodo = 28, fase = 0, mira = 0 } = {}) {
+  const a = ((t / periodo) + fase) * Math.PI * 2;
+  const x = centro + Math.sin(a) * radio, vel = Math.cos(a);
+  return { x, vel,
+    giro: mira + (Math.PI / 2) * Math.tanh(vel * 5),   // +x → +π/2 · −x → −π/2 · parado → suave
+    paso: (x - centro) * 4.0 };                        // ≈ 4 rad por metro, el ritmo de `walk`
+}
+
 export function rise(s, x, y, k, o = {}) {           // texto que sube desde una máscara
   if (k <= 0) return; const size = o.s || 40;
   C.save(); C.beginPath(); C.rect(0, y - size * 1.15, W, size * 1.45); C.clip(); txt(s, x, y + (1 - ex(k)) * size * 1.2, o); C.restore();

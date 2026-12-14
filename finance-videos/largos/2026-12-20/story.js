@@ -266,9 +266,18 @@ function conLata(fab) {
       // Va por el CANTO DELANTERO (z 2.42) y cae por la izquierda del mostrador, que es donde la
       // cámara deja piso libre. Por el centro del tablero no se veía: el plano de la tienda es
       // rasante y de la cara de arriba del mostrador no se ve más que una línea.
+      // EL BOTE ESTÁ QUIETO HASTA QUE ALGO LO EMPUJA. Antes rodaba los 7 s enteros del tramo de
+      // mostrador y la cajera solo lo miraba de 6.2 en adelante, así que durante cinco segundos de
+      // cada doce se movía solo: el QC lo cantó en cuatro escenas ("se mueve sin nadie mirándolo"),
+      // que es la nota de JP del segundo 7 —"hay una caja que se empieza a mover solita… no hay
+      // nadie que esté viéndola"— aplicada al otro gag. La solución no es que ella lo mire doce
+      // segundos seguidos, que sería peor: es que el bote no se mueva hasta que ella voltea. Así
+      // además se lee la causa, que es lo que JP pide siempre: primero alguien lo roza, luego cae.
       const c = t % 12;
-      if (c < 7) {
-        lata.position.set(1.5 - 3.8 * (c / 7), 1.19, 2.42);
+      if (c < 5) {
+        lata.position.set(1.5, 1.19, 2.42);              // en su sitio, parte del decorado
+      } else if (c < 7) {
+        lata.position.set(1.5 - 3.8 * ((c - 5) / 2), 1.19, 2.42);
       } else if (c < 8.2) {
         const f = (c - 7) / 1.2, bote = Math.abs(Math.sin(f * Math.PI * 2.2)) * (1 - f) * .55;
         lata.position.set(-2.3 - f * .45, .13 + 1.06 * (1 - f * f) + bote, 2.42);
@@ -290,9 +299,11 @@ function conLata(fab) {
     if (caj0 && w.caja) w.cajera = (t, q) => {
       caj0(t, q);
       const c = t % 12;
-      // de 6.2 a 10.5: el último tramo sobre el mostrador, la caída y lo que rueda por el piso
-      if (c < 6.2 || c > 10.5) return;
-      const ent = Math.min(1, (c - 6.2) / .55), sal = Math.min(1, (10.5 - c) / .9);
+      // La ventana cubre AHORA todo el tramo en que el bote se mueve y se ve: arranca cuatro
+      // décimas antes de que eche a rodar (ella voltea y por eso lo vemos caer) y se cierra cuando
+      // el bote sale de cuadro en x −6.2, que con la rodada del piso cae en c ≈ 11.3.
+      if (c < 4.6 || c > 11.4) return;
+      const ent = Math.min(1, (c - 4.6) / .45), sal = Math.min(1, (11.4 - c) / .9);
       const k = Math.min(ent, sal);
       const dx = lata.position.x - w.caja.position.x, dz = lata.position.z - w.caja.position.z;
       // el actor mira a +Z local, así que el giro de cabeza es el ángulo al bote menos el suyo
@@ -1062,7 +1073,9 @@ scenes.push(
       const p = P(lt, this); zona(L, w, { piz: false });
       head(L, 'Lo tercero', ['Beneficios'], L.seg(p, .04, .38), NEGRO, MOSTAZA, 0);
       ['Seguros de viaje', 'Descuentos', 'Salas de aeropuerto'].forEach((s2, i) =>
-        chip(L, s2, 1130, 200 + i * 92, MUSGO, L.back(L.seg(p, .26 + i * .11, .52 + i * .11)), { s: 32 }));
+        // SUBIDOS 90 px: a 200 + i * 92 el tercer chip ("Salas de aeropuerto") caía justo sobre el
+        // tablero de vuelos de la sala, que ocupa de y 340 a 490 (cuadro de prueba del 276).
+        chip(L, s2, 1130, 110 + i * 92, MUSGO, L.back(L.seg(p, .26 + i * .11, .52 + i * .11)), { s: 32 }));
       sub(L, 'Dependen del nivel de la tarjeta, no de todas.', 560, L.seg(p, .64, .95));
     } },
 );
