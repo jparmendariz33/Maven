@@ -1320,6 +1320,15 @@ correcciones. Si quieres renderiza y súbelo ya directo."*
 - Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
   La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
 
+### Un slot vacío es preferible a gastar (JP, 14 dic 2026)
+
+*"Dejémoslo vacío ese día y retoma a las 7:30 con el plan ya renovado. O sea, no quiero gastar."*
+Con el saldo en 1 crédito y la renovación el 16 dic a las 18:35 CDMX, JP decidió **dejar vacío el
+slot del miércoles 16 a las 16:30** y retomar a las 19:30, en vez de comprar créditos.
+**La regla que deja:** cuando no alcance el saldo, el slot se queda vacío y se avisa. No se compran
+créditos, no se baja el listón (una pieza sin voz no sale) y no se adelanta gasto del mes siguiente.
+Antes de cualquier llamada que cueste, `vidiq_balance`, que es gratis.
+
 ### El silencio de JP ya NO detiene una publicación (JP, 13 dic 2026)
 
 *"Si no te contesto porque estoy ocupado, tú sube el video. Si llega la hora de la publicación
@@ -1377,10 +1386,12 @@ etiquetas**: `draft_create` solo pone las que se le manden en `tags`.
 
 ## Las herramientas de video de vidIQ cuestan DECENAS de créditos por llamada (14 dic 2026)
 
-El 14 dic a mediodía el saldo pasó de ~200 a **1 crédito**, y no fue nuestra tubería: en ocho horas
-se cargaron `vidiq_compose` tres veces (47 cada una), `vidiq_audio_generate` (25) y un
-`vidiq_voiceover_generate` de 42 — **208 créditos** —, y nada de eso llegó a YouTube. Son las
-herramientas que arman el video dentro de vidIQ, no las que usa este proyecto.
+El 14 dic a mediodía el saldo pasó de ~200 a **1 crédito**, y no fue nuestra tubería: entre las
+00:05 y las 08:49 CDMX se cargaron `vidiq_compose` tres veces (47 cada una), `vidiq_audio_generate`
+(25) y un `vidiq_voiceover_generate` de 42 — **208 créditos** —, y nada de eso llegó a YouTube. Son
+las herramientas que arman el video dentro de vidIQ, no las que usa este proyecto. **De dónde
+salieron no se puede saber desde aquí**: los horarios no coinciden con ningún disparo de las tareas
+programadas, así que no se les echa la culpa a ellas (yo lo hice y me tuve que corregir).
 - **Este canal NO las usa.** El video lo arma `scripts/render.js` con el motor propio, la música sale
   de `make_audio.py` y lo único que se le compra a vidIQ es la voz: **14 créditos por cada 1,000
   caracteres**. Una pieza entera cuesta 14.
