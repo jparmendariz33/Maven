@@ -928,3 +928,192 @@ export function pizarron(L, w, { pad = 46 } = {}) {
   };
   return P;
 }
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// MUNDO · EL PARTIDO  (parque de día | calle de noche, en una sola toma)
+// JP, 14 dic 2026: "en la escena de qué hacer y qué no… no me encanta. El ambiente siempre tiene
+// que ver con lo que estamos explicando… tal vez lo que se me ocurre es que sea una misma toma,
+// pero dividido a la mitad. En qué hacer está un mundo verde, bonito, parque, niños jugando. Y del
+// otro lado de la pantalla… qué no hacer, y entonces se ve una ciudad de noche y lo están robando".
+//
+// La reja del medio cae EXACTAMENTE en x = 0, y la cámara de las escenas partidas es fija y
+// frontal, así que la reja parte el cuadro por la mitad en pantalla y el lado derecho se puede
+// oscurecer con el rótulo `noche()` sin que la línea baile de una escena a otra.
+//
+// Las dos mitades tienen que estar VIVAS las dos (regla 2 de JP): a la izquierda dos niños en los
+// columpios, un perro y las hojas de los árboles; a la derecha el farol que parpadea, la bolsa de
+// basura que rueda y el encapuchado que se mueve hacia quien lleva las manos arriba.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function partido(L) {
+  const { THREE, mesh, rbox, clay2 } = L;
+  const w = L.cineWorld({ bg: '#BFD9F2', bg2: '#8FBCE4', floor: '#4A453B', fog: [80, 280],
+    hemi: 1.25, key: 3.4, keyPos: [-16, 20, 14], keyCol: '#FFF4E0',
+    rim: 1.4, rimPos: [12, 10, -12], rimCol: '#CFE0FF', fill: .6, shadow: 28 });
+  w.vig = .07;   // la viñeta apagaba la esquina de la ciudad: en la toma partida va casi a cero
+  w.dof = false; w.maxblur = 0;
+  w.pared = { material: { color: new THREE.Color('#BFD9F2') } };
+  w.ZLINEA = 0;
+  cieloVivo(L, w, { noche: false });
+
+  // ───────────────────────────────────────────── EL LADO BUENO · el parque, de día
+  const pasto = mesh(new THREE.PlaneGeometry(26, 34), clay2('#6E8C4A', .96, .4), false);
+  pasto.rotation.x = -Math.PI / 2; pasto.position.set(-13.4, .02, -4); w.scene.add(pasto);
+  // el camino de tierra que lo cruza
+  const camino = mesh(new THREE.PlaneGeometry(4.2, 34), clay2('#A89070', .95, .3), false);
+  camino.rotation.x = -Math.PI / 2; camino.position.set(-6.4, .04, -4); w.scene.add(camino);
+  [-3.4, -9.4, -15.0, -20.0].forEach((x, i) => w.scene.add(L.tree(x, -9 - (i % 2) * 5, 1.5 + (i % 3) * .3)));
+
+  // LOS COLUMPIOS, con dos niños de verdad columpiándose
+  const col = new THREE.Group(); col.position.set(-7.4, 0, -3.0); w.scene.add(col);
+  [-2.1, 2.1].forEach(dz => [-1, 1].forEach(sx => {
+    const pata = rbox(.18, 4.2, .18, .05, clay2('#A8503A', .7));
+    pata.position.set(sx * 1.5, 2.1, dz + sx * .0); pata.rotation.z = sx * .18; col.add(pata); }));
+  [-2.1, 2.1].forEach(dz => { const trav = rbox(.2, .2, 4.4, .05, clay2('#A8503A', .7));
+    trav.position.set(0, 4.1, dz); trav.rotation.x = Math.PI / 2; col.add(trav); });
+  const viga = rbox(.22, .22, 5.0, .05, clay2('#8E4231', .7)); viga.position.set(0, 4.18, 0);
+  viga.rotation.x = Math.PI / 2; col.add(viga);
+  w.ninos = [];
+  [-1.3, 1.3].forEach((dz, i) => {
+    const br = new THREE.Group(); br.position.set(0, 4.1, dz); col.add(br);
+    [-1, 1].forEach(sx => { const cu = mesh(new THREE.CylinderGeometry(.03, .03, 2.5, 6), clay2('#6E6858', .6));
+      cu.position.set(sx * .3, -1.25, 0); br.add(cu); });
+    const tabla = rbox(.8, .1, .5, .04, clay2('#C7A317', .6)); tabla.position.y = -2.5; br.add(tabla);
+    const n = L.actor({ seed: 200 + i, size: .68, shirt: i ? '#4173D1' : '#BB6F58',
+      pants: '#3F5E8C', hair: i ? '#2A1E16' : '#6E5434', hairStyle: i ? 'mop' : 'quiff', collar: 'crew' });
+    n.position.set(0, -2.42, .02); br.add(n);
+    w.ninos.push({ br, n, ph: i * 1.7 });
+  });
+  // la banca y quien lee en ella
+  const banca = new THREE.Group(); banca.position.set(-5.2, 0, .2); w.scene.add(banca);
+  const asi = rbox(2.8, .14, .8, .05, clay2('#8E6540', .8)); asi.position.y = .78; banca.add(asi);
+  const res = rbox(2.8, .9, .14, .05, clay2('#8E6540', .8)); res.position.set(0, 1.3, -.36); banca.add(res);
+  [-1.2, 1.2].forEach(sx => { const p2 = rbox(.14, .78, .7, .04, clay2('#6E5338', .8));
+    p2.position.set(sx, .39, 0); banca.add(p2); });
+  w.lector = L.actor({ seed: 77, shirt: '#5E6B3A', pants: '#4A4038', hair: '#4A3220', hairStyle: 'side', collar: 'polo' });
+  w.lector.position.set(-5.5, .46, -.1); w.scene.add(w.lector);
+  // el perro que corre por el pasto
+  w.perro = new THREE.Group(); w.scene.add(w.perro);
+  const cue = mesh(new THREE.CapsuleGeometry(.26, .5, 6, 10), clay2('#8E6540', .85));
+  cue.rotation.z = Math.PI / 2; cue.position.y = .6; w.perro.add(cue);
+  const cab = mesh(new THREE.SphereGeometry(.26, 12, 10), clay2('#8E6540', .85)); cab.position.set(.52, .76, 0); w.perro.add(cab);
+  [[-.3, .22], [-.3, -.22], [.3, .22], [.3, -.22]].forEach(([x, z]) => {
+    const pa = mesh(new THREE.CylinderGeometry(.08, .08, .6, 6), clay2('#6E5338', .8));
+    pa.position.set(x, .3, z); w.perro.add(pa); });
+  const rabo = mesh(new THREE.CylinderGeometry(.05, .05, .5, 6), clay2('#8E6540', .85));
+  rabo.position.set(-.6, .82, 0); rabo.rotation.z = -.7; w.perro.add(rabo);
+
+  // ───────────────────────────────────────────── LA REJA, justo en x = 0
+  const reja = new THREE.Group(); w.scene.add(reja);
+  const hierro = clay2('#262A2E', .45, .7);
+  // SE CORTA EN z = +1.5 (14 dic 2026). Llegaba a z = 13 y la cámara de la toma partida está en
+  // z = 18: el barrote más cercano le quedaba a 5 de distancia y tapaba el centro del cuadro con
+  // una columna negra. Desde z = 1.5 el más cercano está a 16.5 y la reja se lee como reja.
+  const Z0 = -13, Z1 = 1.5;
+  for (let z = Z0; z <= Z1; z += .52) {
+    const b = rbox(.09, 3.4, .09, .02, hierro); b.position.set(0, 1.7, z); reja.add(b);
+    const pu = mesh(new THREE.ConeGeometry(.08, .26, 6), hierro); pu.position.set(0, 3.5, z); reja.add(pu);
+  }
+  [.55, 2.9].forEach(y => { const ri = rbox(.11, .11, Z1 - Z0, .02, hierro); ri.position.set(0, y, (Z0 + Z1) / 2);
+    ri.rotation.x = Math.PI / 2; reja.add(ri); });
+  for (let z = -12; z <= Z1; z += 4) { const po = rbox(.26, 4.0, .26, .04, clay2('#1E2024', .5));
+    po.position.set(0, 2.0, z); reja.add(po); }
+
+  // ───────────────────────────────────────────── EL LADO MALO · la calle, de noche
+  const asfalto = mesh(new THREE.PlaneGeometry(26, 34), clay2('#5C616A', .96, .3), false);
+  asfalto.rotation.x = -Math.PI / 2; asfalto.position.set(13.4, .02, -4); w.scene.add(asfalto);
+  const banqueta = rbox(3.2, .34, 34, .04, clay2('#5A5E66', .9)); banqueta.position.set(2.2, .17, -4); w.scene.add(banqueta);
+  // el muro del fondo, con su cortina metálica cerrada y su grafiti
+  // EL MURO BAJA DE 9 A 4.4 (14 dic 2026). Con 9 de alto llenaba de negro la mitad derecha entera
+  // del cuadro y no se veía que era una calle. Ahora asoma la ciudad por encima.
+  const muro = rbox(24, 4.4, .6, .06, clay2('#6E6054', .95)); muro.position.set(14, 2.2, -11); w.scene.add(muro);
+  // LA CIUDAD DE NOCHE, detrás del muro: 26 torres con sus ventanas encendidas. Todas del lado malo.
+  for (let i = 0; i < 26; i++) {
+    const rx = (Math.sin(i * 12.9898) * 43758.5453) % 1, r2 = Math.abs((Math.sin(i * 78.233) * 12345.678) % 1);
+    const x = 3.4 + Math.abs(rx) * 25, zz = -17 - r2 * 16, an = 2.8 + r2 * 4.4, al = 7 + Math.abs(rx) * 19;
+    const t2 = rbox(an, al, an * .8, .06, clay2(['#525A66', '#5E6775', '#48505C'][i % 3], .92));
+    t2.position.set(x, al / 2, zz); t2.castShadow = false; w.scene.add(t2);
+    const cols = Math.max(2, Math.round(an / 1.3)), fil = Math.max(3, Math.round(al / 2.1));
+    for (let c = 0; c < cols; c++) for (let f = 0; f < fil; f++) {
+      if (((c * 7 + f * 3 + i) % 8) === 0) continue;                    // una de cada ocho, apagada
+      const vv = rbox(.56, .68, .06, .01, new THREE.MeshStandardMaterial({
+        color: '#FFE2A0', emissive: ['#FFD98A', '#FFE9BE', '#CFE0FF'][(c + f + i) % 3], emissiveIntensity: 3.6 }));
+      vv.position.set(x - an / 2 + .6 + c * (an - 1.2) / Math.max(1, cols - 1), 1.2 + f * (al - 2) / fil, zz + an * .42);
+      vv.castShadow = false; w.scene.add(vv);
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    const cort = rbox(4.6, 4.0, .16, .04, clay2('#86868E', .6));
+    cort.position.set(5.6 + i * 6.4, 2.0, -10.6); w.scene.add(cort);
+    for (let k = 0; k < 9; k++) { const ra = rbox(4.5, .1, .04, .01, clay2('#5A5A60', .5));
+      ra.position.set(5.6 + i * 6.4, .3 + k * .44, -10.5); w.scene.add(ra); }
+  }
+  // EL FAROL que parpadea: la única luz de ese lado
+  const farol = new THREE.Group(); farol.position.set(2.9, 0, -2.2); w.scene.add(farol);
+  const mastil = rbox(.2, 7.2, .2, .04, clay2('#23282D', .5)); mastil.position.y = 3.6; farol.add(mastil);
+  const brazo = rbox(1.6, .16, .16, .04, clay2('#23282D', .5)); brazo.position.set(.8, 7.1, 0); farol.add(brazo);
+  const foco = mesh(new THREE.SphereGeometry(.34, 14, 10), new THREE.MeshStandardMaterial({
+    color: '#FFF4DC', emissive: '#FFE9A8', emissiveIntensity: 2.2 }));
+  foco.position.set(1.5, 6.9, 0); farol.add(foco); w.foco = foco;
+  w.luzCalle = new THREE.PointLight('#FFE0A0', 60, 22, 1.8);
+  w.luzCalle.position.set(4.4, 6.6, -2.2); w.scene.add(w.luzCalle);
+  // el coche estacionado y la basura
+  const coche = new THREE.Group(); coche.position.set(10.5, 0, 1.2); w.scene.add(coche);
+  const cuerpoC = rbox(4.6, 1.4, 2.0, .3, clay2('#4A4A4E', .5, .3)); cuerpoC.position.y = 1.0; coche.add(cuerpoC);
+  const techoC = rbox(2.4, 1.1, 1.8, .3, clay2('#3A3A3E', .5, .3)); techoC.position.set(-.3, 2.05, 0); coche.add(techoC);
+  [-1.4, 1.4].forEach(sx => [-1, 1].forEach(sz => {
+    const ru = mesh(new THREE.CylinderGeometry(.46, .46, .32, 12), clay2('#1A1C20', .7));
+    ru.rotation.x = Math.PI / 2; ru.position.set(sx, .46, sz * 1.0); coche.add(ru); }));
+  w.bolsas = [];
+  [[7.4, -1.2], [8.3, -1.6], [12.6, -3.0]].forEach(([x, z], i) => {
+    const b = mesh(new THREE.SphereGeometry(.45 + i * .07, 12, 9), clay2('#1E2024', .9));
+    b.scale.set(1, .8, 1); b.position.set(x, .4, z); w.scene.add(b); w.bolsas.push(b);
+  });
+  // EL ASALTO, al fondo y en silueta: el encapuchado y quien lleva las manos arriba.
+  // Sin pistola, a propósito: el susto se cuenta con la postura, no con un arma en pantalla.
+  w.ladron = L.actor({ seed: 303, shirt: '#16181C', pants: '#16181C', shoes: '#16181C',
+    hair: '#0E1013', hairStyle: 'bald', collar: 'hoodie', skin: '#2A2C30' });
+  w.ladron.position.set(2.6, 0, -1.0); w.ladron.rotation.y = Math.PI / 2 - .22; w.scene.add(w.ladron);
+  // una luz propia, baja y fría, para que las dos siluetas no se fundan con el muro
+  const relleno = new THREE.PointLight('#AFC4E8', 30, 16, 1.4); relleno.position.set(5.0, 3.0, 4.0); w.scene.add(relleno);
+  w.victima = L.actor({ seed: 304, shirt: '#D8D3BE', pants: '#6E6858', hair: '#2A1E16', hairStyle: 'short', collar: 'crew' });
+  w.victima.position.set(4.9, 0, -1.0); w.victima.rotation.y = -Math.PI / 2 + .16; w.scene.add(w.victima);
+  // y el farol los alumbra: sin esta luz las dos siluetas quedaban en negro sobre negro.
+  const luzAsalto = new THREE.PointLight('#FFD79A', 90, 20, 1.6);
+  luzAsalto.position.set(3.8, 5.2, -.2); w.scene.add(luzAsalto);
+
+  // ───────────────────────────────────────────── EL PROTAGONISTA, del lado bueno
+  w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
+  w.per.position.set(-2.8, 0, 1.4); w.per.rotation.y = .14; w.scene.add(w.per);
+  w.__solidos = [w.per];
+
+  // ───────────────────────────────────────────── LAS DOS MITADES, VIVAS
+  w.vive = (t, q) => {
+    w.cieloVive(t);
+    // parque: los niños se columpian de verdad, cada uno a su ritmo
+    w.ninos.forEach((N, i) => {
+      N.br.rotation.x = Math.sin(t * 1.5 + N.ph) * .62;
+      L.pose(N.n, { walk: null, sit: 1, bob: -.2, lid: Math.max(.12, L.blink(t, i + 5)),
+        head: [-.12 - Math.sin(t * 1.5 + N.ph) * .14, 0, 0],
+        armL: [.1, .05, 2.0], armR: [.1, .05, 2.0], smile: .9, brow: .3 });
+    });
+    L.pose(w.lector, { walk: null, sit: 1, bob: -.2, lid: Math.max(.16, L.blink(t, 9)),
+      head: [.34, 0, 0], armL: [.9, .12, 1.5], armR: [.9, .12, 1.5], smile: .3 });
+    // el perro corre de ida y vuelta por el camino
+    const dp = (t * .55) % 2, ida = dp < 1, u = ida ? dp : 2 - dp;
+    w.perro.position.set(-16 + u * 9.5, .02 + Math.abs(Math.sin(t * 6)) * .14, -5.5 + Math.sin(t * .8) * 1.6);
+    w.perro.rotation.y = ida ? 0 : Math.PI;
+    // calle: el farol parpadea (un parpadeo feo, de los que no se arreglan)
+    const pq = Math.sin(t * 11) > -.72 && Math.sin(t * 2.3) > -.9 ? 1 : .5;
+    w.foco.material.emissiveIntensity = 2.2 * pq; w.luzCalle.intensity = 60 * pq;
+    // el asalto: el encapuchado avanza y la víctima tiene las manos arriba
+    const av = .5 + Math.sin(t * .9) * .5;
+    w.ladron.position.x = 2.6 + av * .5;
+    L.pose(w.ladron, { walk: t * 1.6, amp: .22, lid: .3, smile: -.4, brow: -.4,
+      armR: [1.5, .25, .5], armL: [.3, .1, .7], head: [0, .1, 0] });
+    L.pose(w.victima, { walk: null, lid: .08, smile: -.9, brow: -.8,
+      armR: [2.30, .10, .60], armL: [2.30, -.10, .60], head: [-.14, -.10, 0] });
+    // la bolsa de basura que rueda con el aire
+    w.bolsas.forEach((b, i) => { b.rotation.z = Math.sin(t * .7 + i) * .3; b.position.y = .4 + Math.abs(Math.sin(t * 1.3 + i)) * .05; });
+  };
+  return w;
+}

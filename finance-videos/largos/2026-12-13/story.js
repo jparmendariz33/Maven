@@ -22,10 +22,10 @@
 // te conviene · TERRACOTA lo que te cuesta. Las letras mostaza llevan delineado NEGRO (JP, 13 dic).
 
 import TARJETA from '../../videos/2026-12-10-TARJETA-historia/story.js';
-import { aula, coaster, mercado, cajero } from './mundos.js';
+import { aula, coaster, mercado, cajero, partido } from './mundos.js';
 import {
   NEGRO, ARENA, MOSTAZA, MUSGO, TERRA, COL, COLW,
-  zona, placa, head, sub, cifra, chip, tabla, consejo, fuente, supuesto, marcador,
+  zona, placa, head, sub, cifra, chip, tabla, consejo, fuente, supuesto, marcador, noche, dosLados, tituloPartido,
   dona, columnas, calendario, formula, balanza,
 } from './rotulos.js';
 
@@ -140,6 +140,7 @@ const worlds = {
   tienda: aclara(TARJETA.worlds.tienda, { luz: 2.4, hemi: 2.1 }),
   aula,
   coaster,
+  partido,
   sala: salaAbierta(aclara(TARJETA.worlds.sala, { luz: 1.8, hemi: 1.5 })),
   mercado,
   cajero,
@@ -893,20 +894,25 @@ function muestra(L, w, cual, k, { y = 0, esc = 1 } = {}) {
 }
 
 scenes.push(
-  { id: 'parte3_abre', world: 'mercado', d: 7, sfx: [[.08, 'wave', .5]],
+  // LA TOMA PARTIDA. Cámara fija y frontal en x = 0, que es donde está la reja: el parque ocupa
+  // la mitad izquierda del cuadro y la calle de noche la derecha, y la raya de en medio no se
+  // mueve ni un píxel de una escena a a otra. Por eso `noche()` puede teñir siempre en 960.
+  // d = 21.4 ⇒ ±10.2 de ancho y ±5.7 de alto: el parque de -10 a 0 y la calle de 0 a +10.
+  { id: 'parte3_abre', world: 'partido', d: 7, sfx: [[.08, 'wave', .5]],
     cap: 'Cerramos con lo práctico: qué hacer y qué no hacer con tu tarjeta.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
-      muestra(L, w, 'reloj', 0);
-      w.per.position.set(-2, 0, w.ZLINEA); w.per.rotation.y = .12;
+      w.per.position.set(-2.8, 0, 1.4); w.per.rotation.y = .14;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, -.04, 0],
         armR: [.5, .24, .9], armL: [.24, -.16, .5], bob: Math.sin(t * 1.8) * .02, smile: .4 });
-      encuadra(w, { cx: .6, yBot: .2, yTop: 5.0, ancho: 12, cz: 1.0, tilt: .5 });
+      cam(w, [0, 3.4, 18.0], [0, 3.1, -3.4]);
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
-      head(L, 'Parte 3', ['Qué hacer', 'y qué no'], L.seg(p, .06, .64), NEGRO, MOSTAZA, 0);
+      noche(L, L.seg(p, .02, .30));
+      tituloPartido(L, 'Parte 3 · Qué hacer y qué no', L.seg(p, .06, .40));
+      dosLados(L, 'Así te paga', 'Así te cuesta', L.seg(p, .34, .92));
     } },
 
   { id: 'si1', world: 'mercado', d: 8, sfx: [[.40, 'pop', .55]],
@@ -994,20 +1000,23 @@ scenes.push(
       consejo(L, w, 'Usa la tarjeta digital', '✓', L.seg(p, .08, .50), { nota: 'Para comprar en línea: el número cambia.' });
     } },
 
-  { id: 'resumen', world: 'cajero', d: 5, sfx: [],
+  // y el resumen CIERRA en la misma toma partida con la que se abrió la parte 3. La frase ya
+  // estaba escrita para esto: "usada así, te paga" es el parque; "usada mal, te cuesta" es la calle.
+  { id: 'resumen', world: 'partido', d: 5, sfx: [],
     cap: 'Usada así, una tarjeta de crédito no te cuesta: te paga. Usada mal, es el crédito más caro que vas a tener.',
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
-      muestra(L, w, 'celular', 0);
-      w.per.position.set(-2.2, .45, w.ZLINEA); w.per.rotation.y = .1;
+      w.per.position.set(-2.8, 0, 1.4); w.per.rotation.y = .10;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.06, .04, 0],
         armR: [.5, .24, .9], armL: [.26, -.18, .5], bob: Math.sin(t * 1.7) * .02, smile: .4 });
-      encuadra(w, { cx: .2, yBot: .4, yTop: 5.4, ancho: 13, cz: 1.4, tilt: .55 });
+      cam(w, [0, 3.4, 18.0], [0, 3.1, -3.4]);
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
-      head(L, 'En una frase', ['Usada así, te paga.', 'Usada mal, te cuesta.'], L.seg(p, .06, .70), NEGRO, MOSTAZA, 0);
+      noche(L, 1);
+      tituloPartido(L, 'En una frase', L.seg(p, .04, .30));
+      dosLados(L, 'Te paga', 'Te cuesta', L.seg(p, .14, .86));
     } },
 
   { id: 'cierre', world: 'cajero', d: 4, sfx: [[.10, 'rise', .5]],

@@ -254,6 +254,63 @@ export function consejo(L, w, s, signo, k, { nota = null } = {}) {
   C.restore();
 }
 
+// ── LA NOCHE DE LA MITAD DERECHA.
+// El mundo `partido` es un solo plató con la reja en x = 0 y la cámara fija y frontal, así que la
+// reja cae siempre en el mismo píxel. De ahí a la derecha se tiñe de noche: el motor no sabe
+// iluminar media escena de día y media de noche, pero el cuadro sí se puede partir.
+// `x0` es dónde cae la reja en pantalla (960 = la mitad justa de 1920).
+export function noche(L, k = 1, x0 = 960) {
+  if (k <= 0) return;
+  const C = L.C, H = 1080, W = 1920;
+  C.save(); C.globalAlpha *= Math.min(1, k);
+  // el degradado del borde: 90 px de transición, para que no sea una raya pegada
+  const gr = C.createLinearGradient(x0 - 46, 0, x0 + 46, 0);
+  gr.addColorStop(0, 'rgba(10,16,34,0)'); gr.addColorStop(1, 'rgba(10,16,34,.60)');
+  C.fillStyle = gr; C.fillRect(x0 - 46, 0, 92, H);
+  C.fillStyle = 'rgba(10,16,34,.60)'; C.fillRect(x0 + 46, 0, W - x0 - 46, H);
+  // y un azul frío encima, que es lo que vuelve la luz de noche y no solo oscura
+  C.globalCompositeOperation = 'multiply';
+  C.fillStyle = 'rgba(196,210,238,1)'; C.fillRect(x0 + 46, 0, W - x0 - 46, H);   // 14 dic: era 126,152,210 y la mitad mala quedaba negra sobre negro
+  C.restore();
+}
+
+// ── EL TÍTULO DE UNA TOMA PARTIDA, sobre su propia banda.
+// En la toma partida el cuadro tiene dos fondos (cielo claro a la izquierda, noche a la derecha) y
+// un título centrado los cruza: la mitad de las letras queda sobre luminancia 195 y la otra sobre 10.
+// La banda le da una sola superficie, así que el contraste es el mismo en todo el renglón.
+export function tituloPartido(L, s, k = 1, y = 164) {
+  if (k <= 0 || !s) return;
+  const C = L.C, an = L.tw(s, { f: L.F.d, w: 800, s: 56 }) + 120;
+  C.save(); C.globalAlpha *= Math.min(1, k * 2.2);
+  C.beginPath(); C.roundRect(960 - an / 2, y - 54, an, 96, 24);
+  C.fillStyle = 'rgba(18,20,26,.92)'; C.fill();
+  C.lineWidth = 3; C.strokeStyle = MOSTAZA; C.stroke();
+  C.restore();
+  L.txt(s, 960, y + 14, { f: L.F.d, w: 800, s: 56, c: ARENA, al: 'center', borde: '#12141A', a: k });
+}
+
+// ── LAS DOS ETIQUETAS DEL MUNDO PARTIDO, una por mitad, abajo.
+// En una toma partida la columna de texto de la izquierda no sirve: taparía justo la mitad buena.
+export function dosLados(L, izq, der, k = 1, x0 = 960) {
+  if (k <= 0) return;
+  const C = L.C, y = 318;
+  // El ✓ iba en musgo sobre arena (1.9:1) y el ✕ en terracota sobre azul noche (2.7:1): los dos por
+  // debajo del mínimo de 3. El ✓ pasa a negro y el ✕ a terracota claro, y los cuatro llevan contorno.
+  [[izq, x0 / 2, NEGRO, '✓', ARENA, NEGRO, ARENA], [der, x0 + (1920 - x0) / 2, '#F0A287', '✕', '#101624', '#F2EFE2', '#101624']]
+    .forEach(([s2, cx, col, sig, fondo, tinta2, bor], i) => {
+      if (!s2) return;
+      const kk = L.seg(k, i * .14, .55 + i * .14); if (kk <= 0) return;
+      C.save(); C.globalAlpha *= Math.min(1, kk * 2.2);
+      const an = Math.max(360, L.tw(s2, { f: L.F.d, w: 800, s: 46 }) + 150);
+      C.beginPath(); C.roundRect(cx - an / 2, y - 54, an, 96, 22);
+      C.fillStyle = fondo; C.fill();
+      C.lineWidth = 3; C.strokeStyle = i ? TERRA : MUSGO; C.stroke();
+      C.restore();
+      L.txt(sig, cx - an / 2 + 38, y + 12, { f: L.F.d, w: 800, s: 52, c: col, a: kk, borde: bor });
+      L.txt(s2, cx + 34, y + 10, { f: L.F.d, w: 800, s: 46, c: tinta2, al: 'center', a: kk, borde: bor });
+    });
+}
+
 // ── EL MARCADOR FIJO, arriba a la derecha.
 // JP, 14 dic 2026, sobre la montaña rusa: "yo lo haría relacionado con algo del tiempo… y va
 // recorriendo diferentes etapas". Un carrito que baja no dice en qué etapa va; esto sí, y además
