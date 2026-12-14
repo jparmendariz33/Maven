@@ -1214,8 +1214,12 @@ export function cajero(L) {
   ciudad(L, w, { z: -100, escala: 1.15, noche: true });
 
   // ---- la banqueta y la calle de primer plano, con su guarnición
-  const banqueta = rbox(60, .45, 9, .05, clay2('#9A9480', .9, .6));
-  banqueta.position.set(0, .22, 1.5); w.scene.add(banqueta);
+  // LA MANCHA NEGRA NO ERA FALTA DE LUZ, ERA FALTA DE SUELO: la banqueta medía 9 m de fondo y
+  // acababa en z 6, pero la cámara mira desde más acá, así que la franja de abajo del cuadro no
+  // tenía nada que iluminar — era el vacío del render. Alargarla hasta pasar la cámara es lo que
+  // lo arregla; el relleno de abajo se queda porque además asienta el primer plano.
+  const banqueta = rbox(60, .45, 22, .05, clay2('#9A9480', .9, .6));
+  banqueta.position.set(0, .22, 5.0); w.scene.add(banqueta);
   // EL PRIMER PLANO SE IBA A NEGRO. La luz principal entra desde (-6, 14, 10) y la franja de
   // banqueta más cercana a cámara quedaba a contraluz: en el cuadro 391 era una barra negra de
   // 4.7% del encuadre, que el QC canta y que a ojo parece un error de render, no una noche. Una

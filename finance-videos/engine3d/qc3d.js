@@ -359,7 +359,14 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           const r = ritmo.get(a.id) || 0;
           if (d > 1.8 * dt + .25 && d > Math.max(.9, r * 4)) saltos.push([a.n, +d.toFixed(1), bar[k].t]);
           // las piernas se mueven solo si la fase cambió; si está congelada, el actor está de pie
-          const mueve = a.wph != null && b.wph != null && Math.abs(b.wph - a.wph) > .05;
+          // .05 dejaba una franja de falsos positivos: donde el `walk` es proporcional a la
+          // distancia (≈4 rad por metro, que es como se anima desde el vaivén), una fase de .05
+          // equivale a 1.25 cm de avance, o sea POR DEBAJO del umbral de 2 cm que esta misma regla
+          // usa para "no avanza". Entre 1.25 y 2 cm se cumplían las dos condiciones a la vez y el
+          // ladrón salía patinando sin mover una pierna. .15 rad es un paso que se ve; un patinaje
+          // de verdad anima con la fase del reloj y entre muestras cambia varios radianes, así que
+          // no se escapa ninguno.
+          const mueve = a.wph != null && b.wph != null && Math.abs(b.wph - a.wph) > .15;
           if (a.w && b.w && mueve && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
         }
       }

@@ -282,7 +282,10 @@ function conLata(fab) {
         const f = (c - 7) / 1.2, bote = Math.abs(Math.sin(f * Math.PI * 2.2)) * (1 - f) * .55;
         lata.position.set(-2.3 - f * .45, .13 + 1.06 * (1 - f * f) + bote, 2.42);
       } else {
-        lata.position.set(-2.75 - (c - 8.2) * 1.1, .13, 2.42);
+        // rodaba a 1.1 m/s y seguía visible hasta c ≈ 11.3, pasada la ventana en que la cajera la
+        // mira, así que sus últimos metros los hacía sola y el QC los cantaba. A 1.6 m/s sale de
+        // cuadro en c ≈ 10.35, con un segundo de margen. Un bote que cae rueda rápido, además.
+        lata.position.set(-2.75 - (c - 8.2) * 1.6, .13, 2.42);
       }
       lata.rotation.x = lata.position.x * 5.6;           // gira de verdad mientras avanza
       lata.visible = lata.position.x > -6.2;
@@ -546,7 +549,11 @@ const scenes = [
       const p = P(lt, this);
       zona(L, w, { piz: false });
       head(L, 'México', ['Cuántas hay'], L.seg(p, .04, .44));
-      cifra(L, '26.5 millones', L.seg(p, .22, .62), MOSTAZA, 'Tarjetas de crédito en circulación', 1360, 560);
+      // Estaba en x 1360, justo donde el encuadre (cx 1.0) deja al protagonista, y su pie le caía
+      // encima. No se veía en el informe porque la instrumentación medía la caja sin aplicar el
+      // translate del canvas; arreglada esa, el defecto salió solo. Se va a la columna izquierda,
+      // debajo del título "Cuántas hay", que es el hueco que el encuadre deja libre.
+      cifra(L, '26.5 millones', L.seg(p, .22, .62), MOSTAZA, 'Tarjetas de crédito en circulación', 520, 680);
       fuente(L, 'Banxico · Reporte de Indicadores Básicos de Tarjetas de Crédito, junio 2025', L.seg(p, .3, .6));
     } },
 
