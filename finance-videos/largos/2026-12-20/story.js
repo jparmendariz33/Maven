@@ -150,11 +150,22 @@ function salaAbierta(fab) {
     };
 
     // 5 · nadie cruza por delante: los transeúntes se van a su carril del fondo
+    //
+    // AQUÍ ESTABA EL DEFECTO QUE JP MARCÓ EN 4:16 (14 dic 2026): "hay uno que parece que está
+    // caminando, pero como que nada más está dando pasos sin moverse… llegan a un punto de la
+    // pared y ya no siguen caminando, como que se frenan".
+    // Lo causaba esta línea, mía, de esa misma mañana:
+    //     a.position.x = Math.max(-6.5, Math.min(6.5, a.position.x));
+    // La puse para que no se metieran dentro de la lámpara de pie de la derecha, que está en
+    // x ≈ 4.95. Pero recortar la posición no los detiene: `trans0` les sigue poniendo la
+    // animación de caminar, así que al llegar a 6.5 se quedaban clavados moviendo las piernas.
+    // Un tope de posición nunca es la solución: si estorba la lámpara, se cambia el CARRIL.
+    // Ahora pasan por z -8.6, detrás de la lámpara, y su recorrido sigue entero hasta salirse por
+    // los bordes, que es lo que JP pide ("o sale por un borde, o sigue ahí").
     const trans0 = w.transeuntes;
     w.transeuntes = (t, q) => { trans0(t, q); w.pasa.forEach(([a, m], i) => {
-      a.position.z = -6.4 - i * .9; m.position.z = -6.4 - i * .9;
-      // |x| < 6.5: más allá se metían dentro de la lámpara de pie de la derecha
-      a.position.x = Math.max(-6.5, Math.min(6.5, a.position.x));
+      const z = -8.6 - i * .9;
+      a.position.z = z; m.position.z = z;
       m.position.x = a.position.x + (i === 1 ? -.62 : .62); }); };
     return w;
   };

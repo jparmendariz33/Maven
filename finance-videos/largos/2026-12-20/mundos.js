@@ -322,7 +322,11 @@ export function aula(L) {
         });
         p.rotation.y = Math.PI;                 // el actor mira a +Z local; el pizarrón está en -Z
         p.position.set(x, yF + .82, zF + 1.35);
-        Object.assign(p.userData, { ph: r() * 7, asiente: r() > .55, x, y0: yF + .82, act: true });
+        // UN ÁNIMO POR ESTUDIANTE (JP, 14 dic 2026): "cambia las caras de varios personajes. O sea,
+        // que unos estén confundidos, otros estén así como asintiendo, otros que estén alegres".
+        // Antes todos llevaban smile .18 y brow .04, o sea la misma cara treinta y cuatro veces.
+        const animo = ['asiente', 'alegre', 'confundido', 'neutro', 'alegre', 'asiente'][(i * 2 + fila * 3) % 6];
+        Object.assign(p.userData, { ph: r() * 7, asiente: animo === 'asiente', animo, x, y0: yF + .82, act: true });
       } else {
         p = new THREE.Group();
         const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
@@ -357,22 +361,45 @@ export function aula(L) {
   // `publico` mira casi horizontal desde y = 2.6: una burbuja de la última fila se le sale por
   // arriba, y una de la primera se la come la cabeza de quien está más cerca. Con tres de cada
   // siempre hay alguna bien puesta, mire por donde mire la cámara.
-  [2, 5, 9, 12, 17, 26].forEach((idx, k) => {
+  // REHECHAS EL 14 DIC 2026. JP, sobre el minuto 3:21: "los signos de interrogación se ven muy
+  // feos porque el fondo es blanco y la pared es negra. Y además estás tapando a los otros
+  // personajes. Y no se alcanza a ver quién es el que tiene la pregunta".
+  // Tres cosas cambian:
+  //  · ya no son un cartel RECTANGULAR crema, que es lo que recortaba un bloque blanco sobre la
+  //    pared. Ahora son una burbuja redonda de cómic, con su borde y su rabito apuntando a quien
+  //    habla, así que se lee de dónde sale.
+  //  · van en las DOS FILAS DE DELANTE —"que sean los que están hasta el frente"—, no repartidas
+  //    por las cuatro, y desplazadas a un lado de la cabeza en vez de justo encima, que es lo que
+  //    tapaba al de atrás.
+  //  · y quien la tiene pone CARA de no entender: se marca su userData y `vive` lo lee.
+  w.conDuda = new Set();
+  [1, 4, 8, 11].forEach((idx, k) => {
     const p2 = w.publico[idx]; if (!p2) return;
-    const i = k;
-    const esDuda = w.dudas.length % 2 === 0;
-    // OJO con el tamaño del tipo: label3d pinta SIEMPRE sobre un canvas de 1024 px de ancho,
-    // así que el font va en píxeles de ESE canvas, no del mundo. 64px ahí es una mota.
-    const bu = L.label3d(esDuda ? '?' : '!', 1.25, 1.42,
-      { bg: '#F4F1E8', ink: esDuda ? '#4173D1' : '#A8503A', font: '800 760px Unbounded' });
-    const alto = idx < 15 ? 2.34 : 1.42;   // las de abajo, altas para librar a la fila de atrás; las de arriba, bajas, o se salen del cuadro
-    bu.position.set(p2.position.x, p2.position.y + alto, p2.position.z);
-    bu.material.transparent = true; bu.material.side = THREE.DoubleSide;
-    bu.material.emissive = new THREE.Color('#FFFFFF');
-    bu.material.emissiveMap = bu.material.map; bu.material.emissiveIntensity = .30;
-    bu.visible = false; bu.castShadow = false; bu.receiveShadow = false;
-    w.scene.add(bu);
-    w.dudas.push({ bu, y0: p2.position.y + alto, ph: w.dudas.length * 1.27 });
+    const esDuda = k % 2 === 0;
+    const col = esDuda ? '#4173D1' : '#A8503A';
+    const g = new THREE.Group();
+    // el globo: un disco arena con borde, no una placa cuadrada
+    const disco = mesh(new THREE.CircleGeometry(.62, 32), clay2('#EBE6BA', .9, .25));
+    const aro = mesh(new THREE.RingGeometry(.62, .70, 32), clay2(col, .8, .3));
+    aro.position.z = .008;
+    // el rabito, hacia abajo y hacia el dueño
+    const rabo = mesh(new THREE.ConeGeometry(.17, .42, 3), clay2('#EBE6BA', .9, .25));
+    rabo.position.set(esDuda ? -.26 : .26, -.70, 0); rabo.rotation.z = esDuda ? .5 : -.5;
+    rabo.rotation.x = Math.PI;
+    // y el signo, SIN fondo: el fondo ya lo pone el disco
+    const sig = L.label3d(esDuda ? '?' : '!', .78, .86,
+      { bg: null, ink: col, font: '800 760px Unbounded' });
+    sig.position.z = .014;
+    sig.material.transparent = true; sig.material.side = THREE.DoubleSide;
+    g.add(disco, aro, rabo, sig);
+    g.traverse(o => { o.castShadow = false; o.receiveShadow = false; });
+    // a un LADO de la cabeza, no encima: así no tapa al de la fila de atrás
+    const lado = esDuda ? -1.05 : 1.05;
+    g.position.set(p2.position.x + lado, p2.position.y + 2.18, p2.position.z - .25);
+    g.visible = false;
+    w.scene.add(g);
+    if (esDuda) { w.conDuda.add(idx); p2.userData.animo = 'confundido'; p2.userData.asiente = false; }
+    w.dudas.push({ bu: g, y0: p2.position.y + 2.18, ph: w.dudas.length * 1.27 });
   });
 
   // un pasillo lateral por el que alguien cruza, en contra del resto
@@ -452,7 +479,9 @@ export function aula(L) {
       D.bu.visible = on;
       if (!on) return;
       const a = Math.max(0, Math.min(1, u / .05, (.30 - u) / .05));
-      D.bu.material.opacity = a;
+      // la burbuja es un Group desde el 14 dic 2026 (disco + aro + rabito + signo), no un mesh
+      // suelto, así que la opacidad va por sus hijos y no por `D.bu.material`.
+      D.bu.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = a; } });
 
       D.bu.position.y = D.y0 + .16 + Math.sin(t * 3.4 + D.ph) * .07;
       D.bu.scale.setScalar(.62 + a * .38);
@@ -487,13 +516,24 @@ export function aula(L) {
         // las dos filas de delante son actores articulados: se les anima con `sit: 1`, que es lo
         // que los sienta de verdad (dobla cadera y rodilla). Cada quien con su gesto: el que
         // asiente cabecea, el que no se voltea a ver al de al lado, y todos respiran.
+        // CADA QUIEN CON SU CARA (JP, 14 dic 2026): antes los treinta y cuatro llevaban smile .18 y
+        // brow .04, la misma cara repetida. Ahora el ánimo decide gesto, cabeza y brazos.
+        const an = U.animo || 'neutro';
+        const ladea = Math.sin(t * .7 + ph) * .46;
+        const pose = {
+          asiente:    { head: [.10 + Math.sin(t * 2.4 + ph) * .16, 0, 0], smile: .30, brow: .10 },
+          alegre:     { head: [.04, ladea * .5, 0], smile: .72, brow: .22 },
+          // el que no entiende: ceño, boca hacia abajo y la cabeza ladeada de medio lado
+          confundido: { head: [-.06, .30 + Math.sin(t * .5 + ph) * .14, .11], smile: -.26, brow: .80 },
+          neutro:     { head: [.06, ladea, 0], smile: .14, brow: .02 },
+        }[an];
         L.pose(p, {
           walk: null, sit: 1, bob: -.2 + Math.sin(t * .95 + ph) * .022,
           lid: Math.max(.12, L.blink(t, 3 + i)),
-          head: U.asiente ? [.10 + Math.sin(t * 2.4 + ph) * .16, 0, 0]
-                          : [.06, Math.sin(t * .7 + ph) * .46, 0],
-          armL: [.46, .03, 1.18], armR: [.46, .03, 1.18],     // manos sobre las piernas, no flotando
-          smile: .18, brow: .04,
+          head: pose.head, smile: pose.smile, brow: pose.brow,
+          // el confundido se rasca la cabeza con el brazo del lado +X; el resto, manos en las piernas
+          armL: [.46, .03, 1.18],
+          armR: an === 'confundido' ? [1.42, .22, 1.95] : [.46, .03, 1.18],
         });
         p.position.x = U.x + Math.sin(t * 1.25 + ph) * .05;
         p.rotation.z = Math.sin(t * 1.1 + ph) * .035;
@@ -525,9 +565,15 @@ export function aula(L) {
     });
     w.lamparas.forEach((l, i) => { l.material.emissiveIntensity = 1.55 + Math.sin(t * 2.3 + i) * .22; });
     w.ventiladores.forEach((v, i) => { v.rotation.y = t * (2.1 + i * .35); });
-    // el que cruza el pasillo pasa POR DELANTE de las gradas, donde la cámara lo ve
+    // EL QUE CRUZA EL PASILLO. Iba en ZT + 9, o sea z -0.5, y el comentario decía que pasaba "por
+    // delante de las gradas": no era cierto. La fila 0 está en z -2.0 y la fila 1 en z 1.4, así que
+    // ese carril cae ENTRE las dos, y las piernas de quien está sentado —`sit: 1` dobla cadera y
+    // rodilla y las echa hacia la cámara— invaden ese metro y medio. El QC lo midió el 14 dic 2026:
+    // "público #1" y "pasillo" compartían el 76% en las diez muestras de la escena 9.
+    // Ahora va por el pasillo de verdad, el que queda entre la tarima (z -10.5) y la primera fila,
+    // con tres metros largos de aire a cada lado.
     const xp = 15.5 - ((t * 1.6) % 32);
-    w.pasillo.position.set(xp, 0, ZT + 9); w.pasillo.rotation.y = -Math.PI / 2;
+    w.pasillo.position.set(xp, 0, ZT + 4.4); w.pasillo.rotation.y = -Math.PI / 2;
     L.pose(w.pasillo, { walk: q * 6.4, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
   };
   w.habla = (t, q, o = {}) => {

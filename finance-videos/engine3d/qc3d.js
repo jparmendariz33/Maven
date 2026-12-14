@@ -255,21 +255,33 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           if (o && vivo(o) && !piezas.some(p => p.o === o))
             piezas.push({ o, n: o.name || 'sólido ' + i, act: false });
         });
+        // UNA caja por pieza y por instante, no una por comparación. La primera versión llamaba a
+        // setFromObject dentro del doble bucle: con los 34 actores del aula son 561 pares, o sea
+        // 561 recorridos de jerarquía donde hacen falta 34. El QC iba a casi 3 min por escena del
+        // aula; así baja a una fracción.
+        const cajas = piezas.map(p => caja(p.o));
+        const tam = cajas.map(b => { const v = new THREE.Vector3(); b.getSize(v); return v; });
+        const vol = tam.map(v => v.x * v.y * v.z);
+        const cen = cajas.map(b => { const v = new THREE.Vector3(); b.getCenter(v); return v; });
         const choques = [];
+        const inter = new THREE.Vector3();
         for (let i = 0; i < piezas.length; i++) for (let j = i + 1; j < piezas.length; j++) {
+          // descarte barato antes de tocar las cajas: si los centros están lejos, no hay nada
+          const dxc = Math.abs(cen[i].x - cen[j].x), dzc = Math.abs(cen[i].z - cen[j].z);
+          if (dxc > (tam[i].x + tam[j].x) / 2 || dzc > (tam[i].z + tam[j].z) / 2) continue;
           const A = piezas[i], B = piezas[j];
           if (pariente(A.o, B.o)) continue;          // montado no es traspasar
-          const a = caja(A.o), b = caja(B.o);
+          const a = cajas[i], b = cajas[j];
           if (!a.intersectsBox(b)) continue;
-          const sz = new THREE.Vector3(), sa = new THREE.Vector3(), sb = new THREE.Vector3();
-          a.clone().intersect(b).getSize(sz); a.getSize(sa); b.getSize(sb);
+          a.clone().intersect(b).getSize(inter);
+          const sz = inter;
           const v = sz.x * sz.y * sz.z;
-          const menor = Math.min(sa.x * sa.y * sa.z, sb.x * sb.y * sb.z) || 1;
+          const menor = Math.min(vol[i], vol[j]) || 1;
           // Dos personas codo con codo se rozan el hombro y eso no es defecto. El defecto es meter
           // el CUERPO dentro del otro, así que se mide la fracción del más chico de los dos.
           const frac = v / menor;
           if (frac > cruce) choques.push([A.n, B.n, +frac.toFixed(2),
-            +((a.min.x + a.max.x) / 2).toFixed(1), +((b.min.x + b.max.x) / 2).toFixed(1)]);
+            +cen[i].x.toFixed(1), +cen[j].x.toFixed(1)]);
         }
         const bu = bultos.map(b => {
           const v = new THREE.Vector3(); b.o.getWorldPosition(v);
