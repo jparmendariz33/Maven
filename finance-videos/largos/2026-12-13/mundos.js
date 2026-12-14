@@ -15,6 +15,21 @@
 //   · `w.__solidos` lista las piezas que no pueden traspasarse, para que el QC las compruebe
 //   · `w.lienzo` es el pizarrón donde viven TODAS las gráficas (salvo el coaster, que es la gráfica)
 
+// ---------------------------------------------------------------- los cuatro gises
+// JP, 14 dic 2026: "usa más colores, si se puede. Y también agrega los gises."
+// Son los de la paleta de la casa, subidos de valor lo justo para que contrasten 3:1 contra el
+// verde del pizarrón (#1E302A, luminancia 44). Medidos, no elegidos a ojo:
+//   blanco 4.45:1 · mostaza 3.67:1 · terracota 3.21:1 · musgo 3.53:1
+// UN COLOR, UN SIGNIFICADO, en todo el video. El color etiqueta; nunca sustituye a la palabra
+// (regla del 27 nov: "nombrar un color no es explicar nada").
+export const PIZARRA = '#1E302A';
+export const GIS = {
+  blanco: '#F2EFE2',     // lo normal
+  mostaza: '#E8C44A',    // el dato que importa
+  terracota: '#E89A7E',  // lo que te cuesta
+  musgo: '#A8C77A',      // lo que te devuelve
+};
+
 // ---------------------------------------------------------------- piso de madera
 // La referencia que dio JP: "el piso que me encanta es el de la tienda departamental". Lo que se lee
 // como madera no es el color sino la JUNTA oscura entre duelas y las juntas cortas alternadas.
@@ -34,6 +49,34 @@ export function madera(L, base, duela, junta, rep = 14) {
   }
   const tx = new L.THREE.CanvasTexture(c);
   tx.wrapS = tx.wrapT = L.THREE.RepeatWrapping; tx.repeat.set(rep, rep); tx.colorSpace = L.THREE.SRGBColorSpace;
+  return tx;
+}
+
+// ---------------------------------------------------------------- el pizarrón usado
+// Un pizarrón recién pintado parece una pantalla. Lo que lo delata como pizarrón son los BORRONES:
+// los arcos claros que deja el borrador y el polvo acumulado abajo. Sin esto, el verde plano se
+// lee como un monitor apagado — que es justo lo que había que evitar.
+export function borrones(L) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 1024, 512);
+  const r = L.rng(17);
+  // los arcos del borrador: barridos anchos, más claros en el centro del trazo
+  for (let i = 0; i < 26; i++) {
+    const x = r() * 1024, y = r() * 512, an = 120 + r() * 240, al = 26 + r() * 46;
+    g.save(); g.translate(x, y); g.rotate((r() - .5) * .5);
+    const gr = g.createLinearGradient(0, -al / 2, 0, al / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,0)');
+    gr.addColorStop(.5, `rgba(255,255,255,${.10 + r() * .10})`);
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(-an / 2, -al / 2, an, al); g.restore();
+  }
+  // el polvo que se acumula en la parte de abajo, sobre la canaleta
+  const gp = g.createLinearGradient(0, 400, 0, 512);
+  gp.addColorStop(0, 'rgba(255,255,255,0)'); gp.addColorStop(1, 'rgba(255,255,255,.14)');
+  g.fillStyle = gp; g.fillRect(0, 400, 1024, 112);
+  const tx = new L.THREE.CanvasTexture(c);
+  tx.colorSpace = L.THREE.SRGBColorSpace;
   return tx;
 }
 
@@ -166,11 +209,16 @@ export function aula(L) {
   w.floor.material.needsUpdate = true;
 
   // ---- la caja del aula: paredes que llegan arriba del cuadro y techo visible (regla del volumen)
+  // LA SOMBRA DIAGONAL GIGANTE DE LA PARED DEL FONDO (14 dic 2026). JP la marcó en la maqueta v1
+  // y seguía ahí en el cuadro 51: una diagonal dura que cruzaba media pared y media pizarra.
+  // Era la pared lateral izquierda: mide 20 de alto y la luz principal está a 18, o sea POR DEBAJO
+  // de su remate, así que el muro entero se proyectaba sobre el fondo. La caja de un cuarto no
+  // proyecta: es el continente, no el contenido. Apagadas las cuatro, la pizarra se limpia.
   const panel = clay2(PARED, .82, .7);
-  const fondo = rbox(34, 20, .6, .1, panel); fondo.position.set(0, 10, -15.4); w.scene.add(fondo);
-  [-1, 1].forEach(sx => { const lat = rbox(.6, 20, 34, .1, panel); lat.position.set(sx * 17, 10, 1); w.scene.add(lat); });
+  const fondo = rbox(34, 20, .6, .1, panel); fondo.position.set(0, 10, -15.4); fondo.castShadow = false; w.scene.add(fondo);
+  [-1, 1].forEach(sx => { const lat = rbox(.6, 20, 34, .1, panel); lat.position.set(sx * 17, 10, 1); lat.castShadow = false; w.scene.add(lat); });
   const techo = mesh(new THREE.PlaneGeometry(40, 40), clay2('#D8D2B6', .95, .4), false);
-  techo.rotation.x = Math.PI / 2; techo.position.y = 15.5; w.scene.add(techo);
+  techo.rotation.x = Math.PI / 2; techo.position.y = 15.5; techo.castShadow = false; w.scene.add(techo);
   w.lamparas = [];
   for (let i = -2; i <= 2; i++) for (let j = 0; j < 3; j++) {
     const l = mesh(new THREE.BoxGeometry(3.0, .16, .6), new THREE.MeshStandardMaterial({
@@ -184,18 +232,25 @@ export function aula(L) {
   }));
 
   // ---- LA TARIMA. Su borde delantero es la línea del mundo: el ponente encima, el público delante.
-  const TARIMA = .55, ZT = -9.5;
+  // TARIMA de 1.2, no de .55 (14 dic 2026). Con medio metro el ponente quedaba a la misma altura
+  // que las cabezas del público y en el plano general desaparecía detrás de ellas. Un estrado de
+  // auditorio mide eso: lo justo para que desde la última fila se le vea entero.
+  const TARIMA = 1.2, ZT = -9.5;
   const tarima = rbox(26, TARIMA, 10, .1, clay2('#5C5248', .8, .6));
   tarima.position.set(0, TARIMA / 2, ZT - 2); w.scene.add(tarima);
   w.yTarima = TARIMA; w.zTarima = ZT;
 
   // ---- EL PIZARRÓN. Es `w.lienzo`: el QC exige que toda gráfica caiga dentro de este rectángulo.
-  const marco = rbox(19.2, 9.2, .4, .1, clay2('#2E2A24', .7, .5));
-  marco.position.set(-1.6, 8.0, -14.9); w.scene.add(marco);
-  const lienzo = mesh(new THREE.PlaneGeometry(14.6, 7.0), new THREE.MeshStandardMaterial({ color: '#F4F0D8', roughness: .96 }), false);
+  const marco = rbox(15.8, 8.2, .4, .1, clay2('#2E2A24', .7, .5));
+  marco.position.set(-1.6, 8.0, -14.9); marco.castShadow = false; w.scene.add(marco);
+  // VERDE PIZARRA, no crema (JP, 14 dic): "mejora el diseño, no lo hagas en 3D, que se vea que es
+  // 2D justo porque es un pizarrón… hazlo como si literal fuera texto que estuviera en el pizarrón".
+  // Sobre crema, el texto de tiza es imposible: la tiza es clara sobre oscuro, no al revés.
+  const lienzo = mesh(new THREE.PlaneGeometry(14.6, 7.0), new THREE.MeshStandardMaterial({
+    color: PIZARRA, roughness: .98, map: borrones(L) }), false);
   lienzo.position.set(-1.6, 8.0, -14.66); w.scene.add(lienzo); w.lienzo = lienzo;
   // canaleta con gises, para que el pizarrón se lea como pizarrón
-  const canal = rbox(19.2, .3, .7, .06, clay2('#4A4238', .8)); canal.position.set(0, 3.9, -14.5); w.scene.add(canal);
+  const canal = rbox(15.8, .3, .7, .06, clay2('#4A4238', .8)); canal.position.set(0, 3.9, -14.5); w.scene.add(canal);
   ['#E8E4D2', '#C7A317', '#A8503A'].forEach((c, i) => {
     const gis = mesh(new THREE.CylinderGeometry(.11, .11, .8, 10), clay2(c, .8));
     gis.rotation.z = Math.PI / 2; gis.position.set(-3 + i * 2.4, 4.12, -14.4); w.scene.add(gis);
@@ -217,19 +272,42 @@ export function aula(L) {
       const asi = rbox(1.5, .24, 1.1, .12, clay2(ROJO, .72, .8)); asi.position.set(x, yF + 1.02, zF + 1.0); w.scene.add(asi);
       [-1, 1].forEach(sx => { const br = rbox(.16, .5, 1.0, .07, clay2('#6E3326', .7));
         br.position.set(x + sx * .8, yF + 1.2, zF + 1.0); w.scene.add(br); });
-      // el estudiante
-      const p = new THREE.Group(), m = clay2(['#3A4A6E', '#5C4A3A', '#4A5A44', '#6E4A58'][(i + fila) % 4], .9);
-      const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
-      const bd = mesh(new THREE.CapsuleGeometry(.46, .55, 6, 14), m); bd.position.y = .72;
-      p.add(hd, bd); Object.assign(p.userData, { hd, ph: r() * 7, asiente: r() > .55, x });
-      p.position.set(x, yF + 1.14, zF + .9); p.userData.y0 = yF + 1.14;
-      w.scene.add(p); w.publico.push(p);
-      // el brazo levantado de quien pregunta (uno por fila, el del centro)
-      if (i === Math.floor(n / 2)) {
-        const brazo = mesh(new THREE.CapsuleGeometry(.14, 1.1, 5, 10), m);
-        brazo.position.set(x + .45, yF + 1.6, zF + .9); brazo.visible = false;
-        w.scene.add(brazo); w.manos.push({ brazo, fila });
+      // EL ESTUDIANTE, persona sentada de verdad en las CUATRO filas (14 dic 2026).
+      // JP vio el cuadro 300 y lo dijo así: el público eran "bolas cortadas abajo". Lo eran: una
+      // esfera y una cápsula, sin piernas, con el asiento tapándoles la mitad. Y el plano `publico`
+      // de los cinco nuevos encuadres los pone de SUJETO, así que ya no se pueden tapar.
+      // Probé dejar bultos en las dos filas del fondo y en el cuadro 118 se notaban igual: a esa
+      // distancia el desenfoque no se los come, solo los vuelve bolas borrosas.
+      // La postura es `sit: 1` —la que faltaba en las 44 escenas del largo— con la cadera a la
+      // altura del asiento: asiento en yF+1.14, cadera del actor a .52 y bob -.2 ⇒ origen yF+.82.
+      const cara = true;
+      const col = ['#3A4A6E', '#5C4A3A', '#4A5A44', '#6E4A58'][(i + fila) % 4];
+      const m = clay2(col, .9);
+      let p;
+      if (cara) {
+        p = L.actor({
+          seed: 40 + fila * 11 + i, shirt: col,
+          skin: ['#F2D6BF', '#E0B894', '#C89060', '#A8714A'][(i * 3 + fila) % 4],
+          pants: ['#3F5E8C', '#4A4038', '#5A5248'][(i + fila) % 3],
+          hair: ['#2A1E16', '#4A3220', '#1C1C1C', '#6E5434'][(i + fila * 2) % 4],
+          hairStyle: ['mop', 'short', 'side', 'quiff'][(i + fila) % 4],
+          glasses: (i + fila) % 5 === 2, collar: ['crew', 'polo', 'hoodie'][(i + fila) % 3],
+        });
+        p.rotation.y = Math.PI;                 // el actor mira a +Z local; el pizarrón está en -Z
+        p.position.set(x, yF + .82, zF + 1.35);
+        Object.assign(p.userData, { ph: r() * 7, asiente: r() > .55, x, y0: yF + .82, act: true });
+      } else {
+        p = new THREE.Group();
+        const hd = mesh(new THREE.SphereGeometry(.42, 16, 12), m); hd.position.y = 1.5;
+        const bd = mesh(new THREE.CapsuleGeometry(.46, .55, 6, 14), m); bd.position.y = .72;
+        p.add(hd, bd);
+        Object.assign(p.userData, { hd, ph: r() * 7, asiente: r() > .55, x, y0: yF + 1.14 });
+        p.position.set(x, yF + 1.14, zF + .9);
       }
+      w.scene.add(p); w.publico.push(p);
+      // QUIEN PREGUNTA levanta SU PROPIO brazo (uno por fila, el del centro). Hasta el 14 dic
+      // era una cápsula marrón suelta al lado de la butaca: en el cuadro 118 parecía un garrote.
+      if (i === Math.floor(n / 2)) w.manos.push({ alumno: p, fila });
     }
   }
   // un pasillo lateral por el que alguien cruza, en contra del resto
@@ -240,6 +318,12 @@ export function aula(L) {
     const g = new THREE.Group(); g.position.set(x, 13.6, -6); w.scene.add(g);
     const tubo = rbox(.2, 1.5, .2, .05, clay2('#5A5248', .7)); tubo.position.y = .9; g.add(tubo);
     const cubo = mesh(new THREE.CylinderGeometry(.42, .5, .36, 14), clay2('#6E6858', .6)); g.add(cubo);
+    // LA SOMBRA DE LA GUITARRA (JP, 14 dic: "se ve una sombra atrás del personaje principal…
+    // parece una guitarra, pero no sé qué sea"). Era esto: el cubo redondo del ventilador hacía
+    // de caja y el tubo de mástil, proyectados sobre la pared por la luz principal. El 13 dic
+    // apagué la sombra de las ASPAS y di el defecto por cerrado sin mirar el resto del grupo.
+    // Un objeto pegado al techo no necesita proyectar: apagado el grupo entero.
+    tubo.castShadow = false; cubo.castShadow = false;
     const aspas = new THREE.Group(); g.add(aspas);
     for (let k = 0; k < 4; k++) {
       const a = rbox(2.9, .07, .62, .06, clay2('#8E7A5E', .75));
@@ -252,11 +336,42 @@ export function aula(L) {
   });
   w.pasillo = L.actor({ shirt: '#5C4A3A' }); w.scene.add(w.pasillo);
 
-  // ---- EL PONENTE
-  w.per = L.actor({ ...L.JP }); w.per.position.set(-5.2, TARIMA, ZT - 1.2); w.scene.add(w.per);
+  // ---- EL PODIO.  JP, 14 dic 2026: "yo añadiría un podio para el personaje principal que está
+  // exponiendo". Va sobre la tarima, delante del ponente, con su micrófono y su vaso de agua: es
+  // lo que convierte el aula en una clase y no en un tipo parado frente a una pizarra.
+  // Alto 1.05 ⇒ la tapa queda a 1.60, a la altura de las manos y por debajo del pecho, para que no
+  // le tape la cara ni el gesto de señalar.
+  const PODIO = { x: 3.2, z: ZT - 1.0, al: 1.05 };
+  {
+    const yb = TARIMA;                                   // se apoya en la tarima, no en el piso
+    const cuerpo = rbox(1.5, PODIO.al, .78, .08, clay2('#6B4F36', .72, .55));
+    cuerpo.position.set(PODIO.x, yb + PODIO.al / 2, PODIO.z); w.scene.add(cuerpo);
+    // la tapa inclinada, donde se apoyan las notas
+    const tapa = rbox(1.66, .1, .9, .04, clay2('#573F2A', .6, .6));
+    tapa.position.set(PODIO.x, yb + PODIO.al + .05, PODIO.z); tapa.rotation.x = -.16; w.scene.add(tapa);
+    // un listón del color del canal al frente, que es lo que lo hace leerse como podio de charla
+    const liston = rbox(1.0, .34, .04, .04, clay2(GIS.mostaza, .5, .9));
+    liston.position.set(PODIO.x, yb + PODIO.al * .62, PODIO.z + .41); w.scene.add(liston);
+    // el micrófono: cuello de cisne + cápsula
+    const cuello = mesh(new THREE.CylinderGeometry(.035, .035, .62, 8), clay2('#2A2A28', .5, .8));
+    cuello.position.set(PODIO.x - .50, yb + PODIO.al + .26, PODIO.z + .04);
+    cuello.rotation.z = -.16; cuello.rotation.x = .30; w.scene.add(cuello);
+    const capsula = mesh(new THREE.SphereGeometry(.085, 12, 10), clay2('#1C1C1A', .55, .7));
+    capsula.position.set(PODIO.x - .56, yb + PODIO.al + .50, PODIO.z + .16); w.scene.add(capsula);
+    // el vaso de agua, del lado contrario
+    const vaso = mesh(new THREE.CylinderGeometry(.095, .075, .26, 14),
+      new THREE.MeshStandardMaterial({ color: '#D8EAF2', roughness: .18, metalness: 0, transparent: true, opacity: .55 }));
+    vaso.position.set(PODIO.x + .52, yb + PODIO.al + .18, PODIO.z - .04); w.scene.add(vaso);
+    const agua = mesh(new THREE.CylinderGeometry(.082, .068, .15, 14), clay2('#7FB6CC', .25, .4));
+    agua.position.set(PODIO.x + .52, yb + PODIO.al + .13, PODIO.z - .04); w.scene.add(agua);
+    w.podio = cuerpo;
+  }
+
+  // ---- EL PONENTE.  Detrás del podio y SOBRE la tarima (de -16.5 a -6.5 en z).
+  w.per = L.actor({ ...L.JP }); w.per.position.set(PODIO.x, TARIMA, ZT - 1.2); w.scene.add(w.per);
   w.per.name = 'protagonista';
   const sp = new THREE.SpotLight('#FFF4DE', 700, 30, .32, .6, 1.4);
-  sp.position.set(-7, 15, 6); sp.target.position.set(-5.2, TARIMA + 1.6, ZT - 1.2);
+  sp.position.set(-1, 15, 7); sp.target.position.set(PODIO.x, TARIMA + 1.6, ZT - 1.2);
   sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.radius = 6; sp.shadow.bias = -.0008;
   w.scene.add(sp, sp.target); w.spot = sp;
 
@@ -266,26 +381,46 @@ export function aula(L) {
   // así como uno asintiendo y el otro también asintiendo"
   w.vive = (t, q) => {
     w.publico.forEach((p, i) => {
-      const ph = p.userData.ph;
-      p.position.y = p.position.y;                               // la butaca manda: no flotan
-      // respiración + el que asiente mueve la cabeza, el que no se voltea a ver al de al lado
-      p.userData.hd.position.y = 1.5 + Math.sin(t * 1.6 + ph) * .03;
-      p.userData.hd.rotation.x = p.userData.asiente ? Math.sin(t * 2.4 + ph) * .16 : 0;
-      p.userData.hd.rotation.y = p.userData.asiente ? 0 : Math.sin(t * .7 + ph) * .42;
-      // JP: "de fondo siempre tiene que haber mucho movimiento, en todas las escenas". Asentir con
-      // la cabeza movía cuatro píxeles y el QC marcaba el aula como congelada: ahora el público se
-      // mueve en el asiento, de verdad.
-      p.rotation.z = Math.sin(t * 1.1 + ph) * .07;
-      p.position.x = p.userData.x + Math.sin(t * 1.25 + ph) * .11;
-      p.position.y = p.userData.y0 + Math.abs(Math.sin(t * .85 + ph)) * .07;
+      const U = p.userData, ph = U.ph;
+      if (U.act) {
+        // las dos filas de delante son actores articulados: se les anima con `sit: 1`, que es lo
+        // que los sienta de verdad (dobla cadera y rodilla). Cada quien con su gesto: el que
+        // asiente cabecea, el que no se voltea a ver al de al lado, y todos respiran.
+        L.pose(p, {
+          walk: null, sit: 1, bob: -.2 + Math.sin(t * .95 + ph) * .022,
+          lid: Math.max(.12, L.blink(t, 3 + i)),
+          head: U.asiente ? [.10 + Math.sin(t * 2.4 + ph) * .16, 0, 0]
+                          : [.06, Math.sin(t * .7 + ph) * .46, 0],
+          armL: [.46, .03, 1.18], armR: [.46, .03, 1.18],     // manos sobre las piernas, no flotando
+          smile: .18, brow: .04,
+        });
+        p.position.x = U.x + Math.sin(t * 1.25 + ph) * .05;
+        p.rotation.z = Math.sin(t * 1.1 + ph) * .035;
+      } else {
+        // respiración + el que asiente mueve la cabeza, el que no se voltea a ver al de al lado
+        U.hd.position.y = 1.5 + Math.sin(t * 1.6 + ph) * .03;
+        U.hd.rotation.x = U.asiente ? Math.sin(t * 2.4 + ph) * .16 : 0;
+        U.hd.rotation.y = U.asiente ? 0 : Math.sin(t * .7 + ph) * .42;
+        // JP: "de fondo siempre tiene que haber mucho movimiento, en todas las escenas". Asentir
+        // con la cabeza movía cuatro píxeles y el QC marcaba el aula como congelada: ahora el
+        // público se mueve en el asiento, de verdad.
+        p.rotation.z = Math.sin(t * 1.1 + ph) * .07;
+        p.position.x = U.x + Math.sin(t * 1.25 + ph) * .11;
+        p.position.y = U.y0 + Math.abs(Math.sin(t * .85 + ph)) * .07;
+      }
     });
-    // la mano que se levanta: una por vez, por turnos, con su subida y su bajada
+    // la mano que se levanta: una por vez, por turnos, con su subida y su bajada. Se repone
+    // DESPUÉS del bucle de arriba, que ya posó a todo el mundo con los brazos sobre las piernas.
     w.manos.forEach((m, i) => {
       const ciclo = (t * .11 + i * .33) % 1;
       const k = ciclo < .10 ? ciclo / .10 : ciclo < .34 ? 1 : ciclo < .44 ? (.44 - ciclo) / .10 : 0;
-      m.brazo.visible = k > .02;
-      m.brazo.rotation.z = -.2;
-      m.brazo.position.y = (-.1 + m.fila * .85) + 1.6 + k * .95;
+      if (k <= .02) return;
+      const U = m.alumno.userData, ph = U.ph;
+      L.pose(m.alumno, {
+        walk: null, sit: 1, bob: -.2 + Math.sin(t * .95 + ph) * .022,
+        lid: Math.max(.12, L.blink(t, 3 + i)), head: [-.08 * k, 0, 0],
+        armL: [.46, .03, 1.18], armR: [2.45 * k, .16, .18 * (1 - k) + .10], smile: .3, brow: .12,
+      });
     });
     w.lamparas.forEach((l, i) => { l.material.emissiveIntensity = 1.55 + Math.sin(t * 2.3 + i) * .22; });
     w.ventiladores.forEach((v, i) => { v.rotation.y = t * (2.1 + i * .35); });
@@ -578,6 +713,133 @@ export function pizarron(L, w, { pad = 46 } = {}) {
   const y0 = Math.min(...pts.map(p => p[1])) + pad, y1 = Math.max(...pts.map(p => p[1])) - pad;
   const P = { x0, x1, y0, y1, an: x1 - x0, al: y1 - y0, y: y0 };
 
+  // ──────────────────────────────────────────────────────────────────────────────────────────
+  // LAS BANDAS (14 dic 2026). JP encontró NUEVE solapes dentro del pizarrón en una sola pasada:
+  // "se están amontonando muchas letras", "la balanza está poniéndose encima del texto", "las
+  // gráficas se están transponiendo". La causa era una sola: `head()` centraba el bloque y la
+  // cifra se ponía en y0 + al*.58, así que los dos caían siempre en la misma franja. Nadie
+  // repartía el espacio.
+  //
+  // Desde hoy el pizarrón está partido en cuatro franjas y CADA COSA DECLARA LA SUYA. En la
+  // banda `cuerpo` entra UNA sola cosa: la cifra o la gráfica o la tabla, nunca dos. Si el guion
+  // pide dos, se parte en dos escenas. Las proporciones salen del propio `guion.md`, que ya
+  // declaraba la banda de cada elemento en su columna "Banda" — el guion lo tenía y el código no.
+  const BANDAS = { kicker: [0, .10], titulo: [.10, .32], cuerpo: [.32, .84], pie: [.84, 1] };
+  P.banda = (nom) => {
+    const [a, b] = BANDAS[nom] || BANDAS.cuerpo;
+    return { x0, x1, an: P.an, y0: y0 + P.al * a, y1: y0 + P.al * b, al: P.al * (b - a),
+             cx: (x0 + x1) / 2, cy: y0 + P.al * (a + b) / 2, nombre: nom };
+  };
+  // registra la caja de un elemento para que el QC compruebe que nada se encima con nada (nº12)
+  P.caja = (id, bx, by, bw, bh) => {
+    if (typeof window !== 'undefined' && window.__QC && window.__QC.cajas)
+      window.__QC.cajas.push({ id, x: bx, y: by, w: bw, h: bh });
+  };
+
+  // ── EL TRAZO DE TIZA. JP: "hazlo como si literal fuera texto que estuviera en el pizarrón".
+  // Una fuente lisa se lee como PowerPoint. El gis tiene borde irregular, opacidad desigual y
+  // nunca cae perfectamente alineado: eso es lo que se imita aquí, letra por letra.
+  // ── EL TRAZO DE GIS.
+  // Hasta el 14 dic esto era `fillText` con la tipografía de marca en 800, y en el cuadro 51 se
+  // veía exactamente como lo que era: una fuente de cartel, con sombra, pegada sobre un verde.
+  // Tres cosas lo arreglan, y las tres importan:
+  //  1. APAGAR LA SOMBRA del canvas. `L.txt` deja puesto `shadowColor` y el `save()` de aquí lo
+  //     heredaba: cada letra de tiza venía con su sombra negra abajo a la derecha. Un gis no
+  //     proyecta sombra sobre la pizarra en la que está.
+  //  2. PINTAR EN UN LIENZO APARTE y picarlo. El gis no es un relleno sólido: es polvo que se
+  //     agarra a lo rugoso y se salta lo liso. Se pica con `destination-out` en el lienzo aparte,
+  //     nunca sobre el cuadro, que borraría el render 3D de debajo.
+  //  3. BAJAR EL PESO a 700 y abrir el interletraje: una tiza no traza astas de 10 px.
+  const _tz = (typeof document !== 'undefined') ? document.createElement('canvas') : null;
+  P.tiza = (s, x, y, o = {}) => {
+    const size = o.s || 48, col = o.c || GIS.blanco, al = (o.a == null ? 1 : o.a);
+    C.save();
+    C.font = `${o.w || 400} ${size}px ${o.f || L.F.g}`;
+    const an = C.measureText(s).width;
+    let cx = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
+    // El trazo de tiza no pasa por `L.txt`, así que se registra aquí a mano: si no, el QC dejaría
+    // de medirle el contraste y volveríamos a tener texto ilegible aprobado con cero errores.
+    // Se mide el fondo ANTES de pintar, que es la lección del 13 dic.
+    if (typeof window !== 'undefined' && window.__QC) {
+      const q = { s, x: cx, y: y - size * .78, w: an, h: size * 1.05, c: col, borde: false, tiza: true,
+                  bordeCol: null, size, cap: false, lum: [] };
+      try {
+        const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - size * .3)));
+        for (let k = 0; k <= 10; k++) {
+          const xx = Math.max(0, Math.min(C.canvas.width - 1, Math.round(cx + an * k / 10)));
+          const d = C.getImageData(xx, yy, 1, 1).data;
+          q.lum.push(Math.round(.2126 * d[0] + .7152 * d[1] + .0722 * d[2]));
+        }
+      } catch (e) { q.lum = null; }
+      window.__QC.txt.push(q);
+    }
+    C.restore();
+    if (!_tz) return an;
+
+    // el lienzo aparte, del tamaño justo del renglón más un margen para el polvo
+    const pad = Math.ceil(size * .5), AW = Math.ceil(an) + pad * 2, AH = Math.ceil(size * 1.9) + pad;
+    _tz.width = AW; _tz.height = AH;
+    const g = _tz.getContext('2d');
+    const by = Math.round(size * 1.25);                     // línea de base dentro del lienzo
+    g.font = `${o.w || 400} ${size}px ${o.f || L.F.g}`;
+    g.fillStyle = col; g.textBaseline = 'alphabetic';
+
+    // el trazo, letra a letra, con su desalineado y su opacidad propia
+    let r = 0, px = pad;
+    for (let i2 = 0; i2 < s.length; i2++) {
+      const ch = s[i2], wch = g.measureText(ch).width;
+      r = (r * 9301 + 49297 + i2 * 233) % 233280;
+      const jx = (r / 233280 - .5) * 1.6, jy = (((r * 7 + i2 * 91) % 233280) / 233280 - .5) * 2.6;
+      g.globalAlpha = .82 + (((r * 13 + i2 * 37) % 233280) / 233280) * .18;
+      g.fillText(ch, px + jx, by + jy);
+      px += wch;
+    }
+
+    // y el picado: el gis salta donde la pizarra está lisa
+    g.globalCompositeOperation = 'destination-out';
+    const motas = Math.round(an * size / 420);
+    for (let k = 0; k < motas; k++) {
+      r = (r * 9301 + 49297 + k * 769) % 233280;
+      const mx = pad + (r / 233280) * an;
+      r = (r * 9301 + 49297) % 233280;
+      const my = by - size * .78 + (r / 233280) * size * .98;
+      r = (r * 9301 + 49297) % 233280;
+      g.globalAlpha = .35 + (r / 233280) * .45;
+      g.beginPath(); g.arc(mx, my, .7 + (r / 233280) * 1.5, 0, 7); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+
+    // al cuadro, sin sombra: ésa es la que hacía que pareciera una fuente pegada encima
+    C.save();
+    C.shadowColor = 'rgba(0,0,0,0)'; C.shadowBlur = 0; C.shadowOffsetX = 0; C.shadowOffsetY = 0;
+    C.globalAlpha *= al;
+    C.drawImage(_tz, Math.round(cx) - pad, Math.round(y) - by);
+    C.restore();
+    return an;
+  };
+
+  // ── LA ESCRITURA PROGRESIVA. JP: "que se vea que va escribiendo así poco a poco".
+  // El trazo se revela de izquierda a derecha con un recorte que avanza con la voz.
+  P.escribe = (s, k, x, y, o = {}) => {
+    if (k <= 0) return 0;
+    C.save();
+    C.font = `${o.w || 400} ${o.s || 48}px ${o.f || L.F.g}`;
+    const an = C.measureText(s).width; C.restore();
+    const x0b = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
+    C.save();
+    C.beginPath(); C.rect(x0b - 6, y - (o.s || 48) * 1.1, an * Math.min(1, k) + 12, (o.s || 48) * 1.5); C.clip();
+    P.tiza(s, x, y, o);
+    C.restore();
+    // la punta del gis: una motita de polvo donde se está escribiendo ahora
+    if (k < 1 && k > .02) {
+      C.save(); C.globalAlpha = .5; C.fillStyle = o.c || GIS.blanco;
+      C.beginPath(); C.arc(x0b + an * k, y - (o.s || 48) * .3, 4, 0, 7); C.fill(); C.restore();
+    }
+    return an;
+  };
+  // dónde está la punta del gis en coordenadas de pantalla (para poner la mano ahí)
+  P.punta = null;
+
   // escribe midiendo: si el texto no cabe a lo ancho, baja el cuerpo hasta que quepa. Nunca se sale.
   P.txt = (s, o = {}) => {
     let size = o.s || 48;
@@ -594,8 +856,16 @@ export function pizarron(L, w, { pad = 46 } = {}) {
   };
   // una línea en blanco, en unidades de cuerpo
   P.aire = (k = .5) => { P.y += 48 * k; };
-  // recorta cualquier dibujo libre (columnas, dona, tabla) al rectángulo del pizarrón
-  P.dentro = (fn) => { C.save(); C.beginPath(); C.rect(x0 - pad * .4, y0 - pad * .4, P.an + pad * .8, P.al + pad * .8);
-    C.clip(); fn(P); C.restore(); };
+  // Recorta cualquier dibujo libre (columnas, dona, balanza, calendario, fórmula) a la banda
+  // `cuerpo`, NO al pizarrón entero. Ese cambio de una línea es el que resuelve de golpe los
+  // cinco solapes de gráfica contra texto que JP cazó el 14 dic: una gráfica ya no puede subir
+  // hasta donde vive el título, porque está recortada por debajo de él.
+  P.dentro = (fn) => {
+    const B = P.banda('cuerpo');
+    C.save(); C.beginPath(); C.rect(B.x0 - 8, B.y0 - 6, B.an + 16, B.al + 12); C.clip();
+    fn({ ...B, y: B.y0, caja: P.caja, tiza: P.tiza, escribe: P.escribe });
+    C.restore();
+    P.caja('grafica', B.x0, B.y0, B.an, B.al);
+  };
   return P;
 }

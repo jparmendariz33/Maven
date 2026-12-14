@@ -30,6 +30,14 @@ const U = {
   // Las dos flotaciones reales que JP vio en el camino medían 6.9. El umbral separa las dos cosas.
   flota: .90,          // "el tipo está flotando en un punto" (unidades de mundo)
   solape: .22,         // "la lavadora está traspasando al personaje"
+  // ─── umbrales de las seis comprobaciones del 14 dic 2026 (plan/accion-largo-v4.md)
+  cruce: .18,          // 12 · fracción de la caja menor que puede quedar cubierta por otra
+  mira: 75,            // 13 · grados entre la cara y lo que acaba de aparecer
+  negro: 25,           // 14 · luminancia de "superficie apagada"
+  negroArea: 4.0,      // 14 · % del cuadro que tiene que ocupar la mancha para contar
+  recorre: 4.0,        // 16 · unidades de mundo a partir de las cuales la cámara debe seguir
+  margen: .14,         // 16 · lo que se mueve no puede salirse de este margen del cuadro
+  plano: .10,          // 17 · dos planos a menos de este 10% de diferencia son el mismo plano
 };
 
 const lum = (r, g, b) => .2126 * r + .7152 * g + .0722 * b;
@@ -45,7 +53,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
   const pg = await b.newPage({ viewport: { width: CW, height: CH } });
   pg.on('pageerror', e => err('motor', 'excepción en el motor: ' + e.message));
-  await pg.addInitScript(() => { window.__QC = { txt: [] }; });
+  await pg.addInitScript(() => { window.__QC = { txt: [], cajas: [] }; });
   await pg.goto('file://' + path.join(__dirname, 'index.html') + '?render=1&w=' + CW + '&h=' + CH +
     '&v=' + encodeURIComponent('file://' + path.join(vdir, 'story.js')));
   await pg.waitForFunction(() => window.ENGINE_READY, null, { timeout: 120000 });
@@ -100,7 +108,8 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         const k = ((j * PASO) * c.width + (i * PASO)) * 4;
         lu[j * gw + i] = Math.round(.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]);
       }
-      return { w: c.width, h: c.height, gw, gh, paso: PASO, lu, txt: window.__QC.txt.slice() };
+      return { w: c.width, h: c.height, gw, gh, paso: PASO, lu,
+               txt: window.__QC.txt.slice(), cajas: (window.__QC.cajas || []).slice() };
     }, { t, PASO });
   };
   // luminancia del cuadro en (x, y), en píxeles de pantalla
@@ -111,6 +120,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
   };
 
   const solo = process.argv.indexOf('--escena') > 0 ? +process.argv[process.argv.indexOf('--escena') + 1] : null;
+  const planos = [];   // 17 · se llena escena por escena y se juzga al final
 
   for (const s of escenas) {
     if (solo != null && s.i + 1 !== solo) continue;
@@ -125,8 +135,16 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
     const Lfondo = sum / n;
     if (Lfondo < U.oscuro) err('fondo', `${N}: el tercio superior es casi negro (luminancia ${Lfondo.toFixed(0)}). De noche va azul oscuro con estrellas, nunca negro plano`);
 
+    // el centro de lo que la escena acaba de poner en pantalla (sin los subtítulos), en 0..1:
+    // es a donde el protagonista tiene que estar mirando (comprobación 13)
+    const vis = A.txt.filter(t2 => !t2.cap && t2.s && String(t2.s).trim().length > 2);
+    const focoTxt = vis.length
+      ? [vis.reduce((a, c) => a + (c.x + c.w / 2), 0) / vis.length / A.w,
+         vis.reduce((a, c) => a + (c.y + c.h / 2), 0) / vis.length / A.h]
+      : null;
+
     // ── geometría en el mundo: personaje flotando y sólidos que se traspasan
-    const geo = await pg.evaluate(({ t, world }) => {
+    const geo = await pg.evaluate(({ t, world, foco }) => {
       renderAt(t);
       const THREE = window.L.THREE, w = window.WORLDS[world], out = { pies: null, choques: [], perBox: null };
       const caja = o => new THREE.Box3().setFromObject(o);
@@ -161,8 +179,35 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         const v = sz.x * sz.y * sz.z;
         if (v > 0.01) out.choques.push([solidos[i].name || 'sólido ' + i, solidos[j].name || 'sólido ' + j, +v.toFixed(3)]);
       }
+
+      // ── 13 · ¿el protagonista mira lo que acaba de aparecer?  Va aquí, en la misma pasada que
+      // la geometría, para no pagar otro renderAt: el QC entero se duplicaba de tiempo si no.
+      out.mira = null;
+      const hd = w.per && w.per.userData && w.per.userData.head;
+      if (hd && foco) {
+        const o = new THREE.Vector3(); hd.getWorldPosition(o);
+        const q = new THREE.Quaternion(); hd.getWorldQuaternion(q);
+        const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(q).normalize();
+        const ndc = new THREE.Vector3(foco[0] * 2 - 1, 1 - foco[1] * 2, .5).unproject(w.cam);
+        out.mira = THREE.MathUtils.radToDeg(dir.angleTo(ndc.sub(o).normalize()));
+      }
+
+      // ── 17 · el tamaño del plano, para comparar con la escena anterior
+      const suj = w.per || w.lienzo;
+      if (w.cam) {
+        const p2 = new THREE.Vector3(); if (suj) suj.getWorldPosition(p2);
+        let alto = null;
+        if (out.perBox) alto = out.perBox[3] - out.perBox[1];
+        out.plano = { d: w.cam.position.distanceTo(p2), alto, cx: w.cam.position.x, cy: w.cam.position.y };
+      }
+
+      // ── 16a · ¿se mueve algo lo bastante como para que la cámara tenga que seguirlo?
+      const mov = w.carro || w.per;
+      if (mov) { const p3 = new THREE.Vector3(); mov.getWorldPosition(p3);
+        const v3 = p3.clone().project(w.cam);
+        out.movil = { x: p3.x, y: p3.y, sx: (v3.x + 1) / 2, sy: (1 - v3.y) / 2 }; }
       return out;
-    }, { t: tA, world: s.world });
+    }, { t: tA, world: s.world, foco: focoTxt });
 
     // ── 9 · personaje flotando.  JP: "el tipo está flotando en un punto"
     const hueco = geo.hueco != null ? geo.hueco : geo.pies;
@@ -180,7 +225,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       const et = `${N}: «${String(tx.s).slice(0, 28)}»`;
 
       // 4 · todo texto lleva contorno.  JP: "siempre las letras deben de estar subrayadas"
-      if (!tx.borde && tx.size >= 30) avi('contorno', `${et} no lleva contorno`);
+      if (!tx.borde && !tx.tiza && tx.size >= 30) avi('contorno', `${et} no lleva contorno`);
 
       // muestreo del fondo justo detrás de la caja del texto
       // lo midió lib.js antes de pintar la letra; si por lo que sea no pudo, se cae a la rejilla
@@ -189,19 +234,33 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       const Lm = lums.reduce((a, c) => a + c, 0) / lums.length;
 
       // 3 · contraste.  JP: "las letras negras no se ven"
-      const col = String(tx.c || '#0A0A0A').replace('#', '');
-      if (/^[0-9a-fA-F]{6}$/.test(col)) {
-        const Lt = lum(parseInt(col.slice(0, 2), 16), parseInt(col.slice(2, 4), 16), parseInt(col.slice(4, 6), 16));
-        const r = ratio(Lt, Lm);
-        if (r < U.contraste && !tx.borde) err('contraste', `${et} tiene contraste ${r.toFixed(1)}:1 contra su fondo (mínimo ${U.contraste}). O cambia de color, o lleva contorno`);
+      //
+      // 14 DIC 2026 · SE BORRA LA AMNISTÍA DEL CONTORNO. Hasta ayer, llevar contorno exoneraba al
+      // texto de esta comprobación, y así es como el QC aprobó un "Sin un peso de interés encima"
+      // gris sobre crema. El contorno SÍ ayuda —para eso existe—, pero solo si el contorno mismo
+      // contrasta: lo que se mide ahora es el mejor de los dos, relleno o contorno, contra el fondo.
+      // Una letra mostaza con contorno negro sobre crema pasa; una letra gris con contorno crema
+      // sobre crema, no, que es justo lo que había que cazar.
+      const Lde = (c) => {
+        const h = String(c || '').replace('#', '').trim();
+        if (/^[0-9a-fA-F]{6}$/.test(h)) return lum(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
+        const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(String(c || ''));
+        return m ? lum(+m[1], +m[2], +m[3]) : null;
+      };
+      const Lt = Lde(tx.c), Lb = tx.borde ? Lde(tx.bordeCol) : null;
+      if (Lt != null) {
+        const r = Math.max(ratio(Lt, Lm), Lb != null ? ratio(Lb, Lm) : 0);
+        if (r < U.contraste)
+          err('contraste', `${et} tiene contraste ${r.toFixed(1)}:1 contra su fondo (mínimo ${U.contraste})` +
+            (tx.borde ? `. El contorno tampoco contrasta: cámbialo` : `. O cambia de color, o dale un contorno que contraste`));
       }
 
       // 2 · un número, UN SOLO fondo.  JP: "los primeros dígitos tienen de fondo el mar y los otros la pared"
+      // La regla es de COMPOSICIÓN, no de legibilidad, así que el contorno no la exime: una cifra
+      // partida entre el mar y la pared se ve mal aunque se lea. Se limita al texto grande, que es
+      // de lo que hablaba la nota ("ese número grandote está dividido en dos partes").
       const rango = Math.max(...lums) - Math.min(...lums);
-      // Un texto CON CONTORNO ya cumple la regla de JP ("siempre las letras deben estar delineadas"):
-      // el contorno existe justo para que se lea sobre cualquier fondo. Seguir marcándolo por
-      // "dos fondos" era exigir dos veces la misma cosa.
-      if (rango > U.fondos && tx.w > 120 && !tx.cap && !tx.borde)
+      if (rango > U.fondos && tx.w > 120 && !tx.cap && tx.size >= 48)
         err('fondos', `${et} está partido entre dos fondos distintos (la luminancia detrás va de ${Math.min(...lums).toFixed(0)} a ${Math.max(...lums).toFixed(0)}). Muévelo a una sola superficie`);
 
       // 11 · ningún rótulo encima del personaje.  JP: "cuando tienes todo un espacio al ladito"
@@ -248,6 +307,113 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════════════
+    // LAS SEIS DEL 14 DIC 2026. Nacen de que el QC dio cero errores sobre tres cuadros rotos.
+    // Cada una lleva al lado el defecto exacto que se le escapó.
+    // ═══════════════════════════════════════════════════════════════════════════════════
+
+    // ── 12 · NADA SE ENCIMA CON NADA.  JP, nueve veces: "se están amontonando muchas letras",
+    // "la balanza está poniéndose encima del texto", "las gráficas se están transponiendo".
+    // El QC viejo medía texto-contra-personaje y texto-fuera-del-pizarrón, pero nunca texto
+    // contra texto ni gráfica contra texto, que es lo que JP vio en una sola pasada.
+    // `A.cajas` lo llena `rotulos.js`: cada elemento declara su rectángulo y su banda.
+    {
+      const textos = A.txt.filter(t2 => t2.s && String(t2.s).trim() && !t2.cap)
+        .map(t2 => ({ id: '«' + String(t2.s).slice(0, 20) + '»', x: t2.x, y: t2.y, w: t2.w, h: t2.h, txt: true }));
+      const zonas = (A.cajas || []).map(c => ({ id: c.id, x: c.x, y: c.y, w: c.w, h: c.h, txt: false }));
+      const cajas = [...textos, ...zonas].filter(c => c.w > 8 && c.h > 8);
+      // Una zona reservada (el título, la gráfica) CONTIENE sus propios textos: eso no es un
+      // solape, es la zona haciendo su trabajo. Solo cuenta cuando el texto asoma fuera de ella.
+      const dentroDe = (t2, z) => t2.x >= z.x - 6 && t2.y >= z.y - 6 &&
+                                  t2.x + t2.w <= z.x + z.w + 6 && t2.y + t2.h <= z.y + z.h + 6;
+      for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+        const a = cajas[i], c = cajas[j];
+        if (a.txt !== c.txt) { const t2 = a.txt ? a : c, z = a.txt ? c : a; if (dentroDe(t2, z)) continue; }
+        const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+        const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+        if (ox <= 0 || oy <= 0) continue;
+        const menor = Math.min(a.w * a.h, c.w * c.h);
+        const f = (ox * oy) / menor;
+        if (f > U.cruce)
+          err('amontona', `${N}: ${a.id} y ${c.id} se enciman (${(f * 100).toFixed(0)}% del menor). Cada cosa en su banda`);
+      }
+    }
+
+    // ── 15 · NINGÚN TEXTO SE DIBUJA DOS VECES.  El cuadro de la montaña rusa tenía un «de $250»
+    // fantasma en el centro, a medio borrar, que ni JP ni yo habíamos visto.
+    {
+      const vistos = new Map();
+      for (const t2 of A.txt) {
+        const k = String(t2.s || '').trim();
+        if (k.length < 3 || t2.cap) continue;
+        const prev = vistos.get(k);
+        if (prev && Math.hypot(prev.x - t2.x, prev.y - t2.y) > 20)
+          err('duplicado', `${N}: «${k.slice(0, 24)}» se dibuja dos veces, en sitios distintos. Apaga el que sobra`);
+        vistos.set(k, t2);
+      }
+    }
+
+    // ── 14 · NINGUNA SUPERFICIE SE VE APAGADA.  El ventanal de la sala VIP salía como un
+    // rectángulo negro y el chequeo de "fondo" no lo veía porque solo miraba el tercio superior
+    // promediado. Esta busca una MANCHA oscura grande en cualquier parte del cuadro.
+    {
+      const gw = A.gw, gh = Math.floor(A.gh * .82);   // sin la banda de subtítulos
+      const visto = new Uint8Array(gw * gh);
+      let peor = 0;
+      for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+        const k0 = j * gw + i;
+        if (visto[k0] || A.lu[k0] > U.negro) continue;
+        let n2 = 0; const pila = [k0]; visto[k0] = 1;
+        while (pila.length) {
+          const k = pila.pop(); n2++;
+          const x = k % gw, y = (k / gw) | 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = x + dx, ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+            const kk = ny * gw + nx;
+            if (!visto[kk] && A.lu[kk] <= U.negro) { visto[kk] = 1; pila.push(kk); }
+          }
+        }
+        peor = Math.max(peor, n2 * 100 / (gw * gh));
+      }
+      if (peor > U.negroArea)
+        err('apagado', `${N}: hay una mancha negra que ocupa el ${peor.toFixed(1)}% del cuadro. Una pantalla, un ventanal o una pared nunca se ven apagados`);
+    }
+
+    // ── 13 · EL PERSONAJE MIRA LO QUE APARECE.  JP, 14 dic: "cada vez que aparezcan palabras o
+    // una acción, que el personaje principal esté viendo a lo que está sucediendo."
+    // Se mide de verdad: el ángulo entre hacia dónde apunta la CARA y el centro de lo que acaba
+    // de entrar en pantalla. La cara del actor mira a +Z local (`cine.js`: la visera va en z +.66).
+    if (geo.mira != null && geo.mira > U.mira)
+      err('mirada', `${N}: lo que aparece está a ${geo.mira.toFixed(0)}° de donde mira el protagonista (máximo ${U.mira}°). Que voltee a verlo`);
+
+    // ── 16 · LA CÁMARA SIGUE A LO QUE SE MUEVE.  En la montaña rusa el carrito recorría 50
+    // unidades con la cámara clavada: acababa en la esquina superior izquierda, medio fuera, y
+    // por eso "pareciera que no está avanzando".
+    // Se mira primero con dos muestras —las baratas— y solo si de verdad recorre se piden las
+    // otras tres: medirlas siempre multiplicaba por cuatro lo que tarda el QC entero.
+    if (geo.movil) {
+      const extremo = async (f) => pg.evaluate(({ t, world }) => {
+        renderAt(t);
+        const THREE = window.L.THREE, w = window.WORLDS[world], m = w.carro || w.per;
+        if (!m) return null;
+        const p = new THREE.Vector3(); m.getWorldPosition(p);
+        const v = p.clone().project(w.cam);
+        return { x: p.x, y: p.y, sx: (v.x + 1) / 2, sy: (1 - v.y) / 2 };
+      }, { t: s.t0 + d * f, world: s.world });
+      const p0 = await extremo(.05), p1 = await extremo(.97);
+      const rec = (p0 && p1) ? Math.hypot(p1.x - p0.x, p1.y - p0.y) : 0;
+      if (rec > U.recorre) {
+        const traza = [p0, await extremo(.3), await extremo(.55), await extremo(.8), p1].filter(Boolean);
+        const fuera = traza.filter(p => p.sx < U.margen || p.sx > 1 - U.margen || p.sy < U.margen || p.sy > 1 - U.margen);
+        if (fuera.length)
+          err('encuadre', `${N}: lo que se mueve recorre ${rec.toFixed(1)} unidades y se va al borde del cuadro (${fuera.length} de ${traza.length} momentos). La cámara tiene que seguirlo`);
+      }
+    }
+
+    // ── 17 · el tamaño del plano de esta escena (lo mide `geo`); se juzga al final, por parejas
+    if (geo.plano) planos.push({ ...geo.plano, N, world: s.world, i: s.i });
+
     // ── 8 · el fondo siempre se mueve.  JP: "siempre tiene que haber movimiento, siempre"
     const B = await muestra(tB);
     let cambian = 0, total = 0;
@@ -261,6 +427,31 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
     const pc = total ? cambian * 100 / total : 0;
     if (pc < U.quieto) err('quieto', `${N}: el fondo está congelado (${pc.toFixed(1)}% del cuadro cambia en 0.4 s, mínimo ${U.quieto}%). Faltan aviones, coches, gente o el pizarrón cambiando`);
   }
+
+  // ───────────────────────────────────────────── 17 · la gramática de plano
+  // JP: "dura muchísimo esa escena y como que no es tan dinámica… hay que hacer cambios de escena".
+  // Medido en la maqueta v2: 18 escenas de aula seguidas, 2:57, el mismo encuadre en todas.
+  // Dos escenas son "el mismo plano" si comparten mundo y su distancia al sujeto, la altura de
+  // cámara y lo que ocupa el personaje coinciden dentro del 10%.
+  for (let i = 1; i < planos.length; i++) {
+    const a = planos[i - 1], c = planos[i];
+    if (a.world !== c.world) continue;
+    const casi = (x, y) => x != null && y != null && Math.abs(x - y) <= U.plano * Math.max(Math.abs(x), Math.abs(y), .001);
+    if (casi(a.d, c.d) && casi(a.cy, c.cy) && (a.alto == null || casi(a.alto, c.alto)))
+      err('plano', `${c.N}: repite el plano de la escena anterior (distancia ${c.d.toFixed(1)}, cámara a ${c.cy.toFixed(1)} de alto). Entre dos escenas seguidas cambia el lugar o el tamaño del plano`);
+  }
+  // y que cada bloque largo tenga variedad de verdad, no dos planos alternándose
+  const porBloque = {};
+  planos.forEach((p, i) => {
+    const k = (i > 0 && planos[i - 1].world === p.world) ? porBloque.__ult : (porBloque.__ult = p.world + '#' + i);
+    (porBloque[k] = porBloque[k] || []).push(p);
+  });
+  Object.entries(porBloque).forEach(([k, ps]) => {
+    if (k === '__ult' || !Array.isArray(ps) || ps.length < 4) return;
+    const fam = new Set(ps.map(p => Math.round(p.d / 4) + ':' + Math.round(p.cy / 2)));
+    if (fam.size < 3)
+      err('plano', `el bloque de "${ps[0].world}" (${ps.length} escenas) usa solo ${fam.size} encuadre(s). En un bloque largo van al menos tres familias de plano`);
+  });
 
   await b.close();
 

@@ -257,21 +257,88 @@ const scenes = [
 // Ninguna gráfica sale del pizarrón. El encuadre es siempre el mismo plano de clase, así que lo
 // decide UNA función: si cada escena lo decidiera por su cuenta, el bloque se sentiría a saltos.
 // ════════════════════════════════════════════════════════════════════════════════════════════════
-function camAula(w, { cerca = 0, id = '' } = {}) {
-  // el pizarrón manda: tiene que caber entero, con el ponente a un lado y las gradas insinuadas.
-  // el aula tiene que VERSE (ley 2: mundo lleno). El pizarrón manda, pero el encuadre deja al
-  // ponente de medio cuerpo a su derecha y la primera fila de butacas abajo.
-  // tres puntos de vista, repartidos por el id de la escena: de frente, desde la izquierda (con el
-  // ponente más cerca) y desde la derecha (con las gradas entrando). JP: "no hay que repetir escenas".
-  const h = [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 3;
-  const d = mix(31, 27, cerca) - h * 1.6;
-  const lat = [1.6, -3.4, 5.2][h], alt = [7.6, 7.0, 8.2][h];
-  cam(w, [mix(lat, lat * .8, cerca), mix(alt, alt - .4, cerca), -14.66 + d],
-         [mix(.8, 1.4, cerca), mix(6.6, 6.4, cerca), -14.0]);
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// LOS CINCO PLANOS DEL AULA (14 dic 2026)
+// JP: "en la escena del pizarrón dura muchísimo esa escena y como que no es tan dinámica. Si es
+// solamente una escena, pues ahí se te están yendo 2 minutos… hay que hacer cambios de escena."
+// Medido: eran 18 escenas seguidas, 2:57, el 60% del video, con el mismo encuadre en todas.
+//
+// Y: "como que va cambiando de ángulo la toma del pizarrón. Yo preferiría que se mantuviera
+// siempre mirando hacia el frente… si quieres hacer zoom in o zoom out, perfecto, pero siempre
+// manteniendo esa toma de frente."
+//
+// Las dos cosas a la vez se consiguen así: la cámara SIEMPRE apunta en dirección -Z pura (o +Z
+// para mirar al público), nunca en diagonal, así que el pizarrón nunca se ve de lado. Lo que
+// cambia entre escenas es la DISTANCIA, la ALTURA y A QUIÉN se mira. Se borran los tres puntos
+// de vista repartidos por hash del id, que es lo que JP vio como "cambia de ángulo".
+//
+// 16:9 con fov 30 vertical:  media altura = 0.268·d  ·  media anchura = 0.477·d
+// Cada plano es {pos, tgt} con pos.x === tgt.x, SIEMPRE: así la cámara mira en -Z (o +Z) puro y el
+// pizarrón nunca se ve de lado. Desplazar la x mueve el pizarrón dentro del cuadro sin inclinarlo.
+// `firma` dice si la firma del canal tiene que bajarse: en los planos donde el pizarrón llena la
+// franja alta, arriba a la izquierda ya no cabe.
+const PLANOS = {
+  // EL AULA ENTERA. Abre el bloque: la única vez que se ve dónde estamos.
+  // Desde 9.2 de altura la cámara pasaba POR ENCIMA del público y el aula salía vacía —y un aula
+  // vacía contradice la regla de JP de que cada mundo esté lleno y en movimiento. A 4.5, en cambio,
+  // las tres cabezas de la última fila tapaban el pizarrón entero (cuadro 51 del 14 dic).
+  // A 6.5 y mirando en horizontal, de la última fila solo asoman las coronillas por el borde de
+  // abajo y las filas van escalonándose hacia el fondo hasta el podio y el pizarrón completo:
+  // d=30.7 al pizarrón ⇒ ±14.6 × ±8.2, y el pizarrón ocupa de -7.3 a +7.3, o sea la mitad central.
+  general: { pos: [-1.6, 7.3, 16.0], tgt: [-1.6, 7.0, -14.66] },
+  // EL PIZARRÓN de frente. La cámara se corre a x=-4.1 (no al centro del pizarrón) para que el
+  // pizarrón caiga a la DERECHA del cuadro y la esquina de la firma quede sobre pared, no sobre
+  // tiza. d=21.1 ⇒ ±10.0 × ±5.6; el pizarrón ocupa de -4.8 a +9.8 en x, o sea del 26% al 98%.
+  // Y mira un poco hacia abajo (tgt.y 7.0 < pos.y 7.9) para que el pizarrón SUBA en el cuadro y
+  // el tercio inferior quede para la tarima, el ponente y los rótulos de fuente y supuesto.
+  pizarra: { pos: [-4.1, 7.9, 6.4], tgt: [-4.1, 7.0, -14.66], firma: 'abajo' },
+  // EL PONENTE tras el podio, plano medio: entra de la rodilla para arriba y el pizarrón le queda
+  // por detrás, llenando la parte de arriba. d=6.1 al ponente ⇒ ±2.9 × ±1.6
+  // Sube a 3.1 y mira a 3.0: desde 2.2 el pizarrón quedaba en una franja negra de dos dedos y
+  // detrás del ponente solo había pared. Ahora entra el tercio bajo del pizarrón.
+  ponente: { pos: [3.2, 3.1, -4.6], tgt: [3.2, 3.0, -14.66], firma: 'abajo' },
+  // EL PÚBLICO, visto desde la tarima: la única toma que mira hacia +Z, y también de frente.
+  // Baja a 2.6 de altura, a la de quien está de pie en la tarima, porque desde 4.2 el público
+  // salía cortado por abajo —que es justo lo que JP vio en el cuadro 300.
+  publico: { pos: [0.4, 2.6, -9.2], tgt: [0.4, 2.2, 9.0] },
+  // EL PIZARRÓN DE CERCA, para cuando se escribe: el mismo eje que `pizarra`, 4.2 unidades más
+  // cerca. No es un primer plano del gis: un recorte apretado cortaría las palabras que la banda
+  // del cuerpo dibuja de lado a lado, y un rótulo cortado es peor que un plano repetido.
+  escribe: { pos: [-4.1, 7.7, 2.2], tgt: [-4.1, 6.9, -14.66], firma: 'abajo' },
+};
+// qué plano usa cada escena. Repartido a mano, no por hash: dos seguidas nunca repiten, cada
+// bloque abre en general y el ritmo no pasa de 12 s en el mismo encuadre.
+const PLANO_DE = {
+  permiso: 'general', quien_paga: 'ponente', plazo: 'pizarra', limite: 'ponente',
+  compra: 'pizarra', nosale: 'escribe', corte: 'pizarra', limite_pago: 'publico',
+  dias: 'pizarra', totalera: 'ponente', anualidad: 'pizarra', anual_tipos: 'escribe',
+  sobre_que: 'ponente', tasa: 'pizarra', tasa_num: 'escribe', faltan: 'publico',
+  cat: 'pizarra', cat_lee: 'ponente',
+  pregunta: 'publico', clasicas: 'pizarra', rango: 'ponente', oro: 'pizarra',
+  platino: 'escribe', trampa: 'ponente',
+};
+function camAula(w, { id = '', cerca = 0 } = {}) {
+  const nom = PLANO_DE[id] || 'pizarra';
+  const P = PLANOS[nom];
+  // `cerca` ya solo acerca un poco dentro del mismo plano: el zoom que JP sí quiere
+  const z = (a, b) => a + (b - a) * cerca * .22;
+  cam(w, [P.pos[0], P.pos[1], z(P.pos[2], P.tgt[2])], [P.tgt[0], P.tgt[1], P.tgt[2]]);
+  // el rótulo va en el pizarrón solo cuando el pizarrón manda en el cuadro; en los demás planos
+  // cae a la placa de la columna izquierda, que es lo que la capa de rotulación ya sabe hacer
+  w.__enPizarron = nom === 'pizarra' || nom === 'escribe';
+  w.__plano = nom;
+  w.firmaAbajo = P.firma === 'abajo';
+  return nom;
 }
-function enClase(w, t, q, L, { señala = 0, giro = .18, x = 7.4 } = {}) {
+
+function enClase(w, t, q, L, { señala = 0, giro = .18, x = 3.2 } = {}) {
   w.vive(t, q);
-  w.per.position.set(x, w.yTarima, w.zTarima + 3.4);   // adelantado en la tarima: se lee mejor
+  // ESTABA FLOTANDO (14 dic 2026). La tarima mide 10 de fondo centrada en zTarima-2, o sea de
+  // -16.5 a -6.5, y esta línea lo plantaba en zTarima+3.4 = -6.1: fuera de la tarima, a 0.55 de
+  // altura sobre el piso, en el aire. Es el mismo defecto que JP marcó en la maqueta v1 ("el tipo
+  // está flotando") y que volvió por la puerta de atrás al mover la tarima.
+  // Ahora va detrás del podio, bien sobre la tarima, en el eje x=3.2 del plano `ponente`.
+  w.per.position.set(x, w.yTarima, w.zTarima - 1.2);
   w.per.rotation.y = -giro;
   w.habla(t, q, { señala });
 }

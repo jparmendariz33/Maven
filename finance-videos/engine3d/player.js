@@ -11,7 +11,7 @@ const params = new URLSearchParams(location.search);
 const storyURL = new URL(params.get('v'), location.href).href;
 const story = (await import(storyURL)).default;
 
-await Promise.all(['800 40px Unbounded', '600 40px Unbounded', '500 40px "Space Grotesk"', '700 40px "Space Grotesk"', 'italic 400 40px "Instrument Serif"'].map(f => document.fonts.load(f)));
+await Promise.all(['800 40px Unbounded', '600 40px Unbounded', '500 40px "Space Grotesk"', '700 40px "Space Grotesk"', 'italic 400 40px "Instrument Serif"', '400 40px "Patrick Hand"'].map(f => document.fonts.load(f)));
 await L.loadLogo(new URL('../assets/brand/logo_mask_small.png', import.meta.url).href);
 if (story.images) await L.loadImgs(story.images, storyURL);   // logos oficiales declarados por el story
 
@@ -46,13 +46,13 @@ function draw(canvas, i, t) {
   if (w.render && w.vig !== 0) L.grade(ctx, w.vig == null ? .34 : w.vig, w.tint);
   L.setCtx(ctx);
   if (s.overlay) s.overlay(lt, t, L, s, w);
-  L.chrome(s.ink || B.negro);
+  L.chrome(s.ink || B.negro, w.firmaAbajo ? 'abajo' : 'arriba');
   if (s.year) { const prev = i > 0 ? SC[i - 1].year : null, ch = i > 0 && prev !== s.year; L.yearChip(s.year, ch ? prev : null, ch ? L.seg(lt, .1, .7) : 1, s.ink || B.negro); }
   (s.big || []).forEach(([word, at, col]) => L.bigWord(word, t, s.t0 + at * (s.t1 - s.t0), col || B.negro));
 }
 
 function renderAt(t) {
-  if (window.__QC) window.__QC.txt = [];
+  if (window.__QC) { window.__QC.txt = []; window.__QC.cajas = []; }
   let i = SC.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SC.length - 1;
   const s = SC[i], TR = .7, k = i > 0 && s.trans !== 'cont' ? L.seg(t, s.t0, s.t0 + TR) : 1;
   draw(LA, i, t);

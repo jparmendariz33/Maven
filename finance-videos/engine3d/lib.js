@@ -10,7 +10,11 @@ export const W = +(_q.get('w') || 1080), H = +(_q.get('h') || 1920);
 export const VERT = H >= W;                       // true en los shorts/historias, false en el largo
 export const B = { arena: '#EBE6BA', arenaOsc: '#DCCF8E', azul: '#4173D1', azulClaro: '#C3D8EC', azulNoche: '#2F5CB4',
   terracota: '#BB6F58', terracotaClaro: '#E8CDB0', musgo: '#7E8C54', mostaza: '#C7A317', negro: '#0A0A0A', blanco: '#FFFFFF', gris: '#F5F5F5' };
-export const F = { d: 'Unbounded', b: '"Space Grotesk"', s: '"Instrument Serif"' };
+// `g` es la letra de GIS (Patrick Hand, licencia OFL). Entra el 14 dic 2026 y SOLO se usa dentro
+// del pizarrón del aula: JP pidió que el texto del pizarrón "se vea que literal fuera texto que
+// estuviera en el pizarrón", y eso con una tipografía geométrica de cartel no pasa por mucho polvo
+// que se le eche encima. Fuera del pizarrón la marca sigue siendo Unbounded + Space Grotesk.
+export const F = { d: 'Unbounded', b: '"Space Grotesk"', s: '"Instrument Serif"', g: '"Patrick Hand"' };
 
 // ---------- tiempo / easing ----------
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -194,7 +198,11 @@ export function txt(s, x, y, o = {}) {
   if (typeof window !== 'undefined' && window.__QC) {
     const an = C.measureText(s).width, al = (o.s || 40);
     const x0 = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
-    __qc = { s, x: x0, y: y - al * .78, w: an, h: al * 1.05, c: o.c || B.negro, borde: !!o.borde, size: al, cap: !!o.cap, lum: [] };
+    // `bordeCol` guarda el COLOR del contorno, no solo si lo lleva: desde el 14 dic 2026 el QC mide
+    // el contraste del contorno contra el fondo, porque un contorno crema sobre fondo crema no
+    // salva nada y durante un día entero estuvo sirviendo de amnistía.
+    __qc = { s, x: x0, y: y - al * .78, w: an, h: al * 1.05, c: o.c || B.negro, borde: !!o.borde,
+             bordeCol: o.borde || null, size: al, cap: !!o.cap, lum: [] };
     try {
       const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - al * .3)));
       for (let k = 0; k <= 10; k++) {
@@ -242,12 +250,17 @@ export function imgPlane(key, w, h, { pad = .08, emissive = 0 } = {}) {
 
 let logo = null; const tinted = {};
 export async function loadLogo(src) { logo = new Image(); logo.src = src; await logo.decode(); }
-export function chrome(ink) {
+// `donde` 'abajo' baja la firma a la esquina inferior izquierda. Hace falta desde el 14 dic 2026:
+// en 16:9 el pizarrón del aula ocupa toda la franja alta del cuadro y la firma le caía encima.
+// JP: "la parte de JP Armendáriz, Costa Studio y así se está transponiendo con el pizarrón".
+// Arriba sigue siendo lo normal; solo los planos que llenan el techo de pizarrón la mandan abajo.
+export function chrome(ink, donde = 'arriba') {
+  const yL = donde === 'abajo' ? H - 250 : 150, yT = donde === 'abajo' ? H - 195 : 205;
   if (logo) { if (!tinted[ink]) { const c = document.createElement('canvas'); c.width = logo.width; c.height = logo.height; const g = c.getContext('2d');
     g.drawImage(logo, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height); tinted[ink] = c; }
-    C.save(); C.globalAlpha = .9; C.drawImage(tinted[ink], 60, 150, 102, 90); C.restore(); }
+    C.save(); C.globalAlpha = .9; C.drawImage(tinted[ink], 60, yL, 102, 90); C.restore(); }
   // contorno: el QC del 13 dic la midió a 2.2:1 contra la pared del aula, o sea ilegible.
-  txt('@jparmendariz', 180, 205, { s: 28, c: ink, a: .85, borde: ink === '#0A0A0A' ? 'rgba(235,230,186,.85)' : 'rgba(10,10,10,.75)' });
+  txt('@jparmendariz', 180, yT, { s: 28, c: ink, a: .85, borde: ink === '#0A0A0A' ? 'rgba(235,230,186,.85)' : 'rgba(10,10,10,.75)' });
 }
 // ficha del año (línea del tiempo viva), arriba a la derecha
 export function yearChip(year, prev, k, ink) {

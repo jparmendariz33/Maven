@@ -19,11 +19,28 @@
 // Cada `overlay` abre con `zona(L, w, s)` y a partir de ahí escribe con las mismas funciones,
 // sin saber en cuál de las dos está. Esa es la idea: que la regla no dependa de que yo me acuerde.
 // ════════════════════════════════════════════════════════════════════════════════════════════════
-import { pizarron } from './mundos.js';
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// SEGUNDA LEY, DEL 14 DIC 2026 · LAS BANDAS
+// JP encontró NUEVE solapes dentro del pizarrón en una sola pasada. La causa era una línea:
+// `head()` centraba el bloque en la pizarra y `cifra()` se ponía en y0 + al*0.58, así que el
+// título y el dato caían SIEMPRE en la misma franja. No era mala suerte: era inevitable.
+// Desde hoy el pizarrón tiene cuatro bandas (`P.banda()` en mundos.js) y cada función escribe en
+// la suya. En la banda `cuerpo` entra UNA sola cosa. Y cada elemento registra su caja para que el
+// QC compruebe que nada se encima con nada (comprobación nº12).
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+import { pizarron, GIS } from './mundos.js';
 
 export const NEGRO = '#0A0A0A', ARENA = '#EBE6BA', MOSTAZA = '#C7A317',
              MUSGO = '#5E6B3A', TERRA = '#A8503A';
 export const COL = 90, COLW = 560;
+
+// Sobre el pizarrón se escribe con gis (claro sobre verde); fuera, con tinta sobre placa arena.
+// `tinta(col)` traduce un color de la paleta al gis que le corresponde, para que el significado
+// del color sea el mismo en los dos sitios: mostaza = el dato, terracota = lo que cuesta,
+// musgo = lo que te devuelve.
+const GISDE = { [NEGRO]: GIS.blanco, [ARENA]: GIS.blanco, [MOSTAZA]: GIS.mostaza,
+                [MUSGO]: GIS.musgo, [TERRA]: GIS.terracota };
+const tinta = (col) => Z ? (GISDE[col] || GIS.blanco) : col;
 
 // ── la zona activa del cuadro. La fija cada overlay en su primera línea.
 let Z = null;           // null = columna izquierda sobre placa · objeto = pizarrón del mundo
@@ -56,9 +73,14 @@ const ANCHO = () => Z ? Z.an : COLW;
 // ── el antetítulo
 export function kicker(L, s, y, k, ink = NEGRO) {
   if (k <= 0 || !s) return;
-  const C = L.C, x = X();
-  C.save(); C.globalAlpha *= k; C.fillStyle = ink; C.fillRect(x, y - 11, 46 * L.ex(k), 3);
-  L.txt(s.toUpperCase(), x + 64, y, { s: 28, ls: 4, c: ink, borde: ARENA });
+  const C = L.C;
+  // en el pizarrón vive en SU banda, no donde lo mande quien llama
+  const B = Z ? Z.banda('kicker') : null;
+  const x = B ? B.x0 : X(), yy = B ? B.y1 - 10 : y;
+  const col = tinta(ink);
+  C.save(); C.globalAlpha *= k; C.fillStyle = col; C.fillRect(x, yy - 11, 46 * L.ex(k), 3);
+  if (Z) { Z.tiza(s.toUpperCase(), x + 64, yy, { s: 34, c: col, w: 400 }); Z.caja('kicker', x, yy - 30, Z.an * .7, 38); }
+  else L.txt(s.toUpperCase(), x + 64, yy, { s: 28, ls: 4, c: col, borde: ARENA });
   C.restore();
 }
 
@@ -68,8 +90,34 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
   const yTop = (Z ? Z.y0 : y0 - 76) - 10, yBot = (Z ? Z.y0 : y0) + lineas.length * 76 + 16;
   placa(L, yTop, yBot, k);
   if (kick) kicker(L, kick, Z ? Z.y0 - 18 : 300, L.seg(k, 0, .4), ink);
-  // en el pizarrón el bloque se centra: si no, el titular queda arriba y la pizarra parece vacía
-  const base = Z ? Z.y0 + Math.max(54, (Z.al - lineas.length * 76) / 2) : y0;
+
+  if (Z) {
+    // EN EL PIZARRÓN: banda `titulo`, alineado ARRIBA y escrito poco a poco con el gis.
+    // Antes esto se centraba verticalmente en toda la pizarra, y por eso chocaba con la cifra y
+    // con las gráficas en nueve escenas. Ahora no puede: tiene 22% del alto y no sale de ahí.
+    const B = Z.banda('titulo');
+    const paso = Math.min(76, B.al / Math.max(1, lineas.length));
+    const base = B.y0 + paso * .82;
+    let anMax = 0;
+    lineas.forEach((ln, i) => {
+      const kk = L.seg(k, .15 + i * .22, .70 + i * .22);
+      if (kk <= 0) return;
+      // la letra de gis es más estrecha que Unbounded, así que el cuerpo sube: a 72 se lee desde
+      // el fondo del aula y sigue siendo trazo de tiza, no cartel.
+      let s = Math.min(72, paso * .94);
+      L.C.save(); L.C.font = `400 ${s}px ${L.F.g}`;
+      while (L.C.measureText(ln).width > B.an && s > 24) { s *= Math.min(.94, B.an / L.C.measureText(ln).width); L.C.font = `400 ${s | 0}px ${L.F.g}`; }
+      L.C.restore();
+      const an = Z.escribe(ln, kk, B.x0, base + i * paso,
+        { f: L.F.g, w: 400, s: Math.round(s), c: i === acentoEn ? GIS.mostaza : GIS.blanco });
+      anMax = Math.max(anMax, an);
+    });
+    Z.caja('titulo', B.x0, B.y0, anMax || B.an, paso * lineas.length + 10);
+    return;
+  }
+
+  // FUERA DEL PIZARRÓN: placa arena en la columna izquierda, como hasta ahora
+  const base = y0;
   lineas.forEach((ln, i) => {
     const kk = L.seg(k, .15 + i * .12, .55 + i * .12);
     if (kk <= 0) return;
@@ -85,9 +133,16 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
 // ── un renglón de apoyo
 export function sub(L, s, y, k, col = NEGRO, size = 34) {
   if (k <= 0) return;
-  const yy = Z ? (Z.y0 + (y - 376) * .82 + 120) : y;
-  placa(L, yy - size - 12, yy + 18, k);
-  L.txt(s, X(), yy, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO });
+  if (Z) {
+    // cuelga del final de la banda del título, nunca a una Y fija: si el título creció, baja con él
+    const B = Z.banda('titulo');
+    const yy = B.y1 - 8;
+    Z.escribe(s, Math.min(1, k * 1.8), B.x0, yy, { s: Math.min(size, B.al * .26), c: tinta(col), w: 600 });
+    Z.caja('sub', B.x0, yy - size, B.an * .9, size + 12);
+    return;
+  }
+  placa(L, y - size - 12, y + 18, k);
+  L.txt(s, X(), y, { s: size, c: col, a: Math.min(1, k * 2), borde: col === NEGRO ? ARENA : NEGRO });
 }
 
 // ── LA CIFRA GRANDE. Antes iba suelta sobre la maqueta a x=1300: ahí es donde se partía entre dos
@@ -95,6 +150,25 @@ export function sub(L, s, y, k, col = NEGRO, size = 34) {
 export function cifra(L, s, k, col = NEGRO, pie = null, x = null, y = null) {
   if (k <= 0) return;
   const C = L.C;
+
+  if (Z && x == null && y == null) {
+    // EN EL PIZARRÓN: la cifra ocupa la banda `cuerpo`, escrita con gis y en grande. Es la única
+    // cosa que puede estar ahí: si la escena también pide una gráfica, el QC lo canta (nº12) y la
+    // escena se parte en dos. Eso es lo que resuelve los $5,607 encima del texto de atrás.
+    const B = Z.banda('cuerpo');
+    let size = Math.min(170, B.al * (pie ? .58 : .76));
+    C.save(); C.font = `400 ${size}px ${L.F.g}`;
+    while (C.measureText(s).width > B.an * .94 && size > 40) { size *= Math.min(.94, B.an * .94 / C.measureText(s).width); C.font = `400 ${size | 0}px ${L.F.g}`; }
+    const an = C.measureText(s).width; C.restore();
+    const cy = B.y0 + (pie ? B.al * .52 : B.al * .62);
+    C.save(); C.globalAlpha *= Math.min(1, k * 2.4);
+    Z.escribe(s, Math.min(1, k * 1.6), B.cx, cy, { f: L.F.g, w: 400, s: Math.round(size), c: tinta(col), al: 'center' });
+    if (pie) Z.tiza(pie, B.cx, cy + size * .44, { s: 30, c: GIS.blanco, al: 'center', a: .80 * Math.min(1, k * 2) });
+    C.restore();
+    Z.caja('cifra', B.cx - an / 2, cy - size * .86, an, size * 1.12 + (pie ? 54 : 0));
+    return;
+  }
+
   const cx = x != null ? x : (Z ? (Z.x0 + Z.x1) / 2 : COL + COLW / 2);
   const cy = y != null ? y : (Z ? Z.y0 + Z.al * .58 : 620);
   let size = 128;
@@ -129,23 +203,30 @@ export function chip(L, s, x, y, col, k, { s: size = 40, relleno = false } = {})
 export function tabla(L, headers, filas, ks, { y = null } = {}) {
   if (!Z) { L.txt('(la tabla va en un pizarrón)', COL, 400, { s: 28, c: TERRA, borde: ARENA }); return; }
   const C = L.C;
-  const an = Z.an, w0 = an * .50, wr = (an - w0) / Math.max(1, headers.length - 1);
-  const y0 = y != null ? y : Z.y0 + 40;
-  const col = j => j === 0 ? Z.x0 : Z.x0 + w0 + wr * j - 16;
-  const fila = (vals, yy, c, peso, size) => vals.forEach((v, j) =>
-    L.txt(String(v), col(j), yy, { s: size, w: peso, c, al: j === 0 ? 'left' : 'right', borde: ARENA }));
-  // el cuerpo se elige para que las filas quepan en el alto del pizarrón
-  const size = Math.max(22, Math.min(38, (Z.al - 110) / (filas.length + 1.6) * .62));
-  const paso = size * 1.68;
+  // banda `cuerpo`: la tabla ya no empieza en Z.y0 + 40, que es donde se metía debajo del título
+  const B = Z.banda('cuerpo');
+  const an = B.an, w0 = an * .50, wr = (an - w0) / Math.max(1, headers.length - 1);
+  const y0 = y != null ? y : B.y0 + 34;
+  const col = j => j === 0 ? B.x0 : B.x0 + w0 + wr * j - 16;
+  // JP, 14 dic: "las tablas se ven bien, pero hay que hacerlo mucho más sencillo. Acuérdate de que
+  // es para gente que no entiende mucho." Menos filas a la vez y cuerpo más grande, que es lo que
+  // deja la banda al no competir con el título.
+  const size = Math.max(24, Math.min(42, (B.al - 70) / (filas.length + 1.5) * .62));
+  const paso = size * 1.62;
+  const fila = (vals, yy, c, peso, kk) => vals.forEach((v, j) =>
+    Z.escribe(String(v), kk, col(j), yy, { s: size, w: peso, c, al: j === 0 ? 'left' : 'right' }));
   C.save();
-  fila(headers, y0, NEGRO, 700, size);
-  C.globalAlpha = .35; C.fillStyle = NEGRO; C.fillRect(Z.x0, y0 + 16, an, 3); C.globalAlpha = 1;
+  fila(headers, y0, GIS.blanco, 700, 1);
+  // la raya de debajo de los encabezados, trazada a mano como con el gis
+  C.globalAlpha = .55; C.strokeStyle = GIS.blanco; C.lineWidth = 3; C.beginPath();
+  for (let x = B.x0; x <= B.x0 + an; x += 8) C.lineTo(x, y0 + 16 + Math.sin(x * .09) * 1.4);
+  C.stroke(); C.globalAlpha = 1;
   filas.forEach((f, i) => {
     const k = ks[i] == null ? 1 : ks[i]; if (k <= 0) return;
-    C.globalAlpha = Math.min(1, k * 2.5);
-    fila(f.v, y0 + 58 + i * paso + (1 - L.ex(k)) * 16, f.c || NEGRO, f.w || 500, size);
+    fila(f.v, y0 + 54 + i * paso, tinta(f.c || NEGRO), f.w || 500, Math.min(1, k * 1.6));
   });
   C.restore();
+  Z.caja('tabla', B.x0, y0 - size, an, 54 + filas.length * paso);
 }
 
 // ── el panel de ✓ y ✕. Ya no es una lista: en el mercado y en el cajero cada renglón es UN objeto
@@ -189,150 +270,165 @@ export function supuesto(L, s, k = 1) {
 export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja saldo'] } = {}) {
   if (!Z || k <= 0) return;
   Z.dentro(P => {
-    const C = L.C, r = Math.min(P.al * .32, P.an * .20);
-    const cx = P.x0 + P.an * .26, cy = P.y0 + P.al * .56;
+    const C = L.C, r = Math.min(P.al * .40, P.an * .20);
+    const cx = P.x0 + P.an * .26, cy = P.y0 + P.al * .50;
     const a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * (pct / 100) * L.ex(Math.min(1, k * 1.4));
     C.save(); C.globalAlpha *= Math.min(1, k * 2);
-    C.beginPath(); C.arc(cx, cy, r, 0, Math.PI * 2); C.lineWidth = r * .46;
-    C.strokeStyle = 'rgba(10,10,10,.16)'; C.stroke();
-    C.beginPath(); C.arc(cx, cy, r, a0, a1); C.lineWidth = r * .46; C.strokeStyle = MUSGO;
-    C.lineCap = 'butt'; C.stroke();
-    L.txt(pct.toFixed(1) + '%', cx, cy + r * .2, { f: L.F.d, w: 800, s: Math.round(r * .52), al: 'center', c: NEGRO, borde: ARENA });
-    const lx = cx + r * 1.5;
+    // el círculo completo, trazado a pulso con el gis
+    C.strokeStyle = GIS.blanco; C.lineWidth = 4; C.globalAlpha *= .55;
+    C.beginPath();
+    for (let a = 0; a <= 6.30; a += .06) C.lineTo(cx + Math.cos(a) * (r + Math.sin(a * 9) * 1.6), cy + Math.sin(a) * (r + Math.cos(a * 7) * 1.6));
+    C.closePath(); C.stroke(); C.globalAlpha /= .55;
+    // la porción, rellena con el rayado a mano que se usa en una pizarra
+    C.save();
+    C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, r, a0, a1); C.closePath(); C.clip();
+    C.strokeStyle = GIS.musgo; C.lineWidth = 5; C.globalAlpha *= .92;
+    for (let d = -r * 2; d < r * 2; d += 13) {
+      C.beginPath(); C.moveTo(cx + d, cy - r - 4); C.lineTo(cx + d + r * 2, cy + r + 4); C.stroke();
+    }
+    C.restore();
+    // el borde de la porción, marcado
+    C.strokeStyle = GIS.musgo; C.lineWidth = 5;
+    C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, r, a0, a1); C.closePath(); C.stroke();
+    P.tiza(pct.toFixed(1) + '%', cx, cy + r * 1.52, { f: L.F.g, w: 400, s: Math.round(r * .46), al: 'center', c: GIS.mostaza });
+    const lx = cx + r * 1.45;
     leyenda.forEach((s, i) => {
-      C.fillStyle = i === 0 ? MUSGO : 'rgba(10,10,10,.22)';
-      C.fillRect(lx, P.y0 + P.al * .42 + i * 58 - 22, 30, 30);
-      L.txt(s, lx + 46, P.y0 + P.al * .42 + i * 58, { s: 30, c: NEGRO, borde: ARENA });
+      const yy = P.y0 + P.al * .36 + i * 62;
+      C.fillStyle = i === 0 ? GIS.musgo : GIS.blanco; C.globalAlpha *= i === 0 ? 1 : .45;
+      C.fillRect(lx, yy - 22, 30, 30); C.globalAlpha /= i === 0 ? 1 : .45;
+      P.tiza(s, lx + 46, yy, { s: 30, c: GIS.blanco, w: 600 });
     });
     C.restore();
   });
 }
 
 // ── LAS COLUMNAS verticales, con su eje X y su eje Y (regla del 20 nov: nunca barras horizontales)
+// 14 dic: planas y rayadas a mano, no con volumen. "Que se vea que es 2D, justo porque es un pizarrón."
 export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
   if (!Z) return;
   Z.dentro(P => {
     const C = L.C;
-    const yBase = P.y0 + P.al * .80, alto = P.al * .58;
+    const yBase = P.y0 + P.al * .82, alto = P.al * .62;
     const an = P.an / (datos.length * 1.75), paso = P.an / datos.length;
     const tope = max != null ? max : Math.max(...datos.map(d => d.v)) * 1.12;
     C.save();
-    // ejes
-    C.strokeStyle = 'rgba(10,10,10,.45)'; C.lineWidth = 3;
-    C.beginPath(); C.moveTo(P.x0, yBase); C.lineTo(P.x0 + P.an, yBase); C.stroke();
-    C.beginPath(); C.moveTo(P.x0, yBase - alto); C.lineTo(P.x0, yBase); C.stroke();
+    // los ejes, trazados a pulso
+    C.strokeStyle = GIS.blanco; C.lineWidth = 4; C.globalAlpha *= .8;
+    C.beginPath(); for (let x = P.x0; x <= P.x0 + P.an; x += 9) C.lineTo(x, yBase + Math.sin(x * .07) * 1.5); C.stroke();
+    C.beginPath(); for (let y = yBase - alto; y <= yBase; y += 9) C.lineTo(P.x0 + Math.cos(y * .08) * 1.5, y); C.stroke();
+    C.globalAlpha /= .8;
     datos.forEach((d, i) => {
       const k = ks[i] == null ? 1 : ks[i]; if (k <= 0) return;
       const h = alto * (d.v / tope) * L.ex(Math.min(1, k * 1.3));
       const x = P.x0 + paso * i + (paso - an) / 2;
-      C.globalAlpha = Math.min(1, k * 2);
-      C.fillStyle = d.c || MOSTAZA;
-      C.beginPath(); C.roundRect(x, yBase - h, an, h, 8); C.fill();
-      C.lineWidth = 3; C.strokeStyle = NEGRO; C.stroke();
-      // el valor, siempre ENCIMA de su columna y dentro del pizarrón
+      const col = d.c === TERRA ? GIS.terracota : d.c === MUSGO ? GIS.musgo : GIS.mostaza;
+      C.save(); C.globalAlpha *= Math.min(1, k * 2);
+      // relleno rayado en diagonal, recortado a la columna: una pizarra no tiene degradados
+      C.save(); C.beginPath(); C.rect(x, yBase - h, an, h); C.clip();
+      C.strokeStyle = col; C.lineWidth = 5; C.globalAlpha *= .80;
+      for (let dd = -h; dd < an + h; dd += 14) { C.beginPath(); C.moveTo(x + dd, yBase); C.lineTo(x + dd + h, yBase - h); C.stroke(); }
+      C.restore();
+      C.strokeStyle = col; C.lineWidth = 4; C.strokeRect(x, yBase - h, an, h);
+      C.restore();
       const et = (d.t != null ? d.t : d.v + unidad);
-      L.txt(et, x + an / 2, Math.max(P.y0 + 34, yBase - h - 16), { f: L.F.d, w: 800, s: 32, al: 'center', c: NEGRO, borde: ARENA });
-      L.txt(d.n, x + an / 2, yBase + 40, { s: 28, al: 'center', c: NEGRO, borde: ARENA });
+      P.escribe(et, Math.min(1, k * 1.5), x + an / 2, Math.max(P.y0 + 36, yBase - h - 18), { f: L.F.g, w: 400, s: 34, al: 'center', c: col });
+      P.tiza(d.n, x + an / 2, yBase + 42, { s: 28, al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
     });
     C.restore();
   });
 }
 
 // ── EL CALENDARIO del ciclo: compra, corte y fecha límite. Es el ejemplo de la lavadora, en lámina.
+// JP, 14 dic: "el timeline yo lo bajaría un poquito" — y ahora, además, vive en su banda.
 export function calendario(L, { compra = 0, corte = 0, limite = 0, dias = null } = {}) {
   if (!Z) return;
   Z.dentro(P => {
-    const C = L.C, y = P.y0 + P.al * .54, x0 = P.x0 + 96, x1 = P.x0 + P.an - 96;
+    const C = L.C, y = P.y0 + P.al * .62, x0 = P.x0 + 110, x1 = P.x0 + P.an - 110;
     C.save();
-    C.strokeStyle = NEGRO; C.lineWidth = 5; C.lineCap = 'round';
-    C.beginPath(); C.moveTo(x0, y); C.lineTo(x1, y); C.stroke();
+    C.strokeStyle = GIS.blanco; C.lineWidth = 5; C.lineCap = 'round';
+    C.beginPath(); for (let x = x0; x <= x1; x += 9) C.lineTo(x, y + Math.sin(x * .06) * 1.6); C.stroke();
     const hito = (u, et, fe, k, col) => {
       if (k <= 0) return;
       const x = x0 + (x1 - x0) * u;
-      C.globalAlpha = Math.min(1, k * 2);
-      C.fillStyle = col; C.beginPath(); C.arc(x, y, 17 * L.back(k), 0, Math.PI * 2); C.fill();
-      C.lineWidth = 4; C.strokeStyle = NEGRO; C.stroke();
-      L.txt(et, x, y - 52, { f: L.F.d, w: 800, s: 32, al: 'center', c: col, borde: NEGRO });
-      L.txt(fe, x, y + 56, { s: 28, al: 'center', c: NEGRO, borde: ARENA });
-      C.globalAlpha = 1;
+      C.save(); C.globalAlpha *= Math.min(1, k * 2);
+      C.fillStyle = col; C.beginPath(); C.arc(x, y, 16 * L.back(k), 0, Math.PI * 2); C.fill();
+      C.restore();
+      P.escribe(et, Math.min(1, k * 1.6), x, y - 46, { f: L.F.g, w: 400, s: 32, al: 'center', c: col });
+      P.tiza(fe, x, y + 52, { s: 28, al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
     };
-    hito(.06, 'Compras', '5 de enero', compra, MOSTAZA);
-    hito(.52, 'Corte', '20 de enero', corte, NEGRO);
-    hito(.96, 'Fecha límite', '9 de febrero', limite, MUSGO);
+    hito(.06, 'Compras', '5 de enero', compra, GIS.mostaza);
+    hito(.52, 'Corte', '20 de enero', corte, GIS.blanco);
+    hito(.96, 'Fecha límite', '9 de febrero', limite, GIS.musgo);
     if (dias > 0) {
-      C.globalAlpha = Math.min(1, dias * 2);
-      C.setLineDash([12, 10]); C.strokeStyle = MOSTAZA; C.lineWidth = 4;
-      C.beginPath(); C.moveTo(x0 + (x1 - x0) * .06, y - 92); C.lineTo(x0 + (x1 - x0) * .96, y - 92); C.stroke();
-      C.setLineDash([]);
-      L.txt('35 días', (x0 + x1) / 2, y - 108, { f: L.F.d, w: 800, s: 38, al: 'center', c: MOSTAZA, borde: NEGRO });
+      C.save(); C.globalAlpha *= Math.min(1, dias * 2);
+      C.setLineDash([12, 10]); C.strokeStyle = GIS.mostaza; C.lineWidth = 4;
+      C.beginPath(); C.moveTo(x0 + (x1 - x0) * .06, y - 104); C.lineTo(x0 + (x1 - x0) * .96, y - 104); C.stroke();
+      C.setLineDash([]); C.restore();
+      P.escribe('35 días', Math.min(1, dias * 1.6), (x0 + x1) / 2, y - 118, { f: L.F.g, w: 400, s: 38, al: 'center', c: GIS.mostaza });
     }
     C.restore();
   });
 }
 
 // ── LA FÓRMULA del CAT: tasa + anualidad + comisiones. Tres piezas que se suman en una.
+// 14 dic: "se está transponiendo" — las tres piezas y el "= CAT" caían sobre el título. Ahora
+// las tres van en la mitad alta de la banda y el resultado en la baja, dentro del mismo recorte.
 export function formula(L, ks) {
   if (!Z) return;
   Z.dentro(P => {
     const C = L.C;
-    const piezas = [['Tasa de interés', MOSTAZA], ['Anualidad', TERRA], ['Comisiones', TERRA]];
-    const y = P.y0 + P.al * .40, an = P.an * .26, alto = 96;
+    const piezas = [['Tasa de interés', GIS.mostaza], ['Anualidad', GIS.terracota], ['Comisiones', GIS.terracota]];
+    const y = P.y0 + P.al * .24, an = P.an * .26, alto = Math.min(92, P.al * .26);
     C.save();
     piezas.forEach(([s, col], i) => {
       const k = ks[i] == null ? 1 : ks[i]; if (k <= 0) return;
       const x = P.x0 + i * (an + P.an * .08);
-      C.globalAlpha = Math.min(1, k * 2);
-      C.beginPath(); C.roundRect(x, y - alto / 2, an, alto, 16);
-      C.fillStyle = 'rgba(235,230,186,.96)'; C.fill(); C.lineWidth = 5; C.strokeStyle = col; C.stroke();
-      L.txt(s, x + an / 2, y + 12, { w: 700, s: 30, al: 'center', c: NEGRO, borde: ARENA });
-      if (i < 2) L.txt('+', x + an + P.an * .04, y + 16, { f: L.F.d, w: 800, s: 54, al: 'center', c: NEGRO, borde: ARENA });
-      C.globalAlpha = 1;
+      C.save(); C.globalAlpha *= Math.min(1, k * 2);
+      C.lineWidth = 4; C.strokeStyle = col; C.strokeRect(x, y - alto / 2, an, alto);
+      C.restore();
+      let sz = 30;
+      C.save(); C.font = `700 ${sz}px ${L.F.reg}`;
+      while (C.measureText(s).width > an - 24 && sz > 18) { sz -= 2; C.font = `700 ${sz}px ${L.F.reg}`; }
+      C.restore();
+      P.escribe(s, Math.min(1, k * 1.6), x + an / 2, y + sz * .36, { w: 700, s: sz, al: 'center', c: col });
+      if (i < 2) P.tiza('+', x + an + P.an * .04, y + 16, { f: L.F.g, w: 400, s: 54, al: 'center', c: GIS.blanco, a: Math.min(1, k * 2) });
     });
     const kt = ks[3] == null ? 0 : ks[3];
     if (kt > 0) {
-      C.globalAlpha = Math.min(1, kt * 2);
-      L.txt('= CAT', P.x0 + P.an / 2, y + alto * 1.5, { f: L.F.d, w: 800, s: 72, al: 'center', c: NEGRO, borde: ARENA });
-      L.txt('Costo anual total', P.x0 + P.an / 2, y + alto * 1.5 + 44, { s: 30, al: 'center', c: NEGRO, a: .85, borde: ARENA });
+      P.escribe('= CAT', Math.min(1, kt * 1.5), P.x0 + P.an / 2, y + P.al * .52, { f: L.F.g, w: 400, s: 76, al: 'center', c: GIS.mostaza });
+      P.tiza('Costo anual total', P.x0 + P.an / 2, y + P.al * .52 + 46, { s: 30, al: 'center', c: GIS.blanco, a: .88 * Math.min(1, kt * 2), w: 600 });
     }
     C.restore();
   });
 }
 
 // ── LA BALANZA.  JP: "no se ve mal, pero hazla mucho más bonita, más profesional, añádele más
-// detalles". Ahora lleva columna, fiel, brazo, dos cadenas por plato, platos con labrado y una
-// aguja que oscila hasta quedarse donde manda el peso.
+// detalles". Y el 14 dic: "la balanza está poniéndose encima del texto" — ahora vive recortada
+// en su banda, dibujada de línea, como el resto del pizarrón.
 export function balanza(L, k, { izq = 'Lo que te da', der = 'Lo que te cuesta', inclina = 0 } = {}) {
   if (!Z || k <= 0) return;
   Z.dentro(P => {
     const C = L.C;
-    const cx = P.x0 + P.an / 2, cy = P.y0 + P.al * .34, brazo = Math.min(P.an * .34, 300);
-    const ang = inclina * .22;
+    const cx = P.x0 + P.an / 2, cy = P.y0 + P.al * .20, brazo = Math.min(P.an * .30, 280);
+    const ang = inclina * .20;
     C.save(); C.globalAlpha *= Math.min(1, k * 2);
-    // la base y la columna
-    C.fillStyle = '#6E5338';
-    C.beginPath(); C.roundRect(cx - 74, cy + P.al * .34, 148, 26, 10); C.fill();
-    C.beginPath(); C.roundRect(cx - 52, cy + P.al * .30, 104, 20, 8); C.fill();
-    C.beginPath(); C.roundRect(cx - 13, cy, 26, P.al * .32, 8); C.fill();
-    C.lineWidth = 3; C.strokeStyle = NEGRO; C.stroke();
-    // el fiel y la aguja
+    C.strokeStyle = GIS.blanco; C.lineWidth = 4; C.lineCap = 'round';
+    // la base y la columna, de línea
+    C.strokeRect(cx - 74, cy + P.al * .60, 148, 20);
+    C.strokeRect(cx - 50, cy + P.al * .53, 100, 16);
+    C.strokeRect(cx - 11, cy, 22, P.al * .55);
+    // el fiel
     C.save(); C.translate(cx, cy); C.rotate(ang);
-    C.fillStyle = '#8E6A44';
-    C.beginPath(); C.roundRect(-brazo, -9, brazo * 2, 18, 9); C.fill();
-    C.lineWidth = 3; C.strokeStyle = NEGRO; C.stroke();
-    // el remate labrado del centro
-    C.beginPath(); C.arc(0, 0, 22, 0, Math.PI * 2); C.fillStyle = MOSTAZA; C.fill(); C.stroke();
-    C.beginPath(); C.arc(0, 0, 9, 0, Math.PI * 2); C.fillStyle = '#6E5338'; C.fill();
-    // los dos platos, cada uno colgando de dos cadenas
-    [[-1, izq, MUSGO], [1, der, TERRA]].forEach(([sx, et, col]) => {
-      const x = sx * brazo, caida = 86;
-      C.strokeStyle = 'rgba(10,10,10,.65)'; C.lineWidth = 3;
-      [-34, 34].forEach(dx => { C.beginPath(); C.moveTo(x, 6); C.lineTo(x + dx, caida); C.stroke(); });
+    C.strokeRect(-brazo, -8, brazo * 2, 16);
+    C.beginPath(); C.arc(0, 0, 20, 0, Math.PI * 2); C.strokeStyle = GIS.mostaza; C.lineWidth = 5; C.stroke();
+    C.strokeStyle = GIS.blanco; C.lineWidth = 3;
+    [[-1, izq, GIS.musgo], [1, der, GIS.terracota]].forEach(([sx, et, col]) => {
+      const x = sx * brazo, caida = 82;
+      [-32, 32].forEach(dx => { C.beginPath(); C.moveTo(x, 6); C.lineTo(x + dx, caida); C.stroke(); });
       C.save(); C.translate(x, caida); C.rotate(-ang);
-      C.beginPath(); C.ellipse(0, 0, 60, 15, 0, 0, Math.PI * 2);
-      C.fillStyle = col; C.fill(); C.lineWidth = 4; C.strokeStyle = NEGRO; C.stroke();
-      C.beginPath(); C.ellipse(0, -5, 44, 9, 0, 0, Math.PI * 2);
-      C.strokeStyle = 'rgba(10,10,10,.35)'; C.lineWidth = 2; C.stroke();
-      L.txt(et, 0, 62, { w: 700, s: 30, al: 'center', c: NEGRO, borde: ARENA });
+      C.strokeStyle = col; C.lineWidth = 5;
+      C.beginPath(); C.ellipse(0, 0, 58, 14, 0, 0, Math.PI * 2); C.stroke();
+      P.tiza(et, 0, 58, { w: 700, s: 28, al: 'center', c: col });
       C.restore();
     });
     C.restore();
