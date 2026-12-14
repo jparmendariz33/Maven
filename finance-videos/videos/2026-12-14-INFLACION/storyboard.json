@@ -74,10 +74,10 @@
         "den": "1.48",
         "result": "6,756"
       },
-      "cue_num": "guardaste",
-      "cue_den": "precios",
-      "cue_result": "queda",
-      "cue_example": "hoy",
+      "cue_num": "cuenta",
+      "cue_den": "guardaste",
+      "cue_result": "precios",
+      "cue_example": "queda",
       "source": "Cálculo propio · supone 4% anual · ilustrativo",
       "say": "La cuenta cabe en una línea: lo que guardaste, dividido entre cuánto subieron los precios. Eso es lo que de verdad te queda hoy."
     },
@@ -135,7 +135,7 @@
       ],
       "center": "68",
       "center_sub": "pesos de verdad",
-      "cue_pie": "cien",
+      "cue_pie": "forma",
       "source": "Cálculo propio · supone 4% anual · ilustrativo",
       "say": "Dicho de otra forma: de cada cien pesos que guardaste, hoy solo compran como sesenta y ocho. Los otros treinta y dos se evaporaron."
     },

@@ -71,12 +71,12 @@
         "den": "100,000",
         "result": "0.1%"
       },
-      "cue_num": "cobran",
+      "cue_num": "producto",
       "cue_result": "dinero",
       "cue_example": "año",
       "source": "Aritmética · cálculo propio",
       "say": "No es un producto raro: se compra como cualquier acción. Y lo que te cobran por tenerlo es solo un porcentaje de tu dinero, cada año.",
-      "cue_den": "solo"
+      "cue_den": "compra"
     },
     {
       "type": "columnas",
@@ -90,7 +90,7 @@
           "value": 458,
           "text": "$458 mil",
           "tone": "up",
-          "cue": "millón"
+          "cue": "rendimiento"
         },
         {
           "name": "Comisión 1.5%",
