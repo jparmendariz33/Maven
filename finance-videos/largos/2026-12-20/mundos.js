@@ -705,6 +705,47 @@ export function coaster(L) {
     }
   }
 
+  // ---- LAS DOS ESTACIONES. JP, 14 dic 2026, tres notas que son la misma: "agrégale el fin de la
+  // montaña rusa, que ya llega a un destino", "que ni se ve el inicio de la montaña rusa" y "que
+  // haya un motivo de por qué se está frenando". El riel empezaba y acababa en el aire, cortado,
+  // así que el recorrido no tenía ni origen ni destino y el carrito se paraba porque sí. Ahora
+  // sale de un andén (mes 1, con los $3,000 encima) y llega a otro (mes 12, a cero), y lo que lo
+  // frena son dos aletas de freno que lo esperan en la llegada: se ve POR QUÉ para.
+  w.frenos = [];
+  [[0, 'SALIDA', 'MES 1'], [N - 1, 'LLEGADA', 'MES 12']].forEach(([i, tit, sub2], k) => {
+    const ex = CX(i), ey = CY(i);
+    // el andén
+    const anden = rbox(6.4, .5, 3.4, .1, clay2('#8A6B4A', .85));
+    anden.position.set(ex + (k ? 1.6 : -1.6), ey - .55, 0); w.scene.add(anden);
+    // y sus pilares hasta el suelo, para que no flote
+    [-2.2, 2.2].forEach(dx => [-1.2, 1.2].forEach(dz => {
+      const pil = rbox(.34, Math.max(.4, ey - .8), .34, .06, clay2('#6E5338', .85));
+      pil.position.set(ex + (k ? 1.6 : -1.6) + dx, (ey - .8) / 2, dz); w.scene.add(pil);
+    }));
+    // la marquesina
+    [-2.6, 2.6].forEach(dx => { const po = rbox(.22, 2.6, .22, .05, clay2('#6E5338', .85));
+      po.position.set(ex + (k ? 1.6 : -1.6) + dx, ey + 1.0, -1.3); w.scene.add(po); });
+    const techo = rbox(6.8, .22, 3.6, .08, clay2(k ? '#5E6B3A' : '#A8503A', .8, .8));
+    techo.position.set(ex + (k ? 1.6 : -1.6), ey + 2.4, -.4); w.scene.add(techo);
+    // el letrero, que dice en qué mes está cada punta del recorrido
+    const cartel = L.label3d(tit + '\n' + sub2, 3.2, 1.3,
+      { bg: '#F4F1E8', ink: '#2E2A24', font: '800 150px Unbounded' });
+    cartel.position.set(ex + (k ? 1.6 : -1.6), ey + 1.5, 1.42);
+    cartel.castShadow = false; w.scene.add(cartel);
+    if (k) {
+      // LOS FRENOS: dos aletas a los lados del riel, en la llegada. Son el motivo del frenado.
+      [-1, 1].forEach(sz => {
+        const al = rbox(3.6, .34, .16, .04, clay2('#A8503A', .5, .7));
+        al.position.set(ex - 1.2, ey + .42, sz * .62); w.scene.add(al); w.frenos.push(al);
+      });
+      // y el tope del final del riel
+      const tope = rbox(.34, 1.1, 1.7, .07, clay2('#2E2A24', .6));
+      tope.position.set(ex + .9, ey + .55, 0); w.scene.add(tope);
+      [0, 1].forEach(q2 => { const fr = rbox(.4, .22, 1.7, .04, clay2('#C7A317', .5, .8));
+        fr.position.set(ex + .9, ey + .25 + q2 * .55, 0); w.scene.add(fr); });
+    }
+  });
+
   // ---- EL CARRITO, con el protagonista DENTRO, no flotando encima
   w.carro = new THREE.Group(); w.scene.add(w.carro);
   const batea = rbox(2.6, 1.15, 1.7, .22, clay2('#C7A317', .5, .4)); batea.position.y = .74; w.carro.add(batea);
@@ -731,12 +772,34 @@ export function coaster(L) {
   // justo "hacia atrás" sobre el riel, porque el carrito avanza en +X. La anima `w.recorre`, que
   // es lo único que corre en todas las escenas de este mundo, y depende solo de `u`: así la gorra
   // está puesta o volada según en qué punto del riel entre cada escena, sin estado que se herede.
+  // ERA UNA GORRA Y NADIE LA RECONOCÍA (JP, 14 dic 2026): "parece que el personaje tiene algo en
+  // la cabeza; es un casco, ya vi, pero como que no se nota que es un casco". Dio en el clavo sin
+  // querer: él esperaba un casco —que es lo que se lleva en una montaña rusa— y lo que había era
+  // una media esfera lisa con una visera de 9 cm, del mismo tono que el pelo. Pasa a ser un casco
+  // de verdad, con sus nervaduras, su correa de barbilla y una franja clara, en mostaza vivo para
+  // que se despegue de la cabeza. El gag de que sale volando en la primera bajada se queda.
   w.gorra = new THREE.Group();
-  const copa = mesh(new THREE.SphereGeometry(.655, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-    clay2('#A8503A', .55, .35));
+  const copa = mesh(new THREE.SphereGeometry(.70, 22, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+    clay2('#C7A317', .5, .5));
   w.gorra.add(copa);
-  const visera = rbox(.78, .09, .50, .05, clay2('#8E4231', .6, .35));
-  visera.position.set(0, .03, .50); w.gorra.add(visera);
+  // las nervaduras: tres arcos que cruzan la copa de delante a atrás
+  [-.42, 0, .42].forEach(dx => {
+    const nerv = mesh(new THREE.TorusGeometry(.66, .035, 6, 20, Math.PI),
+      clay2('#8E7510', .5, .4), false);
+    nerv.rotation.set(0, Math.PI / 2, 0); nerv.position.set(dx, 0, 0);
+    nerv.scale.set(1, 1, Math.max(.45, 1 - Math.abs(dx))); w.gorra.add(nerv);
+  });
+  // la franja clara, que es lo que lo hace leerse como casco y no como pelo
+  const franja = mesh(new THREE.TorusGeometry(.705, .055, 8, 26), clay2('#F4F1E8', .45, .6), false);
+  franja.rotation.x = Math.PI / 2; franja.position.y = .06; w.gorra.add(franja);
+  const visera = rbox(.86, .10, .40, .05, clay2('#8E7510', .6, .4));
+  visera.position.set(0, .07, .58); visera.rotation.x = -.18; w.gorra.add(visera);
+  // la correa de barbilla, el detalle que no deja duda de que es un casco
+  [-1, 1].forEach(sx => {
+    const cor = rbox(.055, .62, .055, .02, clay2('#2E2A24', .6));
+    cor.position.set(sx * .60, -.34, .06); cor.rotation.z = sx * .20; w.gorra.add(cor);
+  });
+  w.gorra.children.forEach(o => { o.castShadow = false; });
   w.per.userData.head.add(w.gorra);
   w.__solidos = [w.carro];
 
@@ -753,6 +816,11 @@ export function coaster(L) {
     w.u = uu; w.mes = Math.min(N, i + 1);
     w.falta = Math.round(3000 * (1 - uu / (N - 1)) / 50) * 50;
     w.ruedas.forEach(ru => { ru.rotation.y = -x * 3.3; });
+    // las aletas del freno se cierran sobre el carrito en el último tramo: el frenado se VE
+    if (w.frenos && w.frenos.length) {
+      const cierra = Math.max(0, Math.min(1, (uu - (N - 2.6)) / 2.2));
+      w.frenos.forEach((al, k) => { al.position.z = (k ? 1 : -1) * (.62 - cierra * .26); });
+    }
     // la gorra: puesta hasta u .55, en el aire hasta u 2.05, y a partir de ahí ya se quedó atrás
     if (w.gorra) {
       const vp = Math.max(0, Math.min(1, (uu - .55) / 1.5));
@@ -1080,6 +1148,38 @@ export function cajero(L) {
     k.position.set(-.45 + c * .45, 2.22 - f * .1, .99 - f * .16); k.rotation.x = -.5; g.add(k);
   }
   const ranura = rbox(1.4, .1, .2, .03, clay2('#2E2A24', .5)); ranura.position.set(0, 1.55, .95); g.add(ranura);
+  // "EL ATM NO PARECE UN ATM" (JP, 14 dic 2026: "igual el ATM, hazlo mucho más certero a como
+  // es"). Tenía cuerpo, pantalla, teclado y una ranura, y con eso podía ser cualquier máquina.
+  // Lo que hace que un cajero se reconozca de lejos son las piezas de alrededor: la visera que
+  // tapa la pantalla del sol y de las miradas, los botones a los lados de la pantalla, el lector
+  // de tarjeta vertical iluminado, la boca por donde salen los billetes y la del recibo.
+  // El cartel de arriba va SIN MARCA: la regla 5 solo admite logos reales cuando el video compara
+  // productos con nombre, y aquí no se compara nada.
+  const visera = rbox(2.9, .18, .85, .07, clay2('#A9A68C', .7, .5));
+  visera.position.set(0, 4.18, 1.22); visera.rotation.x = .22; g.add(visera);
+  [-1, 1].forEach(sx => {
+    const mejilla = rbox(.16, 1.9, .8, .05, clay2('#A9A68C', .7, .5));
+    mejilla.position.set(sx * 1.35, 3.25, 1.12); g.add(mejilla);
+    // los botones que flanquean la pantalla, cuatro por lado
+    for (let k = 0; k < 4; k++) {
+      const bt = rbox(.22, .12, .1, .03, clay2('#E8E4D2', .5));
+      bt.position.set(sx * 1.12, 3.78 - k * .38, 1.0); g.add(bt);
+    }
+  });
+  // el lector de tarjeta, vertical y con su hilo de luz verde
+  const lector = rbox(.3, .62, .22, .05, clay2('#2E2A24', .5)); lector.position.set(.95, 2.35, .95); g.add(lector);
+  const luzLec = mesh(new THREE.PlaneGeometry(.2, .05), new THREE.MeshStandardMaterial({
+    color: '#7EE08A', emissive: '#56C46A', emissiveIntensity: 2.4 }), false);
+  luzLec.position.set(.95, 2.35, 1.07); g.add(luzLec); w.luzLector = luzLec;
+  // la boca de los billetes, con su labio, y la del recibo
+  const boca = rbox(1.5, .22, .24, .04, clay2('#1A1C20', .4)); boca.position.set(0, 1.18, .96); g.add(boca);
+  const labio = rbox(1.6, .1, .34, .04, clay2('#6E6858', .6)); labio.position.set(0, 1.04, 1.0); g.add(labio);
+  const recibo = rbox(.5, .1, .18, .03, clay2('#1A1C20', .4)); recibo.position.set(-.95, 2.35, .95); g.add(recibo);
+  // el cartel de arriba, sin marca: solo dice lo que es
+  const cartel = L.label3d('CAJERO 24 H', 2.6, .5, { bg: '#2E6E9E', ink: '#F4F1E8', font: '800 130px Unbounded' });
+  cartel.position.set(0, 4.62, .93); cartel.castShadow = false; g.add(cartel);
+  // y el bloque de la base, que es lo que lo ancla al suelo y no lo deja flotar
+  const base = rbox(3.2, .5, 2.0, .08, clay2('#8A8470', .8, .5)); base.position.set(0, .25, 0); g.add(base);
   // la luz del cajero: lo que impide que la escena sea negra
   const luz = new THREE.PointLight('#BFE0FF', 22, 16, 1.8); luz.position.set(3.4, 4.2, -.6); w.scene.add(luz);
   g.name = 'cajero';
@@ -1110,10 +1210,47 @@ export function cajero(L) {
 
   // ---- EL LADRÓN, asomado detrás de la farola. No ataca a nadie: mira el cajero y espera. Lo que
   // cuenta la escena es el riesgo de sacar efectivo de noche, no un asalto.
-  w.ladron = pasamontanas(L, L.actor({ seed: 411, shirt: '#1A1C20', pants: '#16181C',
-    shoes: '#121418', hair: '#15171B', hairStyle: 'bald', collar: 'hoodie', skin: '#D8CFC0' }));
+  // SE VEÍA COMO UNA MANCHA (JP, 14 dic 2026): "el ladrón se ve espantoso; al menos ponle las
+  // rayas en la cara al ladrón, porque parece que es negro totalmente". Y tenía razón: la camisa
+  // iba en '#1A1C20', el pantalón en '#16181C', los zapatos en '#121418' y el pasamontañas en
+  // '#15171B', los cuatro a menos de un 8% de luminancia, en una escena DE NOCHE. No se leía ni
+  // la silueta: era un bulto oscuro sobre un fondo oscuro. Sube todo a un gris azulado que se
+  // despega del fondo, y la camisa lleva las rayas del ladrón de caricatura, que es lo que lo
+  // hace legible de un vistazo y de paso dice quién es sin tener que explicarlo.
+  w.ladron = pasamontanas(L, L.actor({ seed: 411, shirt: '#39404C', pants: '#2A303A',
+    shoes: '#20242C', hair: '#2A2F38', hairStyle: 'bald', collar: 'hoodie', skin: '#D8CFC0' }));
   w.ladron.position.set(-7.9, .45, -.9); w.ladron.rotation.y = .62; w.scene.add(w.ladron);
+  // las rayas de la camisa, ceñidas al torso
+  for (let k = 0; k < 5; k++) {
+    const raya = rbox(1.02, .16, .62, .05, clay2('#D7DBE2', .55, .5));
+    raya.position.set(0, 1.42 + k * .26, .01); raya.castShadow = false; w.ladron.add(raya);
+  }
+  // y el borde claro del pasamontañas alrededor del óvalo de la cara, para que se lea la máscara
+  {
+    const H = w.ladron.userData.head;
+    const cerco = mesh(new THREE.TorusGeometry(.30, .035, 8, 24),
+      new THREE.MeshStandardMaterial({ color: '#8A919C', roughness: .9 }), false);
+    cerco.position.set(0, -.02, .60); cerco.scale.set(1.5, 1.0, 1); H.add(cerco);
+  }
+  // LA PISTOLA (JP, 14 dic 2026: "tiene que llegar y tiene que sacar una pistola"). Decidido por
+  // él, sabiendo que un arma puede costarle la clasificación de edad; queda anotado en youtube.md.
+  // Va colgada de la mano derecha y apuntando al suelo: la escena es el riesgo de sacar efectivo
+  // de noche, no un asalto, y nunca se encara a nadie.
+  w.pistola = new THREE.Group();
+  const canon = rbox(.52, .12, .11, .03, clay2('#3B4149', .35, .85)); canon.position.set(.20, .02, 0); w.pistola.add(canon);
+  const culata = rbox(.14, .30, .12, .04, clay2('#2A2E34', .5)); culata.position.set(-.05, -.17, 0);
+  culata.rotation.z = .26; w.pistola.add(culata);
+  const guarda = mesh(new THREE.TorusGeometry(.075, .022, 6, 12),
+    new THREE.MeshStandardMaterial({ color: '#2A2E34', roughness: .5 }), false);
+  guarda.position.set(.03, -.07, 0); w.pistola.add(guarda);
+  w.pistola.children.forEach(o => { o.castShadow = false; });
+  w.pistola.visible = false;                    // sale a la mitad de la escena, no desde el cuadro 1
+  w.ladron.add(w.pistola);
   const luzL = new THREE.PointLight('#CFE0FF', 34, 13, 1.5); luzL.position.set(-7.2, 3.2, 3.2); w.scene.add(luzL);
+  // y una luz propia que le recorta la silueta contra la noche: sin ella, las rayas tampoco se ven
+  const luzLad = new THREE.SpotLight('#9FB4D4', 26, 15, .7, .6, 1.4);
+  luzLad.position.set(-10.5, 6.5, 4.5); luzLad.target.position.set(-7.9, 1.6, -.9);
+  luzLad.castShadow = false; w.scene.add(luzLad); w.scene.add(luzLad.target);
 
   w.ZLINEA = 3.0;
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
@@ -1127,9 +1264,16 @@ export function cajero(L) {
     // el ladrón se asoma y se vuelve a esconder detrás del poste, sin moverse del sitio
     const as = (Math.sin(t * .62) + 1) / 2;
     w.ladron.position.x = -8.15 + as * .55;
+    // SACA LA PISTOLA a mitad del ciclo de asomarse: el brazo baja, la mano aparece con ella y
+    // vuelve a esconderla al retirarse. Apunta siempre al suelo.
+    const saca = Math.max(0, Math.min(1, (as - .45) / .30));
     L.pose(w.ladron, { walk: null, lid: .22, smile: -.5, brow: -.6, lean: .10 + as * .08,
-      head: [.04, .30 + as * .16, 0], armR: [.34, .18, .34], armL: [.30, -.14, .30],
+      head: [.04, .30 + as * .16, 0],
+      armR: [.34 + saca * .52, .18 + saca * .22, .34 - saca * .30], armL: [.30, -.14, .30],
       bob: Math.sin(t * 1.3) * .015 });
+    w.pistola.visible = saca > .08;
+    w.pistola.position.set(.62, 1.02 - saca * .22, .34 + saca * .18);
+    w.pistola.rotation.set(0, .5, -1.15 + saca * .25);
     w.pantalla.material.emissiveIntensity = 1.1 + Math.sin(t * 3.1) * .18;
     w.coches.forEach(c => {
       const u = ((t * c.userData.v + c.userData.off) % 80) / 80;
