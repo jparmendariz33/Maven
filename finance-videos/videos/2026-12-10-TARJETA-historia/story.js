@@ -451,14 +451,16 @@ const worlds = {
       const VA = L.vaiven(t, { centro: -8, radio: 3.6, periodo: 14, fase: .13 });
       const xa = VA.x;                               // carril izquierdo
       a.position.set(xa, 0, w.zCliente + 3.4); a.rotation.y = VA.giro;
-      L.pose(a, { walk: VA.paso, amp: .5, lid: Math.max(.12, L.blink(q, 1)), head: [0, -.2, 0], smile: .3 });
+      L.pose(a, { walk: VA.quieto ? null : VA.paso, amp: .5, lid: Math.max(.12, L.blink(q, 1)), head: [0, -.2, 0], smile: .3 });
       w.carrito.position.set(xa - .75, 0, w.zCliente + 3.4); w.carrito.rotation.y = Math.PI / 2;
       // el de la bolsa entra por la izquierda DESDE EL CUADRO 1 y pasa más al frente (JP, 10 dic)
-      const Z_BOLSA = w.zCliente + 4.2;
+      // 4.2 dejaba solo 80 cm con el carril del carrito (3.4) y el QC los pilló compartiendo el
+      // 25% del cuerpo cuando coincidían en x. A 5.4 hay dos metros entre los dos.
+      const Z_BOLSA = w.zCliente + 5.4;
       const VB = L.vaiven(t, { radio: 13.5, periodo: 31, fase: .58 });
       const xb = VB.x;
       b.position.set(xb, 0, Z_BOLSA); b.rotation.y = VB.giro;
-      L.pose(b, { walk: VB.paso, amp: .58, lid: Math.max(.12, L.blink(q, 2)), head: [0, -.16, 0], armR: [.22, .15, .9, 1], smile: .25 });
+      L.pose(b, { walk: VB.quieto ? null : VB.paso, amp: .58, lid: Math.max(.12, L.blink(q, 2)), head: [0, -.16, 0], armR: [.22, .15, .9, 1], smile: .25 });
       w.bolsa.position.set(xb - .52, .62, Z_BOLSA);
       c.position.set(-3.9, 0, w.zCliente + 1.4); c.rotation.y = Math.PI - .5;
       L.pose(c, { walk: null, lid: Math.max(.12, L.blink(q, 3)), head: [.06, .3, 0], armL: [.15, .1, .5], bob: Math.sin(t * 1.7) * .02, smile: .25 });
@@ -1304,10 +1306,15 @@ const worlds = {
     w.transeuntes = (t, q) => {
       w.pasa.forEach(([a, m], i) => {
         const alReves = i === 1;                       // uno cruza en sentido contrario
-        const x = alReves ? -11 + ((t * 1.28 + i * 7.4) % 22) : 9 - ((t * 1.45 + i * 7.4) % 22);
-        a.position.set(x, 0, -4.2 - i * .9); a.rotation.y = alReves ? Math.PI / 2 : -Math.PI / 2;
-        L.pose(a, { walk: q * 6.9, amp: .48, lid: Math.max(.12, L.blink(q, i + 1)), head: [0, alReves ? -.12 : .12, 0], armR: [.18, .12, .85, 1], smile: .25 });
-        m.position.set(x + (alReves ? -.62 : .62), .4, -4.2 - i * .9);
+        // 21 m de brinco al cerrar el `% 22`, cazado por el QC en las escenas 28, 29 y 30 del largo
+        // del 20 dic. Y los dos carriles estaban a 90 cm uno de otro, así que cuando coincidían en
+        // x se metían el uno dentro del otro (48% del cuerpo en el peor instante). Vaivén, periodos
+        // distintos para que no vayan sincronizados, y 1.9 m entre carriles.
+        const V = L.vaiven(t, { radio: 10, periodo: 17 + i * 5, fase: i * .43 });
+        const x = alReves ? -V.x : V.x, z = -4.2 - i * 1.9;
+        a.position.set(x, 0, z); a.rotation.y = alReves ? -V.giro : V.giro;
+        L.pose(a, { walk: V.quieto ? null : (alReves ? -1 : 1) * V.paso, amp: .48, lid: Math.max(.12, L.blink(q, i + 1)), head: [0, alReves ? -.12 : .12, 0], armR: [.18, .12, .85, 1], smile: .25 });
+        m.position.set(x + (alReves ? -.62 : .62), .4, z);
       });
     };
     w.concierge = (k) => {

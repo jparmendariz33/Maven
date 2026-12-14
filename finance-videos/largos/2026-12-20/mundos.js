@@ -667,7 +667,7 @@ export function aula(L) {
     // tarde a una clase, busca sitio y vuelve sobre sus pasos.
     const V = L.vaiven(t, { radio: 15.5, periodo: 39 });
     w.pasillo.position.set(V.x, 0, ZT + 4.4); w.pasillo.rotation.y = V.giro;
-    L.pose(w.pasillo, { walk: V.paso, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
+    L.pose(w.pasillo, { walk: V.quieto ? null : V.paso, amp: .5, lid: Math.max(.12, L.blink(q, 6)), head: [0, .12, 0], smile: .2 });
   };
   w.habla = (t, q, o = {}) => {
     L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 3)),
@@ -1156,18 +1156,21 @@ export function mercado(L) {
     w.aireVive(t);
     w.arboles.forEach(a => { a.rotation.z = Math.sin(t * .9 + a.userData.ph) * .035; });
     w.toldos.forEach((tl, i) => { tl.rotation.z = Math.sin(t * 1.3 + i) * .012; });
-    w.gente.forEach(p => {
+    w.gente.forEach((p, iG) => {
       // 43 m de brinco cada 40 s, el mayor de todo el video (QC, 14 dic 2026). Mismo remedio.
       const V = L.vaiven(t, { radio: 21, periodo: 44 / p.userData.v, fase: p.userData.off / 44 });
       let px = p.userData.dir * V.x;
       // ley 1: nadie ocupa la columna del protagonista. Si el paseo lo lleva ahí, pasa por detrás.
       const dxp = px - w.per.position.x;
-      const z = Math.abs(dxp) < 1.6 ? w.per.position.z - 3.2 : p.userData.z;
+      // y el carril de escape es PROPIO de cada uno. Mandaba a todos al mismo z, así que cuando
+      // dos pasaban a la vez por delante del protagonista acababan uno dentro del otro: el QC midió
+      // 65% de cuerpo compartido entre "figurante #1" y "figurante #2" en la escena 39.
+      const z = Math.abs(dxp) < 1.6 ? w.per.position.z - 3.2 - iG * 1.4 : p.userData.z;
       p.position.set(px, 0, z);
       // el sentido ya no es fijo: con el vaivén se da la vuelta, así que mira donde camina. Y el
       // paso sale de la distancia, no del reloj, o en el extremo se quedaría pataleando sin avanzar.
       p.rotation.y = p.userData.dir > 0 ? V.giro : -V.giro;
-      L.pose(p, { walk: p.userData.dir * V.paso, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
+      L.pose(p, { walk: V.quieto ? null : p.userData.dir * V.paso, amp: .5, lid: Math.max(.12, L.blink(q, p.userData.off)), head: [0, .1, 0], smile: .25 });
     });
   };
   return w;

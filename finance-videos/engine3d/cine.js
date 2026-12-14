@@ -223,7 +223,11 @@ export function pose(g, p = {}) {
   // QC-E (14 dic 2026): el QC necesita saber si este actor tiene la animación de caminar
   // puesta, para cazar al que mueve las piernas sin avanzar. JP: "parece que está caminando
   // pero nada más está dando pasos sin moverse". Cuesta cero con el flag apagado.
-  if (typeof window !== 'undefined' && window.__QC) u.__walk = ph != null;
+  // Se guarda la FASE, no un sí/no: patinar es mover las piernas sin avanzar, y las piernas se
+  // mueven cuando la fase CAMBIA. Con un booleano, un actor plantado con la fase congelada —que es
+  // lo que hace el del vaivén al frenar para girar, y el ladrón que se asoma— contaba como caminante
+  // y el QC lo acusaba de patinar sin que moviera una pierna.
+  if (typeof window !== 'undefined' && window.__QC) { u.__walk = ph != null; u.__walkPh = ph; }
   const sit = q.sit || 0; u.legs[-1].rotation.x = sw - 1.5 * sit; u.legs[1].rotation.x = -sw - 1.5 * sit;
   if (u.knees) u.knees[-1].rotation.x = u.knees[1].rotation.x = 1.5 * sit;
   u.root.position.y = (ph == null ? 0 : Math.abs(Math.cos(ph)) * .055) + q.bob; u.torso.rotation.x = q.lean; u.torso.rotation.z = ph == null ? 0 : Math.sin(ph) * .035;

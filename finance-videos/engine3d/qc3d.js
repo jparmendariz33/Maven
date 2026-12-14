@@ -307,7 +307,8 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         cuadros.push({ t: +t.toFixed(2), n: piezas.length, choques, bu,
           pos: piezas.map(p => { const v = new THREE.Vector3(); p.o.getWorldPosition(v);
             return { id: p.o.id, n: p.n, act: p.act, x: +v.x.toFixed(2), y: +v.y.toFixed(2),
-                     z: +v.z.toFixed(2), w: !!(p.o.userData && p.o.userData.__walk) }; }) });
+                     z: +v.z.toFixed(2), w: !!(p.o.userData && p.o.userData.__walk),
+                     wph: (p.o.userData && p.o.userData.__walkPh != null) ? +p.o.userData.__walkPh.toFixed(3) : null }; }) });
       }
       return cuadros;
     }, { t0: s.t0, t1: s.t1, pasos: PASOS, world: s.world, cruce: U.cruce });
@@ -357,7 +358,9 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           // nadie anda más de 1.8 m/s ni corriendo; por encima de eso es cambiar de sitio
           const r = ritmo.get(a.id) || 0;
           if (d > 1.8 * dt + .25 && d > Math.max(.9, r * 4)) saltos.push([a.n, +d.toFixed(1), bar[k].t]);
-          if (a.w && b.w && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
+          // las piernas se mueven solo si la fase cambió; si está congelada, el actor está de pie
+          const mueve = a.wph != null && b.wph != null && Math.abs(b.wph - a.wph) > .05;
+          if (a.w && b.w && mueve && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
         }
       }
       if (idos.size) err('aparece', `${N}: ${idos.size} actor(es) desaparecen a media escena (${[...idos].slice(0, 3).join(', ')}). Nadie se esfuma: o sale por un borde, o sigue ahí`);

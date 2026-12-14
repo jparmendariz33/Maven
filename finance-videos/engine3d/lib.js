@@ -197,16 +197,30 @@ export function txt(s, x, y, o = {}) {
   let __qc = null;
   if (typeof window !== 'undefined' && window.__QC) {
     const an = C.measureText(s).width, al = (o.s || 40);
-    const x0 = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
+    let x0 = o.al === 'center' ? x - an / 2 : o.al === 'right' ? x - an : x;
+    let y0 = y - al * .78, anQ = an, alQ = al * 1.05;
+    // LA CAJA VA EN COORDENADAS DE PANTALLA, NO EN LAS DEL PINCEL. `cifra` y los cuadritos de
+    // "Tiempo · Puntos · Beneficios" dibujan dentro de un translate(1360, 560) y escriben en (0,0);
+    // esto registraba ese (0,0) crudo y el QC concluía que "26.5 millones" se salía 395 px por la
+    // izquierda, que es justo su media anchura. El rótulo estaba en su sitio: lo que mentía era la
+    // medición, y cuatro renglones falsos tapan a los verdaderos. Se aplica la matriz del canvas.
+    try {
+      const M = C.getTransform();
+      const p1 = M.transformPoint(new DOMPoint(x0, y0));
+      const p2 = M.transformPoint(new DOMPoint(x0 + an, y0 + alQ));
+      x0 = Math.min(p1.x, p2.x); y0 = Math.min(p1.y, p2.y);
+      anQ = Math.abs(p2.x - p1.x); alQ = Math.abs(p2.y - p1.y);
+    } catch (e) { /* sin getTransform se mide como antes */ }
     // `bordeCol` guarda el COLOR del contorno, no solo si lo lleva: desde el 14 dic 2026 el QC mide
     // el contraste del contorno contra el fondo, porque un contorno crema sobre fondo crema no
     // salva nada y durante un día entero estuvo sirviendo de amnistía.
-    __qc = { s, x: x0, y: y - al * .78, w: an, h: al * 1.05, c: o.c || B.negro, borde: !!o.borde,
+    __qc = { s, x: x0, y: y0, w: anQ, h: alQ, c: o.c || B.negro, borde: !!o.borde,
              bordeCol: o.borde || null, size: al, cap: !!o.cap, tit: !!o.tit, lum: [] };
     try {
-      const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - al * .3)));
+      // y las muestras de luminancia también: getImageData lee la pantalla, no el pincel
+      const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y0 + alQ * .62)));
       for (let k = 0; k <= 10; k++) {
-        const xx = Math.max(0, Math.min(C.canvas.width - 1, Math.round(x0 + an * k / 10)));
+        const xx = Math.max(0, Math.min(C.canvas.width - 1, Math.round(x0 + anQ * k / 10)));
         const d = C.getImageData(xx, yy, 1, 1).data;
         __qc.lum.push(Math.round(.2126 * d[0] + .7152 * d[1] + .0722 * d[2]));
       }
@@ -236,7 +250,11 @@ export function tw(s, o) { C.save(); C.font = `${o.it ? 'italic ' : ''}${o.w || 
 export function vaiven(t, { centro = 0, radio = 10, periodo = 28, fase = 0, mira = 0 } = {}) {
   const a = ((t / periodo) + fase) * Math.PI * 2;
   const x = centro + Math.sin(a) * radio, vel = Math.cos(a);
-  return { x, vel,
+  // `quieto` marca el extremo, donde la pieza frena para darse la vuelta. Ahí hay que pasar
+  // `walk: null` y no `paso`: un actor con fase de caminata congelada y sin avanzar es justo lo
+  // que el QC llama patinar, y en la primera corrida con vaivén salieron veinte avisos así. Con
+  // `walk: null` el actor se queda de pie, que es lo que hace una persona antes de girar.
+  return { x, vel, quieto: Math.abs(vel) < .14,
     giro: mira + (Math.PI / 2) * Math.tanh(vel * 5),   // +x → +π/2 · −x → −π/2 · parado → suave
     paso: (x - centro) * 4.0 };                        // ≈ 4 rad por metro, el ritmo de `walk`
 }

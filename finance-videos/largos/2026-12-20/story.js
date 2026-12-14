@@ -309,6 +309,11 @@ function conLata(fab) {
       // el actor mira a +Z local, así que el giro de cabeza es el ángulo al bote menos el suyo
       const ang = Math.atan2(dx, dz) - w.caja.rotation.y;
       const ry = Math.max(-1.1, Math.min(1.1, Math.atan2(Math.sin(ang), Math.cos(ang))));
+      // Y GIRA EL CUERPO, no solo la cabeza. El QC mide hacia dónde mira la PIEZA (su quaternion),
+      // no hacia dónde apunta el cuello, así que con el torso de frente al cliente y el bote a 90°
+      // a su izquierda seguía contando como que nadie lo miraba. Medio ángulo con el cuerpo y el
+      // resto con la cabeza es además cómo voltea una persona: primero los hombros, luego la cara.
+      w.caja.rotation.y += ry * .55 * k;
       const abajo = lata.position.y < .6 ? .34 : .08;    // cuando ya está en el piso, baja la vista
       L.pose(w.caja, { walk: null, lid: Math.max(.10, L.blink(q, 23)),
         head: [abajo * k, ry * k, 0],
