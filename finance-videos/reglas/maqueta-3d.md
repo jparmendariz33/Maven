@@ -871,3 +871,41 @@ de la grada (en un plano casi horizontal, una burbuja de la última fila se sale
 primera se la come la cabeza de quien está más cerca), cada una 2.2 s de cada 7.5, desfasadas 1.27 s. En
 los demás mundos el gag es de acción, no de rótulo: los niños columpiándose, el perro que cruza el parque,
 el ladrón que se asoma detrás de la farola, el farol que parpadea.
+
+### 17 · Un rótulo se escribe en coordenadas absolutas, nunca dentro de un `translate`
+
+`L.txt` y `P.tiza` registran para el QC **las coordenadas que les pasas**, no las que el canvas acaba
+usando. Si el rótulo se pinta dentro de un `C.translate(...)` o un `C.scale(...)`, pasan dos cosas a la
+vez: todos los textos de esa lista quedan registrados en el mismo punto —el QC los canta encimados al
+100%— y la luminancia del fondo se mide en la esquina del cuadro, no debajo del texto, así que el
+contraste que te da es inventado. Si la figura necesita transformación, se dibuja la figura
+transformada, se guardan las posiciones de las etiquetas y se escriben **después del `restore()`**.
+
+### 18 · Un rótulo se mide en fracciones de su banda, nunca en píxeles
+
+`yBase + 42` funciona con la cámara donde estaba el día que lo escribiste. Cambia la distancia, la banda
+mide la mitad en pantalla y esos 42 px se salen por abajo. Todo en `P.al * .93`, `P.an * .5`, etc.
+
+### 19 · Dibujar en el pizarrón exige que el pizarrón esté EN EL CUADRO
+
+No basta con que el mundo lo tenga. `camAula` deja dicho en `w.__enPizarron` si el plano lo enfoca, y
+`zona()` lo respeta: en los planos que miran al público, al ponente o al aula entera, `Z` es `null` y el
+rótulo cae a la placa de la columna izquierda. **Una escena que dibuja una gráfica —calendario,
+columnas, dona, balanza, tabla— va siempre en un plano que vea el pizarrón.** Por eso hay tres
+(`pizarra`, `escribe`, `pizarra_lejos`): con dos no se puede alternar sin repetir.
+
+Y los tres se centran **en el pizarrón** (x −1.6, que va de −9.5 a 6.6), no en la cámara que había antes
+(x −4.1): la banda del cuerpo dibuja de lado a lado y con el eje corrido se salía por la derecha.
+
+### 20 · El verde del pizarrón no puede llenar el tercio de arriba
+
+Es verde oscuro, y el QC mide el tercio superior del cuadro buscando fondos negros (mínimo 34 de
+luminancia). Si el plano lo recorta de borde a borde, lo suspende. Hay que dejar ver el canto de arriba
+y un palmo de pared — que además es como se ve un pizarrón de verdad.
+
+### 21 · El QC es el suelo; los cuadros sueltos son la prueba
+
+`qc3d.js` imprime **todos los ERROR al final**, no escena por escena: un `grep` sobre el archivo a medio
+escribir dice «0 errores» cuando lo que pasa es que aún no ha llegado al resumen. Y aun con el QC en
+cero puede haber escenas sin un solo rótulo en pantalla. Antes de entregar, un cuadro suelto de cada
+familia de plano: 20 s y cero créditos cada uno.

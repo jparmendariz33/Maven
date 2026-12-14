@@ -255,3 +255,38 @@ redondeada necesita su **tablero plano** en la cara que se pisa.
 
 **Y la segunda:** el orden dentro de un cuadro es `update` → `overlay` → `chrome`. Todo lo que dependa de
 dónde está la cámara tiene que calcularse en `update` **después** de colocarla, nunca en `vive()`.
+
+---
+
+## 14 dic 2026 · el largo de tarjetas, tercera vuelta (el QC en cero de verdad)
+
+Lo que destapó esta vuelta fue un error de método mío: **`qc3d.js` imprime todos los ERROR al final**,
+no escena por escena. Estuve leyendo el archivo a medio escribir y dando por bueno un «0 errores» que
+sólo era «todavía no ha impreso nada». El QC daba **21**.
+
+| Qué salía mal | La causa real |
+|---|---|
+| «Seguros de viaje» y «Descuentos» se enciman al 100% | `chip` y `balanza` pintaban su texto dentro de un `C.translate(...)`: `L.txt` registra las coordenadas **crudas**, así que los tres chips de una lista quedaban en el mismo punto |
+| …y con 1.9:1 de contraste contra un fondo que no era el suyo | el muestreo de luminancia también usa esas coordenadas crudas: medía el cielo de la esquina del cuadro, no la cápsula |
+| Musgo sobre arena, 2.1:1 · mostaza sobre arena, 1.9:1 | medido bien, el color de marca sobre la placa clara **no se lee**. Las letras van en negro y el color se queda en el aro |
+| Terracota de gis sobre el verde, 2.3:1 | el pizarrón no es negro: es verde medio. El gis de color necesita **delineado negro**, que es lo que JP pidió desde el principio |
+| Diez «repite el plano de la escena anterior» | tienda, sala, mercado y cajero tenían el encuadre **literalmente idéntico** copiado entre escenas seguidas |
+| Mancha apagada del 4.4% en plano cerrado | el marco del pizarrón era `#2E2A24`, casi negro. Un marco de aula es de **madera** |
+| «El tercio superior es casi negro (33)» | al recentrar el plano sobre el pizarrón, el verde llenaba el tercio de arriba de borde a borde. Hay que dejar ver el canto y un palmo de pared |
+| El nombre de la columna invadía la gráfica | iba a `yBase + 42`, en **píxeles fijos**: con el pizarrón visto de lejos la banda mide menos y esos 42 px se salen |
+
+**Y el defecto que el QC no vio y un cuadro suelto sí:** siete escenas del aula dibujaban su gráfica
+—calendario, columnas, dona, balanza— **en un pizarrón que estaba fuera de cuadro o a espaldas de la
+cámara**. Son 65 s de video, el 17% de la pieza, sin un solo rótulo en pantalla. `zona()` miraba si el
+mundo *tenía* pizarrón, no si el plano lo *enfocaba*.
+
+**Las tres lecciones:**
+
+1. **Un rótulo nunca se pinta dentro de una transformación del canvas.** El QC mide donde tú dices que
+   escribes, no donde el canvas acaba pintando. Si hay `translate`, `scale` o `rotate`, se guardan las
+   posiciones y se escribe fuera, en coordenadas absolutas. Si no, el QC te aprueba texto ilegible y te
+   inventa encimados que no existen.
+2. **El QC es un suelo, no un techo.** Da cero con escenas enteras vacías. Antes de entregar hay que
+   **mirar cuadros sueltos** de cada familia de plano: cuestan 20 s y cero créditos.
+3. **Una medida de rótulo en píxeles fijos es una bomba de relojería.** En cuanto cambia la distancia de
+   cámara, la banda mide otra cosa y el rótulo se sale. Todo en fracciones de su banda.
