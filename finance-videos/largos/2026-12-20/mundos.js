@@ -102,7 +102,11 @@ export function cieloVivo(L, w, { noche = false } = {}) {
     w.estrellas = [];
     for (let i = 0; i < 110; i++) {
       const e = mesh(new THREE.SphereGeometry(.42, 6, 5), new THREE.MeshBasicMaterial({ color: '#FFF6D8', fog: false }), false);
-      const a = r() * Math.PI * 2, b2 = .18 + r() * .5;
+      // La elevación empezaba en .18 rad y las ponía todas por encima de y 67, fuera de cualquier
+      // encuadre bajo: en el cierre del largo del 20 dic el cielo en cuadro era azul plano sin una
+      // sola estrella, y el QC lo cantaba como mancha negra. Desde .04 también hay estrellas cerca
+      // del horizonte, que es donde las ve alguien parado en la calle.
+      const a = r() * Math.PI * 2, b2 = .04 + r() * .60;
       e.position.set(Math.cos(a) * 200 * Math.cos(b2), 40 + Math.sin(b2) * 150, -Math.sin(a) * 200 * Math.cos(b2) - 40);
       e.userData.ph = r() * 7; w.scene.add(e); w.estrellas.push(e);
     }
@@ -1208,7 +1212,9 @@ export function cajero(L) {
   const w = L.cineWorld({ bg: '#1C2E5A', bg2: '#13224A', floor: PISO, fog: [60, 240],
     hemi: .85, key: 1.5, keyPos: [-6, 14, 10], keyCol: '#CFE0FF',
     rim: 1.6, rimPos: [9, 9, -10], rimCol: '#FFD9A0', fill: .5, sky: '#9FB4D8', ground: '#2A2C33', shadow: 24 });
-  w.vig = .34;
+  // .34 era la viñeta más cerrada de los siete mundos, y sobre un cielo ya nocturno llevaba las
+  // esquinas por debajo del umbral de negro. .20 es lo que usan la tienda y el aula.
+  w.vig = .20;
   w.pared = { material: { color: new THREE.Color('#1C2E5A') } };
   cieloVivo(L, w, { noche: true });
   ciudad(L, w, { z: -100, escala: 1.15, noche: true });

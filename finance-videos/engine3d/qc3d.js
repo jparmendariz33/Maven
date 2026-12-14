@@ -366,7 +366,13 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           // ladrón salía patinando sin mover una pierna. .15 rad es un paso que se ve; un patinaje
           // de verdad anima con la fase del reloj y entre muestras cambia varios radianes, así que
           // no se escapa ninguno.
-          const mueve = a.wph != null && b.wph != null && Math.abs(b.wph - a.wph) > .15;
+          // Y ESCALA CON dt, igual que el umbral de distancia de la línea de abajo. Sin escalar,
+          // con muestras de 1 s el umbral de "no avanza" sube a 20 cm mientras el de fase se queda
+          // en .15 rad = 3.75 cm: toda la franja entre 3.75 y 20 cm cumplía las dos condiciones y
+          // el ladrón seguía saliendo como que patina. Los dos umbrales miden lo mismo —un paso— y
+          // tienen que crecer juntos.
+          const paso = .15 * Math.max(1, dt / .1);
+          const mueve = a.wph != null && b.wph != null && Math.abs(b.wph - a.wph) > paso;
           if (a.w && b.w && mueve && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
         }
       }
