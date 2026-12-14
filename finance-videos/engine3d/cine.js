@@ -220,6 +220,10 @@ export function actor(o = {}) {
 export function pose(g, p = {}) {
   const u = g.userData, q = { walk: null, amp: .55, lid: .12, brow: 0, smile: .5, talk: 0, sweat: false, head: [0, 0, 0], armL: [0, .14, .1], armR: [0, .14, .1], lean: 0, bob: 0, ...p };
   const ph = q.walk, sw = ph == null ? 0 : Math.sin(ph) * q.amp;
+  // QC-E (14 dic 2026): el QC necesita saber si este actor tiene la animación de caminar
+  // puesta, para cazar al que mueve las piernas sin avanzar. JP: "parece que está caminando
+  // pero nada más está dando pasos sin moverse". Cuesta cero con el flag apagado.
+  if (typeof window !== 'undefined' && window.__QC) u.__walk = ph != null;
   const sit = q.sit || 0; u.legs[-1].rotation.x = sw - 1.5 * sit; u.legs[1].rotation.x = -sw - 1.5 * sit;
   if (u.knees) u.knees[-1].rotation.x = u.knees[1].rotation.x = 1.5 * sit;
   u.root.position.y = (ph == null ? 0 : Math.abs(Math.cos(ph)) * .055) + q.bob; u.torso.rotation.x = q.lean; u.torso.rotation.z = ph == null ? 0 : Math.sin(ph) * .035;

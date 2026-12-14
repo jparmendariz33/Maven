@@ -30,8 +30,14 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 2. **Nunca recomendaciones de compra/venta ni precios objetivo.**
 3. **Datos siempre verificados con fuente primaria.** Un número que no se puede verificar, no se publica.
 4. **Solo empresas que coticen en bolsa o estén cerca de su IPO.** Nada de religión ni política.
-5. **Nunca imágenes de IA de marcas o personas reales**, nunca logos reales en una maqueta 3D, nunca fotos de
-   agencia (Getty, Bloomberg, Reuters). Las capturas de la app de JP no se usan ni se guardan.
+5. **Nunca imágenes de IA de marcas o personas reales**, nunca fotos de agencia (Getty, Bloomberg,
+   Reuters). Las capturas de la app de JP no se usan ni se guardan.
+   **Cambio del 14 dic 2026, decidido por JP:** los **logos reales sí pueden entrar en una maqueta 3D**
+   cuando el video compara productos con nombre y el dato viene de una fuente primaria (el comparativo
+   de tarjetas de Banxico, por ejemplo). JP lo pidió para el largo de tarjetas: *"agrégale literalmente
+   la tarjeta Infinite BBVA que se ve ahí, o la tarjeta Black Amex"*. Condiciones que siguen en pie:
+   el logo es el de verdad (de Wikimedia o de la sala de prensa del emisor), **nunca uno generado por
+   IA ni redibujado**; no se deforma ni se recolorea; y nada de dar a entender patrocinio.
 6. **Un portafolio en pantalla va por sectores, nunca con nombres de empresas reales.**
 7. **Cualquier relación entre quien escribe y la empresa analizada se declara**, aunque nadie pregunte.
 8. **Un número proyectado o simulado se rotula con su SUPUESTO** ("Supone 1% sobre $8,000 al mes"),

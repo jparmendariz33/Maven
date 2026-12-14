@@ -70,7 +70,15 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
   const porMundo = {};
   escenas.forEach(s => { porMundo[s.world] = (porMundo[s.world] || 0) + 1; });
   Object.entries(porMundo).forEach(([w, n]) => {
-    if (n > escenas.length * .45) avi('mundos', `el mundo "${w}" se lleva ${n} de ${escenas.length} escenas; se va a sentir monótono`);
+    // QC-G (14 dic 2026): esto era un AVISO y salió en las cuatro pasadas del largo de tarjetas
+    // —"el mundo aula se lleva 24 de 44 escenas"— y se dejó pasar como ruido de fondo cuatro veces.
+    // JP lo vio al primer visionado: "llevas 2 minutos con la misma escena, solamente diciendo
+    // distintas cosas". Tenía razón y era el defecto principal del video, así que es un ERROR.
+    const seg = escenas.filter(e => e.world === w).reduce((a, e) => a + (e.t1 - e.t0), 0);
+    const total = escenas.reduce((a, e) => a + (e.t1 - e.t0), 0) || 1;
+    if (seg > total * .35)
+      err('mundos', `el mundo "${w}" se lleva ${n} de ${escenas.length} escenas y ${Math.round(seg)} s de ${Math.round(total)} ` +
+        `(el ${Math.round(seg * 100 / total)}% del video, máximo 35%). Se va a sentir la misma escena repetida`);
   });
 
   // ───────────────────────────────────────────── 7 · piso y pared de colores distintos
@@ -144,7 +152,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       : null;
 
     // ── geometría en el mundo: personaje flotando y sólidos que se traspasan
-    const geo = await pg.evaluate(({ t, world, foco }) => {
+    const geo = await pg.evaluate(({ t, world, foco, cruce }) => {
       renderAt(t);
       const THREE = window.L.THREE, w = window.WORLDS[world], out = { pies: null, choques: [], perBox: null };
       const caja = o => new THREE.Box3().setFromObject(o);
@@ -170,16 +178,6 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
         out.perBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
       }
-      // choques: solo entre los objetos que la escena declara como sólidos nombrados
-      const solidos = (w.__solidos || []).filter(o => o && o.visible);
-      for (let i = 0; i < solidos.length; i++) for (let j = i + 1; j < solidos.length; j++) {
-        const a = caja(solidos[i]), bx = caja(solidos[j]);
-        if (!a.intersectsBox(bx)) continue;
-        const inter = a.clone().intersect(bx), sz = new THREE.Vector3(); inter.getSize(sz);
-        const v = sz.x * sz.y * sz.z;
-        if (v > 0.01) out.choques.push([solidos[i].name || 'sólido ' + i, solidos[j].name || 'sólido ' + j, +v.toFixed(3)]);
-      }
-
       // ── 13 · ¿el protagonista mira lo que acaba de aparecer?  Va aquí, en la misma pasada que
       // la geometría, para no pagar otro renderAt: el QC entero se duplicaba de tiempo si no.
       out.mira = null;
@@ -207,7 +205,136 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
         const v3 = p3.clone().project(w.cam);
         out.movil = { x: p3.x, y: p3.y, sx: (v3.x + 1) / 2, sy: (1 - v3.y) / 2 }; }
       return out;
-    }, { t: tA, world: s.world, foco: focoTxt });
+    }, { t: tA, world: s.world, foco: focoTxt, cruce: U.cruce });
+
+    // ── EL BARRIDO · QC-A, QC-C, QC-D y QC-E, a lo largo de TODA la escena (14 dic 2026)
+    // Dos muestras por escena no alcanzaban. La escena 1 dura 8 s, el QC miraba el 3.6 y el 4.0, y
+    // el traspaso que JP vio está en el 5: "hay 3 personas en el fondo que se atraviesan entre sí".
+    // Un defecto de movimiento no está en un instante, está en un tramo. Así que el barrido recorre
+    // la escena entera DENTRO de un solo evaluate: lo caro es getImageData, y aquí no se usa —
+    // solo geometría—, así que ocho instantes cuestan poco más que uno.
+    const PASOS = Math.max(6, Math.min(14, Math.round((s.t1 - s.t0) * 1.2)));
+    const bar = await pg.evaluate(({ t0, t1, pasos, world, cruce }) => {
+      const THREE = window.L.THREE, w = window.WORLDS[world];
+      const caja = o => new THREE.Box3().setFromObject(o);
+      const vivo = o => { let q = o; while (q) { if (!q.visible) return false; q = q.parent; } return true; };
+      const pariente = (a, b) => !!(a.getObjectById(b.id) || b.getObjectById(a.id));
+      // Nombres útiles: "un actor" no dice a quién tocar. Los mundos guardan sus repartos en
+      // w.publico, w.transeuntes y demás, así que de ahí sale el nombre y el informe se vuelve
+      // accionable ("público #11" es el que hay que mover, no "un actor").
+      const nombres = new Map();
+      const bautiza = (lista, et) => Array.isArray(lista) && lista.forEach((o, i) => o && nombres.set(o.id, `${et} #${i}`));
+      bautiza(w.publico, 'público'); bautiza(w.transeuntes, 'transeúnte'); bautiza(w.gente, 'figurante');
+      bautiza(w.extras, 'el que pasa'); bautiza(w.ninos, 'niño'); bautiza(w.manos, 'mano');
+      ['per', 'mesero', 'cajera', 'caja', 'ladron', 'ponente', 'pasillo'].forEach(k => w[k] && nombres.set(w[k].id,
+        k === 'per' ? 'el protagonista' : k === 'caja' ? 'la cajera' : k));
+
+      // QC-F · lo que se mueve sin que nadie lo empuje. JP: "hay una caja con rueditas gris que se
+      // está moviendo sola, nadie la está moviendo ni nada". Ya pasó una vez con la bolsa de la
+      // tienda, el 11 dic 2026, y está anotado en el story.js del short: al parquear solo a la
+      // persona, su bolsa seguía cruzando sola. El objeto y su portador tienen que ir juntos.
+      const bultos = [];
+      ['carrito', 'bolsa', 'lata', 'charola', 'carro'].forEach(k => {
+        if (w[k] && w[k].isObject3D) bultos.push({ o: w[k], n: k });
+      });
+      const cuadros = [];
+      for (let k = 0; k < pasos; k++) {
+        const t = t0 + (t1 - t0) * (k + .5) / pasos;
+        renderAt(t);
+        // Un actor se reconoce por su firma: lib.js:93 le pone userData.head y userData.arms. Por
+        // eso ya no hace falta que el mundo lo declare en __solidos —donde había uno a tres
+        // objetos, y el aula, con 34 de público, no lo declaraba siquiera.
+        const piezas = [];
+        w.scene.traverse(o => {
+          const u = o.userData;
+          if (u && u.head && u.arms && vivo(o))
+            piezas.push({ o, n: nombres.get(o.id) || o.name || 'un actor', act: true });
+        });
+        (w.__solidos || []).forEach((o, i) => {
+          if (o && vivo(o) && !piezas.some(p => p.o === o))
+            piezas.push({ o, n: o.name || 'sólido ' + i, act: false });
+        });
+        const choques = [];
+        for (let i = 0; i < piezas.length; i++) for (let j = i + 1; j < piezas.length; j++) {
+          const A = piezas[i], B = piezas[j];
+          if (pariente(A.o, B.o)) continue;          // montado no es traspasar
+          const a = caja(A.o), b = caja(B.o);
+          if (!a.intersectsBox(b)) continue;
+          const sz = new THREE.Vector3(), sa = new THREE.Vector3(), sb = new THREE.Vector3();
+          a.clone().intersect(b).getSize(sz); a.getSize(sa); b.getSize(sb);
+          const v = sz.x * sz.y * sz.z;
+          const menor = Math.min(sa.x * sa.y * sa.z, sb.x * sb.y * sb.z) || 1;
+          // Dos personas codo con codo se rozan el hombro y eso no es defecto. El defecto es meter
+          // el CUERPO dentro del otro, así que se mide la fracción del más chico de los dos.
+          const frac = v / menor;
+          if (frac > cruce) choques.push([A.n, B.n, +frac.toFixed(2),
+            +((a.min.x + a.max.x) / 2).toFixed(1), +((b.min.x + b.max.x) / 2).toFixed(1)]);
+        }
+        const bu = bultos.map(b => {
+          const v = new THREE.Vector3(); b.o.getWorldPosition(v);
+          let cerca = 99;
+          piezas.forEach(p => { if (!p.act) return;
+            const q = new THREE.Vector3(); p.o.getWorldPosition(q);
+            cerca = Math.min(cerca, Math.hypot(q.x - v.x, q.z - v.z)); });
+          return { n: b.n, x: +v.x.toFixed(2), y: +v.y.toFixed(2), z: +v.z.toFixed(2),
+                   vis: vivo(b.o), cerca: +cerca.toFixed(2) };
+        });
+        cuadros.push({ t: +t.toFixed(2), n: piezas.length, choques, bu,
+          pos: piezas.map(p => { const v = new THREE.Vector3(); p.o.getWorldPosition(v);
+            return { id: p.o.id, n: p.n, act: p.act, x: +v.x.toFixed(2), y: +v.y.toFixed(2),
+                     z: +v.z.toFixed(2), w: !!(p.o.userData && p.o.userData.__walk) }; }) });
+      }
+      return cuadros;
+    }, { t0: s.t0, t1: s.t1, pasos: PASOS, world: s.world, cruce: U.cruce });
+
+    {
+      // QC-A · traspasos. Se cuenta el peor instante, no todos: en el aula hay 34 actores y un
+      // reparto mal puesto cantaría veinte renglones diciendo lo mismo.
+      const conChoque = bar.filter(c => c.choques.length);
+      if (conChoque.length) {
+        const peorC = conChoque.reduce((a, c) =>
+          Math.max(...c.choques.map(x => x[2])) > Math.max(...a.choques.map(x => x[2])) ? c : a);
+        const peor = peorC.choques.slice().sort((a, c) => c[2] - a[2])[0];
+        err('sólidos', `${N}: sólidos que se traspasan en ${conChoque.length} de los ${bar.length} instantes medidos. ` +
+          `Lo peor en el segundo ${peorC.t}: "${peor[0]}" (x ${peor[3]}) y "${peor[1]}" (x ${peor[4]}) comparten el ` +
+          `${Math.round(peor[2] * 100)}% del más chico. Ningún objeto sólido atraviesa a otro`);
+      }
+      // QC-C/D/E · de un instante al siguiente
+      const dt = (s.t1 - s.t0) / PASOS;
+      const idos = new Set(), nuevos = new Set(), saltos = [], patinan = new Set();
+      for (let k = 1; k < bar.length; k++) {
+        const antes = bar[k - 1].pos.filter(p => p.act), ahora = bar[k].pos.filter(p => p.act);
+        const mapa = new Map(ahora.map(p => [p.id, p])), ids = new Set(antes.map(p => p.id));
+        antes.forEach(p => { if (!mapa.has(p.id)) idos.add(p.n); });
+        ahora.forEach(p => { if (!ids.has(p.id)) nuevos.add(p.n); });
+        for (const a of antes) {
+          const b = mapa.get(a.id); if (!b) continue;
+          const d = Math.hypot(b.x - a.x, b.z - a.z);
+          // nadie anda más de 1.8 m/s ni corriendo; por encima de eso es cambiar de sitio
+          if (d > 1.8 * dt + .25) saltos.push([a.n, +d.toFixed(1), bar[k].t]);
+          if (a.w && b.w && d < .02 * Math.max(1, dt / .1) && Math.abs(b.y - a.y) < .04) patinan.add(a.n);
+        }
+      }
+      if (idos.size) err('aparece', `${N}: ${idos.size} actor(es) desaparecen a media escena (${[...idos].slice(0, 3).join(', ')}). Nadie se esfuma: o sale por un borde, o sigue ahí`);
+      if (nuevos.size) err('aparece', `${N}: ${nuevos.size} actor(es) aparecen de la nada a media escena (${[...nuevos].slice(0, 3).join(', ')}). O ya estaban, o entran por un borde`);
+      if (saltos.length) { const pS = saltos.sort((a, c) => c[1] - a[1])[0];
+        err('salto', `${N}: ${saltos.length} salto(s) de posición. El peor, "${pS[0]}" en el segundo ${pS[2]}: ${pS[1]} m de golpe. Eso no es caminar, es cambiar de sitio`); }
+      if (patinan.size) err('patina', `${N}: ${patinan.size} actor(es) mueven las piernas sin avanzar (p. ej. "${[...patinan][0]}"). O camina y se desplaza, o se queda quieto de pie`);
+
+      // QC-F · un bulto que avanza con su portador a más de 2 m va solo
+      const solos = new Map();
+      for (let k = 1; k < bar.length; k++) {
+        const a = bar[k - 1].bu || [], b = bar[k].bu || [];
+        b.forEach((x, i) => {
+          const y = a[i]; if (!y || !x.vis || !y.vis) return;
+          const d = Math.hypot(x.x - y.x, x.z - y.z);
+          if (d > .10 && x.cerca > 2.0 && x.y < 1.6)
+            solos.set(x.n, [+d.toFixed(2), x.cerca, bar[k].t]);
+        });
+      }
+      solos.forEach(([d, c, t], n2) =>
+        err('solo', `${N}: "${n2}" se mueve ${d} m en el segundo ${t} sin nadie a menos de ${c} m. Un objeto no se empuja solo: o va pegado a quien lo lleva, o se queda quieto`));
+    }
 
     // ── 9 · personaje flotando.  JP: "el tipo está flotando en un punto"
     const hueco = geo.hueco != null ? geo.hueco : geo.pies;
@@ -215,9 +342,22 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
       err('flota', `${N}: los pies del protagonista cuelgan ${hueco.toFixed(2)} sobre la superficie que tienen debajo. O toca el piso, o toca el escalón`);
 
     // ── 10 · nada se traspasa.  JP: "la lavadora está traspasando al personaje principal"
-    geo.choques.forEach(([a, c, v]) => {
-      if (v > U.solape) err('sólidos', `${N}: "${a}" y "${c}" se traspasan (volumen común ${v})`);
-    });
+    // ── QC-B · ningún rótulo se sale del cuadro (14 dic 2026)
+    // JP: "el texto de 6 minutos se sale del cuadro y eso se ve horrible", y lo mismo con
+    // "26.5 millones" y con los rótulos de 0:53 y 0:58. El margen seguro es el 5% por lado.
+    for (const tx of A.txt) {
+      if (!tx.s || !String(tx.s).trim()) continue;
+      const mx = A.w * .05, my = A.h * .05;
+      const sale = [];
+      if (tx.x < mx) sale.push(`${Math.round(mx - tx.x)} px por la izquierda`);
+      if (tx.x + tx.w > A.w - mx) sale.push(`${Math.round(tx.x + tx.w - (A.w - mx))} px por la derecha`);
+      if (tx.y < my) sale.push(`${Math.round(my - tx.y)} px por arriba`);
+      // el subtítulo vive abajo a propósito: para él el margen es el borde, no el 5%
+      const abajo = tx.cap ? A.h : A.h - my;
+      if (tx.y + tx.h > abajo) sale.push(`${Math.round(tx.y + tx.h - abajo)} px por abajo`);
+      if (sale.length)
+        err('fuera', `${N}: "${String(tx.s).slice(0, 42)}" se sale del cuadro ${sale.join(' y ')}`);
+    }
 
     // ── textos: contorno, contraste, dos fondos, encima del personaje
     for (const tx of A.txt) {
@@ -426,6 +566,20 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
     }
     const pc = total ? cambian * 100 / total : 0;
     if (pc < U.quieto) err('quieto', `${N}: el fondo está congelado (${pc.toFixed(1)}% del cuadro cambia en 0.4 s, mínimo ${U.quieto}%). Faltan aviones, coches, gente o el pizarrón cambiando`);
+  }
+
+  // ── QC-G bis · cuántas escenas seguidas sin salir del mundo (14 dic 2026)
+  // El largo de tarjetas encadenaba 18 escenas de aula, de 0:47 a 3:44. Seis es ya mucho.
+  {
+    let ini = 0;
+    for (let i = 1; i <= escenas.length; i++) {
+      if (i < escenas.length && escenas[i].world === escenas[ini].world) continue;
+      const n = i - ini, dur = escenas[i - 1].t1 - escenas[ini].t0;
+      if (n > 6)
+        err('mundos', `${n} escenas seguidas en "${escenas[ini].world}" sin salir (de ${(escenas[ini].t0 / 60 | 0)}:${String(Math.round(escenas[ini].t0 % 60)).padStart(2, '0')} a ` +
+          `${(escenas[i - 1].t1 / 60 | 0)}:${String(Math.round(escenas[i - 1].t1 % 60)).padStart(2, '0')}, ${Math.round(dur)} s). Máximo 6: hay que intercalar otra cosa`);
+      ini = i;
+    }
   }
 
   // ───────────────────────────────────────────── 17 · la gramática de plano

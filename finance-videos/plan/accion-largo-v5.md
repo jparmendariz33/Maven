@@ -165,3 +165,17 @@ arreglo se comprueba solo, y que ninguno de estos 56 defectos puede volver sin q
 
 *Escrito el 14 dic 2026, después de la revisión de JP del animatic. Ninguna línea de este plan se ejecuta
 sin su OK, y las cuatro decisiones de §3 van antes que el código.*
+
+---
+
+## 5 · Las cuatro decisiones, contestadas por JP el 14 dic 2026
+
+1. **Logos reales: SÍ, y se cambia la regla 5.** Entran los logos de verdad de los emisores en la maqueta
+   3D, con el nivel y el dato de Banxico. La regla 5 del `CLAUDE.md` ya quedó reescrita: logos reales
+   permitidos cuando el video compara productos con nombre y el dato es de fuente primaria; nunca
+   generados por IA ni redibujados, sin deformar ni recolorear, y sin dar a entender patrocinio.
+2. **Sala VIP: cerrar el fondo, sin muros laterales.** Se mantiene la amplitud que JP pidió en su nota
+   anterior y el vacío se resuelve construyendo el fondo: ventanal corrido, plantas, mobiliario y techo.
+3. **El ladrón: con pistola.** La saca al acercarse al cajero. Queda anotado en `youtube.md` el riesgo de
+   clasificación de edad y de monetización, para que JP lo tenga delante al subirlo.
+4. **Alcance: todo, para el domingo 20.** Las 56 notas antes de esa fecha.
