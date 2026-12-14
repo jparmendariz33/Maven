@@ -672,7 +672,7 @@ scenes.push(
         { n: 'Clásica', v: 42715, t: '$42,715', c: MOSTAZA },
         { n: 'Oro', v: 76899, t: '$76,899', c: MOSTAZA },
         { n: 'Platino', v: 204621, t: '$204,621', c: MUSGO },
-      ], [L.seg(p, .50, .70), L.seg(p, .58, .78), L.seg(p, .66, .86)]);
+      ], [L.seg(p, .50, .70), L.seg(p, .58, .78), L.seg(p, .66, .86)], { ejeY: 'Pesos de límite' });
       fuente(L, 'Banxico · RIB Tarjetas de Crédito, junio 2025', L.seg(p, .5, .8));
     } },
 
@@ -754,7 +754,7 @@ scenes.push(
         { n: 'Clásica', v: 415, t: '$415', c: MOSTAZA },
         { n: 'Oro', v: 525, t: '$525', c: MOSTAZA },
         { n: 'Platino', v: 1646, t: '$1,646', c: TERRA },
-      ], [L.seg(p, .20, .42), L.seg(p, .38, .60), L.seg(p, .56, .78)]);
+      ], [L.seg(p, .20, .42), L.seg(p, .38, .60), L.seg(p, .56, .78)], { ejeY: 'Pesos al año' });
       fuente(L, 'Banxico · RIB Tarjetas de Crédito, junio 2025', L.seg(p, .3, .6));
     } },
 
@@ -768,7 +768,7 @@ scenes.push(
         { n: 'Debías', v: 3000, t: '$3,000', c: NEGRO },
         { n: 'Pagaste', v: 1000, t: '$1,000', c: MUSGO },
         { n: 'Genera intereses', v: 2000, t: '$2,000', c: TERRA },
-      ], [L.seg(p, .44, .64), L.seg(p, .54, .74), L.seg(p, .64, .88)], { max: 3400 });
+      ], [L.seg(p, .44, .64), L.seg(p, .54, .74), L.seg(p, .64, .88)], { max: 3400, ejeY: 'Pesos' });
       supuesto(L, 'Supone un pago de $1,000 sobre una deuda de $3,000', L.seg(p, .6, .9));
     } },
 
@@ -1016,7 +1016,7 @@ scenes.push(
       columnas(L, [
         { n: 'La más barata', v: 31.2, t: '31.2%', c: MUSGO },
         { n: 'La más cara', v: 217.1, t: '217.1%', c: TERRA },
-      ], [L.seg(p, .18, .46), L.seg(p, .46, .80)], { max: 240 });
+      ], [L.seg(p, .18, .46), L.seg(p, .46, .80)], { max: 240, ejeY: 'CAT anual, en %' });
       fuente(L, 'Banxico · comparativo de tarjetas de crédito, junio 2026', L.seg(p, .25, .55));
     } },
 
@@ -1044,10 +1044,22 @@ scenes.push(
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w);
       head(L, 'La trampa', ['Sin anualidad', 'no es sin costo'], L.seg(p, .04, .46), NEGRO, TERRA, 1);
+      // ESTA GRÁFICA ESTABA MAL PLANTEADA (JP, 14 dic 2026): "cuando dices que usa un tercio, no se
+      // entiende qué es ese símbolo de esa columna que aparece que está de verde y blanca".
+      // Era esto: dos columnas en el MISMO eje con unidades distintas —$0 de anualidad y 217.1% de
+      // CAT— y la de pesos, al valer 0, salía como una rayita sin altura. Pesos y porcentaje no se
+      // comparan en un eje. Ahora las dos columnas son CAT contra CAT y la anualidad va dentro del
+      // nombre de cada una, que es lo que de verdad es: una etiqueta, no una magnitud.
+      // Y el par: mi primer intento comparaba "la de sin anualidad" (217.1%) contra "la que sí
+      // cobra" (40.2%) con un chip de "$1,150" — FALSO dos veces: la de 40.2% es la Win de Banregio,
+      // que tampoco cobra anualidad, y ese $1,150 no salía de ninguna fuente. El par de verdad son
+      // dos clásicas del mismo cuadro de Banxico: Plata cobra $0 y llega a 217.1%; la Azul de BBVA
+      // cobra $748 y se queda en 98.6%. Misma categoría, ambas en fuentes.md, y la trampa se ve.
       columnas(L, [
-        { n: 'Anualidad', v: 0, t: '$0', c: MUSGO },
-        { n: 'CAT', v: 217.1, t: '217.1%', c: TERRA },
-      ], [L.seg(p, .46, .68), L.seg(p, .60, .86)], { max: 240 });
+        { n: 'Plata: $0 al año', v: 217.1, t: '217.1%', c: TERRA },
+        { n: 'Azul BBVA: $748 al año', v: 98.6, t: '98.6%', c: MUSGO },
+      ], [L.seg(p, .46, .68), L.seg(p, .60, .86)],
+        { max: 240, ejeY: 'CAT anual, en %', ejeX: 'Las dos son clásicas' });
       sub(L, 'Lo que se compara es el CAT, no la anualidad.', 860, L.seg(p, .74, .96), TERRA);
     } },
 );

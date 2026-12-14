@@ -415,7 +415,7 @@ export function dona(L, k, { pct = 57.9, leyenda = ['Paga todo cada mes', 'Deja 
 
 // ── LAS COLUMNAS verticales, con su eje X y su eje Y (regla del 20 nov: nunca barras horizontales)
 // 14 dic: planas y rayadas a mano, no con volumen. "Que se vea que es 2D, justo porque es un pizarrón."
-export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
+export function columnas(L, datos, ks, { unidad = '', max = null, ejeY = null, ejeX = null } = {}) {
   if (!Z) return;
   Z.dentro(P => {
     const C = L.C;
@@ -431,6 +431,18 @@ export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
     C.beginPath(); for (let x = P.x0; x <= P.x0 + P.an; x += 9) C.lineTo(x, yBase + Math.sin(x * .07) * 1.5); C.stroke();
     C.beginPath(); for (let y = yBase - alto; y <= yBase; y += 9) C.lineTo(P.x0 + Math.cos(y * .08) * 1.5, y); C.stroke();
     C.globalAlpha /= .8;
+    // LOS EJES, ROTULADOS (JP, 14 dic 2026, sobre el límite en 1:18): "agrégale que es el eje Y,
+    // porque en el eje X ya está lo de clásica, oro y platino, pero en el eje Y no se alcanza a ver
+    // qué es". El de abajo ya se leía en los nombres de las columnas; al de la izquierda le faltaba
+    // decir qué mide, así que va escrito en vertical pegado a su eje.
+    // Va en HORIZONTAL, sobre el arranque del eje, y no rotado dentro de un `translate`: la regla
+    // 17 de reglas/maqueta-3d.md existe justo por esto —`P.tiza` registra para el QC las
+    // coordenadas CRUDAS que recibe, así que un rótulo pintado dentro de un translate queda
+    // anotado en el punto local y el QC lo mide donde no está. Horizontal además se lee mejor.
+    if (ejeY) P.tiza(ejeY, P.x0 + 4, yBase - alto - P.al * .055,
+      { s: Math.min(26, Math.round(P.al * .075)), al: 'left', c: GIS.blanco, w: 600, a: .92 });
+    if (ejeX) P.tiza(ejeX, P.x0 + P.an / 2, P.y0 + P.al * .985,
+      { s: Math.min(26, Math.round(P.al * .075)), al: 'center', c: GIS.blanco, w: 600, a: .92 });
     datos.forEach((d, i) => {
       const k = ks[i] == null ? 1 : ks[i]; if (k <= 0) return;
       const h = alto * (d.v / tope) * L.ex(Math.min(1, k * 1.3));
@@ -494,11 +506,18 @@ export function dibujo(L, cual, k, o = {}) {
       trazo(C, x0, y, x0 + (x1 - x0) * kk, y, { w: 5, seed: 1 });
       if (kk > .97) punta(C, x1, y, 1, 0, { w: 5 });
       // el tramo que importa, rayado en diagonal por encima de la línea
-      if (o.tramo && kk > .55) {
+      if (o.tramo && kk > .40) {
         const [ua, ub, et] = o.tramo, xa = x0 + (x1 - x0) * ua, xb = x0 + (x1 - x0) * ub;
+        // JP (14 dic 2026), del plazo en 1:09: "la parte de sin intereses aparece como si nada. Me
+        // encantaría que hicieras el mismo diseño de que se va escribiendo poco a poco".
+        // Las rayas entran de izquierda a derecha, como si se rayara a mano…
+        const kr = L.seg(kk, .40, .80);
         for (let x = xa + 8; x < xb; x += 17)
-          trazo(C, x, y - P.al * .20, x - P.al * .09, y - 6, { c: GIS.mostaza, w: 4, a: .62, seed: x });
-        if (et) P.tiza(et, (xa + xb) / 2, y - P.al * .24, { s: S * .92, al: 'center', c: GIS.mostaza, w: 600 });
+          if ((x - xa) / Math.max(1, xb - xa) <= kr)
+            trazo(C, x, y - P.al * .20, x - P.al * .09, y - 6, { c: GIS.mostaza, w: 4, a: .62, seed: x });
+        // …y la etiqueta se ESCRIBE con el gis, letra a letra, en vez de aparecer de golpe.
+        if (et) P.escribe(et, L.seg(kk, .58, .96), (xa + xb) / 2 - L.tw(et, { s: S * .92, w: 600 }) / 2,
+          y - P.al * .24, { s: S * .92, c: GIS.mostaza, w: 600 });
       }
       (o.hitos || []).forEach(([txt, u], i) => {
         if (kk < .22 + u * .5) return;
