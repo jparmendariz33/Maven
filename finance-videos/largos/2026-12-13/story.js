@@ -102,6 +102,53 @@ function salaAbierta(fab) {
         }
       });
     };
+    // 6 · EL MESERO CASI TIRA LA COPA (el gag de este mundo, 14 dic 2026). Con `servicio` en 1 —que
+    //     es como lo llaman las tres escenas— el mundo original lo deja plantado en x 6.5 sin
+    //     hacer nada, y el plano abierto de `beneficios` lo tiene en cuadro por la derecha. Así
+    //     que sigue trabajando: lleva la charola en alto y cada 14 s se le va de lado, la copa
+    //     patina hasta el borde y la recupera con la mano libre. No se le mueve de sitio ni se
+    //     toca el mundo importado: solo se le cuelga la charola y se le vuelve a poner la pose.
+    const charola = new L.THREE.Group();
+    const bandeja = L.mesh(new L.THREE.CylinderGeometry(.34, .34, .035, 22), L.clay2('#C9B089', .45, .4));
+    charola.add(bandeja);
+    const copa = new L.THREE.Group();
+    const cristal = L.mesh(new L.THREE.CylinderGeometry(.075, .055, .20, 16),
+      new L.THREE.MeshStandardMaterial({ color: '#D8E6F2', roughness: .22, metalness: .05,
+        transparent: true, opacity: .72 }));
+    cristal.position.y = .12; copa.add(cristal);
+    const jugo = L.mesh(new L.THREE.CylinderGeometry(.062, .048, .11, 16), L.clay2('#C7681F', .35, .3));
+    jugo.position.y = .085; copa.add(jugo);
+    const pie = L.mesh(new L.THREE.CylinderGeometry(.065, .065, .02, 16), L.clay2('#D8E6F2', .3));
+    pie.position.y = .02; copa.add(pie);
+    charola.add(copa);
+    w.mesero.add(charola);
+    w.charola = charola;
+
+    const serv0 = w.servicio;
+    w.servicio = (k, t, q) => {
+      serv0(k, t, q);
+      if (k < .999) { charola.visible = false; return; }   // mientras sirve manda el original
+      charola.visible = true;
+      // y DENTRO del cuadro: el original lo deja en x 6.5, que en el plano abierto de `beneficios`
+      // cae justo sobre el borde derecho y además sobre la lámpara de pie. A (3.6, 1.2) tiene el
+      // hueco de alfombra que queda entre el sofá y el carril del fondo por el que cruza la gente.
+      w.mesero.position.set(2.3, 0, 2.2);
+      w.mesero.rotation.y = -.62;
+      // el ciclo: 14 s. El resbalón va del 9.0 al 11.6, con el punto feo en el 10.0.
+      const c = t % 14, sus = (c > 9 && c < 11.6) ? Math.max(0, 1 - Math.abs(c - 10.1) / 1.3) : 0;
+      const sx2 = Math.sin(sus * Math.PI) * sus;            // entra y sale, no salta
+      charola.position.set(.46, 1.46 + sus * .05, .34);
+      charola.rotation.set(0, 0, -sx2 * .42);
+      copa.position.set(sx2 * .26, .02, 0);
+      copa.rotation.z = -sx2 * .50;
+      L.pose(w.mesero, { walk: null, amp: .4, lid: Math.max(.14, L.blink(q, 7)),
+        head: [.06 + sus * .22, -.30 - sus * .22, 0],
+        armR: [1.34 + sus * .18, .20, 1.22, 1],            // el que sostiene la charola
+        armL: [sus * 1.25, .16 + sus * .34, .34 + sus * .70],  // el que la salva
+        lean: -sus * .14, bob: Math.sin(t * 1.4) * .018,
+        smile: sus > .35 ? -.15 : .45, brow: sus * .85 });
+    };
+
     // 5 · nadie cruza por delante: los transeúntes se van a su carril del fondo
     const trans0 = w.transeuntes;
     w.transeuntes = (t, q) => { trans0(t, q); w.pasa.forEach(([a, m], i) => {
@@ -414,7 +461,11 @@ const PLANOS = {
   // EL PIZARRÓN DE CERCA, para cuando se escribe: el mismo eje que `pizarra`, 4.2 unidades más
   // cerca. No es un primer plano del gis: un recorte apretado cortaría las palabras que la banda
   // del cuerpo dibuja de lado a lado, y un rótulo cortado es peor que un plano repetido.
-  escribe: { pos: [-1.6, 7.7, 3.0], tgt: [-1.6, 6.9, -14.66], firma: 'abajo' },
+  // Mira más arriba que `pizarra`: el pizarrón va de y 3.9 a 12.1 y con el eje a 6.9 el tercio
+  // superior del cuadro era pizarrón de borde a borde, verde oscuro, y el QC lo leía como fondo
+  // negro (luminancia 33 contra un mínimo de 34). Con el eje a 8.5 entra el canto de arriba y un
+  // palmo de pared, que es además como se ve un pizarrón de verdad.
+  escribe: { pos: [-1.6, 9.1, 3.0], tgt: [-1.6, 8.5, -14.66], firma: 'abajo' },
   // EL PIZARRÓN DE LEJOS: mismo eje y misma frontalidad —JP pidió "siempre manteniendo esa toma
   // de frente… si quieres hacer zoom in o zoom out, perfecto"—, 4.6 unidades más atrás que
   // `pizarra`. Hacía falta un TERCER plano que viera el pizarrón: con solo dos, siete escenas que

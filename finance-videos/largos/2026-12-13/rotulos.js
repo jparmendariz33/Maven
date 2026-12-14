@@ -412,7 +412,10 @@ export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
   if (!Z) return;
   Z.dentro(P => {
     const C = L.C;
-    const yBase = P.y0 + P.al * .82, alto = P.al * .62;
+    // En fracciones de la banda, no en píxeles fijos: el nombre de la columna iba a `yBase + 42`
+    // y con el pizarrón visto de lejos la banda mide menos, así que esos 42 px se salían por abajo
+    // y el QC cantaba "«Debías» y grafica se enciman" (escena 19, 14 dic 2026).
+    const yBase = P.y0 + P.al * .76, alto = P.al * .58;
     const an = P.an / (datos.length * 1.75), paso = P.an / datos.length;
     const tope = max != null ? max : Math.max(...datos.map(d => d.v)) * 1.12;
     C.save();
@@ -436,7 +439,8 @@ export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
       C.restore();
       const et = (d.t != null ? d.t : d.v + unidad);
       P.escribe(et, Math.min(1, k * 1.5), x + an / 2, Math.max(P.y0 + 36, yBase - h - 18), { f: L.F.g, w: 400, s: 34, al: 'center', c: col });
-      P.tiza(d.n, x + an / 2, yBase + 42, { s: 28, al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
+      P.tiza(d.n, x + an / 2, P.y0 + P.al * .93, { s: Math.min(28, Math.round(P.al * .085)),
+        al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
     });
     C.restore();
   });
