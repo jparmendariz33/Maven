@@ -116,6 +116,37 @@ function salaAbierta(fab) {
 // ---------------------------------------------------------------- mundos importados, en la luz del canal
 // Los story.js originales siguen sirviendo a los videos ya publicados: esto trabaja sobre el objeto
 // que devuelve la fábrica, sin tocarlos. JP, 13 dic: "la escena inicial está poco iluminada".
+function conLata(fab) {
+  return (L) => {
+    const w = fab(L);
+    const { THREE, mesh, clay2 } = L;
+    const lata = mesh(new THREE.CylinderGeometry(.13, .13, .34, 18), clay2('#BB6F58', .45, .35));
+    lata.rotation.z = Math.PI / 2;                       // tumbada: así rueda, no se desliza
+    const tapa = mesh(new THREE.CylinderGeometry(.135, .135, .03, 18), clay2('#E8CDB0', .4));
+    tapa.position.y = .18; lata.add(tapa);
+    w.scene.add(lata); w.lata = lata;
+    // Ciclo de 12 s: 7 rodando sobre el mostrador, 1.2 cayendo con dos rebotes y el resto rodando
+    // por el piso hasta salir del cuadro. Depende solo de `t`, no guarda estado.
+    w.ruedaLata = (t) => {
+      // Va por el CANTO DELANTERO (z 2.42) y cae por la izquierda del mostrador, que es donde la
+      // cámara deja piso libre. Por el centro del tablero no se veía: el plano de la tienda es
+      // rasante y de la cara de arriba del mostrador no se ve más que una línea.
+      const c = t % 12;
+      if (c < 7) {
+        lata.position.set(1.5 - 3.8 * (c / 7), 1.19, 2.42);
+      } else if (c < 8.2) {
+        const f = (c - 7) / 1.2, bote = Math.abs(Math.sin(f * Math.PI * 2.2)) * (1 - f) * .55;
+        lata.position.set(-2.3 - f * .45, .13 + 1.06 * (1 - f * f) + bote, 2.42);
+      } else {
+        lata.position.set(-2.75 - (c - 8.2) * 1.1, .13, 2.42);
+      }
+      lata.rotation.x = lata.position.x * 5.6;           // gira de verdad mientras avanza
+      lata.visible = lata.position.x > -6.2;
+    };
+    return w;
+  };
+}
+
 function aclara(fab, { cielo = '#E6E1BB', niebla = '#DCD5AC', luz = 1.9, hemi = 1.5 } = {}) {
   return (L) => {
     const w = fab(L);
@@ -137,7 +168,7 @@ function aclara(fab, { cielo = '#E6E1BB', niebla = '#DCD5AC', luz = 1.9, hemi = 
 }
 
 const worlds = {
-  tienda: aclara(TARJETA.worlds.tienda, { luz: 2.4, hemi: 2.1 }),
+  tienda: conLata(aclara(TARJETA.worlds.tienda, { luz: 2.4, hemi: 2.1 })),
   aula,
   coaster,
   partido,
@@ -178,6 +209,7 @@ function detras(w, extras, zLinea, zFondo = -3.2) {
 const Z_LINEA_T = 3.32;         // el carril del protagonista en la tienda
 
 function tiendaBase(w, t, q, L, { giro = 0, debito = 0 } = {}) {
+  if (w.ruedaLata) w.ruedaLata(t);   // la lata que se cae del mostrador: el gag de este mundo
   w.pantallas(0, t, 1);
   w.mueve(t, q); w.cajera(t, q);
   detras(w, w.extras, Z_LINEA_T);
@@ -227,7 +259,8 @@ const scenes = [
       tiendaBase(w, t, q, L, { giro: mix(.76, .12, vuelve) });
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, mix(.02, -.1, vuelve), 0],
         armR: [.4, .2, .7], armL: [.2, -.16, .4], bob: Math.sin(t * 1.7) * .02, smile: .36 });
-      encuadra(w, { cx: 1.85, yBot: .5, yTop: 3.1, ancho: 6.9, cz: 2.0, tilt: .26 });
+      // plano CERRADO de la terminal: la escena habla del momento de pagar
+      encuadra(w, { cx: 2.1, yBot: 1.0, yTop: 2.8, ancho: 4.4, cz: 2.6, tilt: .18 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this);
@@ -246,7 +279,8 @@ const scenes = [
       tiendaBase(w, t, q, L, { giro: .18 });
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.06, 0],
         armR: [.5 + saca * .5, .24, 1.1], armL: [.2, -.16, .4], bob: Math.sin(t * 1.7) * .02, smile: .3 });
-      encuadra(w, { cx: 1.85, yBot: .5, yTop: 3.1, ancho: 6.9, cz: 2.0, tilt: .26 });
+      // y ABIERTO, que es el pasillo entero: aquí se promete el recorrido del video
+      encuadra(w, { cx: .6, yBot: .2, yTop: 5.4, ancho: 12, cz: 1.2, tilt: .5 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this);
@@ -283,7 +317,8 @@ const scenes = [
       tiendaBase(w, t, q, L, { giro: .2 });
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.12, -.02, 0],
         armR: [.5, .22, .9], armL: [.22, -.16, .45], bob: Math.sin(t * 1.7) * .02, smile: .3 });
-      encuadra(w, { cx: 2.0, yBot: .5, yTop: 3.2, ancho: 7.2, cz: 1.9, tilt: .28 });
+      // abierto otra vez, para que "cuántas" se lea sobre el pasillo lleno
+      encuadra(w, { cx: 1.0, yBot: .2, yTop: 5.0, ancho: 11, cz: 1.4, tilt: .46 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this);
@@ -301,7 +336,7 @@ const scenes = [
       tiendaBase(w, t, q, L, { giro: .16 });
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, -.06, 0],
         armR: [.7, .34, 1.3], armL: [.3, -.2, .6], bob: Math.sin(t * 1.9) * .025, smile: .4 });
-      encuadra(w, { cx: 2.0, yBot: .5, yTop: 3.2, ancho: 7.2, cz: 1.9, tilt: .28 });
+      encuadra(w, { cx: 2.2, yBot: .7, yTop: 3.4, ancho: 7.6, cz: 2.2, tilt: .3 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this);
@@ -361,7 +396,12 @@ const PLANOS = {
   // tiza. d=21.1 ⇒ ±10.0 × ±5.6; el pizarrón ocupa de -4.8 a +9.8 en x, o sea del 26% al 98%.
   // Y mira un poco hacia abajo (tgt.y 7.0 < pos.y 7.9) para que el pizarrón SUBA en el cuadro y
   // el tercio inferior quede para la tarima, el ponente y los rótulos de fuente y supuesto.
-  pizarra: { pos: [-4.1, 7.9, 6.4], tgt: [-4.1, 7.0, -14.66], firma: 'abajo' },
+  // CENTRADO EN EL PIZARRÓN, que va de x -9.5 a 6.6 (marco de 15.8 centrado en -1.6), no en -4.1.
+  // Con la cámara corrida a -4.1 el cuadro iba de -14.1 a 5.9 y el pizarrón se salía por la
+  // DERECHA: la banda `cuerpo` dibuja de lado a lado, y el 14 dic el calendario perdía su tercer
+  // hito, "Fecha límite · 9 de febrero", que es justo de lo que habla la escena. d=22.1 ⇒ ±10.5:
+  // el pizarrón entero con dos palmos de pared a cada lado, y la firma de abajo sobre pared.
+  pizarra: { pos: [-1.6, 7.9, 7.4], tgt: [-1.6, 7.0, -14.66], firma: 'abajo' },
   // EL PONENTE tras el podio, plano medio: entra de la rodilla para arriba y el pizarrón le queda
   // por detrás, llenando la parte de arriba. d=6.1 al ponente ⇒ ±2.9 × ±1.6
   // Sube a 3.1 y mira a 3.0: desde 2.2 el pizarrón quedaba en una franja negra de dos dedos y
@@ -374,18 +414,30 @@ const PLANOS = {
   // EL PIZARRÓN DE CERCA, para cuando se escribe: el mismo eje que `pizarra`, 4.2 unidades más
   // cerca. No es un primer plano del gis: un recorte apretado cortaría las palabras que la banda
   // del cuerpo dibuja de lado a lado, y un rótulo cortado es peor que un plano repetido.
-  escribe: { pos: [-4.1, 7.7, 2.2], tgt: [-4.1, 6.9, -14.66], firma: 'abajo' },
+  escribe: { pos: [-1.6, 7.7, 3.0], tgt: [-1.6, 6.9, -14.66], firma: 'abajo' },
+  // EL PIZARRÓN DE LEJOS: mismo eje y misma frontalidad —JP pidió "siempre manteniendo esa toma
+  // de frente… si quieres hacer zoom in o zoom out, perfecto"—, 4.6 unidades más atrás que
+  // `pizarra`. Hacía falta un TERCER plano que viera el pizarrón: con solo dos, siete escenas que
+  // dibujan una gráfica (columnas, dona, balanza, calendario) acababan en `ponente` o en
+  // `publico`, que no lo enfocan, y pintaban su gráfica contra un pizarrón que estaba a espaldas
+  // de la cámara. Son 65 s de video que no enseñaban nada de lo que decía la voz.
+  // d=25.7 ⇒ ±12.2 de media anchura: el pizarrón mide 14.6 y entra entero con aire a los lados.
+  pizarra_lejos: { pos: [-1.6, 7.8, 12.0], tgt: [-1.6, 6.9, -14.66], firma: 'abajo' },
 };
 // qué plano usa cada escena. Repartido a mano, no por hash: dos seguidas nunca repiten, cada
 // bloque abre en general y el ritmo no pasa de 12 s en el mismo encuadre.
+// REGLA: una escena que dibuja una gráfica (calendario, columnas, dona, balanza, tabla) va
+// SIEMPRE en un plano que vea el pizarrón —`pizarra`, `escribe` o `pizarra_lejos`—, porque ahí es
+// donde se dibuja. Las que solo llevan título y cifra pueden ir en `general`, `ponente` o
+// `publico`, donde el rótulo cae a la placa de la columna izquierda. Y dos seguidas no repiten.
 const PLANO_DE = {
-  permiso: 'general', quien_paga: 'ponente', plazo: 'pizarra', limite: 'ponente',
-  compra: 'pizarra', nosale: 'escribe', corte: 'pizarra', limite_pago: 'publico',
-  dias: 'pizarra', totalera: 'ponente', anualidad: 'pizarra', anual_tipos: 'escribe',
-  sobre_que: 'ponente', tasa: 'pizarra', tasa_num: 'escribe', faltan: 'publico',
+  permiso: 'general', quien_paga: 'ponente', plazo: 'pizarra', limite: 'escribe',
+  compra: 'pizarra', nosale: 'escribe', corte: 'pizarra', limite_pago: 'pizarra_lejos',
+  dias: 'pizarra', totalera: 'escribe', anualidad: 'pizarra', anual_tipos: 'escribe',
+  sobre_que: 'pizarra_lejos', tasa: 'pizarra', tasa_num: 'escribe', faltan: 'publico',
   cat: 'pizarra', cat_lee: 'ponente',
-  pregunta: 'publico', clasicas: 'pizarra', rango: 'ponente', oro: 'pizarra',
-  platino: 'escribe', trampa: 'ponente',
+  pregunta: 'pizarra_lejos', clasicas: 'pizarra', rango: 'escribe', oro: 'pizarra',
+  platino: 'escribe', trampa: 'pizarra_lejos',
 };
 function camAula(w, { id = '', cerca = 0 } = {}) {
   const nom = PLANO_DE[id] || 'pizarra';
@@ -395,7 +447,7 @@ function camAula(w, { id = '', cerca = 0 } = {}) {
   cam(w, [P.pos[0], P.pos[1], z(P.pos[2], P.tgt[2])], [P.tgt[0], P.tgt[1], P.tgt[2]]);
   // el rótulo va en el pizarrón solo cuando el pizarrón manda en el cuadro; en los demás planos
   // cae a la placa de la columna izquierda, que es lo que la capa de rotulación ya sabe hacer
-  w.__enPizarron = nom === 'pizarra' || nom === 'escribe';
+  w.__enPizarron = nom === 'pizarra' || nom === 'escribe' || nom === 'pizarra_lejos';
   w.__plano = nom;
   w.firmaAbajo = P.firma === 'abajo';
   return nom;
@@ -713,7 +765,8 @@ scenes.push(
       w.pantallas(1, 1); w.rotulos(1, L.seg(p, .20, .60));
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.08, -.1, 0],
         armR: [.7, .34, 1.2], armL: [.3, -.2, .6], bob: -.2 + Math.sin(t * 1.9) * .025, smile: .44 });
-      encuadra(w, { cx: 1.2, yBot: .4, yTop: 4.6, ancho: 10, cz: 1.0, tilt: .45 });
+      // más cerca del sillón: el canje es cosa suya, no de la sala
+      encuadra(w, { cx: .2, yBot: .6, yTop: 3.4, ancho: 6.2, cz: 2.2, tilt: .26 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
@@ -728,7 +781,8 @@ scenes.push(
       w.pantallas(1, 1); w.rotulos(1, 1);
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.04, 0],
         armR: [.6, .3, 1.1], armL: [.3, -.18, .6], bob: -.2 + Math.sin(t * 1.8) * .02, smile: .4 });
-      encuadra(w, { cx: 1.2, yBot: .4, yTop: 4.6, ancho: 10, cz: 1.0, tilt: .45 });
+      // y la sala entera, que es de lo que hablan los beneficios
+      encuadra(w, { cx: 1.2, yBot: .3, yTop: 5.2, ancho: 12, cz: .6, tilt: .5 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
@@ -953,7 +1007,8 @@ scenes.push(
       w.per.position.set(-2, 0, w.ZLINEA); w.per.rotation.y = .22;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, .1, 0],
         armR: [.85, .38, 1.25], armL: [.26, -.18, .5], bob: Math.sin(t * 1.9) * .02, smile: .38 });
-      encuadra(w, { cx: .9, yBot: .2, yTop: 4.6, ancho: 11, cz: 1.0, tilt: .45 });
+      // cerrado sobre el puesto: aquí el dato es lo que cuesta la fruta
+      encuadra(w, { cx: 2.4, yBot: .8, yTop: 3.8, ancho: 6.6, cz: 2.0, tilt: .3 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
@@ -1005,7 +1060,8 @@ scenes.push(
       w.per.position.set(-2.2, .45, w.ZLINEA); w.per.rotation.y = .26;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, .14, 0],
         armR: [.9, .4, 1.3], armL: [.26, -.18, .5], bob: Math.sin(t * 1.8) * .02, smile: .36 });
-      encuadra(w, { cx: .4, yBot: .4, yTop: 5.0, ancho: 11.5, cz: 1.4, tilt: .5 });
+      // cerrado: lo digital pasa en la mano, no en la calle
+      encuadra(w, { cx: .6, yBot: .9, yTop: 3.6, ancho: 7.0, cz: 2.4, tilt: .3 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });

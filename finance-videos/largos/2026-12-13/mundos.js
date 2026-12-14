@@ -264,7 +264,11 @@ export function aula(L) {
   w.yTarima = TARIMA; w.zTarima = ZT;
 
   // ---- EL PIZARRÓN. Es `w.lienzo`: el QC exige que toda gráfica caiga dentro de este rectángulo.
-  const marco = rbox(15.8, 8.2, .4, .1, clay2('#2E2A24', .7, .5));
+  // MADERA, no negro (14 dic 2026). A #2E2A24 el marco salía casi negro y en el plano `escribe`,
+  // que lo tiene pegado al borde izquierdo del cuadro, el QC lo contaba como mancha apagada del
+  // 4.4%. Un pizarrón de aula lleva marco de madera: #6E5A42 es el mismo tono que la canaleta y
+  // que el piso, así que además hace familia en vez de recortarse como un marco postizo.
+  const marco = rbox(15.8, 8.2, .4, .1, clay2('#6E5A42', .7, .5));
   marco.position.set(-1.6, 8.0, -14.9); marco.castShadow = false; w.scene.add(marco);
   // VERDE PIZARRA, no crema (JP, 14 dic): "mejora el diseño, no lo hagas en 3D, que se vea que es
   // 2D justo porque es un pizarrón… hazlo como si literal fuera texto que estuviera en el pizarrón".
@@ -341,6 +345,14 @@ export function aula(L) {
 
 
   w.dudas = [];
+  // EL QUE SE DUERME Y EL CODAZO (segundo gag del aula, 14 dic 2026). Dos vecinos de la segunda
+  // fila: uno cabecea hasta quedarse dormido y el otro le mete un codazo. Ciclo de 19 s, así que
+  // cae una vez por escena larga y nunca dos veces en el mismo plano. Van en la fila 2 —índices
+  // 10 y 11, x -1.25 y +1.25— porque es la que el plano `publico` tiene de sujeto, y el dormido
+  // queda a la IZQUIERDA del que le pega: `armL` es el brazo del lado -X, que es justo ese.
+  w.dormido = w.publico[10] || null;
+  w.codo = w.publico[11] || null;
+
   // REPARTIDAS A PROPÓSITO entre las filas de abajo y las de arriba de la grada. El plano
   // `publico` mira casi horizontal desde y = 2.6: una burbuja de la última fila se le sale por
   // arriba, y una de la primera se la come la cabeza de quien está más cerca. Con tres de cada
@@ -445,8 +457,32 @@ export function aula(L) {
       D.bu.position.y = D.y0 + .16 + Math.sin(t * 3.4 + D.ph) * .07;
       D.bu.scale.setScalar(.62 + a * .38);
     });
+    // el ciclo del dormido: cabecea hasta el 70%, el codazo entra en el 73% y los 2 s siguientes
+    // los pasa derecho y con los ojos como platos. `dz` es el mismo reloj para los dos.
+    const dz = (t % 19) / 19;
     w.publico.forEach((p, i) => {
       const U = p.userData, ph = U.ph;
+      if (p === w.dormido) {
+        const cae = dz < .70 ? dz / .70 : (dz < .80 ? 1 - (dz - .70) / .10 : 0);
+        const susto = (dz >= .71 && dz < .88) ? Math.max(0, 1 - Math.abs(dz - .76) / .12) : 0;
+        L.pose(p, { walk: null, sit: 1, bob: -.2 - cae * .05,
+          lid: (cae > .55 && susto < .25) ? .02 : Math.max(.10, L.blink(t, 3 + i)),
+          head: [.10 + cae * .58, -cae * .14, cae * .20],
+          armL: [.46, .03, 1.18], armR: [.46, .03, 1.18],
+          smile: susto > .3 ? -.25 : .12, brow: susto > .3 ? .85 : -.05, lean: cae * .07 });
+        p.position.x = U.x;
+        return;
+      }
+      if (p === w.codo) {
+        const pica = (dz >= .68 && dz < .80) ? Math.max(0, 1 - Math.abs(dz - .735) / .055) : 0;
+        L.pose(p, { walk: null, sit: 1, bob: -.2 + Math.sin(t * .95 + ph) * .022,
+          lid: Math.max(.12, L.blink(t, 3 + i)),
+          head: [.08, -.18 - pica * .34, 0],
+          armL: [.30, .03 + pica * .95, 1.18 - pica * .85], armR: [.46, .03, 1.18],
+          smile: .20 + pica * .50, brow: pica * .30, lean: -pica * .10 });
+        p.position.x = U.x - pica * .10;
+        return;
+      }
       if (U.act) {
         // las dos filas de delante son actores articulados: se les anima con `sit: 1`, que es lo
         // que los sienta de verdad (dobla cadera y rodilla). Cada quien con su gesto: el que
@@ -614,6 +650,19 @@ export function coaster(L) {
   // a 1.30, o sea justo sobre el filo, y en el cuadro 238 se le veía flotando detrás del carro.
   // La postura `sit: 1` se la pone cada escena, igual que al público del aula.
   w.carro.add(w.per); w.per.position.set(-.15, .62, 0);
+  // LA GORRA QUE SE VUELA (gag de este mundo, 14 dic 2026). Va puesta mientras el carrito sube y
+  // sale despedida en la primera bajada, girando hacia atrás. Cuelga de la CABEZA, no de la
+  // escena, para no recalcular la posición del mundo cada cuadro: el eje -X local del actor es
+  // justo "hacia atrás" sobre el riel, porque el carrito avanza en +X. La anima `w.recorre`, que
+  // es lo único que corre en todas las escenas de este mundo, y depende solo de `u`: así la gorra
+  // está puesta o volada según en qué punto del riel entre cada escena, sin estado que se herede.
+  w.gorra = new THREE.Group();
+  const copa = mesh(new THREE.SphereGeometry(.655, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+    clay2('#A8503A', .55, .35));
+  w.gorra.add(copa);
+  const visera = rbox(.78, .09, .50, .05, clay2('#8E4231', .6, .35));
+  visera.position.set(0, .03, .50); w.gorra.add(visera);
+  w.per.userData.head.add(w.gorra);
   w.__solidos = [w.carro];
 
   // posición sobre la curva, 0..N-1. El carrito se inclina con la pendiente: nunca flota.
@@ -629,6 +678,13 @@ export function coaster(L) {
     w.u = uu; w.mes = Math.min(N, i + 1);
     w.falta = Math.round(3000 * (1 - uu / (N - 1)) / 50) * 50;
     w.ruedas.forEach(ru => { ru.rotation.y = -x * 3.3; });
+    // la gorra: puesta hasta u .55, en el aire hasta u 2.05, y a partir de ahí ya se quedó atrás
+    if (w.gorra) {
+      const vp = Math.max(0, Math.min(1, (uu - .55) / 1.5));
+      w.gorra.visible = vp < .97;
+      w.gorra.position.set(-5.4 * vp, 2.9 * vp - 3.3 * vp * vp, -.9 * vp);
+      w.gorra.rotation.set(vp * 2.2, vp * 1.4, vp * 7.6);
+    }
     // SOLO SE VEN LAS ESTACIONES CERCANAS. Las doce a la vez cruzaban por detrás de la columna de
     // texto y chocaban con el titular; además, doce carteles legibles a la vez no es un timeline,
     // es un muro de letreros. A 7 unidades empieza a aparecer y a 13 ya se fue.
@@ -920,8 +976,8 @@ export function pizarron(L, w, { pad = 46 } = {}) {
     // de medirle el contraste y volveríamos a tener texto ilegible aprobado con cero errores.
     // Se mide el fondo ANTES de pintar, que es la lección del 13 dic.
     if (typeof window !== 'undefined' && window.__QC) {
-      const q = { s, x: cx, y: y - size * .78, w: an, h: size * 1.05, c: col, borde: false, tiza: true,
-                  bordeCol: null, size, cap: false, lum: [] };
+      const q = { s, x: cx, y: y - size * .78, w: an, h: size * 1.05, c: col, borde: !!o.borde,
+                  tiza: true, bordeCol: o.borde || null, size, cap: false, lum: [] };
       try {
         const yy = Math.max(0, Math.min(C.canvas.height - 1, Math.round(y - size * .3)));
         for (let k = 0; k <= 10; k++) {
@@ -942,6 +998,11 @@ export function pizarron(L, w, { pad = 46 } = {}) {
     const by = Math.round(size * 1.25);                     // línea de base dentro del lienzo
     g.font = `${o.w || 400} ${size}px ${o.f || L.F.g}`;
     g.fillStyle = col; g.textBaseline = 'alphabetic';
+    // EL DELINEADO (JP: "las letras amarillas… el delineado tiene que ser negro"). El gis de color
+    // sobre el verde del pizarrón se queda corto de contraste —terracota medía 2.3:1 el 14 dic—
+    // y un contorno oscuro lo resuelve sin aclarar la paleta entera. Va fino, size*.10, para que
+    // siga leyéndose como trazo de tiza y no como tipografía perfilada.
+    if (o.borde) { g.lineJoin = 'round'; g.miterLimit = 2; g.lineWidth = size * .10; g.strokeStyle = o.borde; }
 
     // el trazo, letra a letra, con su desalineado y su opacidad propia
     let r = 0, px = pad;
@@ -950,6 +1011,7 @@ export function pizarron(L, w, { pad = 46 } = {}) {
       r = (r * 9301 + 49297 + i2 * 233) % 233280;
       const jx = (r / 233280 - .5) * 1.6, jy = (((r * 7 + i2 * 91) % 233280) / 233280 - .5) * 2.6;
       g.globalAlpha = .82 + (((r * 13 + i2 * 37) % 233280) / 233280) * .18;
+      if (o.borde) g.strokeText(ch, px + jx, by + jy);
       g.fillText(ch, px + jx, by + jy);
       px += wch;
     }

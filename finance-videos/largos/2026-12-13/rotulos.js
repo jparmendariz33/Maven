@@ -48,7 +48,12 @@ let LREF = null;
 
 export function zona(L, w, { piz = null } = {}) {
   LREF = L;
-  const usar = piz == null ? !!w.lienzo : piz;
+  // No basta con que el mundo TENGA pizarrón: tiene que estar EN EL CUADRO. `camAula` deja dicho
+  // en `__enPizarron` si el plano lo enfoca, y hasta el 14 dic 2026 esto lo ignoraba: en los
+  // planos `ponente`, `publico` y `general` el título y la gráfica se pintaban igual, en
+  // coordenadas de un pizarrón que estaba fuera de cuadro o a espaldas de la cámara, y la escena
+  // se quedaba sin un solo rótulo. Con el flag, esas escenas caen a la placa, que sí se ve.
+  const usar = piz == null ? (!!w.lienzo && w.__enPizarron !== false) : piz;
   Z = (usar && w.lienzo) ? pizarron(L, w, { pad: 54 }) : null;
   return Z;
 }
@@ -130,8 +135,16 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
     // 9 px de contorno negro se vuelve una mancha: en el cuadro 246 "Pagas repartido." no se leía.
     // Un acento oscuro sobre fondo claro no necesita despegarse de nada.
     const esOro = (i === acentoEn) && String(acento).toLowerCase() === MOSTAZA.toLowerCase();
+    // Y el acento se OSCURECE sobre la placa arena. El 13 dic quité el contorno negro del musgo
+    // porque hacía mancha, pero el color de marca sin contorno tampoco se leía: el QC midió
+    // "Pagas repartido." a 2.1:1 el 14 dic, musgo #5E6B3A contra arena #EBE6BA. La placa es clara,
+    // así que el acento tiene que ser oscuro de verdad, y de la misma familia de color (una sola
+    // paleta por video): el musgo baja a #37411F (3.3:1) y la terracota a #6E2C1F (3.4:1). El oro
+    // se queda como está, porque ése sí lleva su delineado negro y con él llega de sobra.
+    const ACENTO_PLACA = { '#5e6b3a': '#37411F', '#a8503a': '#6E2C1F' };
+    const acentoCol = ACENTO_PLACA[String(acento).toLowerCase()] || acento;
     L.rise(ln, X(), base + i * 76, kk,
-      { f: L.F.d, w: 800, s: Math.round(s), c: i === acentoEn ? acento : ink, borde: esOro ? NEGRO : ARENA });
+      { f: L.F.d, w: 800, s: Math.round(s), c: i === acentoEn ? acentoCol : ink, borde: esOro ? NEGRO : ARENA });
   });
 }
 
@@ -195,11 +208,22 @@ export function cifra(L, s, k, col = NEGRO, pie = null, x = null, y = null) {
 export function chip(L, s, x, y, col, k, { s: size = 40, relleno = false } = {}) {
   if (k <= 0) return;
   const C = L.C, o = { w: 700, s: size }, an = L.tw(s, o) + 52;
-  C.save(); C.globalAlpha *= Math.min(1, k * 2); C.translate(x, y); C.scale(L.back(k), L.back(k));
-  C.beginPath(); C.roundRect(0, -size - 12, an, size + 32, (size + 32) / 2);
+  // EN COORDENADAS ABSOLUTAS, no con translate+scale (14 dic 2026): con la transformación puesta,
+  // `L.txt` registraba los tres chips de una lista en el mismo (26, -4) y el QC los leía
+  // encimados al 100% y midiendo el contraste contra el cielo de la esquina del cuadro. El
+  // "rebote" de la entrada ya no escala el contexto: crece la cápsula desde su propio centro.
+  const e = L.back(k), aw = an * e, ah = (size + 32) * e;
+  const cxx = x + an / 2, cyy = y - size / 2 + 4;          // el centro de la cápsula, ya pintada
+  C.save(); C.globalAlpha *= Math.min(1, k * 2);
+  C.beginPath(); C.roundRect(cxx - aw / 2, cyy - ah / 2, aw, ah, ah / 2);
   C.fillStyle = relleno ? col : 'rgba(235,230,186,.92)'; C.fill();
   if (!relleno) { C.strokeStyle = col; C.lineWidth = 4; C.stroke(); }
-  L.txt(s, 26, -4, { ...o, c: relleno ? ARENA : col, borde: relleno ? NEGRO : ARENA });
+  // la línea base que centra un cuerpo de `size*e` dentro de la cápsula
+  L.txt(s, cxx, cyy + size * e * .36, { ...o, s: Math.round(size * e), al: 'center',
+    // El texto va NEGRO, no del color del chip: musgo sobre arena medía 2.1:1 y mostaza 1.9:1, y
+    // el contorno arena tampoco salvaba nada (QC, 14 dic 2026). El código de color se queda en el
+    // aro de la cápsula, que es lo que distingue un chip de otro, y las letras se leen.
+    c: relleno ? ARENA : NEGRO, borde: relleno ? NEGRO : ARENA });
   C.restore();
 }
 
@@ -433,8 +457,10 @@ export function calendario(L, { compra = 0, corte = 0, limite = 0, dias = null }
       C.save(); C.globalAlpha *= Math.min(1, k * 2);
       C.fillStyle = col; C.beginPath(); C.arc(x, y, 16 * L.back(k), 0, Math.PI * 2); C.fill();
       C.restore();
-      P.escribe(et, Math.min(1, k * 1.6), x, y - 46, { f: L.F.g, w: 400, s: 32, al: 'center', c: col });
-      P.tiza(fe, x, y + 52, { s: 28, al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
+      // delineadas en negro: sobre la franja clara del centro del pizarrón el gis blanco de los
+      // hitos medía 2.8:1 y el QC lo cantaba (escena 14, 14 dic 2026)
+      P.escribe(et, Math.min(1, k * 1.6), x, y - 46, { f: L.F.g, w: 400, s: 32, al: 'center', c: col, borde: NEGRO });
+      P.tiza(fe, x, y + 52, { s: 28, al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2), borde: NEGRO });
     };
     hito(.06, 'Compras', '5 de enero', compra, GIS.mostaza);
     hito(.52, 'Corte', '20 de enero', corte, GIS.blanco);
@@ -502,16 +528,25 @@ export function balanza(L, k, { izq = 'Lo que te da', der = 'Lo que te cuesta', 
     C.strokeRect(-brazo, -8, brazo * 2, 16);
     C.beginPath(); C.arc(0, 0, 20, 0, Math.PI * 2); C.strokeStyle = GIS.mostaza; C.lineWidth = 5; C.stroke();
     C.strokeStyle = GIS.blanco; C.lineWidth = 3;
+    // Los platillos van transformados; las ETIQUETAS no. Hasta el 14 dic 2026 se pintaban dentro
+    // del translate del platillo, con lo que `tiza` las registraba a las dos en (0, 58) —el mismo
+    // punto— y el QC las cantaba encimadas al 100% y con 2:1 de contraste, porque medía el fondo
+    // en la esquina de arriba del cuadro. Se guardan las posiciones y se pintan abajo, ya fuera.
+    const etiquetas = [];
     [[-1, izq, GIS.musgo], [1, der, GIS.terracota]].forEach(([sx, et, col]) => {
       const x = sx * brazo, caida = 82;
       [-32, 32].forEach(dx => { C.beginPath(); C.moveTo(x, 6); C.lineTo(x + dx, caida); C.stroke(); });
       C.save(); C.translate(x, caida); C.rotate(-ang);
       C.strokeStyle = col; C.lineWidth = 5;
       C.beginPath(); C.ellipse(0, 0, 58, 14, 0, 0, Math.PI * 2); C.stroke();
-      P.tiza(et, 0, 58, { w: 700, s: 28, al: 'center', c: col });
       C.restore();
+      // el centro del platillo en coordenadas del pizarrón: el fiel gira `ang` alrededor de (cx, cy)
+      etiquetas.push([et, cx + x * Math.cos(ang), cy + x * Math.sin(ang) + caida + 58, col]);
     });
     C.restore();
+    // con delineado NEGRO: el terracota del platillo de la derecha medía 2.3:1 contra el verde
+    etiquetas.forEach(([et, ex, ey, col]) =>
+      P.tiza(et, ex, ey, { w: 700, s: 28, al: 'center', c: col, borde: NEGRO }));
     C.restore();
   });
 }
