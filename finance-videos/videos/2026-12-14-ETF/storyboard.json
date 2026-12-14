@@ -166,7 +166,8 @@
       "emphasis": "difícil",
       "say": "Lo que sí te quita es la decisión más difícil de todas: adivinar cuál de esas 500 empresas va a ser la que gane.",
       "icon": "moneda",
-      "icon_tone": "accent"
+      "icon_tone": "accent",
+      "icon_size": 480
     },
     {
       "type": "outro",

@@ -59,7 +59,12 @@
         }
       ],
       "source": "Cálculo propio · supone 4% anual constante · ilustrativo",
-      "say": "El billete no cambia: lo que cambia es lo que puedes comprar con él. Con una inflación de 4% al año, tu dinero se encoge aunque esté quieto."
+      "say": "El billete no cambia: lo que cambia es lo que puedes comprar con él. Con una inflación de 4% al año, tu dinero se encoge aunque esté quieto.",
+      "host": {
+        "act": "camina",
+        "mood": "neutral",
+        "size": 200
+      }
     },
     {
       "type": "formula",
@@ -111,7 +116,8 @@
         }
       ],
       "source": "Cálculo propio · supone 4% anual constante · ilustrativo",
-      "say": "A cinco años te quedan como ocho mil. A diez, menos de siete mil. Y a veinte años, esos diez mil compran lo que hoy cuesta cuatro mil quinientos."
+      "say": "A cinco años te quedan como ocho mil. A diez, menos de siete mil. Y a veinte años, esos diez mil compran lo que hoy cuesta cuatro mil quinientos.",
+      "pila": "billete"
     },
     {
       "type": "pie",
@@ -146,7 +152,10 @@
       "kicker": "la conclusión incómoda",
       "text": "No hacer nada también es una decisión.",
       "emphasis": "decisión",
-      "say": "Por eso no hacer nada con tu dinero también es una decisión, y es la única en la que pierdes poquito a poquito, todos los años."
+      "say": "Por eso no hacer nada con tu dinero también es una decisión, y es la única en la que pierdes poquito a poquito, todos los años.",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 480
     },
     {
       "type": "outro",

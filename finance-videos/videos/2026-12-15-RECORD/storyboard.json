@@ -67,7 +67,8 @@
         }
       ],
       "source": "Ejemplo ilustrativo · cálculo propio",
-      "say": "Una empresa puede crecer veintidós por ciento, su mejor año, y aun así decepcionar si el mercado esperaba treinta. Récord y decepción caben en el mismo reporte."
+      "say": "Una empresa puede crecer veintidós por ciento, su mejor año, y aun así decepcionar si el mercado esperaba treinta. Récord y decepción caben en el mismo reporte.",
+      "pila": "moneda"
     },
     {
       "type": "curva",
@@ -104,7 +105,12 @@
         }
       ],
       "source": "Curva ilustrativa · cálculo propio",
-      "say": "Por eso ves caídas de dos dígitos en empresas que ganan más dinero que nunca: no se cayó el negocio, se cayó lo que el mercado pagaba por él."
+      "say": "Por eso ves caídas de dos dígitos en empresas que ganan más dinero que nunca: no se cayó el negocio, se cayó lo que el mercado pagaba por él.",
+      "host": {
+        "act": "camina",
+        "mood": "neutral",
+        "size": 200
+      }
     },
     {
       "type": "pie",
@@ -139,7 +145,10 @@
       "text": "No le ganas al mercado adivinando el número.",
       "emphasis": "número",
       "kicker": "lo que sí sirve",
-      "say": "No le ganas al mercado adivinando el número del trimestre. Le ganas entendiendo qué tan cara está la expectativa que ya trae el precio encima."
+      "say": "No le ganas al mercado adivinando el número del trimestre. Le ganas entendiendo qué tan cara está la expectativa que ya trae el precio encima.",
+      "icon": "moneda",
+      "icon_tone": "accent",
+      "icon_size": 480
     },
     {
       "type": "outro",

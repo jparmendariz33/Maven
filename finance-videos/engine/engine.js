@@ -354,7 +354,11 @@ function dibujaVivo(s, t, ink, dk) {
     VINETA[s.vineta](540, cy, s.icon_size || 520, ph, ink, acc);
   } else if (s.icon && typeof ICON !== 'undefined' && ICON[s.icon]) {
     const ic = ICON[s.icon], w = s.icon_size || 360, h = w / ic.ar;
-    scaleAt(540, cy, .86 + .14 * k);                    // entra creciendo, no apareciendo de golpe
+    // Un objeto clavado en el centro exacto se lee como pegado, aunque por dentro se mueva:
+    // flota y respira (JP, 29 nov 2026, los objetos están vivos). Medido en el rótulo del short
+    // del 15 dic: 85% de la escena sin cambio en pantalla con la tarjeta quieta.
+    C.translate(vaiven(ph, .26, 11), vaiven(ph, .35, 16, .8));
+    scaleAt(540, cy, (.86 + .14 * k) * resp(ph, .31, .035));
     ic.draw(540 - w / 2, cy - h / 2, w, h, acc, ink, ph);
   }
   C.restore();

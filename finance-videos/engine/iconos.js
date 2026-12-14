@@ -43,7 +43,9 @@ const ICON = {
     C.restore(); C.restore();
   } },
   tarjeta: { ar: 1.58, draw(x, y, w, h, c, ink, ph = 0) {
-    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.4) * .035); C.translate(-x - w / 2, -y - h / 2);
+    // Se mece y se ladea como si girara en la mano: a 2 grados no se notaba el movimiento.
+    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.25) * .085);
+    C.scale(.88 + .12 * Math.abs(Math.cos(ph * .55)), 1); C.translate(-x - w / 2, -y - h / 2);
     rr(x, y, w, h, h * .12); C.fillStyle = c; C.fill();
     C.fillStyle = 'rgba(0,0,0,.30)'; C.fillRect(x, y + h * .20, w, h * .17);              // banda magnética
     rr(x + w * .09, y + h * .52, w * .19, h * .20, h * .05); C.fillStyle = 'rgba(255,255,255,.80)'; C.fill();  // chip
@@ -109,7 +111,8 @@ const ICON = {
     C.restore();
   } },
   flecha: { ar: .70, draw(x, y, w, h, c, ink, ph = 0) {
-    C.save(); C.translate(0, Math.sin(ph * 1.9) * h * .035);
+    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.5 + .4) * .06); C.translate(-x - w / 2, -y - h / 2);
+    C.translate(0, Math.sin(ph * 1.9) * h * .085);
     const gx = w * .10, gw2 = w * .80, gy = y + h * .86, gh = h * .62;
     const P = [[0, 0], [.34, .34], [.56, .20], [1, 1]].map(([u, v]) => [x + gx + gw2 * u, gy - gh * v]);
     C.strokeStyle = c; C.lineWidth = Math.max(3, w * .15); C.lineCap = 'round'; C.lineJoin = 'round';

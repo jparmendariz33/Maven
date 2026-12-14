@@ -71,7 +71,12 @@
         }
       ],
       "source": "Cálculo propio · ilustrativo",
-      "say": "Y el mínimo casi no toca lo que debes: el saldo baja tan despacio que a los cinco años todavía debes más de seis mil pesos."
+      "say": "Y el mínimo casi no toca lo que debes: el saldo baja tan despacio que a los cinco años todavía debes más de seis mil pesos.",
+      "host": {
+        "act": "camina",
+        "mood": "neutral",
+        "size": 200
+      }
     },
     {
       "type": "columnas",
@@ -96,7 +101,8 @@
         }
       ],
       "source": "Cálculo propio · 20,000 al 40% anual · ilustrativo",
-      "say": "Si en vez del mínimo pagas mil pesos fijos cada mes, esa misma deuda se te acaba en treinta y cuatro meses. Casi tres años, no diez."
+      "say": "Si en vez del mínimo pagas mil pesos fijos cada mes, esa misma deuda se te acaba en treinta y cuatro meses. Casi tres años, no diez.",
+      "pila": "reloj"
     },
     {
       "type": "pie",
@@ -131,7 +137,10 @@
       "text": "El mínimo es el piso, no el plan.",
       "emphasis": "piso",
       "kicker": "lo que nadie te dice",
-      "say": "El mínimo no está hecho para que salgas de la deuda: está hecho para que sigas pagando. Es el piso que te piden, no el plan que te saca."
+      "say": "El mínimo no está hecho para que salgas de la deuda: está hecho para que sigas pagando. Es el piso que te piden, no el plan que te saca.",
+      "icon": "tarjeta",
+      "icon_tone": "accent",
+      "icon_size": 480
     },
     {
       "type": "outro",
