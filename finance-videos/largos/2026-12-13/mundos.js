@@ -248,8 +248,19 @@ export function aula(L) {
   // que las cabezas del público y en el plano general desaparecía detrás de ellas. Un estrado de
   // auditorio mide eso: lo justo para que desde la última fila se le vea entero.
   const TARIMA = 1.2, ZT = -9.5;
-  const tarima = rbox(26, TARIMA, 10, .1, clay2('#5C5248', .8, .6));
-  tarima.position.set(0, TARIMA / 2, ZT - 2); w.scene.add(tarima);
+  // 13 DE FONDO, NO 10 (14 dic 2026). Con 10 acababa en z = -6.5 y el ponente está en -10.7: va
+  // sobrado, pero cuando levanta el brazo para señalar el pizarrón, el centro de su caja se corre
+  // hacia el borde y el rayo del QC se sale de la tarima por abajo. El defecto que marcaba era real
+  // en la medida: el personaje quedaba apoyado en el aire a un palmo del canto.
+  const tarima = rbox(26, TARIMA, 13, .1, clay2('#5C5248', .8, .6));
+  tarima.position.set(0, TARIMA / 2, ZT - 2.4); w.scene.add(tarima);
+  // EL TABLERO de la tarima, un plano horizontal justo en su cara superior. El QC lanza un rayo
+  // hacia abajo desde los pies del protagonista y el canto redondeado de la caja no se lo devolvía:
+  // el rayo seguía de largo hasta el piso y marcaba "flota 1.19", que es exactamente la altura de
+  // la tarima. Con el tablero, la superficie que pisa existe también para el rayo.
+  const tablero = mesh(new THREE.PlaneGeometry(26, 13), clay2('#625749', .82, .6), false);
+  tablero.rotation.x = -Math.PI / 2; tablero.position.set(0, TARIMA + .002, ZT - 2.4);
+  tablero.receiveShadow = true; w.scene.add(tablero);
   w.yTarima = TARIMA; w.zTarima = ZT;
 
   // ---- EL PIZARRÓN. Es `w.lienzo`: el QC exige que toda gráfica caiga dentro de este rectángulo.
@@ -322,6 +333,36 @@ export function aula(L) {
       if (i === Math.floor(n / 2)) w.manos.push({ alumno: p, fila });
     }
   }
+  // ── LOS SIGNOS DE INTERROGACIÓN Y DE EXCLAMACIÓN sobre el público.
+  // JP, 13 dic 2026, verbatim: "la gente en el salón de aulas, cuando no entienden algo, salen
+  // signos de exclamación o signos de interrogación. Como call outs."
+  // Seis burbujas repartidas por las cuatro filas. Cada una sale 2 s de cada 13, desfasada, así
+  // que nunca hay más de dos a la vez y el aula se siente viva sin robarle el cuadro al pizarrón.
+
+
+  w.dudas = [];
+  // REPARTIDAS A PROPÓSITO entre las filas de abajo y las de arriba de la grada. El plano
+  // `publico` mira casi horizontal desde y = 2.6: una burbuja de la última fila se le sale por
+  // arriba, y una de la primera se la come la cabeza de quien está más cerca. Con tres de cada
+  // siempre hay alguna bien puesta, mire por donde mire la cámara.
+  [2, 5, 9, 12, 17, 26].forEach((idx, k) => {
+    const p2 = w.publico[idx]; if (!p2) return;
+    const i = k;
+    const esDuda = w.dudas.length % 2 === 0;
+    // OJO con el tamaño del tipo: label3d pinta SIEMPRE sobre un canvas de 1024 px de ancho,
+    // así que el font va en píxeles de ESE canvas, no del mundo. 64px ahí es una mota.
+    const bu = L.label3d(esDuda ? '?' : '!', 1.25, 1.42,
+      { bg: '#F4F1E8', ink: esDuda ? '#4173D1' : '#A8503A', font: '800 760px Unbounded' });
+    const alto = idx < 15 ? 2.34 : 1.42;   // las de abajo, altas para librar a la fila de atrás; las de arriba, bajas, o se salen del cuadro
+    bu.position.set(p2.position.x, p2.position.y + alto, p2.position.z);
+    bu.material.transparent = true; bu.material.side = THREE.DoubleSide;
+    bu.material.emissive = new THREE.Color('#FFFFFF');
+    bu.material.emissiveMap = bu.material.map; bu.material.emissiveIntensity = .30;
+    bu.visible = false; bu.castShadow = false; bu.receiveShadow = false;
+    w.scene.add(bu);
+    w.dudas.push({ bu, y0: p2.position.y + alto, ph: w.dudas.length * 1.27 });
+  });
+
   // un pasillo lateral por el que alguien cruza, en contra del resto
   // EL VENTILADOR DE TECHO: la mitad alta del cuadro es pared y pizarrón, los dos quietos. Sin algo
   // que gire ahí arriba, el aula se lee como una foto por mucho que el público se mueva abajo.
@@ -392,6 +433,18 @@ export function aula(L) {
   // ---- el mundo siempre vivo.  JP: "que uno esté levantando la mano, o que dos se volteen a ver,
   // así como uno asintiendo y el otro también asintiendo"
   w.vive = (t, q) => {
+    // las burbujas de duda: 2 s de cada 13, con entrada y salida, y mirando siempre a la cámara
+    // (el plano `publico` mira a +Z y los demás a -Z, así que la burbuja se voltea con él).
+    w.dudas.forEach(D => {
+      const u = ((t + D.ph) % 7.5) / 7.5, on = u < .30;
+      D.bu.visible = on;
+      if (!on) return;
+      const a = Math.max(0, Math.min(1, u / .05, (.30 - u) / .05));
+      D.bu.material.opacity = a;
+
+      D.bu.position.y = D.y0 + .16 + Math.sin(t * 3.4 + D.ph) * .07;
+      D.bu.scale.setScalar(.62 + a * .38);
+    });
     w.publico.forEach((p, i) => {
       const U = p.userData, ph = U.ph;
       if (U.act) {
