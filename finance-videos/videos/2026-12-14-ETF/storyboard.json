@@ -101,7 +101,8 @@
         }
       ],
       "source": "Cálculo propio · supone 8% anual constante · ilustrativo",
-      "say": "Y ese numerito pesa muchíiisimo: con el mismo rendimiento, cien mil pesos a 20 años se vuelven casi medio millón. Con una comisión alta, cien mil menos."
+      "say": "Y ese numerito pesa muchíiisimo: con el mismo rendimiento, cien mil pesos a 20 años se vuelven casi medio millón. Con una comisión alta, cien mil menos.",
+      "pila": "billete"
     },
     {
       "type": "curva",
@@ -149,7 +150,12 @@
         }
       ],
       "source": "Curva ilustrativa · cálculo propio",
-      "say": "Lo que un ETF no hace es protegerte: si el índice baja, el tuyo baja igual, y ahí lo único que sirve es la paciencia, no la suerte."
+      "say": "Lo que un ETF no hace es protegerte: si el índice baja, el tuyo baja igual, y ahí lo único que sirve es la paciencia, no la suerte.",
+      "host": {
+        "act": "camina",
+        "mood": "neutral",
+        "size": 200
+      }
     },
     {
       "type": "statement",
@@ -158,7 +164,9 @@
       "kicker": "lo que sí te quita",
       "text": "Te quita la decisión más difícil de todas.",
       "emphasis": "difícil",
-      "say": "Lo que sí te quita es la decisión más difícil de todas: adivinar cuál de esas 500 empresas va a ser la que gane."
+      "say": "Lo que sí te quita es la decisión más difícil de todas: adivinar cuál de esas 500 empresas va a ser la que gane.",
+      "icon": "moneda",
+      "icon_tone": "accent"
     },
     {
       "type": "outro",

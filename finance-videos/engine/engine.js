@@ -21,6 +21,20 @@ const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const back = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 const lerp = (a, b, k) => a + (b - a) * k;
 const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+// ---- VIDA: lo que SIGUE moviéndose cuando la animación de entrada ya terminó ----
+// JP, 14 dic 2026: "siento que puede mejorar mucho más... el dinamismo". No era impresión suya:
+// medido con `scripts/dinamismo.py`, los shorts 2D estaban quietos el 65-78% del tiempo (mediana
+// de cambio 0.85-1.43) contra el 25-27% de una historia 3D (mediana 4.4-5.4). La causa no era el
+// guion: cada gráfica se dibujaba en ~2.5 s y se CONGELABA los otros ~7.5 s de la escena.
+// Las dos funciones son lentas a propósito (0.4-0.7 Hz, amplitudes de 1-3%): se tiene que sentir
+// que la lámina respira, no que vibra. Una amplitud grande aquí se lee como error de render.
+// La misma transformación que aplica drawScene, para colocar al anfitrión (que se dibuja FUERA
+// de ella) exactamente encima de la gráfica: el carrito y la escalera lo necesitan.
+const camK = (s, t) => eio(seg(t, s.t0, s.t1));
+const camPt = (s, t, x, y) => { const k = camK(s, t), z = 1 + .045 * k, d = (V.scenes.indexOf(s) % 2) ? -1 : 1;
+  return [540 + (x - 540) * z + d * 16 * (k - .5), 960 + (y - 960) * z - 8 * (k - .5)]; };
+const resp = (t, f = .6, a = .02, ph = 0) => 1 + a * Math.sin((t + ph) * Math.PI * 2 * f);
+const vaiven = (t, f = .45, a = 6, ph = 0) => a * Math.sin((t + ph) * Math.PI * 2 * f);
 const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fmtD = s => { const [y, m, d] = s.split('-'); return (+d) + ' ' + MON[m - 1]; };
 const money = (v, dec) => { if (v == null) return 'n/d'; const a = Math.abs(v), sg = v < 0 ? '−' : '';
@@ -306,12 +320,15 @@ function logoWall(s, t) {
 R.statement = (s, t) => {
   logoWall(s, t);
   const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, em = dk ? B.mostaza : B.azul;
-  if (s.kicker) kicker(s.kicker, 90, 520, s.t0 + .1, t, ink);
   const size = s.size || 84, lines = wrap(s.text, F.d, 600, size, 900), lh = size * 1.22;
   // Con icono o viñeta el texto SUBE y le deja la mitad de abajo entera: cada cosa en su banda,
   // que es la regla de JP del 11 dic 2026. Sin visual, el rótulo se queda centrado como siempre.
   const vivo = s.vineta || s.icon;
   const y0 = (vivo ? 660 : 840) - (lines.length - 1) * lh / 2, emw = (s.emphasis || '').toLowerCase();
+  // El antetítulo cuelga de la PRIMERA línea del rótulo, no de una Y fija: con icono el bloque
+  // sube y a tres líneas la fija (520) caía dentro del título (JP, 11 dic 2026: cada palabra su
+  // espacio medido). Es la regla de que nada se dibuja en una Y fija si arriba hay texto variable.
+  if (s.kicker) kicker(s.kicker, 90, Math.max(330, Math.min(520, y0 - size - 54)), s.t0 + .1, t, ink);
   lines.forEach((l, i) => {
     const k = seg(t, s.t0 + .15 + i * .12, s.t0 + .75 + i * .12); if (k <= 0) return;
     C.save(); C.beginPath(); C.rect(0, y0 + i * lh - size * 1.15, W, size * 1.45); C.clip();
@@ -695,18 +712,82 @@ R.columnas = (s, t) => {
     txt(fmtNum(v, 0) + (s.suffix || ''), x0 - 42, yy + 8, { f: F.b, w: 500, s: 24, al: 'right', c: soft }); }
   C.restore();
   C.fillStyle = ink; C.fillRect(x0 - 28, top - 24, 3, base - top + 26); C.fillRect(x0 - 28, base, x1 - x0 + 28, 5);
+  // Unidad de la pila: sale del ALTO del cuadro, no del ancho de la barra (JP, 29 nov 2026).
+  const icono = n => n && typeof ICON !== 'undefined' && ICON[n] ? n : null;
+  const uh = (base - top) / (s.unidades || 7);
   rows.forEach((r, i) => {
-    const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .5, k = eo(seg(t, tc, tc + .75)); if (k <= 0) return;
-    const cx = x0 + gw * (i + .5), h = Math.abs(r.value) / mx * (base - top) * k;
-    C.fillStyle = r.tone ? toneC(r.tone) : (dk ? B0.azulClaro : B0.azul);
-    rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill();
+    const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .5, k = eo(seg(t, tc, tc + 1.7)); if (k <= 0) return;
+    // LATIDO: terminada de crecer, la columna no se queda muerta; respira (14 dic 2026).
+    const viva = k >= 1 ? resp(t, .45, .022, i * .4) : 1;
+    const cx = x0 + gw * (i + .5), h = Math.abs(r.value) / mx * (base - top) * k * viva;
+    const col = r.tone ? toneC(r.tone) : (dk ? B0.azulClaro : B0.azul);
+    const ic = icono(r.icon || s.pila);
+    if (ic) {                                                      // la columna hecha de la COSA
+      C.save(); C.globalAlpha *= .20; C.fillStyle = col; rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill(); C.restore();
+      pila(ic, cx, base, Math.min(uh, bw * .92 / ICON[ic].ar), h, col, ink, t - s.t0 + i * .7);
+    } else { C.fillStyle = col; rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill(); }
     C.fillStyle = ink; C.fillRect(cx - 2, base, 4, 14);            // marca del eje X, una por categoría
     const nm = r.name || ''; txt(nm, cx, base + 66, { f: F.b, w: 700, s: fit(nm, F.b, 700, 32, gw - 14, 20), al: 'center', c: ink, a: k });
-    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 26,
+    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 26 + vaiven(t, .4, 3, i * .5),
       { f: F.d, w: 800, s: 46, al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
   });
   if (s.note) { const tc = cueT(s, 'cue_note', 3.2);
     rise(s.note, 90, Math.min(1520, base + 160), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
+// ---------------- ESCALERA: un número que crece y el personaje que lo sube ----------------
+// La regla permanente de JP del 20 nov 2026 ("ventas, ingresos, algo que crece año con año → el
+// personaje SUBE unas escaleras, y cada escalón es un año o un periodo") existía SOLO en el motor
+// de largos (`long.js`, 16:9). En vertical no estaba, y es justo el visual de "La cuenta", que es
+// la pieza más vista del canal (104,976 vistas). Portada el 14 dic 2026.
+// pasos: [{label, value, tone?, cue?, icon?}] · el anfitrión sube con `host` (act "camina").
+R.escalera = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+  const pasos = (s.pasos || []).slice(0, 6), n = pasos.length; if (!n) return;
+  const x0 = 110, x1 = 970, baseY = s.base || 1330, topY = Math.max(y + 180, 840);
+  const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
+  let avance = 0;
+  pasos.forEach((p, i) => {
+    const tc = typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0;
+    const k = eo(seg(t, tc, tc + .55)); avance += k; if (k <= 0) return;
+    const px = x0 + i * sw, alto = (i + 1) * sh;
+    // el escalón crece desde su base y después respira, como las columnas
+    const viva = k >= 1 ? resp(t, .5, .012, i * .4) : 1, h = alto * k * viva;
+    const col = p.tone ? toneC(p.tone) : (i === n - 1 ? B.mostaza : (dk ? B0.azulClaro : B0.azul));
+    C.save(); C.globalAlpha *= Math.min(1, k * 1.4);
+    const ic = p.icon || s.pila;
+    if (ic && typeof ICON !== 'undefined' && ICON[ic]) {
+      C.save(); C.globalAlpha *= .22; C.fillStyle = col; rr(px + 7, baseY - h, sw - 14, h, 12); C.fill(); C.restore();
+      pila(ic, px + sw / 2, baseY, Math.min(sh * .92, (sw - 20) / ICON[ic].ar), h, col, ink, t - s.t0 + i * .6);
+    } else {
+      C.fillStyle = col; rr(px + 7, baseY - h, sw - 14, h, 12); C.fill();
+      C.fillStyle = dk ? 'rgba(235,230,186,.22)' : 'rgba(255,255,255,.34)';
+      rr(px + 7, baseY - h, sw - 14, Math.min(HUELLA, h), 6); C.fill();          // la huella: da relieve
+    }
+    const lt = fitLines(p.label || '', F.b, 700, 34, sw - 16, 2, 20);
+    lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 62 + j * Math.round(lt.size * 1.16),
+      { f: F.b, w: 700, s: lt.size, al: 'center', c: ink, a: seg(t, tc + .15, tc + .55) }));
+    if (p.value != null) txt(String(p.value), px + sw / 2, baseY - h - 24 + vaiven(t, .4, 3, i * .5),
+      { f: F.d, w: 800, s: fit(String(p.value), F.d, 800, 44, sw + 20, 24), al: 'center', c: col,
+        a: seg(t, tc + .35, tc + .75) });
+    C.restore();
+  });
+  C.fillStyle = ink; C.fillRect(x0 - 24, baseY, x1 - x0 + 24, 5);                 // eje X: nadie flota
+  // El personaje SUBE: va en el escalón que acaba de aparecer, con los pies sobre su huella.
+  if (isHost(s)) {
+    const o = typeof s.host === 'object' ? s.host : (s.host = {});
+    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = o.size || 280;
+    const hx = x0 + pr * sw + sw / 2, hy = baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 12;
+    const [sx, sy] = camPt(s, t, hx, hy);
+    o.size = size; o.x = sx - size / 2; o.y = sy;
+  }
 };
 
 // ---------------- CURVA de precio a partir de puntos EN LÍNEA ----------------
@@ -724,10 +805,18 @@ R.curva = (s, t) => {
     y += 64 + (sf.lines.length - 1) * slh; }
   const pts = (s.points || []).map((p, i) => Array.isArray(p) ? p : [i, p]);
   if (pts.length < 2) return;
-  const box = { x0: 120, x1: 960, y0: Math.max(y + 130, 790), y1: s.base || 1330 };
+  // Con el carrito, la gráfica EMPIEZA más abajo: si no, el muñeco que va montado en la cabeza de
+  // la curva se mete en la banda del rótulo y le come el subtítulo (visto el 14 dic 2026 en el
+  // cuadro completo: "ilustrati…"). La franja de arriba es del texto, siempre.
+  const conHost = isHost(s) && s.carrito !== false;
+  const box = { x0: 120, x1: 960, y0: Math.max(y + 130, conHost ? 930 : 790), y1: s.base || 1330 };
   const marks = (s.marks || []).map(m => ({ ...m, i: Math.max(0, Math.min(pts.length - 1, m.i | 0)),
     t: typeof m.cue === 'number' ? m.cue : s.t0 + 1.5 }));
-  const endT = typeof s.cue_end === 'number' ? s.cue_end : Math.max(s.t0 + 1, ...marks.map(m => m.t)) + 1.1;
+  // El trazo ocupa CASI TODA la escena, no los primeros 2.5 s. Antes la curva terminaba de dibujarse
+  // y se quedaba congelada el resto (14 dic 2026: "una escena larga no es mala por larga; lo que la
+  // mata es que no pase nada dentro"). Con el carrito encima, además, es el personaje el que avanza.
+  const endT = typeof s.cue_end === 'number' ? s.cue_end
+    : Math.max(s.t0 + 1.6, ...marks.map(m => m.t), (s.t1 || s.t0 + 8) - 1.2);
   // ZONAS: tramos de la curva con su propio color y su propia etiqueta. La etiqueta vive DENTRO
   // del ancho de su zona, sin línea de conexión, así que no hay forma de que cruce la de al lado
   // (JP, 11 dic 2026: "no pueden interrumpir nada los data labels de otro").
@@ -745,6 +834,25 @@ R.curva = (s, t) => {
     if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
       { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
   });
+  // EL CARRITO (JP, 20 nov 2026, regla permanente: "una curva con movimiento → el personaje va en
+  // un carrito sobre la línea; sube con ella, se le cae encima cuando baja"). Llevaba 24 días
+  // escrita y solo existía en el motor de largos. El anfitrión 3D se coloca en la cabeza de la
+  // curva cuadro a cuadro; `drawHost` ya respeta x/y/size, igual que en `long.js`.
+  if (conHost) {
+    const o = typeof s.host === 'object' ? s.host : (s.host = {});
+    const size = o.size || 200, hx = G.head[0], hy = G.head[1];
+    const rw = 22, plat = 14;
+    C.save(); C.globalAlpha *= seg(t, s.t0 + .5, s.t0 + 1.1);
+    C.fillStyle = ink; rr(hx - 52, hy - plat, 104, plat, 6); C.fill();          // plataforma
+    const giro = (G.p / Math.max(1, G.n - 1)) * 26;                             // las ruedas giran con el avance
+    [-32, 32].forEach(dx => { C.fillStyle = ink; C.beginPath(); C.arc(hx + dx, hy + rw - 2, rw, 0, 7); C.fill();
+      C.strokeStyle = rgba(B.arena, .85); C.lineWidth = 4; C.beginPath();
+      C.moveTo(hx + dx - Math.cos(giro) * rw * .7, hy + rw - 2 - Math.sin(giro) * rw * .7);
+      C.lineTo(hx + dx + Math.cos(giro) * rw * .7, hy + rw - 2 + Math.sin(giro) * rw * .7); C.stroke(); });
+    C.restore();
+    const [sx, sy] = camPt(s, t, hx, hy - plat + 6);                // compensa la deriva de drawScene
+    o.size = size; o.x = sx - size / 2; o.y = sy;
+  }
   let row = 0;
   marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]),
     { ...m, minY: box.y0 - 110, row: (m.dir || 1) > 0 ? row++ : 0 }, m.dir || 1, toneC(m.tone)));
@@ -783,11 +891,18 @@ R.pie = (s, t) => {
   let cy = Math.max(top + R_, (top + legTop - 40) / 2);
   const hole = s.hole == null ? .52 : s.hole;                        // dona por defecto: deja sitio al total
   const PAL = [dk ? B0.azulClaro : B0.azul, B.mostaza, B.terracota, B.musgo, dk ? rgba(B.arena, .5) : B.g4];
-  const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 1.5));   // el pastel se BARRE, no aparece
-  let a0 = -Math.PI / 2;
+  const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 2.6));   // el pastel se BARRE, no aparece
+  // Una vez barrido, el pastel GIRA despacio (4 grados/s) y la porción protagonista se separa y
+  // vuelve. Sin esto la dona quedaba inmóvil 7 s (regla de la vida, 14 dic 2026).
+  const gira = k >= 1 ? (t - (t0 + 2.6)) * .13 : 0;
+  const prot = s.slices ? sl.reduce((b, r, i) => (r.pop ? i : b), sl.reduce((b, r, i, A) => Math.abs(r.value) > Math.abs(A[b].value) ? i : b, 0)) : 0;
+  let a0 = -Math.PI / 2 + gira;
   sl.forEach((r, i) => {
     const frac = Math.abs(r.value) / tot, a1 = a0 + frac * Math.PI * 2 * k;
-    if (a1 > a0) { C.beginPath(); C.moveTo(cx, cy); C.arc(cx, cy, R_, a0, a1); C.closePath();
+    if (a1 > a0) {
+      const mid = (a0 + a1) / 2, sep = i === prot && k >= 1 ? 9 + vaiven(t, .33, 7) : 0;
+      const ox = Math.cos(mid) * sep, oy = Math.sin(mid) * sep;
+      C.beginPath(); C.moveTo(cx + ox, cy + oy); C.arc(cx + ox, cy + oy, R_, a0, a1); C.closePath();
       C.fillStyle = r.tone ? toneC(r.tone) : PAL[i % PAL.length]; C.fill();
       C.strokeStyle = th === 'sand' ? B.arena : (dk ? B.azul : B.arena); C.lineWidth = 6; C.stroke(); }
     a0 = a0 + frac * Math.PI * 2 * k;
@@ -847,7 +962,12 @@ R.formula = (s, t) => {
   const kN = seg(t, cueT(s, 'cue_num', .6), cueT(s, 'cue_num', .6) + .6);
   rise(num, cx, yTop, kN, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
   const tB = cueT(s, 'cue_num', .6) + .5, kB = ex(seg(t, tB, tB + .5));   // la raya se TRAZA
-  if (kB > 0) { C.fillStyle = acc; C.fillRect(cx - bar / 2, yBar, bar * kB, 7); }
+  if (kB > 0) { C.fillStyle = acc; C.fillRect(cx - bar / 2, yBar, bar * kB, 7);
+    if (kB >= 1) {                                                        // y después un brillo la recorre
+      const gx = cx - bar / 2 + ((t * .42) % 1) * bar, g = C.createLinearGradient(gx - 90, 0, gx + 90, 0);
+      g.addColorStop(0, rgba(acc, 0)); g.addColorStop(.5, rgba('#FFFFFF', .55)); g.addColorStop(1, rgba(acc, 0));
+      C.save(); C.beginPath(); C.rect(cx - bar / 2, yBar, bar, 7); C.clip();
+      C.fillStyle = g; C.fillRect(gx - 90, yBar, 180, 7); C.restore(); } }
   const kD = seg(t, cueT(s, 'cue_den', 1.5), cueT(s, 'cue_den', 1.5) + .6);
   rise(den, cx, yDen, kD, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
 
@@ -859,7 +979,10 @@ R.formula = (s, t) => {
     if (kR > 0) { C.save(); C.globalAlpha *= kR;
       txt('=', cx - tw(s.result, F.d, 800, rs) / 2 - 56, yDen + 150, { f: F.d, w: 800, s: rs, al: 'center', c: soft });
       C.restore(); }
+    // el resultado LATE una vez revelado: es la única cifra de la lámina y se tiene que notar
+    C.save(); if (kR >= 1) scaleAt(cx + 30, yDen + 150 - rs * .3, resp(t, .5, .055));
     rise(s.result, cx + 30, yDen + 150, kR, { f: F.d, w: 800, s: rs, al: 'center', c: acc });
+    C.restore();
     yb = yDen + 150;
   }
   const ex_ = s.example;
@@ -938,7 +1061,9 @@ R.photo = (s, t) => {
       cover(im, 0, py, W, ph, kb(s, t), fx, fy); C.restore();
     } else if (im) { C.save(); C.filter = 'saturate(.92) contrast(1.04)'; cover(im, 0, 0, W, H, kb(s, t), fx, fy); C.restore(); }
     let g = C.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,10,10,.55)'); g.addColorStop(1, 'rgba(10,10,10,0)'); C.fillStyle = g; C.fillRect(0, 0, W, 420);
-    const gy = wide ? 1200 : 900;
+    // El velo arranca arriba del antetítulo, no en una Y fija: con un título de tres líneas el
+    // antetítulo quedaba sobre la foto limpia y se perdía (comprobado en el cuadro 4 s del ETF).
+    const gy = Math.min(wide ? 1200 : 900, top - 170);
     g = C.createLinearGradient(0, gy, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(.3, 'rgba(10,10,10,.78)'); g.addColorStop(1, 'rgba(10,10,10,.92)');
     C.fillStyle = g; C.fillRect(0, gy, W, H - gy);
     const ink = photoInk();
@@ -1120,7 +1245,13 @@ function drawScene(ctx, s, t) {
   if (typeof iconosCtx === 'function') iconosCtx(ctx);   // engine/iconos.js dibuja con el mismo contexto
   applyBrand(s);
   bg(s, t);
-  C.save(); scaleAt(W / 2, H / 2, 1 + .018 * seg(t, s.t0, s.t1)); // deriva lenta de cámara
+  // DERIVA DE CÁMARA (14 dic 2026). Era 1.8% en toda la escena: imperceptible. Ahora 4.5% de zoom
+  // y un paneo lateral de ±16 px que alterna de sentido en cada escena, así dos escenas seguidas
+  // no se mueven igual. Es lo que hace que una lámina se sienta filmada y no escaneada; sigue
+  // siendo lento (toda la escena para recorrerlo) y no saca nada de cuadro: el margen útil son 90 px.
+  const kcam = camK(s, t), dir = (V.scenes.indexOf(s) % 2) ? -1 : 1;
+  C.save(); C.translate(dir * 16 * (kcam - .5), -8 * (kcam - .5));
+  scaleAt(W / 2, H / 2, 1 + .045 * kcam);
   if (isHost(s) && s.type === 'outro') C.translate(0, -275);        // cierre con JP: el bloque sube para dejarle la esquina de abajo
   (R[s.type] || (() => txt('escena desconocida: ' + s.type, 90, 900, { s: 50 })))(s, t);
   C.restore();
