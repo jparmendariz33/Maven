@@ -95,3 +95,37 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 - [ ] Grabar la voz en CapCut y programarlo para el **domingo 20 a las 10:00**
 - [ ] La miniatura 16:9 trabajada (hoy solo está el cuadro del gancho a 2.2 s)
 - [ ] Pegar los capítulos en la descripción **tal cual**, con `0:00` en el primero, o YouTube no los crea
+- [ ] **Al subir, marcar el video como apto para todo público en "Elementos del video":** no lleva
+      lenguaje fuerte, sexo, drogas ni violencia gráfica
+
+---
+
+## ⚠️ Dos avisos para el momento de subir
+
+### 1 · La escena del ladrón lleva un arma (decisión de JP, 14 dic 2026)
+
+En el bloque de "qué no hacer" (≈6:10) el ladrón **saca una pistola**. JP lo pidió así de forma
+expresa y asumió el riesgo: *"tiene que llegar y tiene que sacar una pistola"*.
+
+Lo que conviene saber antes de darle a publicar:
+
+- Es una maqueta de plastilina, no hay disparo, no hay sangre y el arma **apunta siempre al suelo**;
+  nunca se encara a nadie. Está al servicio de un consejo de seguridad personal —no saques efectivo
+  de noche en un cajero de calle—, que es un contexto educativo.
+- Aun así, YouTube puede aplicarle **clasificación por edad (18+)** a un video con un arma, incluso
+  animada, y eso le quita alcance y puede afectar a la monetización. La decisión la tomó JP sabiendo
+  esto; si al subirlo el aviso aparece, se puede **apelar** o cambiar esa toma por la versión sin
+  pistola, que es un parámetro del mundo `cajero` (`w.pistola.visible`).
+- Si JP prefiere no arriesgarse, **cambiar `w.pistola.visible = false` en `mundos.js`** y volver a
+  renderizar solo ese bloque es un cambio de una línea.
+
+### 2 · Los logos reales de BBVA y American Express
+
+Las tarjetas 3D de la escena de platino (≈5:25) llevan **los logos de verdad**, por el cambio que JP
+hizo a la regla 5 el 14 de diciembre. Los dos salen de Wikimedia Commons y los dos están en
+**dominio público**: `BBVA_2019.svg` (subido por el propio banco) y `American Express logo (2018)`.
+No se redibujaron, no se recolorearon y no se deformaron.
+
+La pantalla **no sugiere patrocinio de ninguno de los dos**: al lado de cada tarjeta solo va lo que
+cobra de anualidad y su CAT, con la fuente de Banxico al pie. Si algún banco escribiera, la respuesta
+es esa: es el comparativo público de Banxico de junio de 2026, citado, sin recomendación de compra.

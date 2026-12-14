@@ -703,8 +703,11 @@ function camAula(w, { id = '', cerca = 0 } = {}) {
   return nom;
 }
 
-function enClase(w, t, q, L, { señala = 0, giro = .18, x = 3.2 } = {}) {
+function enClase(w, t, q, L, { señala = 0, giro = .18, x = 3.2, tarjetas = 0 } = {}) {
   w.vive(t, q);
+  // las dos tarjetas de verdad solo salen donde la escena las pide, y el resto del bloque del aula
+  // las apaga: el mundo es el mismo en 24 escenas y lo que una encienda lo heredarían las demás.
+  if (w.muestraTarjetas) w.muestraTarjetas(tarjetas);
   // ESTABA FLOTANDO (14 dic 2026). La tarima mide 10 de fondo centrada en zTarima-2, o sea de
   // -16.5 a -6.5, y esta línea lo plantaba en zTarima+3.4 = -6.1: fuera de la tarima, a 0.55 de
   // altura sobre el piso, en el aire. Es el mismo defecto que JP marcó en la maqueta v1 ("el tipo
@@ -989,7 +992,10 @@ scenes.push(
       // marcador es fijo y ocupa x 1440-1860, y 150-282; la cifra en y 300 levanta su placa hasta
       // `300 - size * .86 * 1.18` = y 170 y la caja llega a x 1727. Se encimaban 90 px de alto por
       // 287 de ancho. Bajada a 470, su placa arranca en 340 y no toca el marcador.
-      cifra(L, '$3,000', L.seg(p, .46, .86), NEGRO, 'Lo mismo que de contado', 1430, 470);
+      // Y a 470 dejaba libre el marcador pero caía sobre el carrito y el protagonista, que es por
+      // donde pasa la acción. El hueco limpio de esta escena está abajo a la izquierda, debajo del
+      // título: ahí no hay ni rótulo, ni carro, ni subtítulo.
+      cifra(L, '$3,000', L.seg(p, .46, .86), NEGRO, 'Lo mismo que de contado', 420, 640);
     } },
 );
 
@@ -1130,7 +1136,9 @@ scenes.push(
 
   { id: 'platino', world: 'aula', d: 9, sfx: [[.10, 'whoosh', .4]],
     cap: 'Y en las platino, que cobran la anualidad más alta, el costo anual total es de los más bajos.',
-    update(w, lt, t, L) { const p = P(lt, this); enClase(w, t, L.on2(t), L, { señala: L.seg(p, .14, .68) }); camAula(w, { id: this.id }); },
+    update(w, lt, t, L) { const p = P(lt, this);
+      enClase(w, t, L.on2(t), L, { señala: L.seg(p, .14, .68), tarjetas: L.seg(p, .10, .72) });
+      camAula(w, { id: this.id }); },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w);
       tabla(L, ['Tarjeta platino', 'Anualidad', 'CAT'], PLATINO, ESC(L, p, 3, .08, .62));
@@ -1391,5 +1399,7 @@ export default {
   id: '2026-12-20-tarjetas-largo',
   title: 'Cómo usar una tarjeta de crédito en México',
   tail: 1.0,
+  // los dos logos reales, en dominio público, que llevan las tarjetas 3D del aula (ver mundos.js)
+  images: { bbva: 'logos/bbva.png', amex: 'logos/amex.png' },
   worlds, scenes,
 };

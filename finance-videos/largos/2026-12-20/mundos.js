@@ -306,6 +306,67 @@ export function aula(L) {
     w.scene.add(gis);
   });
 
+  // ---- LAS DOS TARJETAS DE VERDAD, apoyadas en la canaleta del pizarrón.
+  // JP, 14 dic 2026: "cuando dices nombres de tarjetas, pues agregaría los logos, lo haría mucho
+  // más visualmente dinámico... agregar literalmente la tarjeta Infinite BBVA que se ve ahí, o la
+  // tarjeta Black Amex". Es el cambio que él mismo autorizó en la regla 5 del CLAUDE.md: los logos
+  // reales entran en una maqueta 3D cuando el video compara productos con nombre y el dato sale de
+  // una fuente primaria (aquí, el comparativo de tarjetas de Banxico de junio de 2026).
+  // Los dos logos son los de verdad, bajados de Wikimedia Commons y los dos en DOMINIO PÚBLICO
+  // (BBVA_2019.svg, subido por el propio banco; American Express logo (2018)). No se redibujan,
+  // no se recolorean y no se deforman: el plano respeta la proporción del archivo. Y la tarjeta no
+  // sugiere patrocinio: al lado solo va lo que cobra y lo que cuesta, con la fuente al pie.
+  w.tarjetas = new THREE.Group(); w.scene.add(w.tarjetas);
+  [
+    { logo: 'bbva',  cuerpo: '#063A6B', chip: '#D9B45A', x: 1.7, nom: 'Infinite' },
+    { logo: 'amex',  cuerpo: '#15171B', chip: '#C9C4A6', x: 4.6, nom: 'Black' },
+  ].forEach((T, i) => {
+    const g2 = new THREE.Group();
+    const AN = 2.3, AL = AN / 1.586;                      // la proporción de una tarjeta de verdad
+    const cuerpo = rbox(AN, AL, .07, .09, clay2(T.cuerpo, .45, .35));
+    g2.add(cuerpo);
+    // el chip, arriba a la izquierda, como en una tarjeta real
+    const chip = rbox(.30, .24, .03, .04, clay2(T.chip, .35, .9));
+    chip.position.set(-AN / 2 + .42, .06, .05); g2.add(chip);
+    [0, 1].forEach(k => { const ln = rbox(.30, .018, .01, .005, clay2('#8A7030', .4));
+      ln.position.set(-AN / 2 + .42, .06 - .05 + k * .1, .07); g2.add(ln); });
+    // el logo, abajo a la derecha, en su proporción
+    const im = L.IMGS && L.IMGS[T.logo];
+    const prop = im ? im.height / im.width : .3;
+    // EL LOGO, GRANDE Y SOBRE UN RESPALDO CLARO. En el cuadro de prueba del 326 el logo medía un
+    // 40% del ancho de la tarjeta y encima iba a pelo: el azul de BBVA sobre un plástico azul
+    // oscuro apenas se adivinaba, y el de Amex, azul sobre una tarjeta negra, no se veía en
+    // absoluto. JP pidió justo lo contrario: "agregaría los logos, lo haría mucho más visualmente
+    // dinámico". El respaldo claro no es un apaño: es lo que llevan las tarjetas de verdad.
+    const anL = AN * .58, alL = anL * prop;
+    const lx = AN / 2 - anL / 2 - .16, ly = -AL / 2 + alL / 2 + .17;
+    const resp = rbox(anL + .16, alL + .14, .02, .05, clay2('#F4F1E8', .4, .4));
+    resp.position.set(lx, ly, .040); g2.add(resp);
+    const lg = L.imgPlane(T.logo, anL, alL, { pad: .02 });
+    lg.position.set(lx, ly, .056); g2.add(lg);
+    // los cuatro grupos de números en relieve
+    for (let b = 0; b < 4; b++) for (let d = 0; d < 4; d++) {
+      const n = rbox(.055, .085, .012, .004, clay2(T.chip, .4, .7));
+      n.position.set(-AN / 2 + .30 + b * .50 + d * .075, -.14, .042); g2.add(n);
+    }
+    g2.children.forEach(o => { o.castShadow = false; });
+    g2.position.set(T.x, 4.5 + AL / 2, -14.30);
+    g2.rotation.set(-.14, -.22 + i * .12, 0);              // recostadas contra el pizarrón
+    g2.userData.y0 = g2.position.y;
+    w.tarjetas.add(g2);
+  });
+  w.tarjetas.visible = false;
+  // `k` 0..1: entran de una en una, subiendo desde la canaleta. Sin k, no están.
+  w.muestraTarjetas = (k) => {
+    w.tarjetas.visible = k > .01;
+    w.tarjetas.children.forEach((g2, i) => {
+      const kk = Math.max(0, Math.min(1, (k - i * .18) / .55));
+      g2.visible = kk > .01;
+      g2.position.y = g2.userData.y0 - (1 - L.ex(kk)) * .5;
+      g2.scale.setScalar(.5 + L.ex(kk) * .5);
+    });
+  };
+
   // ---- EL PÚBLICO, en gradas, con ASIENTOS ROJOS.  JP: "los asientos son color rojo"
   const r = L.rng(29);
   w.publico = []; w.manos = [];
@@ -1035,7 +1096,10 @@ export function mercado(L) {
       { bg: '#F4F1E8', ink: '#2E2A24', font: '800 170px Unbounded' });
     // cada changarro cuelga el cartel donde le cabe: la caseta bajo su marquesina, el carrito
     // del mástil de la sombrilla, y los dos de mesa del borde del toldo, como antes.
-    const cz = tipo === 'caseta' ? [3.00, z + 2.22] : tipo === 'carrito' ? [3.18, z + .9] : [3.08, z + 1.68];
+    // SE CORTABA CONTRA EL TOLDO (cuadro de prueba del 352: la verdulería se leía "VENDURA" y la
+    // frutería, "FRUT"). Los flecos están en y 3.25 y el faldón de dos aguas baja hasta ahí: el
+    // cartel iba a y 3.08 y z + 1.68, o sea justo DETRÁS. Baja y se adelanta.
+    const cz = tipo === 'caseta' ? [3.00, z + 2.22] : tipo === 'carrito' ? [3.18, z + .9] : [2.72, z + 2.05];
     cart.position.set(tipo === 'carrito' ? x + 1.5 : x, cz[0], cz[1]);
     cart.castShadow = false; w.scene.add(cart);
   }
@@ -1060,7 +1124,9 @@ export function mercado(L) {
   // ---- la bandeja donde ENTRA el objeto de cada consejo (uno por escena, nunca dos a la vez)
   // El objeto del consejo entra girando a la altura de la cabeza, como un icono. Probé ponerle un
   // cajón debajo para que se apoyara y fue peor: el reloj mide 3 de diámetro y el cajón lo partía.
-  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 2.9, 0); w.scene.add(w.objeto);
+  // A y 2.9 el objeto quedaba a la altura de los carteles y, visto desde la cámara, tapaba el
+  // changarro de atrás entero (el reloj se comía ABARROTES en el cuadro del 352). Sube por encima.
+  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 5.2, 0); w.scene.add(w.objeto);
 
   // ---- EL FONDO. JP, 14 dic 2026: "en el fondo pon edificios". El mercado acababa en cuatro
   // árboles y después en el cielo liso, así que se leía como una maqueta sobre una mesa. La
@@ -1162,7 +1228,7 @@ export function cajero(L) {
     mejilla.position.set(sx * 1.35, 3.25, 1.12); g.add(mejilla);
     // los botones que flanquean la pantalla, cuatro por lado
     for (let k = 0; k < 4; k++) {
-      const bt = rbox(.22, .12, .1, .03, clay2('#E8E4D2', .5));
+      const bt = rbox(.17, .085, .08, .025, clay2('#8E8A78', .55));
       bt.position.set(sx * 1.12, 3.78 - k * .38, 1.0); g.add(bt);
     }
   });
@@ -1220,17 +1286,24 @@ export function cajero(L) {
   w.ladron = pasamontanas(L, L.actor({ seed: 411, shirt: '#39404C', pants: '#2A303A',
     shoes: '#20242C', hair: '#2A2F38', hairStyle: 'bald', collar: 'hoodie', skin: '#D8CFC0' }));
   w.ladron.position.set(-7.9, .45, -.9); w.ladron.rotation.y = .62; w.scene.add(w.ladron);
-  // las rayas de la camisa, ceñidas al torso
-  for (let k = 0; k < 5; k++) {
-    const raya = rbox(1.02, .16, .62, .05, clay2('#D7DBE2', .55, .5));
-    raya.position.set(0, 1.42 + k * .26, .01); raya.castShadow = false; w.ladron.add(raya);
+  // LAS RAYAS. Primer intento: cinco tablones de 16 cm de alto sobre el torso y un aro claro
+  // rodeando el óvalo de la cara. En el cuadro de prueba del 372 el aro salió como una escafandra
+  // y el ladrón acabó pareciendo un mono con casco: peor que el problema que venía a resolver.
+  // El aro se va. Las rayas se quedan, pero finas y en el gorro además de en la camisa, que es
+  // donde JP las pedía ("ponle las rayas en la cara al ladrón") y donde además se leen de lejos.
+  for (let k = 0; k < 7; k++) {
+    const raya = rbox(.92, .085, .58, .04, clay2('#CDD3DC', .5, .45));
+    raya.position.set(0, 1.30 + k * .17, .005); raya.castShadow = false; w.ladron.add(raya);
   }
-  // y el borde claro del pasamontañas alrededor del óvalo de la cara, para que se lea la máscara
   {
     const H = w.ladron.userData.head;
-    const cerco = mesh(new THREE.TorusGeometry(.30, .035, 8, 24),
-      new THREE.MeshStandardMaterial({ color: '#8A919C', roughness: .9 }), false);
-    cerco.position.set(0, -.02, .60); cerco.scale.set(1.5, 1.0, 1); H.add(cerco);
+    [0, 1, 2].forEach(k => {
+      const banda = mesh(new THREE.TorusGeometry(.676, .028, 7, 26),
+        new THREE.MeshStandardMaterial({ color: '#8A919C', roughness: .9 }), false);
+      banda.rotation.x = Math.PI / 2; banda.position.y = .14 + k * .20;
+      banda.scale.setScalar(Math.cos((.14 + k * .20) / .70) * .99 + .02);
+      H.add(banda);
+    });
   }
   // LA PISTOLA (JP, 14 dic 2026: "tiene que llegar y tiene que sacar una pistola"). Decidido por
   // él, sabiendo que un arma puede costarle la clasificación de edad; queda anotado en youtube.md.
