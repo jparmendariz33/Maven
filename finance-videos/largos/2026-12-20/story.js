@@ -1,5 +1,5 @@
-// Cómo usar una tarjeta de crédito en México — LARGO 16:9 del domingo 13 dic 2026
-// Guion v6: largos/2026-12-13/guion.md (44 escenas, 801 palabras, 6:34)
+// Cómo usar una tarjeta de crédito en México — LARGO 16:9 del domingo 20 dic 2026
+// Guion v6: largos/2026-12-20/guion.md (44 escenas, 801 palabras, 6:34)
 // MAQUETA v2 — reconstruida el 13 dic tras la revisión de JP (~40 notas) y el QC mecánico
 // (293 errores medidos en la v1: engine3d/qc3d.js).
 //
@@ -16,7 +16,7 @@
 // La casa sale del video: era el sexto mundo y repetía lo que el aula explica mejor.
 //
 // LAS TRES LEYES DEL 3D (JP, 13 dic · reglas/maqueta-3d.md) y las nueve de su revisión están
-// medidas, no vigiladas a ojo: `node engine3d/qc3d.js largos/2026-12-13` tiene que salir en cero.
+// medidas, no vigiladas a ojo: `node engine3d/qc3d.js largos/2026-12-20` tiene que salir en cero.
 //
 // PALETA ÚNICA: arena de fondo · negro el texto · MOSTAZA lo que la voz dice ahora · MUSGO lo que
 // te conviene · TERRACOTA lo que te cuesta. Las letras mostaza llevan delineado NEGRO (JP, 13 dic).
@@ -25,7 +25,7 @@ import TARJETA from '../../videos/2026-12-10-TARJETA-historia/story.js';
 import { aula, coaster, mercado, cajero, partido } from './mundos.js';
 import {
   NEGRO, ARENA, MOSTAZA, MUSGO, TERRA, COL, COLW,
-  zona, placa, head, sub, cifra, chip, tabla, consejo, fuente, supuesto, marcador, noche, dosLados, tituloPartido,
+  zona, placa, head, dibujo, sub, cifra, chip, tabla, consejo, fuente, supuesto, marcador, noche, dosLados, tituloPartido,
   dona, columnas, calendario, formula, balanza,
 } from './rotulos.js';
 
@@ -542,6 +542,10 @@ scenes.push(
       const p = P(lt, this); zona(L, w);
       head(L, 'El plazo', ['Durante el plazo,', 'cero intereses'], L.seg(p, .06, .58), NEGRO, MOSTAZA, 1);
       sub(L, 'Ahí está todo lo que hay que entender.', 560, L.seg(p, .56, .92));
+      // el plazo dibujado: de la compra al pago, con el tramo sin intereses rayado encima
+      dibujo(L, 'linea', L.seg(p, .22, .74), {
+        hitos: [['Compras', 0], ['Corte', .52], ['Pagas', 1]], marca: 2,
+        tramo: [0, 1, 'Sin intereses'] });
     } },
 
   { id: 'limite', world: 'aula', d: 10, sfx: [[.52, 'thud', .7]],
@@ -1159,7 +1163,7 @@ scenes.push(
 );
 
 export default {
-  id: '2026-12-13-tarjetas-largo',
+  id: '2026-12-20-tarjetas-largo',
   title: 'Cómo usar una tarjeta de crédito en México',
   tail: 1.0,
   worlds, scenes,

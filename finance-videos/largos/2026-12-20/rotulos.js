@@ -101,7 +101,11 @@ export function head(L, kick, lineas, k, ink = NEGRO, acento = MOSTAZA, acentoEn
     // Antes esto se centraba verticalmente en toda la pizarra, y por eso chocaba con la cifra y
     // con las gráficas en nueve escenas. Ahora no puede: tiene 22% del alto y no sale de ahí.
     const B = Z.banda('titulo');
-    const paso = Math.min(76, B.al / Math.max(1, lineas.length));
+    // El reparto deja SIEMPRE un renglón libre al final de la banda, porque ahí es donde cuelga el
+    // `sub`. Con `B.al / lineas.length` la segunda línea del título caía en el 91% de la banda y
+    // el sub en el 100%: en la escena `plazo` del 14 dic, "Ahí está todo lo que hay que entender"
+    // salía escrito ENCIMA de "cero intereses", las dos ilegibles.
+    const paso = Math.min(76, B.al / (lineas.length + .85));
     const base = B.y0 + paso * .82;
     let anMax = 0;
     lineas.forEach((ln, i) => {
@@ -442,6 +446,89 @@ export function columnas(L, datos, ks, { unidad = '', max = null } = {}) {
       P.tiza(d.n, x + an / 2, P.y0 + P.al * .93, { s: Math.min(28, Math.round(P.al * .085)),
         al: 'center', c: GIS.blanco, w: 600, a: Math.min(1, k * 2) });
     });
+    C.restore();
+  });
+}
+
+// ── EL DIBUJO DE GIS, en la banda `cuerpo` del pizarrón ─────────────────────────────────────────
+// 14 dic 2026. Varias escenas del aula escribían solo el título y dejaban los dos tercios de abajo
+// del pizarrón en verde liso. Rompe la regla 3 de JP —lo narrado se ve— y en la hoja de QA se nota
+// de golpe: filas enteras de verde. No son gráficas, son los dos garabatos que cualquiera haría en
+// un pizarrón mientras explica: una línea de tiempo y un flujo de cajas con flechas.
+// Todo en fracciones de la banda (regla 18) y recortado con `Z.dentro`, como el resto.
+//
+//   linea  { hitos: [['Compra', 0], ['Corte', .52]], marca: 1, tramo: [0, .52, 'sin intereses'] }
+//   flujo  { cajas: ['Tú', 'Tienda', 'Banco'], flechas: [[0, 1, 'lavadora'], [2, 1, '$3,000']] }
+function trazo(C, x0, y0, x1, y1, { c = GIS.blanco, w = 4, a = .92, seed = 1 } = {}) {
+  const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 26));
+  C.save();
+  C.shadowColor = 'rgba(0,0,0,0)'; C.shadowBlur = 0;      // un gis no proyecta sombra en su pizarra
+  C.strokeStyle = c; C.lineWidth = w; C.lineCap = 'round'; C.globalAlpha *= a;
+  C.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const u = i / n;
+    const px = x0 + (x1 - x0) * u + Math.sin(i * 12.9 + seed) * 1.7;
+    const py = y0 + (y1 - y0) * u + Math.cos(i * 7.3 + seed * 2) * 1.7;
+    i ? C.lineTo(px, py) : C.moveTo(px, py);
+  }
+  C.stroke(); C.restore();
+}
+
+function punta(C, x, y, dx, dy, o = {}) {
+  const an = Math.hypot(dx, dy) || 1, ux = dx / an, uy = dy / an;
+  trazo(C, x, y, x - ux * 20 - uy * 11, y - uy * 20 + ux * 11, { ...o, seed: 3 });
+  trazo(C, x, y, x - ux * 20 + uy * 11, y - uy * 20 - ux * 11, { ...o, seed: 5 });
+}
+
+export function dibujo(L, cual, k, o = {}) {
+  if (!Z || k <= 0) return;
+  Z.dentro(P => {
+    const C = L.C, kk = Math.min(1, k * 1.45), S = Math.min(40, P.al * .13);
+    C.save(); C.globalAlpha *= Math.min(1, k * 2.2);
+
+    if (cual === 'linea') {
+      const y = P.y0 + P.al * .50, x0 = P.x0 + P.an * .10, x1 = P.x0 + P.an * .90;
+      trazo(C, x0, y, x0 + (x1 - x0) * kk, y, { w: 5, seed: 1 });
+      if (kk > .97) punta(C, x1, y, 1, 0, { w: 5 });
+      // el tramo que importa, rayado en diagonal por encima de la línea
+      if (o.tramo && kk > .55) {
+        const [ua, ub, et] = o.tramo, xa = x0 + (x1 - x0) * ua, xb = x0 + (x1 - x0) * ub;
+        for (let x = xa + 8; x < xb; x += 17)
+          trazo(C, x, y - P.al * .20, x - P.al * .09, y - 6, { c: GIS.mostaza, w: 4, a: .62, seed: x });
+        if (et) P.tiza(et, (xa + xb) / 2, y - P.al * .24, { s: S * .92, al: 'center', c: GIS.mostaza, w: 600 });
+      }
+      (o.hitos || []).forEach(([txt, u], i) => {
+        if (kk < .22 + u * .5) return;
+        const hx = x0 + (x1 - x0) * u, col = i === o.marca ? GIS.mostaza : GIS.blanco;
+        trazo(C, hx, y - P.al * .07, hx, y + P.al * .07, { w: 4, seed: 7 + i * 3, c: col });
+        P.tiza(txt, hx, y + P.al * .20, { s: S, al: 'center', c: col, w: 600 });
+      });
+
+    } else if (cual === 'flujo') {
+      const cajas = o.cajas || [], n = Math.max(1, cajas.length);
+      const paso = (P.an * .84) / n, ix = P.x0 + P.an * .08 + paso / 2;
+      const an = Math.min(paso - P.an * .04, P.an * .22), al = P.al * .26;
+      const y = P.y0 + P.al * .44, cx = i => ix + i * paso;
+      cajas.forEach((txt, i) => {
+        if (kk < .12 + i * .17) return;
+        const x = cx(i);
+        [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]].forEach(([a2, b2, c2, d2], j) =>
+          trazo(C, x + a2 * an / 2, y + b2 * al / 2, x + c2 * an / 2, y + d2 * al / 2, { seed: 1 + i * 4 + j }));
+        P.tiza(txt, x, y + S * .36, { s: S * 1.08, al: 'center', w: 600 });
+      });
+      (o.flechas || []).forEach(([a2, b2, txt], i) => {
+        if (kk < .48 + i * .2) return;
+        const arriba = i === 0, col = arriba ? GIS.blanco : GIS.mostaza;
+        const dir = b2 > a2 ? 1 : -1, xa = cx(a2), xb = cx(b2);
+        const yy = y + (arriba ? -al / 2 - P.al * .13 : al / 2 + P.al * .15);
+        trazo(C, xa, y + (arriba ? -al / 2 : al / 2), xa, yy, { c: col, seed: 11 + i });
+        trazo(C, xa, yy, xb, yy, { c: col, seed: 13 + i });
+        trazo(C, xb, yy, xb, y + (arriba ? -al / 2 : al / 2), { c: col, seed: 17 + i });
+        punta(C, xb, y + (arriba ? -al / 2 : al / 2), 0, arriba ? 1 : -1, { c: col });
+        if (txt) P.tiza(txt, (xa + xb) / 2, yy + (arriba ? -12 : S * 1.1), { s: S * .88, al: 'center', c: col, w: 600 });
+        void dir;
+      });
+    }
     C.restore();
   });
 }

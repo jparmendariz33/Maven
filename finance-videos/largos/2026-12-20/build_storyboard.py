@@ -220,7 +220,7 @@ for k in sorted(SAY, key=lambda x: (int(re.match(r'\d+', x).group()), x)):
     scenes.append(sc)
 
 json.dump({
- "format": "long", "voz": False, "slug": "2026-12-13-tarjeta-credito",
+ "format": "long", "voz": False, "slug": "2026-12-20-tarjeta-credito",
  "title": "Cómo elegir tu tarjeta de crédito en México (y cómo usarla bien)",
  "intro_title": "Cómo elegir tu tarjeta de crédito",
  "thumbnail": {"lines": ["CERO DE ANUALIDAD", "NO SIGNIFICA", "CERO DE COSTO"], "big": "217%",

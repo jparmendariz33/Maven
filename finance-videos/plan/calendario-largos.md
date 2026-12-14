@@ -159,9 +159,18 @@ Las búsquedas objetivo se validaron con el autocompletado de YouTube (gratis, 5
 **Visuales clave:** línea Nasdaq 1995–2015 · P/E del Nasdaq 2000 vs. hoy · tarjetas de empresas que desaparecieron  
 **Short derivado (miércoles 9 dic 2026):** Amazon cayó más de 90% y sobrevivió  
 **Datos a verificar al escribir:** máximo y mínimo del Nasdaq; caída de Amazon; P/E actual vs. 2000  
-*Producción automática: lunes 7 dic 2026 · Publica: domingo 13 dic 2026 10:00 · Carpeta: `largos/2026-12-13/`*
+*Producción automática: lunes 7 dic 2026 · Carpeta: `largos/2026-12-20/`*
 
-### Semana 6 · domingo 20 dic 2026 · 🛡️ Empezar desde cero (Defensa)
+> **MOVIDO AL DOMINGO 20 (JP, 14 dic 2026).** El largo de tarjetas de crédito no salió el domingo 13:
+> la maqueta 3D se rehízo entera durante el fin de semana y el lunes 14 todavía estaba en QA. JP
+> eligió el domingo 20 como fecha de publicación, así que la carpeta pasó a `largos/2026-12-20/`.
+> **"🛡️ Empezar desde cero (Defensa)", que tenía ese hueco, se corre al domingo 27**, y lo que había
+> en el 27 se recorre con él.
+
+### Semana 6 · ~~domingo 20~~ **domingo 27 dic 2026** · 🛡️ Empezar desde cero (Defensa)
+
+> Se corre una semana: el domingo 20 lo ocupa el largo de tarjetas de crédito (JP, 14 dic 2026).
+
 **Título:** Interés compuesto: la regla del 72 y empezar a los 25 vs. a los 35  
 **Búsqueda objetivo (autocompletado de YouTube):** "interés compuesto"  
 **Gancho (0:00–0:30):** Dos amigos invierten lo mismo cada mes. Uno empieza a los 25, el otro a los 35. A los 65, uno tiene casi el doble. La diferencia: 10 años.  
