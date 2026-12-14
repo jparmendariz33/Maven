@@ -845,9 +845,21 @@ function prop(L, w, cual) {
     const c = mesh(new THREE.CylinderGeometry(1.0, 1.0, .26, 28), clay2('#E8E3D2', .5, .4));
     c.rotation.x = Math.PI / 2; g.add(c);
     const a = mesh(new THREE.TorusGeometry(1.0, .1, 10, 30), clay2(MUSGO, .6)); g.add(a);
-    [[.5, .62, 0], [.78, .26, -.9]].forEach(([l, gr, rot]) => {
-      const m = rbox(l, .1, .08, .03, clay2(NEGRO, .6)); m.position.set(l / 2 * Math.cos(rot), l / 2 * Math.sin(rot), .18);
+    // LAS DOCE MARCAS. Sin ellas la esfera es un disco blanco y no se lee como reloj: en el cuadro
+    // 350 las dos manecillas caían las dos a la derecha y parecían una mancha.
+    for (let h = 0; h < 12; h++) {
+      const ang = h * Math.PI / 6, gr = h % 3 === 0;
+      const mk = rbox(gr ? .09 : .05, gr ? .22 : .13, .05, .02, clay2(gr ? NEGRO : '#8A857A', .6));
+      mk.position.set(Math.sin(ang) * .78, Math.cos(ang) * .78, .15);
+      mk.rotation.z = -ang; g.add(mk);
+    }
+    // las agujas marcan las 11:55, que es justo lo que dice la escena: se acaba el plazo
+    [[.52, -.42], [.76, 2.88]].forEach(([l, rot]) => {
+      const m = rbox(l, .11, .08, .03, clay2(NEGRO, .6));
+      m.position.set(l / 2 * Math.cos(rot), l / 2 * Math.sin(rot), .19);
       m.rotation.z = rot; g.add(m); });
+    const eje = mesh(new THREE.CylinderGeometry(.11, .11, .1, 14), clay2(MOSTAZA, .5));
+    eje.rotation.x = Math.PI / 2; eje.position.z = .22; g.add(eje);
   } else if (cual === 'medidor') {                          // un tercio del límite
     const base = rbox(2.6, .5, .5, .12, clay2('#D8D3BE', .6)); g.add(base);
     const lleno = rbox(2.6 / 3, .52, .52, .12, clay2(MUSGO, .6));

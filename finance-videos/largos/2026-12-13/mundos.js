@@ -672,15 +672,27 @@ export function mercado(L) {
     const toldo = rbox(7.0, .2, 3.4, .08, clay2(COLS[i], .8, .8));
     toldo.position.set(x, 3.5, z); w.scene.add(toldo); w.toldos.push(toldo);
     // mercancía: cajas y frutas, para que el puesto no sea una mesa vacía
-    for (let k = 0; k < 5; k++) {
-      const f = mesh(new THREE.SphereGeometry(.26, 12, 9), clay2(['#C9603F', '#C7A317', '#7E8C54'][k % 3], .7));
-      f.position.set(x - 2.2 + k * 1.1, 1.86, z + (k % 2 ? .4 : -.3)); w.scene.add(f);
+    for (let k = 0; k < 24; k++) {
+      const col = k % 4, hil = Math.floor(k / 8);
+      const f = mesh(new THREE.SphereGeometry(.22 + (k % 3) * .04, 12, 9),
+        clay2(['#C9603F', '#C7A317', '#7E8C54', '#A8503A', '#D4883A'][(k + i) % 5], .7));
+      f.position.set(x - 2.3 + (k % 8) * .66, 1.84 + hil * .06, z - .7 + hil * .62 + (col % 2) * .12);
+      w.scene.add(f);
     }
+    // las cajas de abajo, donde está la mercancía que no cabe en la mesa
+    [0, 1, 2].forEach(k => {
+      const cj = rbox(1.1, .7, .9, .05, clay2(['#9A7A52', '#8A6B4A', '#A98A62'][k], .85));
+      cj.position.set(x - 2.0 + k * 2.0, .35 + (k === 1 ? .7 : 0), z + .9); w.scene.add(cj);
+    });
+    // el cartel de precios, escrito a mano, colgado del toldo
+    const cart = L.label3d(['FRUTA', 'VERDURA', 'ABARROTES', 'ANTOJITOS'][i], 2.6, .62,
+      { bg: '#F4F1E8', ink: '#2E2A24', font: '800 170px Unbounded' });
+    cart.position.set(x, 3.08, z + 1.68); cart.castShadow = false; w.scene.add(cart);
   }
   // ---- árboles que se mecen.  JP: "los árboles que se muevan un poco"
   w.arboles = [];
-  [-19, -4, 12, 20].forEach((x, i) => {
-    const a = new THREE.Group(); a.position.set(x, 0, -3 + (i % 2) * 5); w.scene.add(a);
+  [-21, -7, 9, 22].forEach((x, i) => {
+    const a = new THREE.Group(); a.position.set(x, 0, -16 - (i % 2) * 4); w.scene.add(a);
     const tr = rbox(.6, 3.2, .6, .1, clay2('#6E5338', .85)); tr.position.y = 1.6; a.add(tr);
     [0, 1, 2].forEach(k => { const c = mesh(new THREE.SphereGeometry(1.5 - k * .22, 14, 11), clay2(['#5E6B3A', '#6E7C44', '#52602F'][k], .9));
       c.position.set((k - 1) * .9, 3.9 + k * .5, (k % 2) * .6); a.add(c); });
@@ -696,7 +708,9 @@ export function mercado(L) {
   w.__solidos = [w.per];
 
   // ---- la bandeja donde ENTRA el objeto de cada consejo (uno por escena, nunca dos a la vez)
-  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 1.9, 0); w.scene.add(w.objeto);
+  // El objeto del consejo entra girando a la altura de la cabeza, como un icono. Probé ponerle un
+  // cajón debajo para que se apoyara y fue peor: el reloj mide 3 de diámetro y el cajón lo partía.
+  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 2.9, 0); w.scene.add(w.objeto);
 
   w.vive = (t, q) => {
     w.cieloVive(t);
