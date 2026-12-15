@@ -404,3 +404,30 @@ claro con contorno negro grueso; por debajo, tinta oscura con contorno claro, qu
 en gris casi negro a 22 m: dos palos formando una V dura, que en el cuadro leían como garabatos de plumón.
 Pequeños, grises de silueta, con cuerpo y a 44 m, leen como pájaros. **Lo que está lejos se hace más
 suave y más chico, no más detallado.**
+
+### 15 dic 2026 · cerrar el QC: de 144 a 2
+
+**43.** *Si un arreglo no surte efecto, puede que estés corrigiendo el sitio equivocado.* Separé los
+carriles de los transeúntes en el mundo heredado y el QC siguió cantando igual: el largo **envuelve**
+esa función y le reescribe las z después. Cuando un cambio correcto no cambia nada, hay que buscar quién
+lo pisa, no cambiarlo más fuerte.
+
+**44.** *Un actor caminando no mide 40 cm de fondo, mide 85.* El brazo oscila con la zancada y adelanta
+la mano unos 22 cm a cada lado. Los carriles de gente que camina se separan **1.3 m como mínimo**;
+con 90 cm las cajas van rozándose y se cruzan en algún instante.
+
+**45.** *Un columpio oscila perpendicular a su viga.* Los dos del parque colgaban de una viga en z y se
+balanceaban con `rotation.x`, o sea a lo largo de la viga, el uno contra el otro. Antes de animar algo
+que cuelga, mirar en qué eje está colgado.
+
+**46.** *Las coordenadas del informe son lo que permite encontrar la pieza.* Mientras el QC decía solo
+la x, dos figurantes sin nombre eran imposibles de identificar y estuve a punto de darlos por perdidos.
+Con la z en el mensaje, el carril se reconoce de un vistazo y se llega a la línea que lo coloca.
+**Un error del QC que no se puede rastrear hasta una línea de código no sirve de nada.**
+
+**47.** *Antes de arreglar un error del QC, comprobar si el error es del video o DE LA REGLA.* De los
+siete grupos de este ciclo, **tres eran reglas mal puestas**: la caja medida sin la matriz del canvas
+(«26.5 millones se sale 395 px», que era clavada su media anchura), el umbral de fase que no escalaba
+con el muestreo, y la regla de «un solo fondo» aplicada a títulos que JP había dejado sin placa.
+Arreglar el video para callarlas lo habría empeorado. Y arreglar la primera destapó un defecto real
+que estaba escondido debajo: el pie de la cifra caía encima del protagonista.
