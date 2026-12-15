@@ -1747,9 +1747,14 @@ export function partido(L) {
     w.cieloVive(t);
     // parque: los niños se columpian de verdad, cada uno a su ritmo
     w.ninos.forEach((N, i) => {
-      N.br.rotation.x = Math.sin(t * 1.5 + N.ph) * .62;
+      // OSCILABAN EN EL EJE EQUIVOCADO. Los dos columpios cuelgan de una viga que corre en z, y
+      // `rotation.x` los balanceaba A LO LARGO de esa viga, o sea el uno contra el otro: con 2.42 m
+      // de cuerda y .62 rad cada niño se desplazaba ±1.40 m, y estando a 2.6 m se cruzaban. Es el
+      // traspaso del 26% que el QC cantaba en las escenas 37 y 43. Un columpio real oscila
+      // PERPENDICULAR a su viga, que aquí es la x, y así además el balanceo se ve de frente.
+      N.br.rotation.z = Math.sin(t * 1.5 + N.ph) * .62;
       L.pose(N.n, { walk: null, sit: 1, bob: -.2, lid: Math.max(.12, L.blink(t, i + 5)),
-        head: [-.12 - Math.sin(t * 1.5 + N.ph) * .14, 0, 0],
+        head: [-.12, 0, 0],
         armL: [.1, .05, 2.0], armR: [.1, .05, 2.0], smile: .9, brow: .3 });
     });
     L.pose(w.lector, { walk: null, sit: 1, bob: -.2, lid: Math.max(.16, L.blink(t, 9)),
