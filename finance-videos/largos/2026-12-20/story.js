@@ -241,7 +241,12 @@ function salaAbierta(fab) {
     // los bordes, que es lo que JP pide ("o sale por un borde, o sigue ahí").
     const trans0 = w.transeuntes;
     w.transeuntes = (t, q) => { trans0(t, q); w.pasa.forEach(([a, m], i) => {
-      const z = -8.6 - i * .9;
+      // 90 CM NO ERA SEPARACIÓN SUFICIENTE, y esta línea anulaba la que puse en el mundo heredado.
+      // Un actor caminando no mide 40 cm de fondo: el brazo oscila con la zancada y adelanta la mano
+      // unos 22 cm a cada lado, así que su caja ronda los 85 cm. Con los carriles a 90 cm las cajas
+      // iban rozándose y en un instante de cada once se metían una en otra (27%, 36%, 26% en las
+      // escenas 28, 29 y 30). A 1.3 m hay medio cuerpo de aire entre carril y carril.
+      const z = -8.6 - i * 1.3;
       a.position.z = z; m.position.z = z;
       m.position.x = a.position.x + (i === 1 ? -.62 : .62); }); };
     return w;
