@@ -280,8 +280,11 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           // Dos personas codo con codo se rozan el hombro y eso no es defecto. El defecto es meter
           // el CUERPO dentro del otro, así que se mide la fracción del más chico de los dos.
           const frac = v / menor;
+          // con la x sola no se sabe quién es quién cuando los dos salen como "un actor": la z es
+          // la que identifica el carril, y con ella se llega al código que los coloca.
           if (frac > cruce) choques.push([A.n, B.n, +frac.toFixed(2),
-            +cen[i].x.toFixed(1), +cen[j].x.toFixed(1)]);
+            +cen[i].x.toFixed(1), +cen[j].x.toFixed(1),
+            +cen[i].z.toFixed(1), +cen[j].z.toFixed(1)]);
         }
         const bu = bultos.map(b => {
           const v = new THREE.Vector3(); b.o.getWorldPosition(v);
@@ -322,7 +325,7 @@ const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) +
           Math.max(...c.choques.map(x => x[2])) > Math.max(...a.choques.map(x => x[2])) ? c : a);
         const peor = peorC.choques.slice().sort((a, c) => c[2] - a[2])[0];
         err('sólidos', `${N}: sólidos que se traspasan en ${conChoque.length} de los ${bar.length} instantes medidos. ` +
-          `Lo peor en el segundo ${peorC.t}: "${peor[0]}" (x ${peor[3]}) y "${peor[1]}" (x ${peor[4]}) comparten el ` +
+          `Lo peor en el segundo ${peorC.t}: "${peor[0]}" (x ${peor[3]}, z ${peor[5]}) y "${peor[1]}" (x ${peor[4]}, z ${peor[6]}) comparten el ` +
           `${Math.round(peor[2] * 100)}% del más chico. Ningún objeto sólido atraviesa a otro`);
       }
       // QC-C/D/E · de un instante al siguiente

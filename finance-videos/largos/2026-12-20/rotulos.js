@@ -74,7 +74,8 @@ export function zona(L, w, { piz = null } = {}) {
   // coordenadas de un pizarrón que estaba fuera de cuadro o a espaldas de la cámara, y la escena
   // se quedaba sin un solo rótulo. Con el flag, esas escenas caen a la placa, que sí se ve.
   const usar = piz == null ? (!!w.lienzo && w.__enPizarron !== false) : piz;
-  Z = (usar && w.lienzo) ? pizarron(L, w, { pad: 54 }) : null;
+  // pad 62: con 54 la columna del pizarrón nacía 1 px fuera del margen seguro del 5%
+  Z = (usar && w.lienzo) ? pizarron(L, w, { pad: 62 }) : null;
   return Z;
 }
 export function enPizarron() { return !!Z; }
