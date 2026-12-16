@@ -25,6 +25,10 @@ Contenido educativo. No es asesoría financiera ni una recomendación de compra 
 
 #TarjetaDeCredito #FinanzasPersonales #MesesSinIntereses #Cetes #CostaStudioFinance
 
+# VIDEO RELACIONADO
+Cómo usar una tarjeta de crédito en México — el largo del domingo 20 de diciembre de 2026, 10:00.
+Al subir el largo, pega su liga aquí y en el primer comentario fijado.
+
 # PRIMER COMENTARIO
 El truco está en la fecha de corte: si compras justo después de que corta, tu dinero se queda en tu cuenta
 casi 50 días antes de salir. ¿Tú ya sabes cuál es tu fecha de corte?
