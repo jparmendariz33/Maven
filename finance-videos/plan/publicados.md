@@ -17,7 +17,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 ## Programado (ya producido, aún no publicado)
 | Se publica | Tipo | Tema / empresa | Carpeta |
 |---|---|---|---|
-| **17 dic 2026 16:30 · programado por Claude** | Short educativo | Un 1% de comisión al año se lleva $721,461, casi lo mismo que aportas de tu bolsa (67 s, 7 escenas de 8.1–12.0 s, 162 pal/min, voz de IA, 14 créditos) | `videos/2026-12-17-COMISION/` |
+| **17 dic 2026 16:30 · programado por Claude** | Short educativo | Un 1% de comisión al año se lleva $721,461, casi lo mismo que aportas de tu bolsa (67 s, 7 escenas de 8.1–12.0 s, 162 pal/min, voz de IA, 14 créditos) · https://www.youtube.com/watch?v=g0S56aMRdyY | `videos/2026-12-17-COMISION/` |
 | sáb 7 nov 2026 · 19:00 | Short de empresa | Airbnb se disparó casi 12% el viernes (ABNB) | `videos/2026-11-07-ABNB/` |
 | dom 8 nov 2026 · 19:00 | Short Análisis + Potencial | Becle / José Cuervo: cayó 12%, ¿tiene futuro a 5 años? (CUERVO) | `videos/2026-11-08-CUERVO/` |
 | lun 9 nov 2026 · 19:00 | Short reactivo | Nvidia cayó 4.3% mientras las otras 6 grandes tecnológicas subieron: el consejo investiga a su CEO (NVDA; pedido por JP) | `videos/2026-11-09-NVDA/` |
