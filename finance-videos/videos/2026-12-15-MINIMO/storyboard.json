@@ -1,0 +1,167 @@
+{
+  "ticker": "MINIMO",
+  "title": "El pago mínimo de la tarjeta",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "lentes"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/cuenta.jpg",
+      "kicker": "educativo · el pago mínimo",
+      "title": "Pagas puntual. Diez años.",
+      "caption": "El mínimo no es un plan.",
+      "host": {
+        "act": "gancho",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "say": "Debes veinte mil pesos en la tarjeta y pagas el mínimo cada mes, puntual, sin fallar uno solo. Terminas de pagar hasta dentro de diez años."
+    },
+    {
+      "type": "formula",
+      "theme": "sand",
+      "kicker": "por qué crece tan rápido",
+      "title": "La tasa anual, cobrada cada mes",
+      "num": "la tasa del año",
+      "den": "doce meses",
+      "result": "lo que te cobran al mes",
+      "example": {
+        "num": "40%",
+        "den": "12",
+        "result": "3.3%"
+      },
+      "cue_num": "anual",
+      "cue_den": "doce",
+      "cue_result": "mensual",
+      "cue_example": "debes",
+      "source": "Aritmética · tasa de ejemplo · ilustrativo",
+      "say": "La tasa de tu tarjeta es anual, pero te la cobran cada mes: cuarenta por ciento al año entre doce meses es más de tres por ciento mensual sobre lo que debes."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "lo que pasa con tu saldo",
+      "title": "Pagando el mínimo, el saldo casi no baja",
+      "sub": "Deuda de 20,000 al 40% anual · mínimo de 5% del saldo · ilustrativo",
+      "points": [
+        20,
+        16,
+        12.8,
+        10.3,
+        8.2,
+        6.6,
+        5.3,
+        4.2,
+        3.3,
+        2,
+        0.9
+      ],
+      "base": 1300,
+      "zones": [
+        {
+          "i0": 0,
+          "i1": 10,
+          "tone": "down",
+          "label": "10 años",
+          "sub": "pagando puntual",
+          "cue": "despacio"
+        }
+      ],
+      "source": "Cálculo propio · ilustrativo",
+      "say": "Y el mínimo casi no toca lo que debes: el saldo baja tan despacio que a los cinco años todavía debes más de seis mil pesos.",
+      "host": {
+        "act": "camina",
+        "mood": "neutral",
+        "size": 200
+      }
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "la misma deuda, otro pago",
+      "title": "Mil pesos fijos cambian todo",
+      "sub": "Misma deuda y misma tasa · ilustrativo",
+      "rows": [
+        {
+          "name": "Solo el mínimo",
+          "value": 121,
+          "text": "121 meses",
+          "tone": "down",
+          "cue": "mínimo"
+        },
+        {
+          "name": "1,000 fijos",
+          "value": 34,
+          "text": "34 meses",
+          "tone": "up",
+          "cue": "fijos"
+        }
+      ],
+      "source": "Cálculo propio · 20,000 al 40% anual · ilustrativo",
+      "say": "Si en vez del mínimo pagas mil pesos fijos cada mes, esa misma deuda se te acaba en treinta y cuatro meses. Casi tres años, no diez.",
+      "pila": "reloj"
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "a dónde se va tu dinero",
+      "title": "Más de la mitad no es tu deuda",
+      "sub": "Total pagado con el mínimo · ilustrativo",
+      "slices": [
+        {
+          "name": "Intereses",
+          "value": 61,
+          "tone": "down",
+          "text": "61"
+        },
+        {
+          "name": "Tu deuda",
+          "value": 39,
+          "tone": "up",
+          "text": "39"
+        }
+      ],
+      "center": "51,774",
+      "center_sub": "pesos pagados",
+      "cue_pie": "mitad",
+      "source": "Cálculo propio · ilustrativo",
+      "say": "De todo lo que pagarías con el mínimo, más de la mitad ni siquiera es tu deuda: son intereses. Pagas cincuenta y un mil para quitarte veinte mil."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "bg_image": "images/graficas.jpg",
+      "text": "El mínimo es el piso, no el plan.",
+      "emphasis": "piso",
+      "kicker": "lo que nadie te dice",
+      "say": "El mínimo no está hecho para que salgas de la deuda: está hecho para que sigas pagando. Es el piso que te piden, no el plan que te saca.",
+      "icon": "tarjeta",
+      "icon_tone": "accent",
+      "icon_size": 480
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/tablero.jpg",
+      "bg_full": true,
+      "focus": [
+        0.8,
+        0.4
+      ],
+      "question_a": "¿Pagas el mínimo…",
+      "question_b": "…o le avientas todo?",
+      "cue_a": "mínimo",
+      "cue_b": "puedas",
+      "host": {
+        "act": "cierre",
+        "mood": "neutral",
+        "pos": "br"
+      },
+      "sources": "Cálculos propios · ejemplos ilustrativos",
+      "say": "¿Y tú cómo le haces: pagas el mínimo, o le avientas todo lo que puedas cada mes? Déjamelo en los comentarios, que de eso aprendemos todos."
+    }
+  ]
+}

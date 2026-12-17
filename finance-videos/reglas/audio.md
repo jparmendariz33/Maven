@@ -107,3 +107,17 @@ Ojo: `--aire` se aplica una sola vez sobre `voice.wav`; para repetirlo hay que v
 Si el arreglo es de mezcla —nivel de música, aire, partitura— el video no cambia. Se rehace `make_audio.py` y se
 sustituye la pista con `ffmpeg -i video.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k
 -shortest salida.mp4`. El flujo de video se copia tal cual, así que son segundos en vez de los ~35 min de un render.
+
+---
+
+## La cama de un SHORT necesita `--musica` explícito (11 dic 2026)
+`make_audio.py` sin el flag deja la cama de un short **al 7% de la voz**, que es exactamente el
+defecto que JP marcó el 19 nov ("estaba en 8% y casi no la oía"). El `2.50` documentado es de las
+**historias 3D**; en un short no aplica, porque `cama_mul` solo se usa cuando `MUS` no es `None`.
+- Medido en el short del 11 dic: **`--musica 8.2` → 60% exacto.**
+- **No se copia el número: se mide.** La línea `balance hablando: … música a N% de la voz` sale en
+  cada mezcla. Si no dice ~60%, se ajusta y se vuelve a mezclar — es gratis y no toca el render.
+
+---
+
+# 5. Producción: calendario, aprobaciones y créditos

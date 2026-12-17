@@ -1,0 +1,32 @@
+{
+ "images/tablero.jpg": {
+  "title": "tablero",
+  "credit": "Foto: bfishadow (Flickr) · CC BY 2.0 · Commons",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/NASDAQ_stock_market_display.jpg",
+  "kind": "photo"
+ },
+ "images/graficas.jpg": {
+  "title": "Calculator Numbers",
+  "creator": "Negative Space",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://stocksnap.io/photo/calculator-numbers-Y2GUBQIPXD",
+  "provider": "stocksnap"
+ },
+ "images/alcancia.jpg": {
+  "title": "Piggy Bank",
+  "credit": "Foto: StockSnap · CC0",
+  "source_url": "https://openverse.org/image/11a8ff63-7ad4-4771-95f5-9f002ab9ba67",
+  "provider": "stocksnap",
+  "creator": "StockSnap",
+  "license": "CC0"
+ },
+ "images/super.jpg": {
+  "title": "Meny supermarket shelves, Tønsberg",
+  "credit": "Foto: Wolfmann · CC BY-SA 4.0 · Commons",
+  "source_url": "https://commons.wikimedia.org/w/index.php?curid=62803028",
+  "provider": "Wikimedia Commons",
+  "creator": "Wolfmann",
+  "license": "CC BY-SA 4.0"
+ }
+}

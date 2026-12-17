@@ -359,3 +359,68 @@ las letras deben de estar subrayadas. Así que de todos los subtítulos, pon ese
 
 Vale para los cuatro formatos. El caso que lo disparó: en el largo del 13 dic, "qué es una tarjeta /
 por dentro" iba en negro sobre la pared oscura de la tienda y no se leía nada.
+
+---
+
+# El ritmo: lo que JP corrigió el 11 de diciembre de 2026
+
+> Estas tres reglas llegaron en la rama de los shorts 2D y mandan sobre cualquier número de ritmo
+> anterior. La primera es dura: `script_check.py` y `ritmo_check.py` la hacen cumplir y no dejan
+> generar voz si no se cumple.
+
+## NINGUNA escena baja de 7 segundos (JP, 11 dic 2026 — regla dura)
+
+*"Cada escena a fuerzas debe durar al menos 7 segundos. Cambias muy rápido de escena y es muy
+difícil seguirte la pista visualmente. No me podía ni detener a ver las escenas de qué eran."*
+
+Medido en el short del 11 dic: **7 de 9 escenas bajaban de 7 s**, la más corta era de **3.5 s** y el
+promedio **5.3 s**. El video entero iba a **174 palabras/min**, con escenas sueltas a **239**.
+
+- **Mínimo 7 segundos por escena, sin excepción.** A 150 palabras/min eso son **~18 palabras
+  habladas**: una frase entera con su respiración. Una escena con menos de 18 palabras no es una
+  escena, es un parpadeo: fúndela con la de al lado.
+- **Máximo 190 palabras/min dentro de una escena** (subió de 165 el mismo 11 dic 2026: ver
+  abajo). La voz **nunca** se frena con `atempo` para cumplir un número.
+- Lo revisa `python3 scripts/ritmo_check.py videos/<id>`, y `script_check.py` ya lo corre solo:
+  **no deja generar voz** si una escena baja de 7 s, va a más de 165 pal/min o no tiene visual.
+- **Una escena larga sigue sin ser mala por larga** (regla del 29 nov): lo que la mata es que no pase
+  nada dentro. 7 s con la columna creciendo retienen mejor que dos cortes a láminas fijas.
+
+**Esto corrige lo que yo había concluido el 20 nov 2026.** Aquel día medí tres shorts de referencia
+que le gustaron a JP (190, 177 y 197 palabras/min), deduje que nuestras 145 se quedaban cortas y
+aceleré. La conclusión estaba mal, y el error fue comparar peras con manzanas: **esos shorts van
+rápido de voz pero cortan poquísimo** — la imagen se queda quieta mientras la voz corre. El nuestro
+corría la voz *y* cortaba nueve veces. Lo que agota no son las palabras por minuto: es
+**palabras por minuto × cortes de escena**. Queda zanjada la nota de "pendiente de calibrar con el
+oído de JP": ya lo oyó, y la respuesta fue más despacio.
+## Lo que cansa son los CORTES, no las palabras por minuto (JP, 11 dic 2026)
+
+JP corrigió en las dos direcciones el mismo día, y las dos juntas son la regla:
+1. *"Va sumamente rápido, demasiada información en tan poco tiempo"* — con escenas de 3.5 s.
+2. Bajé la voz a 143 palabras/min alentándola con `atempo 0.84`: *"ahora va demasiado lento,
+   incluyendo la voz"*.
+
+**El error fue mío, no del guion: traté un ritmo hablado como si fuera la regla.** La regla que
+JP dio es el **mínimo de 7 segundos por escena**; las 150 palabras/min me las inventé yo para
+cumplirla, y la forma de cumplirlas —frenar a Francisco un 16%— suena a grabación trabada.
+- **El espacio lo dan los cortes, no el narrador.** Voz a su velocidad natural (`--wpm 200`,
+  o sea tempo ≈ 1.0) y el aire va **entre escenas** (`voz3d.py --aire 1.5`).
+- El tope por escena sube a **190 palabras/min**, que es donde van los tres shorts de referencia
+  que le gustan (190, 177 y 197) — y van así porque **cortan poquísimo**. Con escenas de 7 s o
+  más, 190 se sigue sin esfuerzo.
+- Medido en la versión buena: **70 s, 166 palabras/min, 8 escenas de 7.2 a 10.5 s.**
+## El ritmo se fija con la voz REAL, no con el estimado (11 dic 2026)
+
+El short v2 pasó `ritmo_check.py` sobre el storyboard a 150 palabras/min y, con la voz ya
+pagada, salió a **200**: ninguna escena cumplía la regla de JP. El estimado de 150 es una
+suposición; **Francisco lee a ~200 palabras/min de fábrica**, y eso no lo arregla el guion.
+- `process_voice.py --wpm 150` deja de apuntar a una duración y apunta a un **ritmo hablado**:
+  calcula el tempo que hace falta (puede ser menor que 1, o sea alentar la voz).
+- Alentar sola la voz pide `atempo 0.79`, que suena a grabación frenada. El reparto bueno es
+  **tempo ~0.84 más aire en los cortes**: `--wpm 170` y luego `voz3d.py <carpeta> --aire 1.6`.
+- `voz3d.py` ya no es solo de historias 3D: sin `story.js` lee los `say` del storyboard y mete
+  el silencio **en el corte de escena**, no donde la voz respiró, que es la diferencia entre
+  escenas parejas y tres escenas atropelladas. Reescribe `whisper.json` con los tiempos corridos
+  porque `build_timeline.py` los usa.
+- **Y el orden importa:** `ritmo_check.py --real` después de `build_timeline.py`. El visto bueno
+  sobre el storyboard no vale; el que cuenta es el de la voz que va a salir en el video.

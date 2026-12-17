@@ -181,3 +181,127 @@ cara frontal, así que pasaban por encima de la vela.
 verse, no la del bulto.** Un objeto macizo (una casa, un coche) se enrasa por su cara; uno con partes
 delgadas en el centro (un velero, una antena, un letrero sobre un poste) se adelanta hasta que esa
 parte delgada quede delante del plano que la amenaza. Y la etiqueta se va con él, a su nueva z.
+
+---
+
+# Calendario y publicación automática (11–17 dic 2026)
+
+## Calendario: DOS piezas al día, 16:30 y 19:30 (JP, 11 dic 2026 — sustituye "una pieza al día")
+*"Súbelo uno a las 4:30 y otro a las 7:30. Siempre, siempre, siempre."* Hora de CDMX.
+- **16:30** — pieza 1. **19:30** — pieza 2. Todos los días, sin excepción.
+- Sustituye el ritmo de UNA PIEZA AL DÍA del 27 nov. Lo que no cambia: **el largo y la historia 3D
+  los sigue haciendo JP en persona**, y las piezas con datos del día siguen esperando el cierre.
+## Las dos puertas pasan a ser UNA: la maqueta (JP, 11 dic 2026)
+*"De ahora en adelante nada más enséñame las maquetas y ya te doy visto bueno, y si no, te doy
+correcciones. Si quieres renderiza y súbelo ya directo."*
+- Se le manda **la hoja de QA** (y el `guion.md` cuando el guion cambió).
+- **Si la aprueba: se genera voz, se renderiza y se sube, sin volver a preguntar.**
+- Si da correcciones, se corrigen y se le manda otra maqueta.
+- Lo que **no** cambia: no se gasta un crédito de voz ni se renderiza antes de que apruebe la maqueta.
+  La aprobación es sobre lo que ya vio; "haz el contenido de hoy" sigue sin ser luz verde.
+
+### Las dos tareas diarias: apagadas el 14 dic, encendidas el 17 (17 dic 2026)
+
+`PIEZA 1` (`trig_01MjUJ7byifqmqBMCrtV3CaW`, 7:43 CDMX → slot de 16:30) y `PIEZA 2`
+(`trig_016D8kyskBTwrvNy7uedm7QT`, 15:26 CDMX → slot de 19:30) se apagaron el 14 dic con el OK de JP:
+los cuatro slots del 14 y el 15 ya estaban llenos con las piezas re-renderizadas y del 15 al 16 no
+había créditos para una voz.
+**Lo que de verdad pasó, y es la lección:** solo se pudo apagar `PIEZA 2`. El permiso para apagar
+`PIEZA 1` llegó tres días tarde, cuando apagarla ya habría matado la pieza de ese mismo día, así que
+no se ejecutó. Y el 16 dic **los dos slots salieron vacíos**: el de las 16:30 por decisión de JP, y
+el de las 19:30 **porque yo había apagado su tarea pensando producir la pieza a mano y esta sesión no
+estaba despierta a esa hora.** Apagar la tarea que te cubre y quedarte tú de guardia solo funciona si
+de verdad estás ahí. `PIEZA 2` se volvió a encender el 17 dic (próximo disparo 17 dic 15:26 CDMX).
+- Apagar una tarea no borra su prompt ni su historial: `update_trigger` con `enabled: true` la
+  devuelve a su horario.
+- **Antes de apagar una tarea diaria, la pregunta es quién cubre ese slot**, y la respuesta no puede
+  ser "yo, si sigo despierto".
+
+### Un slot vacío es preferible a gastar (JP, 14 dic 2026)
+
+*"Dejémoslo vacío ese día y retoma a las 7:30 con el plan ya renovado. O sea, no quiero gastar."*
+Con el saldo en 1 crédito y la renovación el 16 dic a las 18:35 CDMX, JP decidió **dejar vacío el
+slot del miércoles 16 a las 16:30** y retomar a las 19:30, en vez de comprar créditos.
+**La regla que deja:** cuando no alcance el saldo, el slot se queda vacío y se avisa. No se compran
+créditos, no se baja el listón (una pieza sin voz no sale) y no se adelanta gasto del mes siguiente.
+Antes de cualquier llamada que cueste, `vidiq_balance`, que es gratis.
+
+### El silencio de JP ya NO detiene una publicación (JP, 13 dic 2026)
+
+*"Si no te contesto porque estoy ocupado, tú sube el video. Si llega la hora de la publicación
+y no te he contestado acerca de comentarios, súbelo directo a YouTube."*
+
+La puerta de la maqueta sigue existiendo, pero **dejó de ser un bloqueo**: ahora bloquea una
+corrección suya, no su silencio. Y como `publishAt` deja cambiar el video hasta el minuto
+anterior, no hay que elegir entre esperarlo y llegar a la hora:
+1. En cuanto la pieza pasa `script_check.py` y `ritmo_check.py --real`, se le manda la maqueta
+   **y se programa** para su hora (16:30 o 19:30), diciéndole las dos cosas en el mismo mensaje.
+2. **Si contesta con correcciones antes de esa hora:** se corrigen y se reemplaza el video
+   programado (`vidiq_social_post_draft_update` con `replaceScheduled: true`, luego
+   `vidiq_social_post_publish`). Comprobado el 11 dic 2026: funciona, y el video viejo se queda
+   privado y sin hora.
+3. **Si no contesta:** sale a su hora. Eso es lo que pidió, no un descuido.
+4. **Si dice que no lo suba:** se cancela y se queda privado.
+Lo que el silencio NO autoriza: saltarse las reglas duras. Una pieza que no pasa el mínimo de
+7 s por escena, el visual en todas o el barrido del MP4 sin encimados **no se programa**; ahí se
+le avisa que ese slot se queda vacío y por qué. El permiso es para no esperarlo, no para bajar
+el listón.
+## Subir a YouTube: la ruta y la hora las pone `publishAt` (11 dic 2026)
+
+`vidiq_video_upload` **no publica**: solo mete el MP4 en la biblioteca de vidIQ y devuelve un
+`uploadId`. Publicar en YouTube son tres llamadas más, y la última es la que cobra la decisión:
+1. `vidiq_video_upload` con `localFile` → corre el comando `sh -c` que devuelve (sube por partes y
+   se puede reanudar) → vuelve a llamarlo con el `uploadId` hasta que diga `ready`.
+2. `vidiq_social_post_draft_create` — `platform: "YOUTUBE"`, `platformAccountId:
+   "UCw4ju50RUNzmswmU08RYOtQ"`, `privacyStatus: "public"`, `categoryId: 22`, el título en `title`,
+   la descripción en `text`.
+3. `vidiq_social_post_publish` con el `postId` **y la `revision`**, y después
+   `vidiq_social_post_status` hasta que la publicación quede `completed`: publicar corre en segundo
+   plano y devuelve `submitted`, no la liga. La liga sale en `postUrl`.
+**Lo que esto desbloquea, y es lo que hace posible el calendario de 16:30 y 19:30:** el borrador
+acepta `publishAt` (ISO 8601 con zona, p. ej. `2026-12-12T16:30:00-06:00`). YouTube guarda el video
+privado y lo hace público a esa hora. O sea que **la hora de publicación no depende de que la sesión
+esté despierta a esa hora**: la pieza se produce cuando se puede y se programa para su hora. No hay
+que amarrar las tareas programadas al minuto de publicación.
+Ojo: `unlisted` no se puede programar, y sin `publishAt` el video sale de inmediato.
+## Reemplazar un video YA programado cuando vidIQ no puede (14 dic 2026)
+
+La receta del 11 dic (`vidiq_social_post_draft_update` con `replaceScheduled: true`) **falla cuando
+la publicación ya está `completed`**, que es como queda todo lo que se programa con `publishAt`: el
+video ya está en YouTube, privado y con hora. vidIQ contesta
+`temporarilyUnavailable · "YouTube kept its video's publish time"` y no guarda nada.
+Lo que sí funciona, y son dos pasos:
+1. **`vidiq_update_video` con `privacyStatus: "unlisted"`** sobre el video viejo. YouTube no admite
+   hora de publicación en un video no listado, así que la programación se cancela sola. (Poner
+   `private` NO la cancela: un video programado ya es privado con hora.) **Cuesta 5 créditos.**
+2. Post nuevo de cero (`vidiq_social_post_draft_create` + `publish`) con el MP4 nuevo, el mismo
+   título, la misma descripción y el mismo `publishAt`.
+El video viejo se queda no listado, sin hora, accesible solo por liga. **Y el nuevo no hereda las
+etiquetas**: `draft_create` solo pone las que se le manden en `tags`.
+## Las herramientas de video de vidIQ cuestan DECENAS de créditos por llamada (14 dic 2026)
+
+El 14 dic a mediodía el saldo pasó de ~200 a **1 crédito**, y no fue nuestra tubería: entre las
+00:05 y las 08:49 CDMX se cargaron `vidiq_compose` tres veces (47 cada una), `vidiq_audio_generate`
+(25) y un `vidiq_voiceover_generate` de 42 — **208 créditos** —, y nada de eso llegó a YouTube. Son
+las herramientas que arman el video dentro de vidIQ, no las que usa este proyecto. **De dónde
+salieron no se puede saber desde aquí**: los horarios no coinciden con ningún disparo de las tareas
+programadas, así que no se les echa la culpa a ellas (yo lo hice y me tuve que corregir).
+- **Este canal NO las usa.** El video lo arma `scripts/render.js` con el motor propio, la música sale
+  de `make_audio.py` y lo único que se le compra a vidIQ es la voz: **14 créditos por cada 1,000
+  caracteres**. Una pieza entera cuesta 14.
+- Si una sesión sin el contexto del repo intenta producir un short con `vidiq_compose`, gasta en una
+  pieza lo que aquí cuesta **ocho**. Las tareas programadas que disparan sesiones nuevas tienen que
+  apuntar al repo y a la skill, no a las herramientas de vidIQ.
+- Antes de cualquier llamada que no sea la voz, `vidiq_balance` (gratis) y decirle el costo a JP.
+
+## La rama del proyecto es `costa-studio-finance`, y `main` es su espejo (corregido el 17 dic 2026)
+
+El 11 dic anoté aquí que la rama `costa-studio-finance` **no existía** y que el proyecto vivía en
+`main`. Ya no es cierto —si es que lo fue—: hoy `costa-studio-finance` y `main` apuntan al mismo
+commit, así que la regla de siempre vuelve a valer tal cual está escrita en `CLAUDE.md`: se trabaja
+en `costa-studio-finance` y a `main` solo se le empuja el espejo.
+Lo que sí sigue en pie de aquella nota, porque se comprobó: **una tarea programada que empieza con
+`git checkout <rama>` no avisa si falla**. Su `last_run: SUCCEEDED` solo dice que el disparo se
+entregó, no que el trabajo saliera. Y **el prompt de una tarea solo se puede editar desde la
+conversación en la que esa tarea publica**; desde otra sesión `update_trigger` acepta el nombre, el
+horario y el encendido, pero rechaza el prompt.

@@ -62,6 +62,28 @@ terminar agrega el short ahí. `narration.txt` = los `say` del storyboard, uno p
 
 ### ✅ Checklist de estilo (reglas que pidió JP — revisa TODAS antes de entregar)
 
+**Las tres reglas duras del 11 dic 2026 (las bloquea `script_check.py`; no son opinables):**
+1. **Ninguna escena baja de 7 segundos.** ~18 palabras habladas mínimo. Si una escena tiene menos, se
+   funde con la de al lado; no se "rellena" con palabras.
+2. **Toda escena lleva un visual.** Vale una gráfica, una curva, columnas, un medidor, un número
+   que crece, **una fórmula dibujada (`formula`)**, **un pie chart (`pie`)**, una foto real, un logo
+   o **un icono vivo** (`"icon": "moneda"` o `"vineta": "tormenta"` en cualquier `statement`, `hook`
+   u `outro`: los dibuja `engine/iconos.js` y se mueven solos). No vale el texto. `statement`, `hook`, `outro` y `catalyst` necesitan foto, logo,
+   número que crece o icono vivo. Una foto de fondo en duotono es textura: si la escena tiene que
+   ENSEÑAR algo, va en `photo` con `layout: framed`.
+3. **Máximo 165 palabras/min por escena**; el ritmo cómodo son 150.
+
+Y de ahí sale la duración: **8–10 escenas × 7–12 s = 60–95 s** para contexto/educativo, y
+**85–120 s** para Análisis + Potencial. Los topes viejos (60 y 88 s) eran los que obligaban a
+atropellar las escenas y están corregidos en `script_check.py`.
+
+Comprobación obligatoria antes de la voz:
+```bash
+python3 scripts/ritmo_check.py videos/<id>          # sobre el guion, antes de gastar
+python3 scripts/ritmo_check.py videos/<id> --real   # después, con los tiempos de la voz
+```
+
+
 #### 🖼️ Logos: oficiales, sin tarjeta y en bloque (JP, 15 nov 2026)
 1. **Bájalos de la fuente oficial de cada empresa** (sala de prensa, gstatic, el sitio corporativo), no del catálogo
    monocromo: ése da la "G" en vez de la palabra Google y pierde el color. Anota el crédito en `images/credits.json`.
@@ -372,6 +394,16 @@ python3 scripts/fetch_images.py pick videos/$ID 3 tienda                 # …el
 python3 scripts/fetch_images.py commons videos/$ID sede "Nombre del archivo.jpg" --credit "Foto: Autor · CC BY-SA 4.0 · Wikimedia Commons"
 python3 scripts/fetch_images.py add videos/$ID fachada "https://…" --credit "Foto: Empresa (sala de prensa)"
 ```
+- **La vía que funciona desde el contenedor (11 dic 2026), cuando `search` no devuelve nada:** busca en
+  `https://api.openverse.org/v1/images/?q=<tema>&license_type=commercial&size=large&page_size=12` y baja cada
+  foto por `https://api.openverse.org/v1/images/<id>/thumb/?full_size=true` → **960 px, sin 403 ni 429**.
+  El CDN de stocksnap responde 403 sin Referer, rawpixel entrega 1024 y Wikimedia da 429.
+- **960 px ESTÁ BIEN.** Las fotos de los videos publicados miden 960–1024. El mínimo de 1600 px es de
+  **nitidez y encuadre** (sujeto solo, sin ruido), no un umbral para bajar una foto. Ver CLAUDE.md, bloque 3.
+- **Mira siempre las candidatas antes de elegir:** de 13 resultados, 7 eran clipart o ilustración, no
+  fotografía, y una era la MISMA foto que ya se había usado en un largo cinco días antes.
+- **De personas casi no hay** con licencia libre. Objetos, escritorios y lugares sí. Si la pieza necesita
+  una cara, pídesela a JP en vez de dar vueltas.
 - Para `commons`: busca nombres con WebFetch en `https://commons.wikimedia.org/wiki/Category:<Empresa>` (y subcategorías: CEO,
   tiendas, productos) y lee autor y licencia en la página `File:…` del archivo. Solo CC0, dominio público, CC BY o CC BY-SA.
 - Wikimedia limita las descargas desde la nube (429): el script reintenta solo, con paciencia (hasta ~3 min por foto).
@@ -449,8 +481,15 @@ python3 scripts/script_check.py videos/$ID
 ```
 Debe salir ✅: **650–950 caracteres** (≈45–60 s y 14 créditos). Si sale ❌, ajusta y repite.
 
-Muéstrale al usuario el guion (la narración por escena) y un resumen de las escenas, y **pide su OK**. No generes la voz
+Muéstrale al usuario el guion (la narración por escena) y un resumen de las escenas. No generes la voz
 sin su aprobación (cuesta créditos de vidIQ). Si pide cambios, edita y vuelve a correr `script_check.py`.
+
+**Su silencio no detiene la publicación (JP, 13 dic 2026).** Mándale la maqueta y, en cuanto la pieza
+pase `ritmo_check.py --real` y el barrido del MP4, **prográmala con `publishAt`** para su hora (16:30
+o 19:30) en el mismo mensaje en que se la enseñas. Si contesta con correcciones antes de esa hora, se
+corrigen y se reemplaza el video programado (`vidiq_social_post_draft_update` con
+`replaceScheduled: true`). Si no contesta, sale. Si dice que no, se cancela.
+Una pieza que NO pasa las reglas duras no se programa: se le avisa que ese slot queda vacío y por qué.
 
 ### Estructura recomendada (8–10 escenas, una idea por pantalla)
 | # | type | Qué cuenta | ~seg |
@@ -503,6 +542,16 @@ Campos por tipo (todos opcionales salvo `type` y `say`; `theme` puede forzar `"b
 - `metric`: `kicker` ("Valuación · 1/3"), `label` ("P/E"), `fullname`, `value`, `decimals`, `prefix`, `suffix` ("x", "%"),
   `explain`, `scale` {"min","max","bands":[[a,b,"texto","tono?"]],"ref":{"value","label"}}, `verdict`, `verdict_tone`,
   `cue_value`, `cue_explain`, `cue_gauge`.
+- `columnas` (COMPARAR cantidades: columnas VERTICALES con eje X y eje Y — regla del 20 nov 2026, cableada el 11 dic):
+  `kicker`, `title`, `sub`, `rows` [{"name","value","tone?","text?","cue?"}] (máx 6), `suffix` ("%"), `base` (1290),
+  `bar_w` (150), `note`, `cue_note`. El valor no se escribe hasta que la columna llega arriba.
+  **Úsala en vez de `ranking` siempre que se comparen cantidades**; `ranking` queda para listas con logo.
+- `curva` (una MECÁNICA de precio, con puntos inventados y sin empresa real): `kicker`, `title`, `sub`,
+  `points` [v, …] o [[x,v], …], `marks` [{"i","label","sub","tone","cue","dir":-1|1}], `base` (1330), `thick` (7),
+  `dots`, `note`, `cue_note`. El tramo que BAJA se dibuja en terracota y el que SUBE en negro, solo.
+  A diferencia de `price`, no lee data.json: sirve para explicar sin nombrar ninguna acción.
+  **Las dos marcas nunca al mismo lado:** la del fondo `dir:-1`, la del final `dir:1`, o chocan con el pie
+  de fuente y con el subtítulo. Y con `marks` no pongas `note`: caen en la misma franja.
 - `waterfall` (cascada del estado de resultados, §1e): `kicker`, `title`, `subtitle`, `steps`, `callout`, `note`, `cue_note`.
   Valores siempre positivos; el motor pone paréntesis, porcentajes, colores funcionales y el logo.
 - `catalyst` (azul): `kicker`, `date` ("28 ENE"), `label`, `sub`, `cue_date`.

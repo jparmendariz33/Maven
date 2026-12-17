@@ -60,8 +60,8 @@ def main(d, credits=None):
     total = sum(L) + 2 * (n - 1)
     print(f'{total} caracteres para la voz · {len(chunks)} piezas · {units} bloques = {units * 14} créditos')
     for c in chunks: print(f"  pieza {c['n']}: {c['chars']} caracteres ({math.ceil(c['chars'] / 1000) * 14} créditos)")
-    if credits is not None and units * 28 > int(credits):
-        falta = total - (int(credits) // 28) * 1000
+    if credits is not None and units * 14 > int(credits):
+        falta = total - (int(credits) // 14) * 1000
         print(f'⚠️  No alcanzan {credits} créditos: recorta al menos ~{falta} caracteres (o espera la renovación).')
 
 

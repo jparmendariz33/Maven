@@ -151,6 +151,7 @@ def main(vdir, MUS=None, OLA='capitulo', PLUCKS=2):
         i = int(t * SR); j = min(n, i + len(sig))
         if 0 <= i < n: buf[i:j] += sig[:j - i] * g
 
+    STORY0 = tl.get('format') == 'story'
     cues = []
     def collect(o):
         if isinstance(o, dict):
@@ -189,6 +190,46 @@ def main(vdir, MUS=None, OLA='capitulo', PLUCKS=2):
         if s['type'] == 'metric' and 'cue_gauge' in s:
             for k in range(8): add(fx, tick(.1), s['cue_gauge'] + .5 + k * .16)
         if s['type'] == 'catalyst': add(fx, thud(.5), s.get('cue_date', s['t0'] + .5))
+    # ---- EFECTOS DISEÑADOS EN SHORTS Y LARGOS (14 dic 2026) ----
+    # Hasta hoy un short llevaba la cama, dos plucks por escena y NADA más: la librería de 11
+    # efectos existía desde noviembre y aparecía en 0 de los 24 storyboards. El efecto se gana su
+    # lugar cuando algo golpea, cae, crece o aparece de golpe (regla del 20 nov), así que se derivan
+    # de lo que la escena DIBUJA: la columna que crece, la zona que cae, el pastel que se barre.
+    # Topes de la casa, respetados aquí: 6-8 en toda la pieza, ninguno repetido dos veces seguidas,
+    # y nada más cerca de 2.2 s del anterior. Una escena puede traer los suyos a mano:
+    #   "sfx": [[0.35, "coins", 0.7]]   ← fracción de la escena (0..1), como en las historias 3D
+    if not STORY0:
+        ev = []
+        def pon(tt, nombre, g=1.0):
+            if isinstance(tt, (int, float)) and nombre in SFX: ev.append((float(tt), nombre, g))
+        for s_ in tl['scenes']:
+            t0_, t1_, ty = s_['t0'], s_['t1'], s_.get('type')
+            if s_.get('sfx'):
+                for e_ in s_['sfx']: pon(t0_ + e_[0] * (t1_ - t0_), e_[1], e_[2] if len(e_) > 2 else 1.0)
+                continue
+            if ty == 'columnas':
+                for r in (s_.get('rows') or [])[:2]:
+                    pon(r.get('cue'), 'rise' if r.get('tone') == 'up' else 'fall', .62)
+            elif ty == 'escalera':
+                for p_ in (s_.get('pasos') or [])[:3]: pon(p_.get('cue'), 'coins', .55)
+            elif ty == 'curva':
+                for z in (s_.get('zones') or []):
+                    pon(z.get('cue'), 'fall' if z.get('tone') == 'down' else 'rise', .62)
+                for m_ in (s_.get('marks') or [])[:1]:
+                    pon(m_.get('cue'), 'fall' if m_.get('tone') == 'down' else 'rise', .55)
+            elif ty == 'pie': pon(s_.get('cue_pie'), 'shine', .5)
+            elif ty == 'formula': pon(s_.get('cue_result', s_.get('cue_example')), 'shine', .5)
+            elif ty in ('statement', 'photo') and (s_.get('icon') or s_.get('vineta')):
+                pon(t0_ + .45, 'pop', .45)
+        ev.sort(key=lambda e: e[0])
+        puestos = []
+        for tt, nombre, g in ev:
+            if puestos and (tt - puestos[-1][0] < 2.2 or nombre == puestos[-1][1]): continue
+            puestos.append((tt, nombre, g))
+            if len(puestos) >= 8: break
+        for tt, nombre, g in puestos: add(fx, SFX[nombre](g, 0), tt)
+        if puestos: print(f'  efectos: {len(puestos)} de tope 8 · ' + ', '.join(f'{n_}@{t_:.0f}s' for t_, n_, _ in puestos))
+        else: print('  efectos: 0 — ninguna escena declara una acción que suene (revisa el storyboard)')
     # historias 3D: efectos por acción que declara cada escena (build/sfx.json lo escribe engine3d/render3d.js)
     sp = os.path.join(vdir, 'build', 'sfx.json'); STORY = tl.get('format') == 'story'
     if os.path.exists(sp):

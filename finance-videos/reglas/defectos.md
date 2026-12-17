@@ -431,3 +431,95 @@ siete grupos de este ciclo, **tres eran reglas mal puestas**: la caja medida sin
 con el muestreo, y la regla de «un solo fondo» aplicada a títulos que JP había dejado sin placa.
 Arreglar el video para callarlas lo habría empeorado. Y arreglar la primera destapó un defecto real
 que estaba escondido debajo: el pie de la cifra caía encima del protagonista.
+
+---
+
+# Diciembre 2026 — los defectos del motor 2D
+
+> Todos verificados **sobre los cuadros del MP4**, no sobre `qa.jpg`: varios de ellos no se veían
+> en la hoja de QA.
+
+## Cada palabra y cada número necesitan su espacio medido (JP, 11 dic 2026)
+
+*"Hay muchos números y muchas palabras que se transponen con otras. Cada palabra o cada número o
+cada objeto debe tener su espacio y estar muy bien medido."*
+
+La regla de la maquetación ya decía que nada se encima, y aun así el short del 11 dic salió con esto
+—todo verificado sobre los cuadros del MP4, no sobre el storyboard—:
+- **El contador de `metric` se dibuja DETRÁS del subtítulo.** El "900%" gigante en gris claro quedó
+  tapado por el párrafo y en pantalla se lee **"0%"**. Un número grande y un bloque de texto no
+  pueden compartir la misma banda vertical.
+- **Una píldora de subtítulo fantasma** quedó medio borrada encima del medidor de bandas, que no
+  llegó a verse.
+- **La columna de "dos tercios" se quedó sin su 200%.** El valor solo se escribe cuando la columna
+  llega arriba (`k > .9`) y la escena cortaba antes: dos columnas rotuladas y una muda. Es el mismo
+  defecto que las escenas cortas, visto desde la gráfica.
+- **Las etiquetas del eje X salieron en tres tamaños distintos** y apretadas, pese a la regla de que
+  un nombre se mide contra el más largo de la lámina.
+- **`Cae un tercio, sube 50%`** partió en dos líneas dejando el "50%" solo, en otra tipografía y otro
+  color: se lee como dos frases.
+- **El outro amontona cinco bloques**: la pregunta, el handle, la firma, la ficha de datos, el aviso
+  legal y el crédito de foto, con JP en 3D encima.
+**La regla operativa: una lámina lleva UN protagonista.** Si hay un número grande, el texto se aparta
+de su banda; si hay gráfica, el rótulo vive arriba y no la invade; el crédito de foto, el aviso legal
+y la firma no comparten esquina con nada. Y se comprueba **en los cuadros del MP4**, uno por escena,
+no en `qa.jpg`.
+## El mínimo de 1600 px es de NITIDEZ, no una aduana de descarga (11 dic 2026)
+
+JP preguntó por qué un short llevaba una sola foto repetida cuando los anteriores llevaban
+varias. Fui a verlos: **las fotos de Black Friday, Cuervo, TTWO y los dos largos miden 960 y
+1024 px**, de stocksnap y rawpixel. Yo había convertido la regla de los ≥1600 px en una
+condición para *bajar* una foto, y con ese filtro rechacé todos los resultados — incluidas
+las fotos exactas que el canal ya usaba. **Ningún video anterior habría pasado ese filtro.**
+- La regla de JP (11 nov 2026) habla de **nitidez y encuadre limpio**: sujeto solo, sin ruido
+  de fondo, nada de fotos de calle cargadas. No es un umbral de descarga.
+- Una foto de 960 px llena un lienzo de 1080 de ancho. Para duotono y fondo, sobra.
+- **La vía que funciona desde este contenedor:**
+  `https://api.openverse.org/v1/images/<id>/thumb/?full_size=true` → 960 px, sin 403 ni 429.
+  El CDN de stocksnap responde 403 sin Referer, rawpixel entrega 1024, y Wikimedia da 429.
+- Es la lección del 6 dic otra vez: **di por imposible algo que solo estaba mal filtrado por mí.**
+  Antes de decirle a JP que algo no se puede, mira si los videos anteriores ya lo hacían.
+## No hay fotografía de PERSONAS con licencia libre (11 dic 2026)
+JP pidió "fotos de gente desesperada". Seis búsquedas en Openverse con licencia comercial
+devolvieron **un solo resultado, irrelevante**. Objetos, escritorios, calculadoras y lugares sí
+hay; personas con cara y emoción, prácticamente no. Y de 13 candidatas, **7 eran clipart o
+ilustración**, no fotografía. Si una pieza necesita una persona, se la pedimos a JP.
+## El duotono solo funciona sobre fondo OSCURO (11 dic 2026)
+`bg_image` sin `bg_full` pinta la foto en escala de grises teñida con el color del tema. Sobre
+`blue` o `negro` da textura. **Sobre `sand` el velo es arena al 87% encima de una foto clara: queda
+una mancha beige**, más fea que la lámina limpia. Regla: las fotos en duotono van en las láminas
+oscuras; las de arena van limpias.
+## Una foto horizontal de fondo en un vertical es TEXTURA, no imagen (11 dic 2026)
+Las fotos de banco son 3:2 (relación 1.5) y el lienzo del short es 0.56. Puestas de fondo, `cover`
+recorta **el 73% del ancho**: una cartera vacía deja de leerse como cartera y queda como cuero. Sirve
+para romper un fondo plano, no para "enseñar" algo. Si la foto tiene que **decir** algo, va en una
+escena `photo` con `layout: framed` o `card`, que es lo que hacían los videos que gustaron.
+## El medidor de `metric` estaba dibujado para fondo CLARO (11 dic 2026)
+La aguja, su marcador y la línea de referencia iban en `B.negro` y las etiquetas de banda en gris:
+sobre una lámina `negro` o `blue` **desaparecían**. Ahora se adaptan al fondo y la barra de bandas
+subió de 20 a 28 px. Otro caso de "una regla solo existe donde está cableada".
+Y el **`verdict` no puede repetir la etiqueta de su propia banda**: sale el mismo texto dos veces,
+encimado. Si la banda ya dice "Casi imposible", el veredicto sobra.
+## Las barras de `ranking` estaban topadas a 250 px (11 dic 2026)
+De los 1080 del lienzo. Comparando 25% contra 400%, la fila chica quedaba en una rayita y la lámina
+se veía vacía. Ahora acepta `bar_x` / `bar_w` opcionales; sin ellos nada cambia.
+## JP en 3D y el crédito de la foto pelean por la misma esquina (11 dic 2026)
+El crédito va **abajo a la izquierda en todas las escenas**. Poner a JP en `bl` lo tapa. En cualquier
+escena con foto, JP va en `br`.
+
+---
+
+# 4. Audio: voz, aire y música
+## Un ancla no puede depender de la conversión de números (11 dic 2026)
+Puse `cue_value: "noventa"` para un `say` que dice "90%". `tts_prep.py` lo convierte antes de mandarlo
+a la voz, así que whisper sí oye "noventa"… pero `build_timeline.py` resuelve los cues contra los
+tiempos que tenga, y con el teleprompter el ancla no aparece: `⚠️ cue no encontrado`. **Elige una
+palabra que exista igual escrita y hablada** ("necesita"), y revisa siempre esa línea de avisos.
+
+---
+
+# 6. El proyecto: estructura y reglas base
+## El contenedor nuevo no trae `faster_whisper` (11 dic 2026)
+`process_voice.py` truena con `ModuleNotFoundError` **después** de haber gastado la voz. Se instala
+con `pip install faster_whisper` (trae ctranslate2, av y tokenizers; ~1 min). Conviene dejarlo en el
+script de arranque del entorno para no descubrirlo con la voz ya pagada.
