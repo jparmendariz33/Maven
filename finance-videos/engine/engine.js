@@ -707,9 +707,15 @@ R.columnas = (s, t) => {
     y += 66 + (sf.lines.length - 1) * slh; }
   const rows = (s.rows || []).slice(0, 6); if (!rows.length) return;
   const base = s.base || 1290, top = Math.max(y + 140, 780);
-  const x0 = 140, x1 = 960, gw = (x1 - x0) / rows.length, bw = Math.min(s.bar_w || 150, gw * .62);
   const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
   const step = niceStep(mx / 4);                                   // eje Y: rejilla tenue rotulada
+  // El rótulo del eje Y cuelga a la IZQUIERDA del eje, así que su ancho decide dónde puede empezar la
+  // gráfica. Con valores de seis cifras ("600,000") se salía del lienzo en cuanto la cámara hacía su
+  // zoom del 4.5% y se leía "0,000" (17 dic 2026). Es la regla de que nada se ancla a una X fija si lo
+  // que cuelga de ella cambia de ancho, vista desde el otro lado.
+  let ejeW = 0;
+  for (let v = step; v <= mx * 1.02; v += step) ejeW = Math.max(ejeW, tw(fmtNum(v, 0) + (s.suffix || ''), F.b, 500, 24));
+  const x0 = Math.max(140, 104 + ejeW), x1 = 960, gw = (x1 - x0) / rows.length, bw = Math.min(s.bar_w || 150, gw * .62);
   C.save(); C.strokeStyle = dk ? rgba(B.arena, .16) : B.grid; C.lineWidth = 2;
   for (let v = step; v <= mx * 1.02; v += step) { const yy = base - v / mx * (base - top);
     C.beginPath(); C.moveTo(x0 - 28, yy); C.lineTo(x1, yy); C.stroke();
@@ -1083,7 +1089,11 @@ R.photo = (s, t) => {
     riseLines(tl, 90, 470, tlh2, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size });
     const y = 470 + tl.length * tlh2 + 10, h = 1440 - y - (s.caption ? 120 : 40), k = seg(t, s.t0 + .3, s.t0 + 1.1);
     if (im) { C.save(); rr(90, y, 900, h * ex(k), 30); C.clip(); cover(im, 90, y, 900, h, kb(s, t), fx, fy); C.restore(); }
-    if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, 900, 30) });
+    // Con JP en 3D abajo a la derecha, el pie de la tarjeta ya no tiene los 900 px de siempre: el
+    // muñeco ocupa el tercio derecho y le comía la última palabra al pie (17 dic 2026). El ancho lo
+    // decide quién más está en esa banda, no una constante.
+    const capW = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 610 : 900;
+    if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, capW, 30) });
     credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k);
   } else { // logo
     const k = seg(t, s.t0 + .15, s.t0 + .8);

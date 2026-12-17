@@ -523,3 +523,23 @@ palabra que exista igual escrita y hablada** ("necesita"), y revisa siempre esa 
 `process_voice.py` truena con `ModuleNotFoundError` **después** de haber gastado la voz. Se instala
 con `pip install faster_whisper` (trae ctranslate2, av y tokenizers; ~1 min). Conviene dejarlo en el
 script de arranque del entorno para no descubrirlo con la voz ya pagada.
+
+## El rótulo del eje Y se salía del lienzo con valores de seis cifras (17 dic 2026)
+
+En `columnas`, los números del eje Y se dibujan a la izquierda del eje, alineados a la derecha en
+`x0 - 42`, con `x0` fijo en 140. Con valores de seis cifras ("600,000") el rótulo arranca cerca de
+x = 18, y el zoom del 4.5% que la cámara de la Fase 1 hace sobre el centro del lienzo lo empuja
+fuera: en el cuadro se leía **"0,000"**. Los cuatro shorts del 14 dic se salvaron de casualidad,
+porque sus valores eran de cuatro cifras.
+- Arreglado midiendo el rótulo más ancho con `tw()` y arrancando la gráfica en
+  `x0 = max(140, 104 + anchoDelRótulo)`. La gráfica se encoge un poco y nada se sale.
+- **Es la regla de "nada cuelga de una Y fija" vista desde el otro lado:** tampoco se ancla nada a
+  una X fija si lo que cuelga de ella cambia de ancho. Y el que cambia aquí no es el texto del
+  guion: son los datos.
+
+## JP en 3D se comía la última palabra del pie de una foto (17 dic 2026)
+
+El pie de la tarjeta (`photo` con `layout: "card"`) se ajustaba a 900 px de ancho, que es el lienzo
+entero menos los márgenes. Con JP en `br` —que es donde la regla del 11 dic lo manda en cualquier
+escena con foto— el muñeco ocupa el tercio derecho de esa misma banda y le tapaba el final:
+"Lo que se lleva una comisió|n." Ahora, cuando hay anfitrión en `br`, el pie se ajusta a 610 px.
