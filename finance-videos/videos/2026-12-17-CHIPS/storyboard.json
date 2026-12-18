@@ -1,0 +1,206 @@
+{
+  "ticker": "CHIPS",
+  "fecha": "2026-12-17",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/chip.jpg",
+      "kicker": "hoy en los mercados",
+      "title": "Los chips subieron 8.65% en un día.",
+      "caption": "Arrastraron al mercado entero.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Hoy pasó algo que casi no se ve. El índice de las empresas que hacen chips subió ocho punto seis por ciento en un solo día."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "title": "Quién jaló el mercado.",
+      "sub": "Cambio del día, 17 de diciembre.",
+      "suffix": "%",
+      "unidades": 6,
+      "rows": [
+        {
+          "name": "Arm",
+          "value": 12.77,
+          "text": "+12.8%",
+          "tone": "up",
+          "cue": "ARM"
+        },
+        {
+          "name": "Nvidia",
+          "value": 11.75,
+          "text": "+11.8%",
+          "tone": "up",
+          "cue": "Nvidia"
+        },
+        {
+          "name": "AMD",
+          "value": 11.6,
+          "text": "+11.6%",
+          "tone": "up",
+          "cue": "AMD"
+        },
+        {
+          "name": "Intel",
+          "value": 9.21,
+          "text": "+9.2%",
+          "tone": "up",
+          "cue": "Intel"
+        }
+      ],
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Mira quién jaló. Arm subió casi trece por ciento. Nvidia y AMD, casi doce cada una. Intel, nueve. Todas hacen chips de inteligencia artificial."
+    },
+    {
+      "type": "curva",
+      "theme": "blue",
+      "title": "Pero venía de caer 28%.",
+      "sub": "Índice de semiconductores, desde el 20 de octubre. Hoy subió 8.65%.",
+      "points": [
+        11284,
+        11506,
+        10732,
+        10779,
+        11083,
+        11482,
+        11684,
+        11518,
+        10689,
+        10328,
+        10600,
+        10269,
+        9011,
+        9390,
+        10034,
+        9998,
+        10564,
+        10507,
+        10146,
+        9611,
+        9643,
+        9653,
+        9420,
+        8409,
+        9588,
+        8832,
+        8775,
+        9187,
+        9439,
+        9883,
+        9627,
+        10002,
+        9362,
+        8992,
+        8934,
+        9228,
+        8795,
+        9168,
+        8886,
+        8840,
+        9370,
+        10180
+      ],
+      "base": 1330,
+      "zones": [
+        {
+          "i0": 6,
+          "i1": 23,
+          "tone": "down",
+          "label": "−28%",
+          "sub": "del 28 de octubre al 20 de noviembre",
+          "cue": "cayendo"
+        }
+      ],
+      "host": {
+        "act": "camina",
+        "size": 200
+      },
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Pero aquí está el contexto que nadie te da. Ese mismo índice venía cayendo veintiocho por ciento desde octubre. Lo de hoy no fue despegar: fue recuperar."
+    },
+    {
+      "type": "statement",
+      "theme": "sand",
+      "text": "Un índice no es un promedio parejo: pesa a cada empresa por lo que vale.",
+      "emphasis": "vale",
+      "icon": "moneda",
+      "icon_tone": "accent",
+      "icon_size": 480,
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Un índice no es un promedio parejo: pesa a cada empresa por lo que vale. Por eso un puñado de nombres mueve el mercado entero."
+    },
+    {
+      "type": "columnas",
+      "theme": "blue",
+      "title": "Así cerró cada índice hoy.",
+      "suffix": "%",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "Nasdaq",
+          "value": 4.14,
+          "text": "+4.1%",
+          "tone": "up",
+          "cue": "NASDAQ"
+        },
+        {
+          "name": "S&P 500",
+          "value": 3.19,
+          "text": "+3.2%",
+          "tone": "up",
+          "cue": "grandes"
+        },
+        {
+          "name": "Dow",
+          "value": 2.21,
+          "text": "+2.2%",
+          "tone": "up",
+          "cue": "Dow"
+        },
+        {
+          "name": "BMV",
+          "value": 1.1,
+          "text": "+1.1%",
+          "tone": "up",
+          "cue": "mexicana"
+        }
+      ],
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Compara los cierres. El Nasdaq subió cuatro por ciento. El de las quinientas grandes, tres. El Dow, dos. Y la bolsa mexicana, apenas uno. Aquí no cotiza ni una fabricante de chips.",
+      "sub": "En la BMV no cotiza ninguna fabricante de chips."
+    },
+    {
+      "type": "statement",
+      "theme": "sand",
+      "text": "Lo que sube 8% en un día también baja 28% en dos meses.",
+      "emphasis": "28%",
+      "icon": "paraguas",
+      "icon_tone": "accent",
+      "icon_size": 480,
+      "source": "Yahoo Finance · cierre del 17 dic 2026",
+      "say": "Y ojo: lo que sube ocho por ciento en un día también baja veintiocho en dos meses. Mismo activo, mismo riesgo, al revés."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/oficina.jpg",
+      "bg_full": true,
+      "cue_a": "sirvió",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "Si te sirvió para entender qué movió al mercado, sígueme. Aquí explico lo que pasa con tu dinero sin que tengas que ser un experto."
+    }
+  ]
+}

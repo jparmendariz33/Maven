@@ -543,3 +543,39 @@ El pie de la tarjeta (`photo` con `layout: "card"`) se ajustaba a 900 px de anch
 entero menos los márgenes. Con JP en `br` —que es donde la regla del 11 dic lo manda en cualquier
 escena con foto— el muñeco ocupa el tercio derecho de esa misma banda y le tapaba el final:
 "Lo que se lleva una comisió|n." Ahora, cuando hay anfitrión en `br`, el pie se ajusta a 610 px.
+
+## La línea de la curva tachaba los rótulos de su propio eje (17 dic 2026)
+
+En `lineChart` la rejilla y sus rótulos se dibujaban primero y la curva encima, así que un trazo que
+pasara a la altura de un rótulo lo tachaba: en la pieza de los chips se leía `$11,000` con la línea
+negra atravesándolo. Ahora los rótulos se **apuntan** en el paso de la rejilla y se dibujan al final,
+sobre una placa del color del fondo. Un rótulo que no se lee es un rótulo que no está.
+
+## La etiqueta de una zona se salía del lienzo por la derecha (17 dic 2026)
+
+Una `zone` de dos sesiones al final de la curva centra su etiqueta casi en x=950, y la mitad del
+número quedaba fuera del cuadro ("+8.65%" se veía como "8.65"). Ahora la etiqueta se recorre lo justo
+para caber (`cl(cx, 90 + w/2, 990 - w/2)`). Misma familia que el eje de columnas del mismo día.
+
+## Con JP sentado al escritorio, el pie y el crédito se metían debajo del mueble (17 dic 2026)
+
+Los 610 px del arreglo de la mañana eran el ancho del muñeco **de pie**. Con el acto de escritorio el
+mueble empieza en x≈575, así que el carril libre de la banda de abajo termina antes. Tres cambios:
+el pie de la tarjeta y el pie de fuente se ajustan a **490 px** cuando hay anfitrión abajo, y
+`credit()` —que dibujaba a 21 px fijos— ahora también se encoge para caber. El crédito de una foto es
+obligatorio: si no se lee, la foto no se puede usar.
+
+## `emphasis` de varias palabras no resalta nada (17 dic 2026)
+
+`R.statement` compara **palabra por palabra**: `palabra.includes(emphasis)`. Una frase entera nunca
+cabe dentro de una sola palabra, así que `"emphasis": "pesa a cada empresa por lo que vale"` no
+resaltaba nada y pasaba inadvertido (la pieza de comisiones del mismo día salió así). **El `emphasis`
+es UNA palabra**, la que lleva el golpe: `"vale"`, `"28%"`.
+
+## Whisper parte los números y el subtítulo salía "8 .6 %" (17 dic 2026)
+
+La transcripción devuelve "ocho punto seis por ciento" como tres trozos: `8`, `.6`, `%`. Ahora
+`process_voice.py` pega al anterior cualquier trozo que empiece en punto, coma o `%`, con el tiempo
+final del último. Aparte, Whisper oyó **"Dow" como "DAO"**: se corrige la palabra a mano en
+`build/whisper.json`. Y conviene recordar que los `cue` se buscan en el **`say` del storyboard**, no
+en la transcripción: ponerlos como los oye Whisper es lo que falla.

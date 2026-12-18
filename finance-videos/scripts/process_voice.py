@@ -116,6 +116,15 @@ def main(vdir, wpm_meta=None, aire=None):
     model = WhisperModel(os.environ.get('WHISPER_MODEL', 'small'), device='cpu', compute_type='int8')
     segs, _ = model.transcribe(audio, language='es', word_timestamps=True)
     words = [[round(w.start, 3), round(w.end, 3), w.word.strip()] for sg in segs for w in sg.words]
+    # Whisper parte los números: "ocho punto seis por ciento" sale como "8" + ".6" + "%", y el
+    # subtítulo quedaba "subió 8 .6 %". Un trozo que empieza en punto, coma o % se pega al anterior
+    # (17 dic 2026). Solo toca el texto del subtítulo; los tiempos siguen siendo los del audio.
+    peg = []
+    for w in words:
+        if peg and w[2] and w[2][0] in '.,%' and not peg[-1][2].endswith(('.', ',')):
+            peg[-1][1] = w[1]; peg[-1][2] += w[2]
+        else: peg.append(w)
+    words = peg
     json.dump({'duration': final, 'tempo': tempo, 'words': words}, open(os.path.join(b, 'whisper.json'), 'w'), ensure_ascii=False)
     print('transcripción:', ' '.join(w[2] for w in words))
 

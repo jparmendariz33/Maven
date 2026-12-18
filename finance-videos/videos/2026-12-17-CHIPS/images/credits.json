@@ -1,0 +1,16 @@
+{
+  "images/chip.jpg": {
+    "title": "12-inch silicon wafer",
+    "credit": "Foto: Peellden · CC BY-SA 3.0 · Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg",
+    "kind": "photo"
+  },
+  "images/oficina.jpg": {
+    "title": "Top View of Man Holding Android Smartphone - Credit to http://homedust.com/",
+    "creator": "Homedust",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_url": "https://www.flickr.com/photos/159630537@N08/40924421560",
+    "provider": "Flickr"
+  }
+}

@@ -188,9 +188,12 @@ function logoNeedsCard(k, im, bgc) {
 }
 const kb = (s, t) => 1.04 + .09 * seg(t, s.t0, s.t1 + .6);           // zoom lento tipo Ken Burns
 const focus = s => s.focus || [.5, .5];
-function credit(s, key, x, y, col, al = 'left', a = .75) {
+// El crédito de una foto es obligatorio: si no se lee, la foto no se puede usar. Por eso ahora
+// cabe a la fuerza en el ancho que le toque (17 dic 2026: con JP sentado al escritorio, la línea
+// "Foto: … · CC BY-SA 3.0 · Wikimedia Commons" se metía debajo del mueble).
+function credit(s, key, x, y, col, al = 'left', a = .75, w = 900) {
   const c = s.credit || (V.credits || {})[key]; if (!c) return;
-  txt(c, x, y, { f: F.b, w: 500, s: 21, c: col, al, a });
+  txt(c, x, y, { f: F.b, w: 500, s: fit(c, F.b, 500, 21, w, 14), c: col, al, a });
 }
 
 // ---------------- fondos ----------------
@@ -515,8 +518,13 @@ function lineChart(s, t, pts, box, opt) {
   // rejilla
   C.save(); C.strokeStyle = B.grid; C.lineWidth = 2;
   const step = niceStep((hi - lo) / 4);
+  // Los rótulos del eje se APUNTAN aquí y se dibujan hasta el final, encima de la línea y sobre una
+  // placa del color del fondo. Dibujados antes, la curva les pasaba por encima y "$11,000" quedaba
+  // tachado por el trazo negro (17 dic 2026). Es la misma regla del eje de columnas: un rótulo que
+  // no se lee es un rótulo que no está.
+  const ejeY = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = py(v); C.beginPath(); C.moveTo(box.x0, y); C.lineTo(box.x1, y); C.stroke();
-    txt('$' + fmtNum(v, step < 1 ? 1 : 0), box.x0, y - 10, { f: F.b, w: 500, s: 22, c: B.gridt }); }
+    ejeY.push([('$' + fmtNum(v, step < 1 ? 1 : 0)), y]); }
   C.restore();
   // progreso con keyframes por cue
   const K = [[s.t0 + .5, 0]];
@@ -558,6 +566,12 @@ function lineChart(s, t, pts, box, opt) {
   if (t > K[0][0]) { const pulse = (t * 1.2) % 1;
     C.strokeStyle = rgba(B.azul, 1 - pulse); C.lineWidth = 3; C.beginPath(); C.arc(head[0], head[1], 12 + 22 * pulse, 0, 7); C.stroke();
     C.fillStyle = B.azul; C.beginPath(); C.arc(head[0], head[1], 12, 0, 7); C.fill(); }
+  const bgc = bgColor(themeOf(s));                                  // el eje, al final y legible
+  ejeY.forEach(([lab, y]) => {
+    const w = tw(lab, F.b, 500, 22);
+    C.save(); C.globalAlpha *= .88; C.fillStyle = bgc; C.fillRect(box.x0 - 8, y - 30, w + 16, 28); C.restore();
+    txt(lab, box.x0, y - 10, { f: F.b, w: 500, s: 22, c: B.gridt });
+  });
   return { px, py, p, vals, head, n };
 }
 function niceStep(r) { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
@@ -838,7 +852,11 @@ R.curva = (s, t) => {
     toneSegments: !zones.length, thick: s.thick || 7, dots: !!s.dots });
   zones.forEach(z => {
     const k = seg(t, z.t, z.t + .5); if (k <= 0) return;
-    const xa = G.px(z.i0), xb = G.px(z.i1), cx = (xa + xb) / 2, w = Math.max(160, xb - xa - 30), col = toneC(z.tone);
+    const xa = G.px(z.i0), xb = G.px(z.i1), w = Math.max(160, xb - xa - 30), col = toneC(z.tone);
+    // Una zona pegada al borde derecho (el salto de HOY, dos sesiones) centraba su etiqueta en x=950
+    // y la mitad del número se salía del lienzo (17 dic 2026). La etiqueta se recorre lo justo para
+    // caber: vale más leerla un poco corrida que no leerla.
+    const cx = cl((xa + xb) / 2, 90 + w / 2, 990 - w / 2);
     if (z.label) rise(z.label, cx, box.y1 - 54, k,
       { f: F.d, w: 800, s: fit(z.label, F.d, 800, 76, w, 40), al: 'center', c: col });
     if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
@@ -1092,9 +1110,11 @@ R.photo = (s, t) => {
     // Con JP en 3D abajo a la derecha, el pie de la tarjeta ya no tiene los 900 px de siempre: el
     // muñeco ocupa el tercio derecho y le comía la última palabra al pie (17 dic 2026). El ancho lo
     // decide quién más está en esa banda, no una constante.
-    const capW = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 610 : 900;
+    // 610 era el ancho del muñeco DE PIE. Con el acto de escritorio el mueble empieza en x≈575 y se
+    // comía la última palabra igual, así que el carril libre se mide por el más ancho de los actos.
+    const capW = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 490 : 900;
     if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, capW, 30) });
-    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k);
+    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k, capW);
   } else { // logo
     const k = seg(t, s.t0 + .15, s.t0 + .8);
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);
@@ -1277,7 +1297,7 @@ function drawScene(ctx, s, t) {
     // si hay personaje 3D abajo, el pie se va al lado contrario para no cruzarle encima
     const hp = isHost(s) ? ((s.host && s.host.pos) || 'br') : null;
     const fx = hp === 'bl' ? 990 : 90, fal = hp === 'bl' ? 'right' : 'left';
-    const fw = hp ? 620 : 900, ft = 'Fuente: ' + s.source;
+    const fw = hp ? 490 : 900, ft = 'Fuente: ' + s.source;
     txt(ft, fx, 1508, { f: F.b, w: 500, s: fit(ft, F.b, 500, 28, fw, 18), al: fal,
       c: dkF ? rgba(B0.arena, .62) : rgba(B0.negro, .55), a: seg(t, s.t0 + .8, s.t0 + 1.4) });
     C.restore(); }
