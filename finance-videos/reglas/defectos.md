@@ -642,3 +642,66 @@ cual (es la lección del 11 dic, la octava vuelta de la historia). La conversió
 `pace3d.py` y **no** en `voz3d.py`, así que el defecto estaba condenado a repetirse en cuanto una
 pieza llevara voz de IA. Ya está en los dos. En pantalla el `%` sigue siendo signo: solo cambia lo
 que se manda a la voz.
+
+---
+
+## Las once de JP sobre el largo de tarjetas (20 dic 2026)
+
+JP vio el MP4 terminado y mandó once observaciones. Nueve se corrigieron el mismo día; las dos que
+faltan (A2 y D) están al final. Lo importante de esta tanda es que **la queja más repetida no venía de
+ninguna escena: venía del motor.**
+
+**1 · La "ola" estaba en 40 de los 43 cortes, y 31 eran entre dos tomas del MISMO mundo.**
+JP lo describió como *"en cada cambio de escena se ve la escena de las dos partes, el de la izquierda
+y el de la derecha"* y mandó un screenshot de la montaña rusa con el sillón de la sala VIP debajo y
+una línea blanca cruzando. No era el mundo partido: era `L.tide()` (`lib.js:368`), la transición de
+ola, que durante 0.7 s **enseña las dos escenas a la vez**. `player.js` se la ponía a todo corte sin
+`trans:'cont'`, sin mirar si las dos tomas eran del mismo lugar. **Regla: la ola es un viaje, no un
+corte.** Ahora `player.js` compara `SC[i-1].world` con `SC[i].world`: mismo mundo → disolvencia de
+0.35 s; mundo distinto → ola de 0.7 s. En este largo bajó de 40 olas a 9.
+
+**2 · El aire no se reparte: se quita alentando la voz.** La locución iba a 184 ppm y el guion duraba
+277 s, así que los 86 s que faltaban para los seis minutos prometidos estaban tapados con 2.0 s de
+silencio plano entre las 43 escenas. JP: *"no se escucha tan fluida la narración"*. Repartir mejor
+esos 86 s no sirve de nada — hay que **generarlos dentro del habla**. `process_voice.py --wpm 160`
+(la regla de la casa son 150) y el aire baja a 0.8 s dentro de un mundo y 2.2 s en los nueve cambios.
+Misma duración, ritmo de conversación.
+
+**3 · Un contorno del mismo color que la tinta tapa el número.** `cifra()` en `rotulos.js` ponía
+`borde: NEGRO` fijo. Con tinta NEGRO a 128 px el contorno es `.19 × 128 = 24 px` de negro que cierra
+los huecos del 3 y de los ceros: JP vio *"el tipo de letra del $3,000 se ve muy mal"*. **El contorno
+se elige por luminancia de la tinta**, no a mano: `> .55` → NEGRO, si no → ARENA.
+
+**4 · Un ancla de rótulo fuera del encuadre no se nota hasta el render.** `w.objeto` del mercado
+estaba en y 5.2 y las tres escenas del mercado encuadran como mucho hasta y 3.8. Las **tres** gráficas
+salían cortadas por arriba, no solo la que JP señaló. **Regla: el ancla se comprueba contra el `yTop`
+de cada `encuadra()` que la usa, no contra una sola toma.**
+
+**5 · El que tapa la cámara suele ser el protagonista.** JP: *"aparece un personaje literal enfrente
+de la cámara y tapa a los personajes de atrás"*. No era un transeúnte: era el propio personaje, con
+la toma a `ancho 4.4, cz 2.6`. Un cuadro suelto lo resolvió en 40 s. **Antes de tocar a los extras,
+saca el cuadro y mira quién es.**
+
+**6 · Los traspasos, todos por medida, todos verificables sin renderizar.**
+- Aviones en z −12.3 con 1.85 de fondo contra cristal en −12.6 y parteluces en −12.38: el hueco es
+  de 0.22. Volaban dentro de la sala. Cielo a −15, aviones a −13.8.
+- Marquesina de la montaña rusa con cara inferior en `ey+2.29`: la cabeza del pasajero la atravesaba.
+  A `ey+3.5`.
+- El lector del parque con la cadera en y .46 cuando el asiento tiene su cara superior en y .85, y
+  los pies cayendo en z .39 sobre un asiento que va de z −.2 a z .6. A y .53 y z .30.
+- Los cuatro del mercado se traspasaban porque sus carriles de escape (−1.0 a −5.2) caían **entre**
+  los de paseo (−6 a −0.3), a 20 cm en el peor caso, y corrían a 3.4 m/s. Carril propio en −7.4 y
+  1.05–1.75 m/s.
+- Y eran el mismo señor cuatro veces porque a `L.actor()` solo se le pasaba `shirt`. Ahora también
+  `hairStyle`, `hair`, `skin` y `pants`. **Cuatro extras juntos son cuatro personas, no cuatro camisas.**
+
+**7 · Un error mío que conviene no repetir.** `make_audio.py` imprime `efectos: 0 — ninguna escena
+declara una acción que suene` y le dije a JP que la mezcla había perdido los 35 efectos. **Era falso.**
+Ese mensaje solo habla de la vía 2D (`if not STORY0`, que deriva efectos de `tl['scenes']`); hay un
+**segundo** bloque, en las líneas 234–241, que lee `build/sfx.json` sin condición y mete todos los
+efectos con tiempo absoluto. Se comprueba en un minuto comparando el md5 de `mix.wav` con y sin
+`sfx.json`. **Regla: antes de decirle a JP que algo se perdió, mídelo.**
+
+**Lo que quedó pendiente de esta tanda:** A2, refundir las 24 tomas seguidas del aula (*"dices nada
+más una frase y es un cambio de escena"*), y D, el ponente que no hace nada junto al pizarrón vacío.
+Las dos son el mismo trabajo y las dos siguen abiertas.
