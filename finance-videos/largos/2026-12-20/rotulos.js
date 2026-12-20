@@ -244,7 +244,16 @@ export function cifra(L, s, k, col = NEGRO, pie = null, x = null, y = null) {
   // el respaldo: un solo fondo bajo la cifra, siempre
   C.beginPath(); C.roundRect(-an / 2 - 34, -size * .86, an + 68, size * 1.12 + (pie ? 72 : 22), 20);
   C.fillStyle = 'rgba(235,230,186,.94)'; C.fill();
-  L.txt(s, 0, 0, { f: L.F.d, w: 800, s: Math.round(size), c: col, al: 'center', borde: NEGRO });
+  // EL CONTORNO VA AL REVÉS DE LA TINTA (JP, 20 dic 2026, sobre el "$3,000" del 3:50: "la cantidad
+  // de dinero, el tipo de letra se ve muy mal"). Estaba fijo en NEGRO, y esta cifra se pide en
+  // NEGRO: tinta negra con contorno negro a 128 px. El contorno es .19 del tamaño, o sea 24 px de
+  // negro alrededor de cada letra RELLENA DE NEGRO: los huecos del 3 y de los ceros se cierran y
+  // el número se empasta. Encima hay placa arena, así que el contorno oscuro no servía de nada.
+  // La regla de la casa ya lo dice: tinta clara → contorno negro; tinta oscura → contorno claro.
+  const lum = (c) => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(c);
+    if (!m) return 0; const [r, g, b] = [1, 2, 3].map(i => parseInt(m[i], 16));
+    return (.299 * r + .587 * g + .114 * b) / 255; };
+  L.txt(s, 0, 0, { f: L.F.d, w: 800, s: Math.round(size), c: col, al: 'center', borde: lum(col) > .55 ? NEGRO : ARENA });
   if (pie) L.txt(pie, 0, 52, { s: 28, c: NEGRO, al: 'center', a: .82, borde: ARENA });
   C.restore();
 }

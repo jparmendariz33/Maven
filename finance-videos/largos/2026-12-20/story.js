@@ -152,15 +152,26 @@ function salaAbierta(fab) {
     //     queda a origen + .52 - .20. A .56 se hundía en el sofá; a .80 se apoya en el cojín.
     w.per.position.set(-1.55, .62, -1.05);
     w.per.rotation.y = .10;
-    // 3 · los aviones, al fondo y dentro del ventanal
+    // 3 · EL CIELO, MÁS ATRÁS, PARA QUE QUEPAN LOS AVIONES DETRÁS DEL MARCO
+    //     (JP, 20 dic 2026: "los aviones en la parte de la sala VIP están pasando por enfrente de
+    //     los postes... tienen que verse como si estuviera en el último plano, y que no se vea
+    //     que están adentro de la sala VIP").
+    //     Medido: el avión lleva un ala de 3.3 a lo largo de z, que con escala .56 son 1.85 de
+    //     fondo. El cristal está en z -12.6 y los parteluces en -12.38: el hueco entre los dos es
+    //     de 22 centímetros y el avión mide 1.85. No cabía de ninguna manera, y por eso asomaba
+    //     dentro de la sala. La única salida es abrir el hueco, no mover el avión: el cielo se va
+    //     a -15 y se agranda para seguir llenando el ventanal desde más lejos.
+    w.cielo.position.z = -15.0;
+    w.cielo.scale.set(1.34, 1.34, 1);
+    // 3b · los aviones, al fondo y dentro del ventanal
     const ventanal0 = w.ventanal;
     w.ventanal = (t) => {
       ventanal0(t);
       w.aviones.forEach((a, i) => {
         const ph = ((t * .5 + i * 3.5) % 7) / 7;
-        // DELANTE del lienzo del cielo, que está en z -12.6: a -16.5 los aviones quedaban detrás
-        // y no se veía ninguno. Y chicos, para que se lean lejos, como pidió JP.
-        a.position.set(-15 + 30 * ph, 5.4 + i * 1.5, -12.3);
+        // En el hueco nuevo: enteros DETRÁS del marco (-12.38) y enteros DELANTE del cielo (-15).
+        // Con 1.85 de fondo, a -13.8 el avión va de -14.72 a -12.88 y no toca ninguno de los dos.
+        a.position.set(-15 + 30 * ph, 5.4 + i * 1.5, -13.8);
         a.scale.setScalar(.56);
         a.rotation.z = .13;          // morro arriba: se lee despegando, no flotando de lado
       });
@@ -489,8 +500,14 @@ const scenes = [
       tiendaBase(w, t, q, L, { giro: mix(.76, .12, vuelve) });
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, mix(.02, -.1, vuelve), 0],
         armR: [.4, .2, .7], armL: [.2, -.16, .4], bob: Math.sin(t * 1.7) * .02, smile: .36 });
-      // plano CERRADO de la terminal: la escena habla del momento de pagar
-      encuadra(w, { cx: 2.1, yBot: 1.0, yTop: 2.8, ancho: 4.4, cz: 2.6, tilt: .18 });
+      // PLANO MEDIO, NO PRIMERÍSIMO (JP, 20 dic 2026: "en la parte en la que dices quédate estos
+      // seis minutos aparece un personaje literal enfrente de la cámara y como que tapa a los
+      // personajes de atrás; ese personaje no debería de aparecer ahí").
+      // No era un comprador cruzando: era el PROTAGONISTA. Con `ancho: 4.4` y `cz: 2.6` la toma
+      // se le pegaba tanto que su cabeza y su torso ocupaban el centro del cuadro de arriba abajo
+      // y tapaban al cajero, la terminal y la segunda línea del rótulo. Abierta a 9.0 se ve lo que
+      // la escena promete —la tienda, el cajero y la terminal— y él queda a tamaño de persona.
+      encuadra(w, { cx: 2.1, yBot: .6, yTop: 4.2, ancho: 9.0, cz: 1.0, tilt: .25 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this);
@@ -1084,7 +1101,13 @@ scenes.push(
       L.pose(w.per, { walk: null, sit: 1, lid: Math.max(.14, L.blink(q, 4)), head: [.1, -.04, 0],
         armR: [.6, .3, 1.1], armL: [.3, -.18, .6], bob: -.2 + Math.sin(t * 1.8) * .02, smile: .4 });
       // y la sala entera, que es de lo que hablan los beneficios
-      encuadra(w, { cx: 1.2, yBot: .3, yTop: 5.2, ancho: 12, cz: .6, tilt: .5 });
+      // CERRADO (JP, 20 dic 2026: "la sala VIP llega un punto en el que se corta... deja las
+      // otras escenas de la sala VIP como se estaba viendo, que se ven muy bonitas"). El plano
+      // abierto metía en cuadro el cuarto inferior, donde el piso de la sala se acaba y empieza
+      // otra superficie. Medido en el cuadro del 248: el piso llega hasta y=804 de 1080 y lo de
+      // abajo ya no es él. Las tomas que sí le gustaron son las cerradas, así que esta se cierra
+      // hasta donde el corte no entra, y la sala se sigue leyendo entera.
+      encuadra(w, { cx: 1.2, yBot: 1.15, yTop: 5.5, ancho: 9.6, cz: 1.5, tilt: .34 });
     },
     overlay(lt, t, L, s, w) {
       const p = P(lt, this); zona(L, w, { piz: false });
@@ -1321,7 +1344,7 @@ scenes.push(
     update(w, lt, t, L) {
       const p = P(lt, this), q = L.on2(t);
       w.vive(t, q);
-      muestra(L, w, 'medidor', L.seg(p, .26, .66), { y: .4, esc: 1.5 });
+      muestra(L, w, 'medidor', L.seg(p, .26, .66), { y: .4, esc: 1.25 });   // 1.5 medía 3.9 de ancho en un cuadro de 6.6 con columna de texto
       w.per.position.set(-2, 0, w.ZLINEA); w.per.rotation.y = .22;
       L.pose(w.per, { walk: null, lid: Math.max(.14, L.blink(q, 4)), head: [.08, .1, 0],
         armR: [.85, .38, 1.25], armL: [.26, -.18, .5], bob: Math.sin(t * 1.9) * .02, smile: .38 });

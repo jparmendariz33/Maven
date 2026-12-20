@@ -1,7 +1,7 @@
 # YouTube · largo del domingo 20 de diciembre de 2026
 
-**Archivo:** `2026-12-20_largo.mp4` · con voz de Francisco (IA) y cama musical
-**Duración:** 6:03 · 1920×1080 · 44 escenas · maqueta 3D
+**Archivo:** `2026-12-20.mp4` (79 MB) · con voz de Francisco (IA) y cama musical
+**Duración:** 6:06 · 1920×1080 · 44 escenas · maqueta 3D
 **Búsqueda objetivo:** `cómo usar una tarjeta de crédito` — 33,580 búsquedas/mes en México,
 competencia 34, creciendo 64.3%
 
@@ -29,8 +29,8 @@ Si pagas todas tus compras con débito o con efectivo, hay tres cosas que tu ban
 CAPÍTULOS
 0:00 Lo que pierdes al pagar con débito
 0:49 Qué es y cómo funciona: límite, corte y fecha de pago
-3:29 Qué te da: tiempo, puntos y beneficios
-4:23 Las tarjetas de México: anualidad y CAT
+3:28 Qué te da: tiempo, puntos y beneficios
+4:22 Las tarjetas de México: anualidad y CAT
 5:09 Qué hacer y qué no
 
 LOS NÚMEROS QUE SALEN EN EL VIDEO
@@ -92,7 +92,7 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 
 ## Antes de subir
 
-- [x] ~~Grabar la voz~~ — el video ya trae la voz de Francisco mezclada. Solo prográmalo para el **domingo 20 a las 10:00**
+- [x] ~~Grabar la voz~~ — el video ya trae la voz de Francisco mezclada. El video ya está corregido con la revisión de JP del 20 de diciembre. La hora prevista (10:00) ya pasó: súbelo en cuanto lo apruebes
 - [ ] La miniatura 16:9 trabajada (hoy solo está el cuadro del gancho a 2.2 s)
 - [ ] Pegar los capítulos en la descripción **tal cual**, con `0:00` en el primero, o YouTube no los crea
 - [ ] **Al subir, marcar el video como apto para todo público en "Elementos del video":** no lleva
@@ -104,7 +104,7 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 
 ### 1 · La escena del ladrón lleva un arma (decisión de JP, 14 dic 2026)
 
-En el bloque de "qué no hacer" (≈6:10) el ladrón **saca una pistola**. JP lo pidió así de forma
+En el bloque de "qué no hacer" (5:36) el ladrón **saca una pistola**. JP lo pidió así de forma
 expresa y asumió el riesgo: *"tiene que llegar y tiene que sacar una pistola"*.
 
 Lo que conviene saber antes de darle a publicar:
@@ -121,7 +121,7 @@ Lo que conviene saber antes de darle a publicar:
 
 ### 2 · Los logos reales de BBVA y American Express
 
-Las tarjetas 3D de la escena de platino (≈5:25) llevan **los logos de verdad**, por el cambio que JP
+Las tarjetas 3D de la escena de platino (4:46) llevan **los logos de verdad**, por el cambio que JP
 hizo a la regla 5 el 14 de diciembre. Los dos salen de Wikimedia Commons y los dos están en
 **dominio público**: `BBVA_2019.svg` (subido por el propio banco) y `American Express logo (2018)`.
 No se redibujaron, no se recolorearon y no se deformaron.
