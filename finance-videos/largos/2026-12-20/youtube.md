@@ -1,7 +1,7 @@
 # YouTube · largo del domingo 20 de diciembre de 2026
 
-**Archivo:** `2026-12-20_largo.mp4` (pendiente: hoy solo existe el animatic sin voz)
-**Duración:** 6:32 · 1920×1080 · 44 escenas · maqueta 3D
+**Archivo:** `2026-12-20_largo.mp4` · con voz de Francisco (IA) y cama musical
+**Duración:** 6:03 · 1920×1080 · 44 escenas · maqueta 3D
 **Búsqueda objetivo:** `cómo usar una tarjeta de crédito` — 33,580 búsquedas/mes en México,
 competencia 34, creciendo 64.3%
 
@@ -28,10 +28,10 @@ Si pagas todas tus compras con débito o con efectivo, hay tres cosas que tu ban
 
 CAPÍTULOS
 0:00 Lo que pierdes al pagar con débito
-0:47 Qué es y cómo funciona: límite, corte y fecha de pago
-3:44 Qué te da: tiempo, puntos y beneficios
-4:40 Las tarjetas de México: anualidad y CAT
-5:40 Qué hacer y qué no
+0:49 Qué es y cómo funciona: límite, corte y fecha de pago
+3:29 Qué te da: tiempo, puntos y beneficios
+4:23 Las tarjetas de México: anualidad y CAT
+5:09 Qué hacer y qué no
 
 LOS NÚMEROS QUE SALEN EN EL VIDEO
 57.9% de las tarjetas en México no pagan un solo peso de intereses.
@@ -92,7 +92,7 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 
 ## Antes de subir
 
-- [ ] Grabar la voz en CapCut y programarlo para el **domingo 20 a las 10:00**
+- [x] ~~Grabar la voz~~ — el video ya trae la voz de Francisco mezclada. Solo prográmalo para el **domingo 20 a las 10:00**
 - [ ] La miniatura 16:9 trabajada (hoy solo está el cuadro del gancho a 2.2 s)
 - [ ] Pegar los capítulos en la descripción **tal cual**, con `0:00` en el primero, o YouTube no los crea
 - [ ] **Al subir, marcar el video como apto para todo público en "Elementos del video":** no lleva
