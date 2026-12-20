@@ -1,6 +1,6 @@
 # YouTube · largo del domingo 20 de diciembre de 2026
 
-**Archivo:** `2026-12-20_largo.mp4` · con voz de Francisco (IA) y cama musical
+**Archivo:** `2026-12-20.mp4` (91 MB) · con voz de Francisco (IA) y cama musical
 **Duración:** 6:03 · 1920×1080 · 44 escenas · maqueta 3D
 **Búsqueda objetivo:** `cómo usar una tarjeta de crédito` — 33,580 búsquedas/mes en México,
 competencia 34, creciendo 64.3%
@@ -104,7 +104,7 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 
 ### 1 · La escena del ladrón lleva un arma (decisión de JP, 14 dic 2026)
 
-En el bloque de "qué no hacer" (≈6:10) el ladrón **saca una pistola**. JP lo pidió así de forma
+En el bloque de "qué no hacer" (5:35) el ladrón **saca una pistola**. JP lo pidió así de forma
 expresa y asumió el riesgo: *"tiene que llegar y tiene que sacar una pistola"*.
 
 Lo que conviene saber antes de darle a publicar:
@@ -121,7 +121,7 @@ Lo que conviene saber antes de darle a publicar:
 
 ### 2 · Los logos reales de BBVA y American Express
 
-Las tarjetas 3D de la escena de platino (≈5:25) llevan **los logos de verdad**, por el cambio que JP
+Las tarjetas 3D de la escena de platino (4:47) llevan **los logos de verdad**, por el cambio que JP
 hizo a la regla 5 el 14 de diciembre. Los dos salen de Wikimedia Commons y los dos están en
 **dominio público**: `BBVA_2019.svg` (subido por el propio banco) y `American Express logo (2018)`.
 No se redibujaron, no se recolorearon y no se deformaron.
