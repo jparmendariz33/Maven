@@ -54,10 +54,25 @@ function draw(canvas, i, t) {
 function renderAt(t) {
   if (window.__QC) { window.__QC.txt = []; window.__QC.cajas = []; }
   let i = SC.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SC.length - 1;
-  const s = SC[i], TR = .7, k = i > 0 && s.trans !== 'cont' ? L.seg(t, s.t0, s.t0 + TR) : 1;
+  const s = SC[i];
+  // LA OLA SOLO CUANDO SE CAMBIA DE LUGAR (JP, 20 dic 2026, sobre el largo de tarjetas:
+  // "en cada cambio de escena se ve la escena de las dos partes... están habiendo demasiados
+  // cambios de escena"). La `tide` deja ver las DOS escenas a la vez durante .7 s, partidas por
+  // su línea de espuma. En ese largo 40 de 43 cortes la llevaban, y 31 de esos 40 eran entre dos
+  // tomas DEL MISMO MUNDO: una transición de viaje para pasar de un encuadre del aula a otro.
+  // Por eso el video parecía saltar de mundo cada ocho segundos.
+  //   · mundo distinto  → ola, que es de lo que es: un cambio de lugar.
+  //   · mismo mundo     → disolvencia corta. No puede enseñar dos mundos, porque es el mismo,
+  //                       y suaviza el salto de encuadre sin anunciarlo como un viaje.
+  const mismo = i > 0 && SC[i - 1].world === s.world;
+  const TR = mismo ? .35 : .7, k = i > 0 && s.trans !== 'cont' ? L.seg(t, s.t0, s.t0 + TR) : 1;
   draw(LA, i, t);
   X.setTransform(1, 0, 0, 1, 0, 0);
-  if (k < 1) { draw(LB, i - 1, t); L.tide(X, LA, LB, k, t); } else X.drawImage(LA, 0, 0);
+  if (k < 1) {
+    draw(LB, i - 1, t);
+    if (mismo) { X.drawImage(LB, 0, 0); X.globalAlpha = L.eio(k); X.drawImage(LA, 0, 0); X.globalAlpha = 1; }
+    else L.tide(X, LA, LB, k, t);
+  } else X.drawImage(LA, 0, 0);
   L.setCtx(X); L.captions(CAPS, t); L.grain();
   const fo = L.seg(t, DUR - .5, DUR); if (fo > 0) { X.fillStyle = `rgba(10,10,10,${fo * .9})`; X.fillRect(0, 0, W, H); }
 }

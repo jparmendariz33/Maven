@@ -791,10 +791,15 @@ export function coaster(L) {
       pil.position.set(ex + (k ? 1.6 : -1.6) + dx, (ey - .8) / 2, dz); w.scene.add(pil);
     }));
     // la marquesina
-    [-2.6, 2.6].forEach(dx => { const po = rbox(.22, 2.6, .22, .05, clay2('#6E5338', .85));
-      po.position.set(ex + (k ? 1.6 : -1.6) + dx, ey + 1.0, -1.3); w.scene.add(po); });
+    // LA MARQUESINA, POR ENCIMA DEL PASAJERO (JP, 20 dic 2026, sobre el 3:50: "el personaje está
+    // traspasando como el estante; su cabeza está traspasando un techo, por así decirlo").
+    // El techo estaba a ey + 2.4 y su cara inferior a ey + 2.29; el pasajero sentado en el carro
+    // saca la cabeza por encima de esa altura, así que la losa le cruzaba por la barbilla. Sube a
+    // ey + 3.5, y los postes crecen con ella para que sigan tocando el andén.
+    [-2.6, 2.6].forEach(dx => { const po = rbox(.22, 3.8, .22, .05, clay2('#6E5338', .85));
+      po.position.set(ex + (k ? 1.6 : -1.6) + dx, ey + 1.55, -1.3); w.scene.add(po); });
     const techo = rbox(6.8, .22, 3.6, .08, clay2(k ? '#5E6B3A' : '#A8503A', .8, .8));
-    techo.position.set(ex + (k ? 1.6 : -1.6), ey + 2.4, -.4); w.scene.add(techo);
+    techo.position.set(ex + (k ? 1.6 : -1.6), ey + 3.5, -.4); w.scene.add(techo);
     // el letrero, que dice en qué mes está cada punta del recorrido
     const cartel = L.label3d(tit + '\n' + sub2, 3.2, 1.3,
       { bg: '#F4F1E8', ink: '#2E2A24', font: '800 150px Unbounded' });
@@ -1132,8 +1137,23 @@ export function mercado(L) {
   });
   // ---- gente que cruza en los dos sentidos, SIEMPRE por detrás de la línea del protagonista
   w.ZLINEA = 2.2;                 // el protagonista va aquí; nadie camina más cerca de cámara
-  w.gente = [0, 1, 2, 3].map(i => { const p = L.actor({ shirt: ['#4173D1', '#A8503A', '#5E6B3A', '#6E4A58'][i] });
-    w.scene.add(p); Object.assign(p.userData, { dir: i % 2 ? 1 : -1, v: 1.1 + (i % 3) * .35, z: -6 + i * 1.9, off: i * 9 }); return p; });
+  // CUATRO PERSONAS DISTINTAS, A PASO DE PERSONA (JP, 20 dic 2026, sobre el 5:14: "los personajes
+  // de fondo también se están traspasando entre ellos y van muy rápido; y aparte tienen el mismo
+  // peinado"). Las tres cosas eran ciertas y cada una tenía su causa:
+  //  · El peinado: `actor()` solo recibía `shirt`. Todo lo demás —pelo, piel, pantalón— se quedaba
+  //    en el valor por omisión, así que los cuatro eran el mismo señor con cuatro camisas. Ahora
+  //    cada uno lleva su corte (`hairStyle`), su color de pelo, su piel y su pantalón.
+  //  · La velocidad: con v hasta 1.8 el periodo bajaba a 24 s para un vaivén de radio 21, o sea
+  //    42 m en 12 s = 3.4 m/s. Eso no es caminar, es correr. Bajada a 1.05-1.75 m/s.
+  //  · El traspaso: ver la ley 2 más abajo, en w.vive.
+  const PEINA = ['mop', 'quiff', 'short', 'side'];
+  w.gente = [0, 1, 2, 3].map(i => { const p = L.actor({
+      seed: 21 + i * 7, hairStyle: PEINA[i],
+      shirt: ['#4173D1', '#A8503A', '#5E6B3A', '#6E4A58'][i],
+      hair:  ['#3B2A1E', '#6B4A2E', '#1E1813', '#8A6B46'][i],
+      skin:  ['#F2D6BF', '#E0B894', '#C89A74', '#F6E0CC'][i],
+      pants: ['#3F5E8C', '#4A4A52', '#5A4632', '#2F3A4A'][i] });
+    w.scene.add(p); Object.assign(p.userData, { dir: i % 2 ? 1 : -1, v: .55 + (i % 3) * .18, z: -6 + i * 1.9, off: i * 9 }); return p; });
 
   w.per = L.actor({ ...L.JP }); w.per.name = 'protagonista';
   w.per.position.set(-2, 0, w.ZLINEA); w.scene.add(w.per);
@@ -1144,7 +1164,13 @@ export function mercado(L) {
   // cajón debajo para que se apoyara y fue peor: el reloj mide 3 de diámetro y el cajón lo partía.
   // A y 2.9 el objeto quedaba a la altura de los carteles y, visto desde la cámara, tapaba el
   // changarro de atrás entero (el reloj se comía ABARROTES en el cuadro del 352). Sube por encima.
-  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 5.2, 0); w.scene.add(w.objeto);
+  // EL ANCLA DE LOS OBJETOS, DENTRO DE CUADRO (JP, 20 dic 2026: "la gráfica que pones hasta
+  // arriba como que de entrada no se entiende y está muy arriba, entonces se corta").
+  // Estaba en y 5.2 y las tres escenas del mercado encuadran como mucho hasta y 4.8, así que
+  // el reloj, el medidor y el calendario colgaban POR ENCIMA del borde superior: del medidor
+  // solo asomaba el filo de abajo. A 2.6, con los desplazamientos que ya pide cada escena
+  // (+.2, +.4, +.6), los tres caen entre y 2.8 y 3.2, o sea dentro del cuadro en las tres.
+  w.objeto = new THREE.Group(); w.objeto.position.set(3.2, 2.6, 0); w.scene.add(w.objeto);
 
   // ---- EL FONDO. JP, 14 dic 2026: "en el fondo pon edificios". El mercado acababa en cuatro
   // árboles y después en el cielo liso, así que se leía como una maqueta sobre una mesa. La
@@ -1169,7 +1195,12 @@ export function mercado(L) {
       // y el carril de escape es PROPIO de cada uno. Mandaba a todos al mismo z, así que cuando
       // dos pasaban a la vez por delante del protagonista acababan uno dentro del otro: el QC midió
       // 65% de cuerpo compartido entre "figurante #1" y "figurante #2" en la escena 39.
-      const z = Math.abs(dxp) < 1.6 ? w.per.position.z - 3.2 - iG * 1.4 : p.userData.z;
+      // ley 2: el CARRIL DE ESCAPE va detrás de TODOS los carriles normales, no en medio de ellos.
+      // Antes escapaban a z -1.0, -2.4, -3.8 y -5.2, y los carriles de paseo son -6, -4.1, -2.2 y
+      // -0.3: el que escapaba a -2.4 caía a 20 cm del que paseaba en -2.2, y el de -1.0 a 70 cm
+      // del de -0.3. Por eso se traspasaban entre ellos (JP, 20 dic 2026). Ahora el escape empieza
+      // en -7.4, más atrás que el carril más hondo, y nunca se cruza con ninguno.
+      const z = Math.abs(dxp) < 1.6 ? -7.4 - iG * 1.5 : p.userData.z;
       p.position.set(px, 0, z);
       // el sentido ya no es fijo: con el vaivén se da la vuelta, así que mira donde camina. Y el
       // paso sale de la distancia, no del reloj, o en el extremo se quedaría pataleando sin avanzar.
@@ -1642,7 +1673,15 @@ export function partido(L) {
   [-1.2, 1.2].forEach(sx => { const p2 = rbox(.14, .78, .7, .04, clay2('#6E5338', .8));
     p2.position.set(sx, .39, 0); banca.add(p2); });
   w.lector = L.actor({ seed: 77, shirt: '#5E6B3A', pants: '#4A4038', hair: '#4A3220', hairStyle: 'side', collar: 'polo' });
-  w.lector.position.set(-5.5, .46, -.1); w.scene.add(w.lector);
+  // SENTADO SOBRE LA BANCA, NO DENTRO (JP, 20 dic 2026: "el personaje que está sentado ahí en un
+  // banco, como que sus pies están traspasando también la banca... ponlo que parezca que sí está
+  // sentado"). Medido: el asiento es un rbox de .14 de grueso con su centro en y .78, o sea que su
+  // cara de arriba está en y .85, y va de z -.2 a z .6. Con la postura `sit` la cadera queda a
+  // origen + .32 y los pies caen medio metro por delante de la cadera. A y .46 la cadera se hundía
+  // 7 cm en la tabla, y a z -.1 los pies caían en z .39, que sigue siendo ENCIMA del asiento: por
+  // eso las piernas lo atravesaban. A y .53 se apoya en la tabla y a z .30 los pies caen en z .79,
+  // ya por delante del canto delantero.
+  w.lector.position.set(-5.5, .53, .30); w.scene.add(w.lector);
   // el perro que corre por el pasto
   w.perro = new THREE.Group(); w.scene.add(w.perro);
   const cue = mesh(new THREE.CapsuleGeometry(.26, .5, 6, 10), clay2('#8E6540', .85));
