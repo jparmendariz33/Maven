@@ -588,3 +588,41 @@ personaje se calcula **antes** del bucle (`avance` = suma de las rampas de los p
 el escalón donde está), y ese escalón rotula su valor **por encima de la cabeza** si cabe bajo el
 bloque de título (`alto > y + 70`); si no cabe, el valor se mete **dentro** del escalón (que para eso
 es el más alto) y cambia al color de la tinta. Los demás escalones no se tocan.
+
+## La tubería de voz de un largo 3D, en cuatro tropiezos (20 dic 2026)
+
+El largo de tarjetas fue el primero que se rodó en `engine3d/` **con voz de IA** en vez de la pista
+muda. Esa combinación no existía, y rompió en cuatro sitios distintos. Los cuatro se arreglaron antes
+de gastar un crédito, menos el último, que lo rompí yo después.
+
+**1 · `build_timeline.py` no es el script de un largo 3D.** Es la tubería 2D y revienta con
+`KeyError: 'type'` sobre un storyboard de `engine3d`. El que toca es **`voz3d.py`** (el gemelo de
+`pace3d.py`, pero sincronizando con la voz real en vez de estimar por sílabas). Se reconoce porque
+escribe `build/timing.js`, que es lo que lee `player.js`.
+
+**2 · La voz de IA lee a 173 palabras por minuto, no a 122.** El guion v6 se midió a "122 ppm
+efectivos", que salían del short del 10 dic *ya con aire*. Las mismas 801 palabras leídas de corrido
+duran **4:37**, no 6:32 — un tercio menos. Un largo así se sale del formato, y aquí además la propia
+narración dice en voz alta *"quédate estos seis minutos"*. Lo arregla `voz3d.py --aire 2.0`, que mete
+2 s entre escenas (nunca dentro de una frase) y lo deja en 6:03. **Regla:** el aire se calcula contra
+la duración real de la voz, nunca contra la estimación del guion, y se revisa que la narración no
+prometa una duración que ya no se cumple.
+
+**3 · `make_audio.py` decide la música por `format` de `build/timeline.json`, y `voz3d.py` escribe
+`story`.** Así que un LARGO 3D se mezcla como historia: partitura de órgano y piano, y encima al 81%
+sobre la voz. Un largo lleva la cama cálida al 60%. Mientras `voz3d.py` no distinga, hay que poner
+`format: "long"` a mano antes de mezclar. Lo que **sí** se conserva al cambiarlo son los efectos por
+acción de `build/sfx.json`: ese bloque no está condicionado a `STORY`.
+
+**4 · `voz3d.py --aire` NO es idempotente, y eso me costó `voice.wav`.** Reescribe `audio/voice.wav`
+metiéndole el aire; correrlo otra vez se lo mete **encima del que ya tenía**. Lo volví a correr para
+probar un arreglo y la voz pasó de 6:03 a 7:24, con 231 palabras fuera de su sitio. Se salvó porque
+`mix.wav` y `timing.js` ya estaban escritos y el render leía esos. **Regla: para cambiar el aire se
+reconstruye primero `voice.wav` desde `voice_raw.mp3` con `process_voice.py`.** Y nunca se corre nada
+que toque `audio/` o `build/` con un render en vuelo.
+
+**Y el porcentaje, otra vez.** `narration.txt` salía con el signo `%`, que el motor de voz lee tal
+cual (es la lección del 11 dic, la octava vuelta de la historia). La conversión estaba en
+`pace3d.py` y **no** en `voz3d.py`, así que el defecto estaba condenado a repetirse en cuanto una
+pieza llevara voz de IA. Ya está en los dos. En pantalla el `%` sigue siendo signo: solo cambia lo
+que se manda a la voz.
