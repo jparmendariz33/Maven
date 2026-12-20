@@ -777,10 +777,17 @@ R.escalera = (s, t) => {
   const pasos = (s.pasos || []).slice(0, 6), n = pasos.length; if (!n) return;
   const x0 = 110, x1 = 970, baseY = s.base || 1330, topY = Math.max(y + 180, 840);
   const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
-  let avance = 0;
+  // El avance se calcula ANTES de dibujar, porque hay que saber en qué escalón va el personaje: el
+  // valor de ESE escalón se escribe por encima de su cabeza. Centrado como los demás, JP se paraba
+  // justo encima y el número se leía "$6[JP]M" (19 dic 2026).
+  const ks = pasos.map((p, i) => eo(seg(t, typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0,
+    (typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0) + .55)));
+  const avance = ks.reduce((a, b) => a + b, 0);
+  const hostSize = isHost(s) ? ((typeof s.host === 'object' ? s.host.size : 0) || 280) : 0;
+  const hostPaso = isHost(s) ? Math.round(Math.max(0, Math.min(n - 1, avance - 1))) : -1;
   pasos.forEach((p, i) => {
     const tc = typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0;
-    const k = eo(seg(t, tc, tc + .55)); avance += k; if (k <= 0) return;
+    const k = ks[i]; if (k <= 0) return;
     const px = x0 + i * sw, alto = (i + 1) * sh;
     // el escalón crece desde su base y después respira, como las columnas
     const viva = k >= 1 ? resp(t, .5, .012, i * .4) : 1, h = alto * k * viva;
@@ -798,16 +805,22 @@ R.escalera = (s, t) => {
     const lt = fitLines(p.label || '', F.b, 700, 34, sw - 16, 2, 20);
     lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 62 + j * Math.round(lt.size * 1.16),
       { f: F.b, w: 700, s: lt.size, al: 'center', c: ink, a: seg(t, tc + .15, tc + .55) }));
-    if (p.value != null) txt(String(p.value), px + sw / 2, baseY - h - 24 + vaiven(t, .4, 3, i * .5),
-      { f: F.d, w: 800, s: fit(String(p.value), F.d, 800, 44, sw + 20, 24), al: 'center', c: col,
-        a: seg(t, tc + .35, tc + .75) });
+    // El valor del escalón donde va el personaje no puede ir donde van los demás: ahí están sus pies.
+    // Sube por encima de su cabeza si cabe bajo el bloque de título, y si no, se mete DENTRO del
+    // escalón, que para eso es el más alto (19 dic 2026).
+    let ly = baseY - h - 24, dentro = false;
+    if (i === hostPaso) { const alto = ly - hostSize - 18;
+      if (alto > y + 70) ly = alto; else { ly = baseY - h + 58; dentro = true; } }
+    if (p.value != null) txt(String(p.value), px + sw / 2, ly + vaiven(t, .4, 3, i * .5),
+      { f: F.d, w: 800, s: fit(String(p.value), F.d, 800, 44, sw + 20, 24), al: 'center',
+        c: dentro ? ink : col, a: seg(t, tc + .35, tc + .75) });
     C.restore();
   });
   C.fillStyle = ink; C.fillRect(x0 - 24, baseY, x1 - x0 + 24, 5);                 // eje X: nadie flota
   // El personaje SUBE: va en el escalón que acaba de aparecer, con los pies sobre su huella.
   if (isHost(s)) {
     const o = typeof s.host === 'object' ? s.host : (s.host = {});
-    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = o.size || 280;
+    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = hostSize;
     const hx = x0 + pr * sw + sw / 2, hy = baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 12;
     const [sx, sy] = camPt(s, t, hx, hy);
     o.size = size; o.x = sx - size / 2; o.y = sy;

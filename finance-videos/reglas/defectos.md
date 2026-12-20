@@ -579,3 +579,12 @@ La transcripción devuelve "ocho punto seis por ciento" como tres trozos: `8`, `
 final del último. Aparte, Whisper oyó **"Dow" como "DAO"**: se corrige la palabra a mano en
 `build/whisper.json`. Y conviene recordar que los `cue` se buscan en el **`say` del storyboard**, no
 en la transcripción: ponerlos como los oye Whisper es lo que falla.
+
+## El valor del escalón quedaba debajo de los pies de JP (19 dic 2026)
+
+En `R.escalera` todos los valores se rotulaban 24 px arriba de su escalón. En el escalón donde se
+para el personaje de JP eso cae justo bajo sus pies: el recorte lo tapa entero. Ahora el avance del
+personaje se calcula **antes** del bucle (`avance` = suma de las rampas de los pasos, `hostPaso` =
+el escalón donde está), y ese escalón rotula su valor **por encima de la cabeza** si cabe bajo el
+bloque de título (`alto > y + 70`); si no cabe, el valor se mete **dentro** del escalón (que para eso
+es el más alto) y cambia al color de la tinta. Los demás escalones no se tocan.
