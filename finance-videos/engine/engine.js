@@ -21,6 +21,20 @@ const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const back = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 const lerp = (a, b, k) => a + (b - a) * k;
 const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+// ---- VIDA: lo que SIGUE moviéndose cuando la animación de entrada ya terminó ----
+// JP, 14 dic 2026: "siento que puede mejorar mucho más... el dinamismo". No era impresión suya:
+// medido con `scripts/dinamismo.py`, los shorts 2D estaban quietos el 65-78% del tiempo (mediana
+// de cambio 0.85-1.43) contra el 25-27% de una historia 3D (mediana 4.4-5.4). La causa no era el
+// guion: cada gráfica se dibujaba en ~2.5 s y se CONGELABA los otros ~7.5 s de la escena.
+// Las dos funciones son lentas a propósito (0.4-0.7 Hz, amplitudes de 1-3%): se tiene que sentir
+// que la lámina respira, no que vibra. Una amplitud grande aquí se lee como error de render.
+// La misma transformación que aplica drawScene, para colocar al anfitrión (que se dibuja FUERA
+// de ella) exactamente encima de la gráfica: el carrito y la escalera lo necesitan.
+const camK = (s, t) => eio(seg(t, s.t0, s.t1));
+const camPt = (s, t, x, y) => { const k = camK(s, t), z = 1 + .045 * k, d = (V.scenes.indexOf(s) % 2) ? -1 : 1;
+  return [540 + (x - 540) * z + d * 16 * (k - .5), 960 + (y - 960) * z - 8 * (k - .5)]; };
+const resp = (t, f = .6, a = .02, ph = 0) => 1 + a * Math.sin((t + ph) * Math.PI * 2 * f);
+const vaiven = (t, f = .45, a = 6, ph = 0) => a * Math.sin((t + ph) * Math.PI * 2 * f);
 const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fmtD = s => { const [y, m, d] = s.split('-'); return (+d) + ' ' + MON[m - 1]; };
 const money = (v, dec) => { if (v == null) return 'n/d'; const a = Math.abs(v), sg = v < 0 ? '−' : '';
@@ -80,6 +94,7 @@ function applyBrand(s) {
 }
 
 let C; // contexto activo
+if (typeof iconosInit === 'function') iconosInit({ rr, txt, rgba, F, B });
 function font(f, w, s) { C.font = `${w} ${s}px ${f}`; }
 function txt(s, x, y, o = {}) {
   C.save(); font(o.f || F.b, o.w || 500, o.s || 40);
@@ -173,9 +188,12 @@ function logoNeedsCard(k, im, bgc) {
 }
 const kb = (s, t) => 1.04 + .09 * seg(t, s.t0, s.t1 + .6);           // zoom lento tipo Ken Burns
 const focus = s => s.focus || [.5, .5];
-function credit(s, key, x, y, col, al = 'left', a = .75) {
+// El crédito de una foto es obligatorio: si no se lee, la foto no se puede usar. Por eso ahora
+// cabe a la fuerza en el ancho que le toque (17 dic 2026: con JP sentado al escritorio, la línea
+// "Foto: … · CC BY-SA 3.0 · Wikimedia Commons" se metía debajo del mueble).
+function credit(s, key, x, y, col, al = 'left', a = .75, w = 900) {
   const c = s.credit || (V.credits || {})[key]; if (!c) return;
-  txt(c, x, y, { f: F.b, w: 500, s: 21, c: col, al, a });
+  txt(c, x, y, { f: F.b, w: 500, s: fit(c, F.b, 500, 21, w, 14), c: col, al, a });
 }
 
 // ---------------- fondos ----------------
@@ -195,9 +213,14 @@ function themeOf(s) {
   return t === 'blue' ? 'sand' : t;
 }
 const isDarkBg = th => th === 'blue' || th === 'brand' || th === 'dark' || th === 'negro';
+// El color de fondo de un tema, en UN solo sitio: lo necesitan bg() y el hueco de la dona de R.pie,
+// y tenerlo dos veces es como se desincronizan los temas.
+function bgColor(th) {
+  return th === 'brand' ? BGB : th === 'negro' ? B0.negro : isDarkBg(th) ? B0.azul : th === 'white' ? B.gris : B0.arena;
+}
 function bg(s, t) {
   const th = themeOf(s), lt = t - s.t0;
-  C.fillStyle = th === 'brand' ? BGB : th === 'negro' ? B0.negro : isDarkBg(th) ? B0.azul : th === 'white' ? B.gris : B0.arena; C.fillRect(0, 0, W, H);
+  C.fillStyle = bgColor(th); C.fillRect(0, 0, W, H);
   const bf = s.bg_full && img(s.bg_image);
   if (bf) { const [fx, fy] = focus(s);                            // foto del tema a TODO el fondo, a color, con velo oscuro para leer el texto
     C.save(); C.filter = 'saturate(.92) contrast(1.05)'; cover(bf, 0, 0, W, H, kb(s, t), fx, fy); C.restore();
@@ -300,9 +323,15 @@ function logoWall(s, t) {
 R.statement = (s, t) => {
   logoWall(s, t);
   const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, em = dk ? B.mostaza : B.azul;
-  if (s.kicker) kicker(s.kicker, 90, 520, s.t0 + .1, t, ink);
   const size = s.size || 84, lines = wrap(s.text, F.d, 600, size, 900), lh = size * 1.22;
-  const y0 = 760 - (lines.length - 1) * lh / 2 + 80, emw = (s.emphasis || '').toLowerCase();
+  // Con icono o viñeta el texto SUBE y le deja la mitad de abajo entera: cada cosa en su banda,
+  // que es la regla de JP del 11 dic 2026. Sin visual, el rótulo se queda centrado como siempre.
+  const vivo = s.vineta || s.icon;
+  const y0 = (vivo ? 660 : 840) - (lines.length - 1) * lh / 2, emw = (s.emphasis || '').toLowerCase();
+  // El antetítulo cuelga de la PRIMERA línea del rótulo, no de una Y fija: con icono el bloque
+  // sube y a tres líneas la fija (520) caía dentro del título (JP, 11 dic 2026: cada palabra su
+  // espacio medido). Es la regla de que nada se dibuja en una Y fija si arriba hay texto variable.
+  if (s.kicker) kicker(s.kicker, 90, Math.max(330, Math.min(520, y0 - size - 54)), s.t0 + .1, t, ink);
   lines.forEach((l, i) => {
     const k = seg(t, s.t0 + .15 + i * .12, s.t0 + .75 + i * .12); if (k <= 0) return;
     C.save(); C.beginPath(); C.rect(0, y0 + i * lh - size * 1.15, W, size * 1.45); C.clip();
@@ -312,7 +341,31 @@ R.statement = (s, t) => {
     C.restore();
   });
   if (s.sub) riseLines(wrap(s.sub, F.b, 500, 44, 820), 90, y0 + lines.length * lh + 50, 56, s.t0 + .9, t, { f: F.b, w: 500, s: 44, c: ink, a: .85 });
+  dibujaVivo(s, t, ink, dk);
 };
+
+// Dibuja el icono vivo o la viñeta de una escena de rótulo, en la banda de abajo.
+// Es lo que permite cumplir "ninguna escena es solo texto" sin depender de encontrar una foto:
+// `"icon": "moneda"` (regalo, tarjeta, billete, vela, moneda, reloj, escudo, paraguas, flecha)
+// o `"vineta": "tormenta" | "curva"`. Los dibuja engine/iconos.js, compartido con los largos.
+function dibujaVivo(s, t, ink, dk) {
+  const ph = Math.max(0, t - s.t0), acc = s.icon_tone ? toneC(s.icon_tone) : (dk ? B.mostaza : B.azul);
+  const cy = s.icon_y || 1330, k = ex(seg(t, s.t0 + .5, s.t0 + 1.2));
+  if (k <= 0) return;
+  C.save(); C.globalAlpha *= k;
+  if (s.vineta && typeof VINETA !== 'undefined' && VINETA[s.vineta]) {
+    VINETA[s.vineta](540, cy, s.icon_size || 520, ph, ink, acc);
+  } else if (s.icon && typeof ICON !== 'undefined' && ICON[s.icon]) {
+    const ic = ICON[s.icon], w = s.icon_size || 360, h = w / ic.ar;
+    // Un objeto clavado en el centro exacto se lee como pegado, aunque por dentro se mueva:
+    // flota y respira (JP, 29 nov 2026, los objetos están vivos). Medido en el rótulo del short
+    // del 15 dic: 85% de la escena sin cambio en pantalla con la tarjeta quieta.
+    C.translate(vaiven(ph, .26, 11), vaiven(ph, .35, 16, .8));
+    scaleAt(540, cy, (.86 + .14 * k) * resp(ph, .31, .035));
+    ic.draw(540 - w / 2, cy - h / 2, w, h, acc, ink, ph);
+  }
+  C.restore();
+}
 
 // ---------------- TORNEO: una ronda por métrica y la tabla final (plan/torneo.md) ----------------
 // Cada fila: logo · nombre · barra proporcional · valor rotulado · puntos. Gana el mayor, salvo invert:true (PEG).
@@ -361,7 +414,9 @@ R.ranking = (s, t) => {
   const rows = (s.rows || []).slice(0, 5);
   const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
   const y0 = Math.round(yW + 86), H2 = 152, x0 = 90, hasLogo = rows.some(r => r.logo);
-  const bx = hasLogo ? 530 : 470, bw = hasLogo ? 190 : 250;   // la barra arranca DESPUÉS del nombre, nunca encima
+  // `bar_x` / `bar_w` ensanchan la barra cuando la lámina compara un rango muy ancho (25% contra 900%):
+  // con el ancho por defecto las filas chicas quedan en nada y la gráfica se ve vacía (JP, 11 dic 2026).
+  const bx = s.bar_x || (hasLogo ? 530 : 470), bw = s.bar_w || (hasLogo ? 190 : 250);   // la barra arranca DESPUÉS del nombre, nunca encima
   rows.forEach((r, i) => {
     const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .45, k = ex(seg(t, tc, tc + .5)); if (k <= 0) return;
     const y = y0 + i * H2, neg = r.value < 0;
@@ -463,8 +518,13 @@ function lineChart(s, t, pts, box, opt) {
   // rejilla
   C.save(); C.strokeStyle = B.grid; C.lineWidth = 2;
   const step = niceStep((hi - lo) / 4);
+  // Los rótulos del eje se APUNTAN aquí y se dibujan hasta el final, encima de la línea y sobre una
+  // placa del color del fondo. Dibujados antes, la curva les pasaba por encima y "$11,000" quedaba
+  // tachado por el trazo negro (17 dic 2026). Es la misma regla del eje de columnas: un rótulo que
+  // no se lee es un rótulo que no está.
+  const ejeY = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = py(v); C.beginPath(); C.moveTo(box.x0, y); C.lineTo(box.x1, y); C.stroke();
-    txt('$' + fmtNum(v, step < 1 ? 1 : 0), box.x0, y - 10, { f: F.b, w: 500, s: 22, c: B.gridt }); }
+    ejeY.push([('$' + fmtNum(v, step < 1 ? 1 : 0)), y]); }
   C.restore();
   // progreso con keyframes por cue
   const K = [[s.t0 + .5, 0]];
@@ -474,22 +534,44 @@ function lineChart(s, t, pts, box, opt) {
   if (t < K[0][0]) p = 0;
   const m = Math.floor(p), fr = p - m;
   const head = m < n - 1 ? [lerp(px(m), px(m + 1), fr), lerp(py(vals[m]), py(vals[m + 1]), fr)] : [px(n - 1), py(vals[n - 1])];
-  // área
-  const g = C.createLinearGradient(0, box.y0, 0, box.y1); g.addColorStop(0, rgba(B.azul, .35)); g.addColorStop(1, rgba(B.azul, 0));
-  C.beginPath(); C.moveTo(px(0), box.y1); for (let i = 0; i <= m; i++) C.lineTo(px(i), py(vals[i])); C.lineTo(head[0], head[1]); C.lineTo(head[0], box.y1); C.closePath(); C.fillStyle = g; C.fill();
-  // línea (tramos de bajada en terracota si opt.tone)
+  // ÁREA. Con `zones` el relleno se parte en tramos de color: el de la caída en rojo y el de la
+  // recuperación en verde, que es la gráfica que pidió JP el 11 dic 2026 ("toda la gráfica de
+  // color rojo... y del punto rojo en adelante, verde"). Sin zonas, el azul de siempre.
+  const zonaDe = i => (opt.zones || []).find(z => i > z.i0 && i <= z.i1);
+  const area = (i0, i1, col) => {
+    const hasta = Math.min(i1, m); if (hasta < i0 && p < i0) return;
+    C.beginPath(); C.moveTo(px(i0), box.y1);
+    for (let i = i0; i <= hasta; i++) C.lineTo(px(i), py(vals[i]));
+    if (p > i0 && p < i1) C.lineTo(head[0], head[1]), C.lineTo(head[0], box.y1);
+    else C.lineTo(px(Math.min(i1, Math.max(i0, Math.floor(p)))), box.y1);
+    C.closePath();
+    const g = C.createLinearGradient(0, box.y0, 0, box.y1);
+    g.addColorStop(0, rgba(col, .42)); g.addColorStop(1, rgba(col, .06));
+    C.fillStyle = g; C.fill();
+  };
+  if (opt.zones && opt.zones.length) opt.zones.forEach(z => area(z.i0, z.i1, toneC(z.tone)));
+  else area(0, n - 1, B.azul);
+  // línea: el color lo manda la zona; sin zonas, los tramos de bajada en terracota
   C.lineCap = 'round'; C.lineJoin = 'round';
   for (let i = 1; i <= Math.ceil(p); i++) {
     const k = i <= m ? 1 : fr; if (k <= 0) continue;
     const x0 = px(i - 1), y0 = py(vals[i - 1]), x1 = lerp(x0, px(i), k), y1 = lerp(y0, py(vals[i]), k);
+    const z = zonaDe(i);
     const dn = opt.toneSegments && vals[i] < vals[i - 1] * (1 - (opt.toneThreshold || 0));
-    C.strokeStyle = dn ? B.terracota : B.negro; C.lineWidth = opt.thick || 5; C.beginPath(); C.moveTo(x0, y0); C.lineTo(x1, y1); C.stroke();
+    C.strokeStyle = z ? toneC(z.tone) : dn ? B.terracota : B.negro;
+    C.lineWidth = opt.thick || 5; C.beginPath(); C.moveTo(x0, y0); C.lineTo(x1, y1); C.stroke();
   }
   if (opt.dots) for (let i = 0; i <= m; i++) { C.fillStyle = B.negro; C.beginPath(); C.arc(px(i), py(vals[i]), 6, 0, 7); C.fill(); }
   // cabeza
   if (t > K[0][0]) { const pulse = (t * 1.2) % 1;
     C.strokeStyle = rgba(B.azul, 1 - pulse); C.lineWidth = 3; C.beginPath(); C.arc(head[0], head[1], 12 + 22 * pulse, 0, 7); C.stroke();
     C.fillStyle = B.azul; C.beginPath(); C.arc(head[0], head[1], 12, 0, 7); C.fill(); }
+  const bgc = bgColor(themeOf(s));                                  // el eje, al final y legible
+  ejeY.forEach(([lab, y]) => {
+    const w = tw(lab, F.b, 500, 22);
+    C.save(); C.globalAlpha *= .88; C.fillStyle = bgc; C.fillRect(box.x0 - 8, y - 30, w + 16, 28); C.restore();
+    txt(lab, box.x0, y - 10, { f: F.b, w: 500, s: 22, c: B.gridt });
+  });
   return { px, py, p, vals, head, n };
 }
 function niceStep(r) { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
@@ -498,13 +580,24 @@ function pin(t, x, y, m, dir, col) {
   const k = seg(t, m.t, m.t + .45); if (k <= 0) return;
   let L = m.len || 120;
   if (dir < 0 && y - L - 90 < (m.minY || 0)) { L = y - (m.minY || 0) - 90; if (L < 45) { dir = 1; L = m.len || 120; } }
-  const len = (dir < 0 ? -1 : 1) * L;
+  let len = (dir < 0 ? -1 : 1) * L;
   C.save(); C.globalAlpha *= k;
+  if (dir > 0) len = Math.max(L, (1450 - (m.sub ? 42 : 0) - (m.row || 0) * 150) - 50 - y);
   C.strokeStyle = col; C.lineWidth = 2; C.setLineDash([6, 7]); C.beginPath(); C.moveTo(x, y); C.lineTo(x, y + len * ex(k)); C.stroke(); C.setLineDash([]);
   C.fillStyle = B.arena; C.strokeStyle = col; C.lineWidth = 4; C.beginPath(); C.arc(x, y, 10, 0, 7); C.fill(); C.stroke();
-  const al = x < 260 ? 'left' : x > 820 ? 'right' : 'center', tx = cl(x, 90, 990), ty = y + len + (dir < 0 ? -44 : 50);
-  rise(m.label, tx, ty, k, { f: F.d, w: 600, s: 38, al, c: col });
-  if (m.sub) rise(m.sub, tx, ty + (dir < 0 ? -48 : 42), seg(t, m.t + .15, m.t + .6), { f: F.b, w: 500, s: 27, al, c: B.g4 });
+  const al = x < 260 ? 'left' : x > 820 ? 'right' : 'center', tx = cl(x, 90, 990);
+  // El pie de fuente vive en y=1508: una etiqueta colgada hacia abajo se le echaba encima
+  // (JP, 11 dic 2026: cada cosa con su espacio medido). Se topa aquí, no escena por escena.
+  // Una etiqueta que cuelga NO flota donde caiga: baja a su carril, y cada etiqueta tiene el suyo
+  // (m.row). Con dos marcas colgando libres, las dos acababan en la misma banda y se encimaban.
+  const BOT = 1450 - (m.sub ? 42 : 0);
+  let ty = y + len + (dir < 0 ? -44 : 50);
+  if (dir > 0) ty = Math.max(y + 50, BOT - (m.row || 0) * 150);
+  // Y el ancho: a 38 px fijos, "de 50 a 100 pesos" alineado a la derecha se salía del lienzo.
+  const aw = al === 'center' ? Math.min(tx - 90, 990 - tx) * 2 : al === 'right' ? tx - 90 : 990 - tx;
+  rise(m.label, tx, ty, k, { f: F.d, w: 600, s: fit(m.label, F.d, 600, 38, aw, 24), al, c: col });
+  if (m.sub) rise(m.sub, tx, ty + (dir < 0 ? -48 : 42), seg(t, m.t + .15, m.t + .6),
+    { f: F.b, w: 500, s: fit(m.sub, F.b, 500, 27, aw, 18), al, c: B.g4 });
   C.restore();
 }
 
@@ -614,52 +707,336 @@ R.bars = (s, t) => {
     if (s.note_sub) rise(s.note_sub, 90, 1400, seg(t, tc + .2, tc + .8), { f: F.b, w: 500, s: fit(s.note_sub, F.b, 500, 36, 900, 24), c: B.g4 }); }
 };
 
-// ESCALERA vertical (7 dic 2026). Puerto del renderer que estrené en engine/long.js el 6 de diciembre,
-// para que "La cuenta" pueda usarlo en un short. Misma idea: cada escalon entra con su ancla, crece
-// desde su base, y JP sube interpolado entre escalones en vez de teletransportarse. Aqui el cuadro es
-// 1080x1920, asi que caben 4-5 escalones comodos, no 6.
-R.escalera = (s, t) => {
-  const dk = isDarkBg(themeOf(s)), ink = dk ? B.arena : B.negro;
-  kicker(s.kicker || '', 90, 360, s.t0 + .1, t, ink);
-  const bt = s.title || '';
-  if (bt) rise(bt, 90, 470, seg(t, s.t0 + .2, s.t0 + .8), { f: F.d, w: 800, s: fit(bt, F.d, 800, 70, 900), c: ink });
-  const pasos = (s.pasos || []).slice(0, 5), n = pasos.length;
-  if (!n) return;
-  const x0 = 90, x1 = 990, baseY = 1420, topY = 840;
-  const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
-  const ks = pasos.map((p, i) => {
-    const tc = cueT(s, 'cue_pasos', .8) + (typeof p.cue === 'number' ? p.cue - cueT(s, 'cue_pasos', .8) : i * 1.0);
-    return [tc, eo(seg(t, tc, tc + .55))];
+// ---------------- COLUMNAS VERTICALES con eje X y eje Y (regla del 20 nov 2026, repetida por JP el 11 dic) ----------------
+// Para COMPARAR cantidades. `ranking` (barras horizontales) sigue existiendo para listas con logo; esto es la gráfica.
+// rows: [{name, value, tone?, text?, cue?}] · suffix · base/top mueven el área de dibujo.
+R.columnas = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;                       // todo cuelga del final REAL del título
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+  const rows = (s.rows || []).slice(0, 6); if (!rows.length) return;
+  const base = s.base || 1290, top = Math.max(y + 140, 780);
+  const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
+  const step = niceStep(mx / 4);                                   // eje Y: rejilla tenue rotulada
+  // El rótulo del eje Y cuelga a la IZQUIERDA del eje, así que su ancho decide dónde puede empezar la
+  // gráfica. Con valores de seis cifras ("600,000") se salía del lienzo en cuanto la cámara hacía su
+  // zoom del 4.5% y se leía "0,000" (17 dic 2026). Es la regla de que nada se ancla a una X fija si lo
+  // que cuelga de ella cambia de ancho, vista desde el otro lado.
+  let ejeW = 0;
+  for (let v = step; v <= mx * 1.02; v += step) ejeW = Math.max(ejeW, tw(fmtNum(v, 0) + (s.suffix || ''), F.b, 500, 24));
+  const x0 = Math.max(140, 104 + ejeW), x1 = 960, gw = (x1 - x0) / rows.length, bw = Math.min(s.bar_w || 150, gw * .62);
+  C.save(); C.strokeStyle = dk ? rgba(B.arena, .16) : B.grid; C.lineWidth = 2;
+  for (let v = step; v <= mx * 1.02; v += step) { const yy = base - v / mx * (base - top);
+    C.beginPath(); C.moveTo(x0 - 28, yy); C.lineTo(x1, yy); C.stroke();
+    txt(fmtNum(v, 0) + (s.suffix || ''), x0 - 42, yy + 8, { f: F.b, w: 500, s: 24, al: 'right', c: soft }); }
+  C.restore();
+  C.fillStyle = ink; C.fillRect(x0 - 28, top - 24, 3, base - top + 26); C.fillRect(x0 - 28, base, x1 - x0 + 28, 5);
+  // Unidad de la pila: sale del ALTO del cuadro, no del ancho de la barra (JP, 29 nov 2026).
+  const icono = n => n && typeof ICON !== 'undefined' && ICON[n] ? n : null;
+  const uh = (base - top) / (s.unidades || 7);
+  rows.forEach((r, i) => {
+    const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .5, k = eo(seg(t, tc, tc + 1.7)); if (k <= 0) return;
+    // LATIDO: terminada de crecer, la columna no se queda muerta; respira (14 dic 2026).
+    const viva = k >= 1 ? resp(t, .45, .022, i * .4) : 1;
+    const cx = x0 + gw * (i + .5), h = Math.abs(r.value) / mx * (base - top) * k * viva;
+    const col = r.tone ? toneC(r.tone) : (dk ? B0.azulClaro : B0.azul);
+    const ic = icono(r.icon || s.pila);
+    if (ic) {                                                      // la columna hecha de la COSA
+      C.save(); C.globalAlpha *= .20; C.fillStyle = col; rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill(); C.restore();
+      pila(ic, cx, base, Math.min(uh, bw * .92 / ICON[ic].ar), h, col, ink, t - s.t0 + i * .7);
+    } else { C.fillStyle = col; rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill(); }
+    C.fillStyle = ink; C.fillRect(cx - 2, base, 4, 14);            // marca del eje X, una por categoría
+    const nm = r.name || ''; txt(nm, cx, base + 66, { f: F.b, w: 700, s: fit(nm, F.b, 700, 32, gw - 14, 20), al: 'center', c: ink, a: k });
+    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 26 + vaiven(t, .4, 3, i * .5),
+      { f: F.d, w: 800, s: 46, al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
   });
-  const avance = ks.reduce((a, [, k]) => a + k, 0);
-  // el escalon donde esta JP: su numero va DENTRO de la barra, porque el personaje se dibuja encima
-  const pisado = s.host ? Math.round(Math.max(0, Math.min(n - 1, avance - 1))) : -1;
+  if (s.note) { const tc = cueT(s, 'cue_note', 3.2);
+    rise(s.note, 90, Math.min(1520, base + 160), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
+// ---------------- ESCALERA: un número que crece y el personaje que lo sube ----------------
+// La regla permanente de JP del 20 nov 2026 ("ventas, ingresos, algo que crece año con año → el
+// personaje SUBE unas escaleras, y cada escalón es un año o un periodo") existía SOLO en el motor
+// de largos (`long.js`, 16:9). En vertical no estaba, y es justo el visual de "La cuenta", que es
+// la pieza más vista del canal (104,976 vistas). Portada el 14 dic 2026.
+// pasos: [{label, value, tone?, cue?, icon?}] · el anfitrión sube con `host` (act "camina").
+R.escalera = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+  const pasos = (s.pasos || []).slice(0, 6), n = pasos.length; if (!n) return;
+  const x0 = 110, x1 = 970, baseY = s.base || 1330, topY = Math.max(y + 180, 840);
+  const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
+  // El avance se calcula ANTES de dibujar, porque hay que saber en qué escalón va el personaje: el
+  // valor de ESE escalón se escribe por encima de su cabeza. Centrado como los demás, JP se paraba
+  // justo encima y el número se leía "$6[JP]M" (19 dic 2026).
+  const ks = pasos.map((p, i) => eo(seg(t, typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0,
+    (typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0) + .55)));
+  const avance = ks.reduce((a, b) => a + b, 0);
+  const hostSize = isHost(s) ? ((typeof s.host === 'object' ? s.host.size : 0) || 280) : 0;
+  const hostPaso = isHost(s) ? Math.round(Math.max(0, Math.min(n - 1, avance - 1))) : -1;
   pasos.forEach((p, i) => {
-    const [tc, k] = ks[i]; if (k <= 0) return;
-    const px = x0 + i * sw, pyTop = baseY - (i + 1) * sh, h = (i + 1) * sh * k;
+    const tc = typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0;
+    const k = ks[i]; if (k <= 0) return;
+    const px = x0 + i * sw, alto = (i + 1) * sh;
+    // el escalón crece desde su base y después respira, como las columnas
+    const viva = k >= 1 ? resp(t, .5, .012, i * .4) : 1, h = alto * k * viva;
+    const col = p.tone ? toneC(p.tone) : (i === n - 1 ? B.mostaza : (dk ? B0.azulClaro : B0.azul));
     C.save(); C.globalAlpha *= Math.min(1, k * 1.4);
-    C.fillStyle = p.tone ? toneC(p.tone) : (i === n - 1 ? B.mostaza : B.azul);
-    rr(px + 5, baseY - h, sw - 10, h, 10); C.fill();
-    C.fillStyle = dk ? 'rgba(235,230,186,.22)' : 'rgba(255,255,255,.34)';
-    rr(px + 5, baseY - h, sw - 10, Math.min(HUELLA, h), 6); C.fill();        // la huella, que da relieve
-    if (p.value) txt(p.value, px + sw / 2, i === pisado ? pyTop + 72 : pyTop - 22,
-      { f: F.d, w: 800, s: fit(p.value, F.d, 800, 46, sw - 16, 28), al: 'center',
-        c: i === pisado ? (dk ? B.negro : B.arena) : ink, a: seg(t, tc + .2, tc + .6) });
-    if (p.label) {
-      const lt = fitLines(p.label, F.b, 600, 30, sw - 12, 2, 20);
-      lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 46 + j * Math.round(lt.size * 1.2),
-        { f: F.b, w: 600, s: lt.size, al: 'center', c: dk ? B.g2 : B.g4, a: seg(t, tc + .3, tc + .7) }));
+    const ic = p.icon || s.pila;
+    if (ic && typeof ICON !== 'undefined' && ICON[ic]) {
+      C.save(); C.globalAlpha *= .22; C.fillStyle = col; rr(px + 7, baseY - h, sw - 14, h, 12); C.fill(); C.restore();
+      pila(ic, px + sw / 2, baseY, Math.min(sh * .92, (sw - 20) / ICON[ic].ar), h, col, ink, t - s.t0 + i * .6);
+    } else {
+      C.fillStyle = col; rr(px + 7, baseY - h, sw - 14, h, 12); C.fill();
+      C.fillStyle = dk ? 'rgba(235,230,186,.22)' : 'rgba(255,255,255,.34)';
+      rr(px + 7, baseY - h, sw - 14, Math.min(HUELLA, h), 6); C.fill();          // la huella: da relieve
     }
+    const lt = fitLines(p.label || '', F.b, 700, 34, sw - 16, 2, 20);
+    lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 62 + j * Math.round(lt.size * 1.16),
+      { f: F.b, w: 700, s: lt.size, al: 'center', c: ink, a: seg(t, tc + .15, tc + .55) }));
+    // El valor del escalón donde va el personaje no puede ir donde van los demás: ahí están sus pies.
+    // Sube por encima de su cabeza si cabe bajo el bloque de título, y si no, se mete DENTRO del
+    // escalón, que para eso es el más alto (19 dic 2026).
+    let ly = baseY - h - 24, dentro = false;
+    if (i === hostPaso) { const alto = ly - hostSize - 18;
+      if (alto > y + 70) ly = alto; else { ly = baseY - h + 58; dentro = true; } }
+    if (p.value != null) txt(String(p.value), px + sw / 2, ly + vaiven(t, .4, 3, i * .5),
+      { f: F.d, w: 800, s: fit(String(p.value), F.d, 800, 44, sw + 20, 24), al: 'center',
+        c: dentro ? ink : col, a: seg(t, tc + .35, tc + .75) });
     C.restore();
   });
-  C.fillStyle = ink; C.fillRect(x0 - 10, baseY, x1 - x0 + 20, 3);            // el suelo: sin el, la escalera flota
-  if (s.host) {                                                              // JP sube; drawHost corre despues
+  C.fillStyle = ink; C.fillRect(x0 - 24, baseY, x1 - x0 + 24, 5);                 // eje X: nadie flota
+  // El personaje SUBE: va en el escalón que acaba de aparecer, con los pies sobre su huella.
+  if (isHost(s)) {
     const o = typeof s.host === 'object' ? s.host : (s.host = {});
-    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = o.size || 260;
-    o.x = x0 + pr * sw + sw / 2 - size / 2;
-    o.y = Math.max(560 + size, baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 8);   // nunca sobre el titulo
-    o.size = size;
+    const pr = Math.max(0, Math.min(n - 1, avance - 1)), size = hostSize;
+    const hx = x0 + pr * sw + sw / 2, hy = baseY - (Math.floor(pr) + 1) * sh - (pr % 1) * sh + 12;
+    const [sx, sy] = camPt(s, t, hx, hy);
+    o.size = size; o.x = sx - size / 2; o.y = sy;
   }
+};
+
+// ---------------- CURVA de precio a partir de puntos EN LÍNEA ----------------
+// `price` solo sabe leer la serie de data.json (una empresa real). Esto explica una MECÁNICA
+// —una caída y lo que cuesta volver— sin nombrar ninguna acción. JP, 11 dic 2026.
+// points: [valor, ...] o [[x, valor], ...] · marks: [{i, label, value?, tone, cue, dir}]
+R.curva = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 78, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 490, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 490 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 64, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 64 + (sf.lines.length - 1) * slh; }
+  const pts = (s.points || []).map((p, i) => Array.isArray(p) ? p : [i, p]);
+  if (pts.length < 2) return;
+  // Con el carrito, la gráfica EMPIEZA más abajo: si no, el muñeco que va montado en la cabeza de
+  // la curva se mete en la banda del rótulo y le come el subtítulo (visto el 14 dic 2026 en el
+  // cuadro completo: "ilustrati…"). La franja de arriba es del texto, siempre.
+  const conHost = isHost(s) && s.carrito !== false;
+  const box = { x0: 120, x1: 960, y0: Math.max(y + 130, conHost ? 930 : 790), y1: s.base || 1330 };
+  const marks = (s.marks || []).map(m => ({ ...m, i: Math.max(0, Math.min(pts.length - 1, m.i | 0)),
+    t: typeof m.cue === 'number' ? m.cue : s.t0 + 1.5 }));
+  // El trazo ocupa CASI TODA la escena, no los primeros 2.5 s. Antes la curva terminaba de dibujarse
+  // y se quedaba congelada el resto (14 dic 2026: "una escena larga no es mala por larga; lo que la
+  // mata es que no pase nada dentro"). Con el carrito encima, además, es el personaje el que avanza.
+  const endT = typeof s.cue_end === 'number' ? s.cue_end
+    : Math.max(s.t0 + 1.6, ...marks.map(m => m.t), (s.t1 || s.t0 + 8) - 1.2);
+  // ZONAS: tramos de la curva con su propio color y su propia etiqueta. La etiqueta vive DENTRO
+  // del ancho de su zona, sin línea de conexión, así que no hay forma de que cruce la de al lado
+  // (JP, 11 dic 2026: "no pueden interrumpir nada los data labels de otro").
+  const zones = (s.zones || []).map(z => ({ ...z,
+    i0: Math.max(0, Math.min(pts.length - 1, z.i0 | 0)),
+    i1: Math.max(0, Math.min(pts.length - 1, z.i1 | 0)),
+    t: typeof z.cue === 'number' ? z.cue : s.t0 + 1.2 }));
+  const G = lineChart(s, t, pts, box, { marks, zones, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
+    toneSegments: !zones.length, thick: s.thick || 7, dots: !!s.dots });
+  zones.forEach(z => {
+    const k = seg(t, z.t, z.t + .5); if (k <= 0) return;
+    const xa = G.px(z.i0), xb = G.px(z.i1), w = Math.max(160, xb - xa - 30), col = toneC(z.tone);
+    // Una zona pegada al borde derecho (el salto de HOY, dos sesiones) centraba su etiqueta en x=950
+    // y la mitad del número se salía del lienzo (17 dic 2026). La etiqueta se recorre lo justo para
+    // caber: vale más leerla un poco corrida que no leerla.
+    const cx = cl((xa + xb) / 2, 90 + w / 2, 990 - w / 2);
+    if (z.label) rise(z.label, cx, box.y1 - 54, k,
+      { f: F.d, w: 800, s: fit(z.label, F.d, 800, 76, w, 40), al: 'center', c: col });
+    if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
+      { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
+  });
+  // EL CARRITO (JP, 20 nov 2026, regla permanente: "una curva con movimiento → el personaje va en
+  // un carrito sobre la línea; sube con ella, se le cae encima cuando baja"). Llevaba 24 días
+  // escrita y solo existía en el motor de largos. El anfitrión 3D se coloca en la cabeza de la
+  // curva cuadro a cuadro; `drawHost` ya respeta x/y/size, igual que en `long.js`.
+  if (conHost) {
+    const o = typeof s.host === 'object' ? s.host : (s.host = {});
+    const size = o.size || 200, hx = G.head[0], hy = G.head[1];
+    const rw = 22, plat = 14;
+    C.save(); C.globalAlpha *= seg(t, s.t0 + .5, s.t0 + 1.1);
+    C.fillStyle = ink; rr(hx - 52, hy - plat, 104, plat, 6); C.fill();          // plataforma
+    const giro = (G.p / Math.max(1, G.n - 1)) * 26;                             // las ruedas giran con el avance
+    [-32, 32].forEach(dx => { C.fillStyle = ink; C.beginPath(); C.arc(hx + dx, hy + rw - 2, rw, 0, 7); C.fill();
+      C.strokeStyle = rgba(B.arena, .85); C.lineWidth = 4; C.beginPath();
+      C.moveTo(hx + dx - Math.cos(giro) * rw * .7, hy + rw - 2 - Math.sin(giro) * rw * .7);
+      C.lineTo(hx + dx + Math.cos(giro) * rw * .7, hy + rw - 2 + Math.sin(giro) * rw * .7); C.stroke(); });
+    C.restore();
+    const [sx, sy] = camPt(s, t, hx, hy - plat + 6);                // compensa la deriva de drawScene
+    o.size = size; o.x = sx - size / 2; o.y = sy;
+  }
+  let row = 0;
+  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]),
+    { ...m, minY: box.y0 - 110, row: (m.dir || 1) > 0 ? row++ : 0 }, m.dir || 1, toneC(m.tone)));
+  if (s.note) { const tc = cueT(s, 'cue_note', 3.4);
+    rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
+};
+
+// ---------------- PIE CHART: repartir un todo en sus partes ----------------
+// JP lo pidió por su nombre el 11 dic 2026 en la lista de lo que cuenta como visual.
+// Es la gráfica para "de cada 100 pesos, X se va en...". Para comparar cantidades entre sí
+// sigue mandando `columnas`: un pie con seis porciones no se lee y es el error clásico.
+// slices: [{name, value, tone?, text?}] · hole (0 = pastel macizo, .55 = dona)
+R.pie = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+
+  const sl = (s.slices || []).slice(0, 5); if (!sl.length) return;   // más de 5 porciones no se leen
+  const tot = sl.reduce((a, r) => a + Math.abs(r.value), 0) || 1;
+  // El pastel se ENCOGE hasta que la leyenda quepa encima del pie de fuente (y=1508).
+  // Con radio fijo, la primera fila de la leyenda caía justo sobre "Fuente: ..." (JP, 11 dic 2026:
+  // cada cosa necesita su espacio medido), y el radio no es un dato: es lo que sobra.
+  // La leyenda se ANCLA ABAJO (su última fila termina en LEG_BOT, muy por encima del pie de
+  // fuente de y=1508) y el pastel vive en lo que queda entre el subtítulo y la leyenda. Antes se
+  // encogía el pastel contra un tope de 1460 y la última fila seguía cayendo sobre "Fuente: ..."
+  // (visto el 14 dic 2026 en el cuadro completo, no en la hoja de contacto).
+  const LEG_BOT = 1396, ROW = 64, cx = 540;
+  const legTop = LEG_BOT - sl.length * ROW;                          // dónde empieza la leyenda
+  const top = y + 110;                                               // debajo del subtítulo
+  let R_ = s.radius || Math.min(285, Math.max(120, Math.floor((legTop - 40 - top) / 2)));
+  let cy = Math.max(top + R_, (top + legTop - 40) / 2);
+  const hole = s.hole == null ? .52 : s.hole;                        // dona por defecto: deja sitio al total
+  const PAL = [dk ? B0.azulClaro : B0.azul, B.mostaza, B.terracota, B.musgo, dk ? rgba(B.arena, .5) : B.g4];
+  const t0 = cueT(s, 'cue_pie', .7), k = ex(seg(t, t0, t0 + 2.6));   // el pastel se BARRE, no aparece
+  // Una vez barrido, el pastel GIRA despacio (4 grados/s) y la porción protagonista se separa y
+  // vuelve. Sin esto la dona quedaba inmóvil 7 s (regla de la vida, 14 dic 2026).
+  const gira = k >= 1 ? (t - (t0 + 2.6)) * .13 : 0;
+  const prot = s.slices ? sl.reduce((b, r, i) => (r.pop ? i : b), sl.reduce((b, r, i, A) => Math.abs(r.value) > Math.abs(A[b].value) ? i : b, 0)) : 0;
+  let a0 = -Math.PI / 2 + gira;
+  sl.forEach((r, i) => {
+    const frac = Math.abs(r.value) / tot, a1 = a0 + frac * Math.PI * 2 * k;
+    if (a1 > a0) {
+      const mid = (a0 + a1) / 2, sep = i === prot && k >= 1 ? 9 + vaiven(t, .33, 7) : 0;
+      const ox = Math.cos(mid) * sep, oy = Math.sin(mid) * sep;
+      C.beginPath(); C.moveTo(cx + ox, cy + oy); C.arc(cx + ox, cy + oy, R_, a0, a1); C.closePath();
+      C.fillStyle = r.tone ? toneC(r.tone) : PAL[i % PAL.length]; C.fill();
+      C.strokeStyle = th === 'sand' ? B.arena : (dk ? B.azul : B.arena); C.lineWidth = 6; C.stroke(); }
+    a0 = a0 + frac * Math.PI * 2 * k;
+  });
+  if (hole > 0) {                                                    // el hueco, y el total dentro
+    C.beginPath(); C.arc(cx, cy, R_ * hole, 0, 7); C.fillStyle = bgColor(th); C.fill();
+    if (s.center) { const cs = fit(s.center, F.d, 800, 76, R_ * hole * 1.7, 34);
+      txt(s.center, cx, cy + (s.center_sub ? 0 : cs * .34), { f: F.d, w: 800, s: cs, al: 'center', c: ink, a: k });
+      if (s.center_sub) txt(s.center_sub, cx, cy + cs * .78,
+        { f: F.b, w: 500, s: fit(s.center_sub, F.b, 500, 30, R_ * hole * 1.7, 18), al: 'center', c: soft, a: k }); }
+  }
+  // Leyenda DEBAJO, una fila por porción: en 1080 px de ancho no caben etiquetas alrededor del pastel
+  // sin encimarse, que es justo lo que JP marcó el 11 dic.
+  let ly = legTop + ROW - 24;
+  sl.forEach((r, i) => {
+    const kk = seg(t, t0 + .8 + i * .22, t0 + 1.4 + i * .22); if (kk <= 0) return;
+    C.save(); C.globalAlpha *= kk;
+    C.fillStyle = r.tone ? toneC(r.tone) : PAL[i % PAL.length]; rr(90, ly - 24, 34, 34, 10); C.fill();
+    const val = r.text != null ? r.text : Math.round(Math.abs(r.value) / tot * 100) + '%';
+    const vw = tw(val, F.d, 800, 42);
+    txt(val, 990, ly + 4, { f: F.d, w: 800, s: 42, al: 'right', c: ink });
+    const nm = r.name || '';
+    txt(nm, 146, ly + 4, { f: F.b, w: 500, s: fit(nm, F.b, 500, 38, 990 - vw - 190, 24), c: soft });
+    C.restore(); ly += ROW;
+  });
+  // La nota solo se dibuja si queda sitio por encima del pie de fuente: antes se estampaba
+  // a 1660 px, encima de la píldora del subtítulo.
+  if (s.note && ly + 44 <= LEG_BOT + 20) { const tc = cueT(s, 'cue_note', 4.0);
+    rise(s.note, 90, ly + 44, seg(t, tc, tc + .6),
+      { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+};
+
+// ---------------- FÓRMULA: una cuenta DIBUJADA, no descrita ----------------
+// JP, 11 dic 2026: "o una fórmula... no puede haber solamente texto, tiene que haber algo".
+// La escena 3 del short de ese día decía "lo que cayó, entre lo que quedó" y la pintamos como
+// un titular. Era una división: va dibujada como división.
+// Se revela en cuatro tiempos, que es justo lo que llena una escena de 7 s SIN añadir palabras:
+// numerador → se traza la raya → denominador → "= resultado" → el mismo cálculo con números.
+// num / den / result: texto. example: {num, den, result} con las cifras.
+R.formula = (s, t) => {
+  const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
+  const acc = s.tone ? toneC(s.tone) : (dk ? B.mostaza : B.terracota);
+  if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
+  const tf = fitLines(s.title || '', F.d, 800, 76, 900, 2, 48), lh = Math.round(tf.size * 1.14);
+  riseLines(tf.lines, 90, 480, lh, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size, c: ink });
+  let y = 480 + (tf.lines.length - 1) * lh;                        // cuelga del final REAL del título
+  if (s.sub) { const sf = fitLines(s.sub, F.b, 500, 42, 900, 2, 28), slh = Math.round(sf.size * 1.3);
+    riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
+    y += 66 + (sf.lines.length - 1) * slh; }
+
+  const cx = 540, AW = 880;                                        // la fracción vive centrada y sola
+  const num = s.num || '', den = s.den || ''; if (!num && !den) return;
+  const sz = Math.min(fit(num, F.d, 800, 66, AW, 32), fit(den, F.d, 800, 66, AW, 32));
+  const bar = Math.min(AW, Math.max(tw(num, F.d, 800, sz), tw(den, F.d, 800, sz)) + 90);
+  const yTop = Math.max(y + 190, 860), yBar = yTop + Math.round(sz * .95), yDen = yBar + Math.round(sz * 1.05);
+
+  const kN = seg(t, cueT(s, 'cue_num', .6), cueT(s, 'cue_num', .6) + .6);
+  rise(num, cx, yTop, kN, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
+  const tB = cueT(s, 'cue_num', .6) + .5, kB = ex(seg(t, tB, tB + .5));   // la raya se TRAZA
+  if (kB > 0) { C.fillStyle = acc; C.fillRect(cx - bar / 2, yBar, bar * kB, 7);
+    if (kB >= 1) {                                                        // y después un brillo la recorre
+      const gx = cx - bar / 2 + ((t * .42) % 1) * bar, g = C.createLinearGradient(gx - 90, 0, gx + 90, 0);
+      g.addColorStop(0, rgba(acc, 0)); g.addColorStop(.5, rgba('#FFFFFF', .55)); g.addColorStop(1, rgba(acc, 0));
+      C.save(); C.beginPath(); C.rect(cx - bar / 2, yBar, bar, 7); C.clip();
+      C.fillStyle = g; C.fillRect(gx - 90, yBar, 180, 7); C.restore(); } }
+  const kD = seg(t, cueT(s, 'cue_den', 1.5), cueT(s, 'cue_den', 1.5) + .6);
+  rise(den, cx, yDen, kD, { f: F.d, w: 800, s: sz, al: 'center', c: ink });
+
+  let yb = yDen;
+  if (s.result) {                                                  // el "=" va en su PROPIA línea:
+    const tR = cueT(s, 'cue_result', 2.6);                         // en vertical no caben dos bloques de lado
+    const rs = fit(s.result, F.d, 800, 58, 760, 30);
+    const kR = seg(t, tR, tR + .6);
+    if (kR > 0) { C.save(); C.globalAlpha *= kR;
+      txt('=', cx - tw(s.result, F.d, 800, rs) / 2 - 56, yDen + 150, { f: F.d, w: 800, s: rs, al: 'center', c: soft });
+      C.restore(); }
+    // el resultado LATE una vez revelado: es la única cifra de la lámina y se tiene que notar
+    C.save(); if (kR >= 1) scaleAt(cx + 30, yDen + 150 - rs * .3, resp(t, .5, .055));
+    rise(s.result, cx + 30, yDen + 150, kR, { f: F.d, w: 800, s: rs, al: 'center', c: acc });
+    C.restore();
+    yb = yDen + 150;
+  }
+  const ex_ = s.example;
+  if (ex_ && ex_.num != null) {                                    // la misma cuenta, ya con cifras
+    const tE = cueT(s, 'cue_example', 4.2), kE = seg(t, tE, tE + .6);
+    const line = `${ex_.num} ÷ ${ex_.den}` + (ex_.result != null ? ` = ${ex_.result}` : '');
+    rise(line, cx, Math.min(1560, yb + 130), kE,
+      { f: F.b, w: 700, s: fit(line, F.b, 700, 44, 820, 26), al: 'center', c: soft });
+    yb = Math.min(1560, yb + 130);
+  }
+  if (s.note) { const tc = cueT(s, 'cue_note', 5.2);
+    rise(s.note, 90, Math.min(1620, yb + 110), seg(t, tc, tc + .6),
+      { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
 };
 
 R.metric = (s, t) => {
@@ -678,13 +1055,14 @@ R.metric = (s, t) => {
   if (kg <= 0) return;
   C.save(); C.globalAlpha *= kg;
   (sc.bands || []).forEach((b, i) => { const xa = X_(b[0]), xb = X_(b[1]); C.fillStyle = b[3] ? toneC(b[3]) : [B.musgo, B.mostaza, B.terracota][i % 3];
-    rr(xa + 3, gy - 10, (xb - xa - 6) * ex(kg), 20, 10); C.fill();
-    txt(b[2], (xa + xb) / 2, gy + 64, { f: F.b, w: 700, s: 30, al: 'center', c: B.g3 }); });
-  if (sc.ref) { const xr = X_(sc.ref.value); C.fillStyle = B.negro; C.fillRect(xr - 1.5, gy - 36, 3, 72);
-    txt(sc.ref.label, xr, gy - 52, { f: F.b, w: 500, s: 26, al: 'center', c: B.g3 }); }
+    rr(xa + 3, gy - 14, (xb - xa - 6) * ex(kg), 28, 14); C.fill();
+    txt(b[2], (xa + xb) / 2, gy + 70, { f: F.b, w: 700, s: 34, al: 'center', c: dkM ? rgba(B.arena, .82) : B.g3 }); });
+  if (sc.ref) { const xr = X_(sc.ref.value); C.fillStyle = dkM ? B.arena : B.negro; C.fillRect(xr - 1.5, gy - 36, 3, 72);
+    txt(sc.ref.label, xr, gy - 52, { f: F.b, w: 500, s: 26, al: 'center', c: dkM ? rgba(B.arena, .82) : B.g3 }); }
   const tm = tg + .5, km = eio(seg(t, tm, tm + 1.3)), xm = lerp(gx0, X_(s.value), km);
-  C.fillStyle = B.negro; C.beginPath(); C.moveTo(xm, gy - 22); C.lineTo(xm - 18, gy - 52); C.lineTo(xm + 18, gy - 52); C.closePath(); C.fill();
-  C.fillStyle = B.arena; C.strokeStyle = B.negro; C.lineWidth = 5; C.beginPath(); C.arc(xm, gy, 20, 0, 7); C.fill(); C.stroke();
+  const mk = dkM ? B.arena : B.negro;                                  // sobre fondo oscuro la aguja va en arena, no en negro
+  C.fillStyle = mk; C.beginPath(); C.moveTo(xm, gy - 22); C.lineTo(xm - 18, gy - 52); C.lineTo(xm + 18, gy - 52); C.closePath(); C.fill();
+  C.fillStyle = dkM ? B.mostaza : B.arena; C.strokeStyle = mk; C.lineWidth = 5; C.beginPath(); C.arc(xm, gy, 22, 0, 7); C.fill(); C.stroke();
   if (s.verdict && km > .98) rise(s.verdict, 90, 1430, seg(t, tm + 1.3, tm + 1.8), { f: F.s, w: 400, s: 72, c: toneC(s.verdict_tone || 'blue') });
   C.restore();
 };
@@ -694,8 +1072,13 @@ R.metric = (s, t) => {
 // "logo" (logo grande en ficha blanca)
 R.photo = (s, t) => {
   const im = img(s.image), [fx, fy] = focus(s), lay = s.layout || 'full';
+  // Si JP en 3D está en la escena, el texto se queda en SU columna: el muñeco vive en la
+  // mitad derecha de la banda baja y se comía la última palabra del titular y del pie
+  // (JP, 11 dic 2026: cada palabra necesita su espacio medido). Es la regla que ya tenía
+  // engine/long.js para viñetas y objetos 3D, que aquí no estaba cableada.
+  const AW = s.host ? 620 : 900;
   if (lay === 'framed') {
-    const size = s.size || 72, tl = wrap(s.title || '', F.d, 800, size, 900), lh = size * 1.16;
+    const size = s.size || 72, tl = wrap(s.title || '', F.d, 800, size, AW), lh = size * 1.16;
     const textH = (s.kicker ? 70 : 0) + tl.length * lh + (s.caption ? 84 : 0) + 40;
     const ar = im ? im.naturalWidth / im.naturalHeight : 1.5, maxH = 1530 - 290 - 60 - textH;
     const ph = Math.max(380, Math.min(900 / ar * 1.35, maxH));                  // fotos horizontales: algo más altas (recorta los lados)
@@ -707,10 +1090,10 @@ R.photo = (s, t) => {
     y += size * .9;
     riseLines(tl, 90, y, lh, cueT(s, 'cue_title', .35), t, { f: F.d, w: 800, s: size });
     if (s.caption) rise(s.caption, 90, y + (tl.length - 1) * lh + 84, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6),
-      { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 60, 900, 36), c: BR ? B.marca : B.azul });
+      { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 60, AW, 36), c: BR ? B.marca : B.azul });
   } else if (lay === 'full') {
     const wide = im && im.naturalWidth / im.naturalHeight > .8 && s.fit !== 'cover';
-    const tl = wrap(s.title || '', F.d, 800, s.size || 80, 860), lh = (s.size || 80) * 1.16;
+    const tl = wrap(s.title || '', F.d, 800, s.size || 80, Math.min(AW, 860)), lh = (s.size || 80) * 1.16;
     const y0 = (wide ? 1470 : 1430) - (tl.length - 1) * lh - (s.caption ? 70 : 0), top = y0 - (s.size || 80) - (s.kicker ? 120 : 30);
     if (im && wide) { // foto horizontal: completa arriba del texto, sobre la misma foto desenfocada (sin recortes extremos)
       C.save(); C.filter = 'blur(38px) brightness(.5) saturate(.8)'; cover(im, -80, -80, W + 160, H + 160, 1.1, fx, fy); C.restore();
@@ -719,22 +1102,32 @@ R.photo = (s, t) => {
       cover(im, 0, py, W, ph, kb(s, t), fx, fy); C.restore();
     } else if (im) { C.save(); C.filter = 'saturate(.92) contrast(1.04)'; cover(im, 0, 0, W, H, kb(s, t), fx, fy); C.restore(); }
     let g = C.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,10,10,.55)'); g.addColorStop(1, 'rgba(10,10,10,0)'); C.fillStyle = g; C.fillRect(0, 0, W, 420);
-    const gy = wide ? 1200 : 900;
+    // El velo arranca arriba del antetítulo, no en una Y fija: con un título de tres líneas el
+    // antetítulo quedaba sobre la foto limpia y se perdía (comprobado en el cuadro 4 s del ETF).
+    const gy = Math.min(wide ? 1200 : 900, top - 170);
     g = C.createLinearGradient(0, gy, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(.3, 'rgba(10,10,10,.78)'); g.addColorStop(1, 'rgba(10,10,10,.92)');
     C.fillStyle = g; C.fillRect(0, gy, W, H - gy);
     const ink = photoInk();
     if (s.kicker) kicker(s.kicker, 90, y0 - 110, s.t0 + .2, t, ink);
     riseLines(tl, 90, y0, lh, cueT(s, 'cue_title', .35), t, { f: F.d, w: 800, s: s.size || 80, c: ink });
-    if (s.caption) rise(s.caption, 90, y0 + (tl.length - 1) * lh + 86, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6), { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 62, 900, 38), c: B.mostaza });
-    credit(s, s.image, 990, 1555, ink, 'right', .7 * seg(t, s.t0 + .5, s.t0 + 1));
+    if (s.caption) rise(s.caption, 90, y0 + (tl.length - 1) * lh + 86, seg(t, cueT(s, 'cue_caption', .8), cueT(s, 'cue_caption', .8) + .6), { f: F.s, w: 400, s: fit(s.caption, F.s, 400, 62, AW, 38), c: B.mostaza });
+    // Con JP en 3D (siempre en br en una escena con foto) el crédito de la derecha le queda
+    // debajo: se pasa a la izquierda, que es donde vive en el resto de las escenas.
+    credit(s, s.image, s.host ? 90 : 990, 1555, ink, s.host ? 'left' : 'right', .7 * seg(t, s.t0 + .5, s.t0 + 1));
   } else if (lay === 'card') {
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);
-    const tf = fitLines(s.title || '', F.d, 800, 70, 900, 2, 44), tl = tf.lines, tlh2 = Math.round(tf.size * 1.17);
+    const tf = fitLines(s.title || '', F.d, 800, 70, AW, 2, 44), tl = tf.lines, tlh2 = Math.round(tf.size * 1.17);
     riseLines(tl, 90, 470, tlh2, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size });
     const y = 470 + tl.length * tlh2 + 10, h = 1440 - y - (s.caption ? 120 : 40), k = seg(t, s.t0 + .3, s.t0 + 1.1);
     if (im) { C.save(); rr(90, y, 900, h * ex(k), 30); C.clip(); cover(im, 90, y, 900, h, kb(s, t), fx, fy); C.restore(); }
-    if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, 900, 30) });
-    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k);
+    // Con JP en 3D abajo a la derecha, el pie de la tarjeta ya no tiene los 900 px de siempre: el
+    // muñeco ocupa el tercio derecho y le comía la última palabra al pie (17 dic 2026). El ancho lo
+    // decide quién más está en esa banda, no una constante.
+    // 610 era el ancho del muñeco DE PIE. Con el acto de escritorio el mueble empieza en x≈575 y se
+    // comía la última palabra igual, así que el carril libre se mide por el más ancho de los actos.
+    const capW = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 490 : 900;
+    if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, capW, 30) });
+    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k, capW);
   } else { // logo
     const k = seg(t, s.t0 + .15, s.t0 + .8);
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);
@@ -896,9 +1289,16 @@ function captions(t) {
 // ---------------- composición ----------------
 function drawScene(ctx, s, t) {
   C = ctx; C.setTransform(1, 0, 0, 1, 0, 0); C.globalAlpha = 1;
+  if (typeof iconosCtx === 'function') iconosCtx(ctx);   // engine/iconos.js dibuja con el mismo contexto
   applyBrand(s);
   bg(s, t);
-  C.save(); scaleAt(W / 2, H / 2, 1 + .018 * seg(t, s.t0, s.t1)); // deriva lenta de cámara
+  // DERIVA DE CÁMARA (14 dic 2026). Era 1.8% en toda la escena: imperceptible. Ahora 4.5% de zoom
+  // y un paneo lateral de ±16 px que alterna de sentido en cada escena, así dos escenas seguidas
+  // no se mueven igual. Es lo que hace que una lámina se sienta filmada y no escaneada; sigue
+  // siendo lento (toda la escena para recorrerlo) y no saca nada de cuadro: el margen útil son 90 px.
+  const kcam = camK(s, t), dir = (V.scenes.indexOf(s) % 2) ? -1 : 1;
+  C.save(); C.translate(dir * 16 * (kcam - .5), -8 * (kcam - .5));
+  scaleAt(W / 2, H / 2, 1 + .045 * kcam);
   if (isHost(s) && s.type === 'outro') C.translate(0, -275);        // cierre con JP: el bloque sube para dejarle la esquina de abajo
   (R[s.type] || (() => txt('escena desconocida: ' + s.type, 90, 900, { s: 50 })))(s, t);
   C.restore();
@@ -910,7 +1310,7 @@ function drawScene(ctx, s, t) {
     // si hay personaje 3D abajo, el pie se va al lado contrario para no cruzarle encima
     const hp = isHost(s) ? ((s.host && s.host.pos) || 'br') : null;
     const fx = hp === 'bl' ? 990 : 90, fal = hp === 'bl' ? 'right' : 'left';
-    const fw = hp ? 620 : 900, ft = 'Fuente: ' + s.source;
+    const fw = hp ? 490 : 900, ft = 'Fuente: ' + s.source;
     txt(ft, fx, 1508, { f: F.b, w: 500, s: fit(ft, F.b, 500, 28, fw, 18), al: fal,
       c: dkF ? rgba(B0.arena, .62) : rgba(B0.negro, .55), a: seg(t, s.t0 + .8, s.t0 + 1.4) });
     C.restore(); }

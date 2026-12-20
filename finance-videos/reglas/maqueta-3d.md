@@ -909,3 +909,96 @@ y un palmo de pared — que además es como se ve un pizarrón de verdad.
 escribir dice «0 errores» cuando lo que pasa es que aún no ha llegado al resumen. Y aun con el QC en
 cero puede haber escenas sin un solo rótulo en pantalla. Antes de entregar, un cuadro suelto de cada
 familia de plano: 20 s y cero créditos cada uno.
+
+---
+
+# El motor 2D de los shorts (11–14 dic 2026)
+
+> `engine/engine.js` + `engine/iconos.js`. Se abre antes de tocar un `storyboard.json`.
+
+## TODA escena lleva un visual; ninguna es solo texto (JP, 11 dic 2026 — regla dura)
+
+*"Todas las escenas, absolutamente todas, deben tener un visual. Una gráfica, un número que
+visualmente aumente o disminuya, un pie chart, una gráfica de acciones, al menos una foto, iconos
+que estén en movimiento, o una foto de una persona o de algo real. Siempre tiene que haber algo
+visual para que la gente se quede entretenida. No nada más texto."*
+
+En el short del 11 dic **dos escenas eran puro texto** (las dos `statement` sin foto), y otras tres
+llevaban foto de fondo en duotono, que esta misma guía ya define como **textura, no imagen**: en la
+del teclado y la de la cartera no se distingue qué son. O sea que **5 de 9 escenas no tenían nada
+que mirar** mientras la voz soltaba datos.
+
+**Qué cuenta como visual** (JP, 11 dic 2026): una gráfica, una curva de precio, columnas, un
+medidor, un número que crece o decrece, **una fórmula dibujada**, una foto de algo real, un logo, o
+iconos en movimiento. **No cuenta el texto**, por bien maquetado que esté.
+- Tipos que YA son un visual: `curva`, `columnas`, `bars`, `ranking`, `metric`, `waterfall`,
+  `price`, `tabla`, `ronda`, `company`, `photo`, `news`, `zoom`, **`formula`**, **`pie`**.
+- **`formula` (nuevo, 11 dic 2026)** — una cuenta DIBUJADA, no descrita. JP: *"o una fórmula… no
+  puede haber solamente texto, tiene que haber algo"*. La escena 3 de ese short decía "lo que cayó,
+  entre lo que quedó" y la pintamos como un titular; era una división y va dibujada como división.
+  Claves: `num`, `den`, `result`, `example: {num, den, result}`, `tone`, y los cues `cue_num`,
+  `cue_den`, `cue_result`, `cue_example`. Se revela en cuatro tiempos —numerador, la raya que se
+  traza, denominador, "= resultado", y por último la misma cuenta con cifras—, que es **justo lo que
+  llena una escena de 7 s sin añadir una sola palabra al guion**. Ahí está la salida al dilema de
+  "más segundos pero menos texto": el tiempo lo llena el dibujo, no la voz.
+  Ojo: con la escena de 4.2 s que tenía el short, `cue_example` caía FUERA de la escena y el
+  ejemplo numérico no llegaba a verse. Comprobado al renderizarlo.
+- Tipos que son un rótulo y necesitan ganarse el visual: **`statement`**, `hook`, `outro`,
+  `catalyst`. Se les pone `bg_image`/`image`, un logo, un número que crece, o un icono vivo.
+- Lo revisa `ritmo_check.py` y bloquea la voz.
+- **Ya resuelto (11 dic 2026):** los iconos vivos dejaron de ser exclusivos de los largos.
+  `ICON`, `VINETA` y `pila()` salieron de `engine/long.js` a **`engine/iconos.js`**, que cargan los
+  dos motores. Una escena de rótulo lleva movimiento sin depender de encontrar una foto:
+  `"icon": "moneda"` (regalo, tarjeta, billete, vela, moneda, reloj, escudo, paraguas, flecha), con
+  `icon_tone`, `icon_size` e `icon_y`, o `"vineta": "tormenta" | "curva"`. Con un visual el texto
+  **sube solo** y le deja la mitad de abajo entera, que es la regla de que cada cosa tenga su banda.
+- **`pie` (nuevo, 11 dic 2026)** — el pie chart que pidió JP por su nombre. `slices` (máximo 5: con
+  más no se lee), `hole` (.52 por defecto, o sea dona), `center` y `center_sub` para el total dentro
+  del hueco, `cue_pie`. El pastel se **barre**, no aparece. La leyenda va **debajo**, una fila por
+  porción: en 1080 px de ancho las etiquetas alrededor del pastel se enciman, que es justo el
+  defecto que JP marcó. Para comparar cantidades entre sí sigue mandando `columnas`.
+- **Lo que se aprendió al portarlo:** los dos motores viven dentro de un IIFE, así que su contexto
+  `C` y sus ayudantes de dibujo (`rr`, `txt`, `rgba`) son **privados**. `iconos.js` no los ve. Por eso
+  recibe sus dependencias explícitamente (`iconosInit`, `iconosCtx`) en vez de dar por hecho un scope
+  global, que fue lo que falló a la primera. Y se extrajo en vez de copiarse: un icono arreglado en
+  un formato queda arreglado en el otro.
+## JP en 3D también se sube a UNA gráfica del short (14 dic 2026)
+
+La regla del 11 nov dice que en un short JP sale **solo en el gancho y el cierre**. La del 20 nov
+dice que **toda gráfica lleva personaje**: escalera si algo crece, carrito si hay una curva. En los
+shorts 2D las dos no se habían cruzado nunca porque el motor 2D no sabía poner a JP en una gráfica.
+Desde la Fase 1 sí sabe, y el conflicto es real. Queda así: **gancho, cierre y UNA escena de
+gráfica**, la de la curva. Tres apariciones, no más: el protagonista sigue siendo el tema.
+Dos cosas que hay que cuidar al ponerlo ahí:
+- `drawHost` se dibuja **fuera** de la transformación de cámara de `drawScene`, así que una gráfica
+  que coloca a JP tiene que convertir sus coordenadas con `camPt(s, t, x, y)`. Si no, el muñeco se
+  despega del carrito en cuanto la cámara deriva.
+- Con el carrito, la caja de la curva sube a `y0 = 930` y JP se dibuja a 200 px. Sin eso le tapaba
+  el subtítulo, que es la regla de que cada cosa tiene su banda.
+## Nada cuelga de una Y fija si arriba hay texto de largo variable (14 dic 2026)
+
+La regla de la maquetación lo decía desde el 13 nov y aun así dos encimados salieron el mismo día,
+los dos por lo mismo, y ninguno se veía en la hoja de QA: aparecieron en los **cuadros del MP4**.
+- El antetítulo de `statement` vivía en `y = 520`. Al darle un icono a la escena el bloque de texto
+  **sube** (`vivo ? 660 : 840`), y con tres líneas el título empezaba en 557: el antetítulo quedaba
+  dentro de la primera línea. Ahora cuelga de ella: `max(330, min(520, y0 - size - 54))`.
+- El velo (`scrim`) de una foto a pantalla completa empezaba en `y = 900`, pero con un título de
+  tres líneas el antetítulo cae en 964, o sea **sobre la foto limpia**: gris sobre una sala de
+  bolsa llena de gente, ilegible. Ahora arranca en `top - 170`, encima del primer elemento.
+**Lo que hay que llevarse:** cada vez que una escena gane un elemento nuevo (un icono, una línea más
+de título), hay que mirar qué bloque se movió y qué seguía anclado. Y mirar los cuadros del MP4, no
+la hoja de QA, que es donde los dos se veían perfectos.
+## Columnas verticales y curvas inventadas: ya están en el motor 2D (11 dic 2026)
+La regla del 20 nov pedía **columnas verticales con eje X y eje Y** para comparar cantidades, y
+llevaba tres semanas existiendo solo escrita: el motor 2D únicamente sabía barras horizontales
+(`ranking`) o columnas cableadas a datos trimestrales (`bars`). JP la volvió a pedir el 11 dic.
+- **`columnas`** — `rows: [{name, value, tone?, text?, cue?}]`, `suffix`, `base`, `bar_w`. Eje Y con
+  rejilla rotulada, eje X grueso con una marca por categoría, el valor **no se escribe hasta que la
+  columna llegó arriba**. Es la gráfica para comparar; `ranking` queda para listas con logo.
+- **`curva`** — `points: [v, ...]` en línea (no de data.json, o sea sin empresa real) y
+  `marks: [{i, label, sub, tone, cue, dir}]`. El tramo que baja se dibuja en terracota y el que sube
+  en negro. Reaprovecha `lineChart`, que ya aceptaba los puntos por parámetro.
+- Los dos caen por defecto en tema `sand`.
+- **Las etiquetas de una curva se enciman si las dos apuntan al mismo lado:** la del fondo va con
+  `dir: -1` (arriba del punto) y la del final con `dir: 1`, o chocan con el pie de fuente y con el
+  subtítulo. Y el `note` de una `curva` cae donde ya vive el pie: o uno, o el otro.

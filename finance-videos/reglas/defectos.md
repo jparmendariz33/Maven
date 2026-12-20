@@ -431,3 +431,160 @@ siete grupos de este ciclo, **tres eran reglas mal puestas**: la caja medida sin
 con el muestreo, y la regla de «un solo fondo» aplicada a títulos que JP había dejado sin placa.
 Arreglar el video para callarlas lo habría empeorado. Y arreglar la primera destapó un defecto real
 que estaba escondido debajo: el pie de la cifra caía encima del protagonista.
+
+---
+
+# Diciembre 2026 — los defectos del motor 2D
+
+> Todos verificados **sobre los cuadros del MP4**, no sobre `qa.jpg`: varios de ellos no se veían
+> en la hoja de QA.
+
+## Cada palabra y cada número necesitan su espacio medido (JP, 11 dic 2026)
+
+*"Hay muchos números y muchas palabras que se transponen con otras. Cada palabra o cada número o
+cada objeto debe tener su espacio y estar muy bien medido."*
+
+La regla de la maquetación ya decía que nada se encima, y aun así el short del 11 dic salió con esto
+—todo verificado sobre los cuadros del MP4, no sobre el storyboard—:
+- **El contador de `metric` se dibuja DETRÁS del subtítulo.** El "900%" gigante en gris claro quedó
+  tapado por el párrafo y en pantalla se lee **"0%"**. Un número grande y un bloque de texto no
+  pueden compartir la misma banda vertical.
+- **Una píldora de subtítulo fantasma** quedó medio borrada encima del medidor de bandas, que no
+  llegó a verse.
+- **La columna de "dos tercios" se quedó sin su 200%.** El valor solo se escribe cuando la columna
+  llega arriba (`k > .9`) y la escena cortaba antes: dos columnas rotuladas y una muda. Es el mismo
+  defecto que las escenas cortas, visto desde la gráfica.
+- **Las etiquetas del eje X salieron en tres tamaños distintos** y apretadas, pese a la regla de que
+  un nombre se mide contra el más largo de la lámina.
+- **`Cae un tercio, sube 50%`** partió en dos líneas dejando el "50%" solo, en otra tipografía y otro
+  color: se lee como dos frases.
+- **El outro amontona cinco bloques**: la pregunta, el handle, la firma, la ficha de datos, el aviso
+  legal y el crédito de foto, con JP en 3D encima.
+**La regla operativa: una lámina lleva UN protagonista.** Si hay un número grande, el texto se aparta
+de su banda; si hay gráfica, el rótulo vive arriba y no la invade; el crédito de foto, el aviso legal
+y la firma no comparten esquina con nada. Y se comprueba **en los cuadros del MP4**, uno por escena,
+no en `qa.jpg`.
+## El mínimo de 1600 px es de NITIDEZ, no una aduana de descarga (11 dic 2026)
+
+JP preguntó por qué un short llevaba una sola foto repetida cuando los anteriores llevaban
+varias. Fui a verlos: **las fotos de Black Friday, Cuervo, TTWO y los dos largos miden 960 y
+1024 px**, de stocksnap y rawpixel. Yo había convertido la regla de los ≥1600 px en una
+condición para *bajar* una foto, y con ese filtro rechacé todos los resultados — incluidas
+las fotos exactas que el canal ya usaba. **Ningún video anterior habría pasado ese filtro.**
+- La regla de JP (11 nov 2026) habla de **nitidez y encuadre limpio**: sujeto solo, sin ruido
+  de fondo, nada de fotos de calle cargadas. No es un umbral de descarga.
+- Una foto de 960 px llena un lienzo de 1080 de ancho. Para duotono y fondo, sobra.
+- **La vía que funciona desde este contenedor:**
+  `https://api.openverse.org/v1/images/<id>/thumb/?full_size=true` → 960 px, sin 403 ni 429.
+  El CDN de stocksnap responde 403 sin Referer, rawpixel entrega 1024, y Wikimedia da 429.
+- Es la lección del 6 dic otra vez: **di por imposible algo que solo estaba mal filtrado por mí.**
+  Antes de decirle a JP que algo no se puede, mira si los videos anteriores ya lo hacían.
+## No hay fotografía de PERSONAS con licencia libre (11 dic 2026)
+JP pidió "fotos de gente desesperada". Seis búsquedas en Openverse con licencia comercial
+devolvieron **un solo resultado, irrelevante**. Objetos, escritorios, calculadoras y lugares sí
+hay; personas con cara y emoción, prácticamente no. Y de 13 candidatas, **7 eran clipart o
+ilustración**, no fotografía. Si una pieza necesita una persona, se la pedimos a JP.
+## El duotono solo funciona sobre fondo OSCURO (11 dic 2026)
+`bg_image` sin `bg_full` pinta la foto en escala de grises teñida con el color del tema. Sobre
+`blue` o `negro` da textura. **Sobre `sand` el velo es arena al 87% encima de una foto clara: queda
+una mancha beige**, más fea que la lámina limpia. Regla: las fotos en duotono van en las láminas
+oscuras; las de arena van limpias.
+## Una foto horizontal de fondo en un vertical es TEXTURA, no imagen (11 dic 2026)
+Las fotos de banco son 3:2 (relación 1.5) y el lienzo del short es 0.56. Puestas de fondo, `cover`
+recorta **el 73% del ancho**: una cartera vacía deja de leerse como cartera y queda como cuero. Sirve
+para romper un fondo plano, no para "enseñar" algo. Si la foto tiene que **decir** algo, va en una
+escena `photo` con `layout: framed` o `card`, que es lo que hacían los videos que gustaron.
+## El medidor de `metric` estaba dibujado para fondo CLARO (11 dic 2026)
+La aguja, su marcador y la línea de referencia iban en `B.negro` y las etiquetas de banda en gris:
+sobre una lámina `negro` o `blue` **desaparecían**. Ahora se adaptan al fondo y la barra de bandas
+subió de 20 a 28 px. Otro caso de "una regla solo existe donde está cableada".
+Y el **`verdict` no puede repetir la etiqueta de su propia banda**: sale el mismo texto dos veces,
+encimado. Si la banda ya dice "Casi imposible", el veredicto sobra.
+## Las barras de `ranking` estaban topadas a 250 px (11 dic 2026)
+De los 1080 del lienzo. Comparando 25% contra 400%, la fila chica quedaba en una rayita y la lámina
+se veía vacía. Ahora acepta `bar_x` / `bar_w` opcionales; sin ellos nada cambia.
+## JP en 3D y el crédito de la foto pelean por la misma esquina (11 dic 2026)
+El crédito va **abajo a la izquierda en todas las escenas**. Poner a JP en `bl` lo tapa. En cualquier
+escena con foto, JP va en `br`.
+
+---
+
+# 4. Audio: voz, aire y música
+## Un ancla no puede depender de la conversión de números (11 dic 2026)
+Puse `cue_value: "noventa"` para un `say` que dice "90%". `tts_prep.py` lo convierte antes de mandarlo
+a la voz, así que whisper sí oye "noventa"… pero `build_timeline.py` resuelve los cues contra los
+tiempos que tenga, y con el teleprompter el ancla no aparece: `⚠️ cue no encontrado`. **Elige una
+palabra que exista igual escrita y hablada** ("necesita"), y revisa siempre esa línea de avisos.
+
+---
+
+# 6. El proyecto: estructura y reglas base
+## El contenedor nuevo no trae `faster_whisper` (11 dic 2026)
+`process_voice.py` truena con `ModuleNotFoundError` **después** de haber gastado la voz. Se instala
+con `pip install faster_whisper` (trae ctranslate2, av y tokenizers; ~1 min). Conviene dejarlo en el
+script de arranque del entorno para no descubrirlo con la voz ya pagada.
+
+## El rótulo del eje Y se salía del lienzo con valores de seis cifras (17 dic 2026)
+
+En `columnas`, los números del eje Y se dibujan a la izquierda del eje, alineados a la derecha en
+`x0 - 42`, con `x0` fijo en 140. Con valores de seis cifras ("600,000") el rótulo arranca cerca de
+x = 18, y el zoom del 4.5% que la cámara de la Fase 1 hace sobre el centro del lienzo lo empuja
+fuera: en el cuadro se leía **"0,000"**. Los cuatro shorts del 14 dic se salvaron de casualidad,
+porque sus valores eran de cuatro cifras.
+- Arreglado midiendo el rótulo más ancho con `tw()` y arrancando la gráfica en
+  `x0 = max(140, 104 + anchoDelRótulo)`. La gráfica se encoge un poco y nada se sale.
+- **Es la regla de "nada cuelga de una Y fija" vista desde el otro lado:** tampoco se ancla nada a
+  una X fija si lo que cuelga de ella cambia de ancho. Y el que cambia aquí no es el texto del
+  guion: son los datos.
+
+## JP en 3D se comía la última palabra del pie de una foto (17 dic 2026)
+
+El pie de la tarjeta (`photo` con `layout: "card"`) se ajustaba a 900 px de ancho, que es el lienzo
+entero menos los márgenes. Con JP en `br` —que es donde la regla del 11 dic lo manda en cualquier
+escena con foto— el muñeco ocupa el tercio derecho de esa misma banda y le tapaba el final:
+"Lo que se lleva una comisió|n." Ahora, cuando hay anfitrión en `br`, el pie se ajusta a 610 px.
+
+## La línea de la curva tachaba los rótulos de su propio eje (17 dic 2026)
+
+En `lineChart` la rejilla y sus rótulos se dibujaban primero y la curva encima, así que un trazo que
+pasara a la altura de un rótulo lo tachaba: en la pieza de los chips se leía `$11,000` con la línea
+negra atravesándolo. Ahora los rótulos se **apuntan** en el paso de la rejilla y se dibujan al final,
+sobre una placa del color del fondo. Un rótulo que no se lee es un rótulo que no está.
+
+## La etiqueta de una zona se salía del lienzo por la derecha (17 dic 2026)
+
+Una `zone` de dos sesiones al final de la curva centra su etiqueta casi en x=950, y la mitad del
+número quedaba fuera del cuadro ("+8.65%" se veía como "8.65"). Ahora la etiqueta se recorre lo justo
+para caber (`cl(cx, 90 + w/2, 990 - w/2)`). Misma familia que el eje de columnas del mismo día.
+
+## Con JP sentado al escritorio, el pie y el crédito se metían debajo del mueble (17 dic 2026)
+
+Los 610 px del arreglo de la mañana eran el ancho del muñeco **de pie**. Con el acto de escritorio el
+mueble empieza en x≈575, así que el carril libre de la banda de abajo termina antes. Tres cambios:
+el pie de la tarjeta y el pie de fuente se ajustan a **490 px** cuando hay anfitrión abajo, y
+`credit()` —que dibujaba a 21 px fijos— ahora también se encoge para caber. El crédito de una foto es
+obligatorio: si no se lee, la foto no se puede usar.
+
+## `emphasis` de varias palabras no resalta nada (17 dic 2026)
+
+`R.statement` compara **palabra por palabra**: `palabra.includes(emphasis)`. Una frase entera nunca
+cabe dentro de una sola palabra, así que `"emphasis": "pesa a cada empresa por lo que vale"` no
+resaltaba nada y pasaba inadvertido (la pieza de comisiones del mismo día salió así). **El `emphasis`
+es UNA palabra**, la que lleva el golpe: `"vale"`, `"28%"`.
+
+## Whisper parte los números y el subtítulo salía "8 .6 %" (17 dic 2026)
+
+La transcripción devuelve "ocho punto seis por ciento" como tres trozos: `8`, `.6`, `%`. Ahora
+`process_voice.py` pega al anterior cualquier trozo que empiece en punto, coma o `%`, con el tiempo
+final del último. Aparte, Whisper oyó **"Dow" como "DAO"**: se corrige la palabra a mano en
+`build/whisper.json`. Y conviene recordar que los `cue` se buscan en el **`say` del storyboard**, no
+en la transcripción: ponerlos como los oye Whisper es lo que falla.
+
+## El valor del escalón quedaba debajo de los pies de JP (19 dic 2026)
+
+En `R.escalera` todos los valores se rotulaban 24 px arriba de su escalón. En el escalón donde se
+para el personaje de JP eso cae justo bajo sus pies: el recorte lo tapa entero. Ahora el avance del
+personaje se calcula **antes** del bucle (`avance` = suma de las rampas de los pasos, `hostPaso` =
+el escalón donde está), y ese escalón rotula su valor **por encima de la cabeza** si cabe bajo el
+bloque de título (`alto > y + 70`); si no cabe, el valor se mete **dentro** del escalón (que para eso
+es el más alto) y cambia al color de la tinta. Los demás escalones no se tocan.

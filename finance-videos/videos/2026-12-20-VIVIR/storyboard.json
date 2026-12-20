@@ -1,0 +1,152 @@
+{
+  "ticker": "VIVIR",
+  "fecha": "2026-12-20",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/dinero.jpg",
+      "kicker": "la cuenta que nadie te hace",
+      "title": "¿Cuánto necesitas para vivir de tus rendimientos?",
+      "caption": "Cabe en una servilleta.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "¿Cuánto necesitas para no depender de tu sueldo? No es un misterio ni una fórmula rara: es una división, y te la hago en un minuto."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "title": "Lo que necesitas juntar.",
+      "sub": "Según lo que quieras sacar cada mes.",
+      "suffix": "",
+      "unidades": 5,
+      "pila": "billete",
+      "rows": [
+        {
+          "name": "$10,000 al mes",
+          "value": 3000000,
+          "text": "$3 M",
+          "tone": "up",
+          "cue": "diez"
+        },
+        {
+          "name": "$20,000 al mes",
+          "value": 6000000,
+          "text": "$6 M",
+          "tone": "up",
+          "cue": "veinte"
+        },
+        {
+          "name": "$30,000 al mes",
+          "value": 9000000,
+          "text": "$9 M",
+          "tone": "up",
+          "cue": "treinta"
+        }
+      ],
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "Si quieres sacar diez mil pesos al mes, necesitas tres millones. Veinte mil al mes, seis millones. Treinta mil al mes, nueve millones."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Es retirar 4% de tu capital al año. Un supuesto, no una promesa.",
+      "emphasis": "4%",
+      "icon": "escudo",
+      "icon_tone": "accent",
+      "icon_size": 420,
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "Sale de retirar cuatro por ciento de tu capital al año, el ritmo con el que mucha gente planea no acabárselo. Es un supuesto, no una promesa."
+    },
+    {
+      "type": "escalera",
+      "theme": "sand",
+      "title": "Los seis millones, con $5,000 al mes.",
+      "sub": "Supone 10% anual, aportando sin fallar.",
+      "pila": "moneda",
+      "pasos": [
+        {
+          "label": "10 años",
+          "value": "$1.0 M"
+        },
+        {
+          "label": "15 años",
+          "value": "$2.0 M"
+        },
+        {
+          "label": "20 años",
+          "value": "$3.6 M"
+        },
+        {
+          "label": "25 años",
+          "value": "$6.2 M",
+          "tone": "up"
+        }
+      ],
+      "cue_pasos": "años",
+      "host": {
+        "act": "camina",
+        "size": 190
+      },
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "Ahorrando cinco mil pesos al mes: a los diez años llevas un millón. A los quince, dos. A los veinte, tres y medio. Y a los veinticinco, los seis."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "de dónde salen esos seis millones",
+      "title": "El rendimiento puso 3 de cada 4 pesos.",
+      "sub": "A los 25 años · Supone $5,000 al mes y 10% anual",
+      "slices": [
+        {
+          "name": "Lo que puso el rendimiento",
+          "value": 76,
+          "tone": "up",
+          "text": "76"
+        },
+        {
+          "name": "Lo que aportaste tú",
+          "value": 24,
+          "tone": "blue",
+          "text": "24"
+        }
+      ],
+      "center": "76",
+      "center_sub": "de cada 100",
+      "cue_pie": "bolsa",
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "Y mira de dónde salen: de tu bolsa pusiste un millón y medio. Los otros cuatro y medio los puso el rendimiento."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Entre el año 20 y el 25 se sumó más que en los primeros 15.",
+      "emphasis": "más",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 420,
+      "source": "Cálculo propio · Supone $5,000 al mes, 10% anual y un retiro de 4% al año",
+      "say": "Fíjate: entre el año veinte y el veinticinco se sumaron dos y medio millones. Más que todo lo de los primeros quince. Empezar temprano no es un consejo bonito."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/oficina.jpg",
+      "bg_full": true,
+      "cue_a": "sirvió",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "Si te sirvió para ponerle un número a eso que suena imposible, sígueme. Aquí explico lo que pasa con tu dinero sin que tengas que ser un experto."
+    }
+  ]
+}

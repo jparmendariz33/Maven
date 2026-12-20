@@ -17,6 +17,8 @@ en español, para público mexicano. Todo vive en la rama **`costa-studio-financ
 | **tocar un `story.js` o cualquier maqueta 3D** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
 | generar voz, meter aire o mezclar música | **`reglas/audio.md`** |
 | entregarle una pieza a JP | **`reglas/produccion.md`** |
+| **tocar `engine/engine.js` o un `storyboard.json` de short** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
+| programar o reemplazar un video en YouTube | **`reglas/produccion.md`** |
 | ejecutar el flujo de un formato (comandos en orden) | la skill: `/historia`, `/short`, `/largo`, `/publicacion` |
 
 **`reglas/defectos.md` es la bitácora de todo lo que JP ha corregido**, con la causa real de cada defecto.
@@ -27,6 +29,10 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 ## ⛔ LAS DIEZ QUE NO SE NEGOCIAN
 
 1. **Nunca publiques nada tú.** JP sube todo a mano.
+   **Excepción vigente, y solo para los shorts 2D (JP, 13 dic 2026):** *"Si no te contesto porque estoy
+   ocupado, tú sube el video."* Los shorts se programan con `publishAt` a su hora y salen sin que JP
+   conteste. El largo y la historia 3D **los sigue subiendo él**. El detalle, con lo que el silencio NO
+   autoriza, en `reglas/produccion.md`.
 2. **Nunca recomendaciones de compra/venta ni precios objetivo.**
 3. **Datos siempre verificados con fuente primaria.** Un número que no se puede verificar, no se publica.
 4. **Solo empresas que coticen en bolsa o estén cerca de su IPO.** Nada de religión ni política.
@@ -44,6 +50,9 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
    nunca con la palabra `ilustrativo`. Y **toda frase en pantalla empieza con mayúscula.**
 9. **Las tres puertas, en orden, y ninguna se salta:** tema → **OK** → `guion.md` → **OK** → maqueta/QA → **OK**
    → voz y render. *"Haz el contenido de hoy" NO es luz verde de ninguna.*
+   **En los shorts 2D, desde el 11 dic 2026, las dos últimas son UNA sola:** JP pidió ver solo la maqueta
+   (*"nada más enséñame las maquetas… si quieres renderiza y súbelo ya directo"*). Sigue sin gastarse un
+   crédito de voz antes de esa maqueta.
 10. **El archivo final nunca viaja solo:** el mensaje lleva pegados el TÍTULO, la DESCRIPCIÓN y las etiquetas.
 
 Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`), y
@@ -51,7 +60,12 @@ Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin co
 
 ---
 
-## 📅 Una pieza al día
+## 📅 DOS piezas al día: 16:30 y 19:30 (JP, 11 dic 2026)
+
+*"Súbelo uno a las 4:30 y otro a las 7:30. Siempre, siempre, siempre."* Hora de CDMX. Sustituye el ritmo
+de **una pieza al día** del 27 nov. La tabla de abajo sigue diciendo **qué formato** toca cada día; lo que
+cambió es cuántas piezas y a qué hora. El largo y la historia 3D los sigue haciendo JP en persona.
+
 
 | Día | Qué | Formato |
 |---|---|---|

@@ -1,0 +1,171 @@
+{
+ "ticker": "COMISION",
+ "title": "Un 1% de comisión al año se lleva lo mismo que tú aportaste",
+ "host": {
+  "outfit": "sueter",
+  "accessory": "ninguno"
+ },
+ "scenes": [
+  {
+   "type": "photo",
+   "layout": "card",
+   "image": "images/monedas.jpg",
+   "kicker": "educativo · las comisiones",
+   "title": "Un 1% al año no es poco.",
+   "caption": "Lo que se lleva una comisión.",
+   "host": {
+    "act": "gancho",
+    "mood": "neutral",
+    "pos": "br"
+   },
+   "say": "Aportas dos mil pesos al mes durante treinta años. De tu bolsa salen setecientos veinte mil pesos. Y una comisión de uno por ciento al año se queda con setecientos veintiún mil."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "bg_image": "images/escritorio.jpg",
+   "kicker": "dónde se cobra",
+   "text": "No te cobran sobre lo que ganas: te cobran sobre todo lo que tienes.",
+   "emphasis": "todo lo que tienes",
+   "icon": "moneda",
+   "icon_tone": "accent",
+   "icon_size": 480,
+   "say": "Lo primero es dónde se cobra. La comisión casi nunca se cobra sobre lo que ganas: se cobra cada año sobre todo tu saldo, ganes o pierdas."
+  },
+  {
+   "type": "curva",
+   "theme": "sand",
+   "kicker": "treinta años de aportaciones",
+   "title": "Así crecería sin que nadie te cobre",
+   "sub": "Supone $2,000 al mes durante 30 años y 10% anual",
+   "points": [
+    0,
+    53,
+    116,
+    194,
+    287,
+    400,
+    536,
+    702,
+    902,
+    1144,
+    1437,
+    1791,
+    2220,
+    2738,
+    3366,
+    4126
+   ],
+   "base": 1330,
+   "zones": [
+    {
+     "i0": 0,
+     "i1": 15,
+     "tone": "up",
+     "label": "$4,125,687",
+     "sub": "a los 30 años",
+     "cue": "millones"
+    }
+   ],
+   "source": "Cálculo propio · Supone $2,000 al mes durante 30 años y 10% anual",
+   "host": {
+    "act": "camina",
+    "mood": "neutral",
+    "size": 200
+   },
+   "say": "Con un rendimiento de diez por ciento anual, esas aportaciones llegarían a cuatro punto un millones de pesos. Esa es la línea sin comisión."
+  },
+  {
+   "type": "columnas",
+   "theme": "sand",
+   "kicker": "entre más tiempo, más se lleva",
+   "title": "Lo que se queda la comisión",
+   "sub": "Supone $2,000 al mes durante 30 años y 10% anual, con 1% de comisión",
+   "rows": [
+    {
+     "name": "A 10 años",
+     "value": 20290,
+     "text": "$20,290",
+     "tone": "neutral",
+     "cue": "diez"
+    },
+    {
+     "name": "A 20 años",
+     "value": 158815,
+     "text": "$158,815",
+     "tone": "accent",
+     "cue": "veinte"
+    },
+    {
+     "name": "A 30 años",
+     "value": 721461,
+     "text": "$721,461",
+     "tone": "down",
+     "cue": "treinta"
+    }
+   ],
+   "pila": "moneda",
+   "source": "Cálculo propio · Supone $2,000 al mes durante 30 años y 10% anual",
+   "say": "A diez años la comisión se lleva veinte mil pesos. A veinte años, ciento cincuenta y ocho mil. A treinta años, setecientos veintiún mil."
+  },
+  {
+   "type": "pie",
+   "theme": "sand",
+   "kicker": "lo mismo, en proporción",
+   "title": "De cada 100 pesos que ibas a tener",
+   "sub": "A los 30 años · Supone $2,000 al mes durante 30 años y 10% anual",
+   "slices": [
+    {
+     "name": "Lo que te queda",
+     "value": 82,
+     "tone": "up",
+     "text": "82"
+    },
+    {
+     "name": "Lo que se lleva la comisión",
+     "value": 18,
+     "tone": "down",
+     "text": "18"
+    }
+   ],
+   "center": "82",
+   "center_sub": "pesos para ti",
+   "cue_pie": "cien",
+   "source": "Cálculo propio · Supone $2,000 al mes durante 30 años y 10% anual",
+   "say": "De cada cien pesos que ibas a tener, dieciocho se los quedó la comisión. Y es casi lo mismo que tú aportaste en treinta años."
+  },
+  {
+   "type": "statement",
+   "theme": "blue",
+   "kicker": "la conclusión",
+   "text": "Un punto al año cuesta todo lo que tú pusiste.",
+   "emphasis": "todo lo que tú pusiste",
+   "icon": "reloj",
+   "icon_tone": "accent",
+   "icon_size": 480,
+   "sub": "Supone $2,000 al mes durante 30 años y 10% anual",
+   "say": "Un punto al año no parece nada cuando lo lees en un folleto. En treinta años vale lo mismo que todo lo que tú pusiste."
+  },
+  {
+   "type": "outro",
+   "theme": "negro",
+   "bg_image": "images/oficina.jpg",
+   "bg_full": true,
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "question_a": "¿Sabes cuánto te cobran…",
+   "question_b": "…donde tienes tu dinero?",
+   "cue_a": "sabes",
+   "cue_b": "dinero",
+   "host": {
+    "act": "cierre",
+    "mood": "neutral",
+    "pos": "br"
+   },
+   "sources": "Cálculo propio · Supone $2,000 al mes durante 30 años y 10% anual",
+   "say": "¿Y tú sabes cuánto te cobran de comisión donde tienes tu dinero? Búscalo hoy y déjamelo en los comentarios, que de eso aprendemos todos."
+  }
+ ]
+}
