@@ -163,7 +163,11 @@ def main(vdir, extra=0.0, corte=None, solo_aire=False):
 
     os.makedirs(os.path.join(vdir, 'build'), exist_ok=True)
     DUR = scenes[-1][1]
-    open(os.path.join(vdir, 'narration.txt'), 'w', encoding='utf-8').write('\n\n'.join(caps) + '\n')
+    # El motor de voz lee el guion tal cual y NO interpreta el signo: un porcentaje hablado lleva
+    # "por ciento" escrito (regla del 11 dic 2026, reglas/defectos.md). En pantalla el `%` sigue
+    # siendo signo, porque los `cap:` de story.js no se tocan: solo cambia lo que se manda a la voz.
+    habl = [re.sub(r'(\d)\s*%', r'\1 por ciento', c) for c in caps]
+    open(os.path.join(vdir, 'narration.txt'), 'w', encoding='utf-8').write('\n\n'.join(habl) + '\n')
     open(os.path.join(vdir, 'build', 'timing.js'), 'w', encoding='utf-8').write(
         'export default ' + json.dumps({'scenes': scenes, 'caps': groups}, ensure_ascii=False) + ';\n')
     json.dump({'duration': round(DUR, 2), 'offset': 0, 'format': 'story',
