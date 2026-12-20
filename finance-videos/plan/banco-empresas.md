@@ -70,3 +70,4 @@ empresa en 30 días ni una de los shorts reactivos de esa semana; revisar `clien
 | Domingo | Ranking | Empresas |
 |---|---|---|
 | 15 nov 2026 | 5 que estamos vigilando | Amazon, Spotify, Aeropuertos del Pacífico, Alphabet, Mercado Libre |
+| 20 dic 2026 | FEMSA (OXXO) contra Walmex | FEMSAUBD.MX / WALMEX.MX | `videos/2026-12-20-OXXO` |

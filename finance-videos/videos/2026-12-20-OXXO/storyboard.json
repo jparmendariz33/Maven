@@ -1,0 +1,135 @@
+{
+  "ticker": "OXXO",
+  "fecha": "2026-12-20",
+  "host": {
+    "outfit": "camisa",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/oxxo.jpg",
+      "kicker": "dos tiendas, el mismo cliente",
+      "title": "Una crece cinco veces más rápido que la otra.",
+      "caption": "Y no es la grande.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "FEMSA y Walmex · 3T26",
+      "say": "En el mismo país y con el mismo cliente, una de estas tiendas crece cinco veces más rápido que la otra. Y no es la grande."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "title": "Lo que creció cada tienda que ya existía.",
+      "sub": "Ventas mismas tiendas · tercer trimestre de 2026",
+      "suffix": "%",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "OXXO México",
+          "value": 9.2,
+          "text": "+9.2%",
+          "tone": "up",
+          "cue": "nueve"
+        },
+        {
+          "name": "Walmex México",
+          "value": 1.7,
+          "text": "+1.7%",
+          "tone": "blue",
+          "cue": "Walmex"
+        }
+      ],
+      "note": "Mide solo las tiendas con más de un año abiertas.",
+      "source": "FEMSA y Walmex · Reportes del 3T26 (28 y 27 de octubre de 2026)",
+      "say": "Son las ventas mismas tiendas: lo que vendió cada tienda que ya llevaba un año abierta. El OXXO creció nueve punto dos por ciento. Walmex, uno punto siete."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "La diferencia no es el precio. Es quién entra por la puerta.",
+      "emphasis": "entra",
+      "icon": "flecha",
+      "icon_tone": "accent",
+      "icon_size": 300,
+      "source": "FEMSA y Walmex · Reportes del 3T26",
+      "say": "La diferencia no es el precio, es quién entra. Al OXXO entró tres y medio por ciento más gente, su mejor tráfico en más de dos años. Al Walmart, prácticamente la misma."
+    },
+    {
+      "type": "metric",
+      "theme": "sand",
+      "kicker": "el tamaño de la red",
+      "label": "OXXO en México",
+      "value": 24759,
+      "decimals": 0,
+      "cue_value": "veinticuatro",
+      "explain": "Walmex tiene 3,389 tiendas en el país. Siete OXXO por cada una.",
+      "cue_explain": "siete",
+      "source": "FEMSA y Walmex · Tiendas al 30 de septiembre de 2026",
+      "say": "Y hoy hay veinticuatro mil setecientos cincuenta y nueve OXXO en México, contra tres mil trescientas ochenta y nueve tiendas de Walmex. Siete por cada una."
+    },
+    {
+      "type": "statement",
+      "theme": "negro",
+      "text": "Abrió 702 tiendas en un año. Casi dos cada día.",
+      "emphasis": "702",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "FEMSA · Tiendas netas de los últimos 12 meses al 30 sep 2026",
+      "say": "En los últimos doce meses abrió setecientas dos tiendas nuevas. Casi dos cada día, aunque ya va más despacio que el año pasado."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "y así lo pagó la bolsa",
+      "title": "Cien pesos, al empezar el año.",
+      "sub": "Cuánto valdrían hoy",
+      "suffix": "",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "FEMSA",
+          "value": 135.4,
+          "text": "$135",
+          "tone": "up",
+          "cue": "treinta"
+        },
+        {
+          "name": "Bolsa mexicana",
+          "value": 108.6,
+          "text": "$109",
+          "tone": "blue",
+          "cue": "Bolsa"
+        },
+        {
+          "name": "Walmex",
+          "value": 87.9,
+          "text": "$88",
+          "tone": "down",
+          "cue": "ochenta"
+        }
+      ],
+      "source": "Yahoo Finance · Cierres del 31 de diciembre de 2025 y del 18 de diciembre de 2026",
+      "say": "Por eso cien pesos en FEMSA, dueña del OXXO, valdrían hoy ciento treinta y cinco. En la Bolsa mexicana, ciento nueve. En Walmex, ochenta y ocho.",
+      "note": "Solo el precio de la acción. No incluye dividendos."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/bodega.jpg",
+      "bg_full": true,
+      "cue_a": "seguido",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "¿Y tú, a cuál vas más seguido, al OXXO o al Walmart? Sígueme: aquí explico lo que pasa con tu dinero sin rodeos.",
+      "sources": "FEMSA, Walmex y Yahoo Finance"
+    }
+  ]
+}

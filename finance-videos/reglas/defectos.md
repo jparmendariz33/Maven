@@ -589,6 +589,22 @@ el escalón donde está), y ese escalón rotula su valor **por encima de la cabe
 bloque de título (`alto > y + 70`); si no cabe, el valor se mete **dentro** del escalón (que para eso
 es el más alto) y cambia al color de la tinta. Los demás escalones no se tocan.
 
+## El fondo del cierre salió en negro: una descarga en segundo plano pisó la foto buena (20 dic 2026)
+
+`upload.wikimedia.org` contestaba 429 a la foto de la Bodega Aurrera, así que quedó corriendo un
+bucle de reintentos en segundo plano. Mientras tanto la foto se consiguió por otra ruta que sí
+funciona desde este contenedor —`https://commons.wikimedia.org/wiki/Special:FilePath/<archivo>?width=2000`,
+que redirige a los bytes— y se guardó bien. Minutos después el bucle que seguía vivo **sobrescribió
+el archivo bueno con la página HTML del 429** (3,641 bytes). `build_timeline.py` la incrustó sin
+quejarse (es un archivo que existe), el navegador no pudo decodificarla, `img()` devolvió `null` y
+`bg()` simplemente no dibujó nada: el cierre salió negro, sin aviso en ningún log.
+
+Las dos reglas que deja: **nunca dejes corriendo un reintento en segundo plano sobre un archivo que
+ya conseguiste por otro lado** (mátalo o escribe en otro nombre), y **después de bajar una imagen,
+confírmala con `file`/PIL antes de incrustarla**, porque un HTML con nombre `.jpg` pasa todas las
+comprobaciones de existencia. De paso: las fotos se reducen a 2,400 px antes de incrustarlas (el
+lienzo es de 1,080); con la original de 6,000 px el `video.js` pesaba 22 MB en vez de 3 MB.
+
 ## La tubería de voz de un largo 3D, en cuatro tropiezos (20 dic 2026)
 
 El largo de tarjetas fue el primero que se rodó en `engine3d/` **con voz de IA** en vez de la pista

@@ -17,6 +17,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 ## Programado (ya producido, aún no publicado)
 | Se publica | Tipo | Tema / empresa | Carpeta |
 |---|---|---|---|
+| **20 dic 2026 19:30 · programado por Claude (privado hasta su hora)** | Short de empresa (México) | El OXXO creció 9.2% por tienda y Walmex 1.7%: 24,759 tiendas contra 3,389, y la acción de FEMSA +35% contra −12% de Walmex (68 s, 7 escenas, 162 pal/min, voz de IA, 14 créditos) · https://www.youtube.com/watch?v=MhiqAvJnUQk | videos/2026-12-20-OXXO/ |
 | **20 dic 2026 16:30 · programado por Claude (privado hasta su hora)** | Short de interés compuesto | Para sacar $20,000 al mes, necesitas $6 millones: la regla del 4% y los 25 años que la hacen posible (68 s, 7 escenas, 162 pal/min, voz de IA, 14 créditos) · https://www.youtube.com/watch?v=NTgP2ObyDtM | videos/2026-12-20-VIVIR/ |
 | **18 dic 2026 19:30 · publicado por Claude (salió 19:45)** | Short del cierre de semana | La BMV le ganó al Nasdaq en 2026 hasta que lo pasas a pesos: +8.9% contra +18.7% (68 s, 7 escenas, 162 pal/min, voz de IA, 14 créditos) · https://www.youtube.com/watch?v=E1zzvEFCmpc | videos/2026-12-18-PESOS/ |
 | **17 dic 2026 19:30 · publicado por Claude (salió ~20:00)** | Short del cierre | Los chips subieron 8.65% en un día, pero venían de caer 28% (68 s, 7 escenas de 8.2–12.7 s, 162 pal/min, voz de IA, 14 créditos) · https://www.youtube.com/watch?v=BqOlapaHuBk | videos/2026-12-17-CHIPS/ |
