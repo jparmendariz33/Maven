@@ -1,0 +1,198 @@
+{
+  "ticker": "PESOS",
+  "fecha": "2026-12-18",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/dinero.jpg",
+      "kicker": "cómo cerró la semana",
+      "title": "La BMV le ganó al Nasdaq en 2026.",
+      "caption": "Al menos en el papel.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero",
+      "say": "Esta semana el Nasdaq subió cinco punto cinco por ciento y la bolsa mexicana uno. Pero si miras el año completo, la que va ganando es la mexicana."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "title": "El año, como lo ves en las noticias.",
+      "suffix": "%",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "BMV",
+          "value": 8.88,
+          "text": "+8.9%",
+          "tone": "up",
+          "cue": "bolsa"
+        },
+        {
+          "name": "Nasdaq",
+          "value": 7.11,
+          "text": "+7.1%",
+          "tone": "up",
+          "cue": "Nasdaq"
+        }
+      ],
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero",
+      "say": "En 2026 el índice de la bolsa mexicana lleva ocho punto nueve por ciento. El Nasdaq, siete punto uno. Visto así, ganó México."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Uno está medido en pesos y el otro en dólares.",
+      "emphasis": "dólares.",
+      "icon": "moneda",
+      "icon_tone": "accent",
+      "icon_size": 440,
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero",
+      "say": "Pero hay una trampa. Uno de esos números está medido en pesos y el otro en dólares. Y este año el dólar no se quedó quieto."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "title": "El dólar subió 10.8% en el año.",
+      "sub": "De 17.98 a 19.92 pesos por dólar.",
+      "points": [
+        17.985,
+        17.978,
+        17.824,
+        17.577,
+        17.37,
+        17.225,
+        17.324,
+        17.184,
+        17.166,
+        17.098,
+        17.203,
+        17.593,
+        17.59,
+        17.684,
+        17.939,
+        17.914,
+        17.823,
+        17.514,
+        17.278,
+        17.372,
+        17.415,
+        17.526,
+        17.338,
+        17.192,
+        17.342,
+        17.298,
+        17.384,
+        17.298,
+        17.468,
+        17.166,
+        17.355,
+        17.621,
+        17.493,
+        17.381,
+        17.501,
+        17.407,
+        17.401,
+        17.437,
+        17.327,
+        17.138,
+        17.03,
+        16.951,
+        16.944,
+        16.999,
+        16.886,
+        16.985,
+        17.24,
+        17.286,
+        17.972,
+        18.161,
+        18.187,
+        18.464,
+        18.424,
+        18.55,
+        18.794,
+        18.781,
+        18.617,
+        18.415,
+        19.174,
+        19.64,
+        19.703,
+        19.765,
+        19.913,
+        19.924
+      ],
+      "base": 1330,
+      "zones": [
+        {
+          "i0": 0,
+          "i1": 63,
+          "tone": "up",
+          "label": "+10.8%",
+          "sub": "el dólar frente al peso en 2026",
+          "cue": "diez"
+        }
+      ],
+      "host": {
+        "act": "camina",
+        "size": 200
+      },
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero",
+      "say": "El dólar pasó de diecisiete noventa y ocho a diecinueve noventa y dos pesos. Diez punto ocho por ciento arriba en lo que va del año."
+    },
+    {
+      "type": "columnas",
+      "theme": "blue",
+      "title": "El mismo año, los dos en pesos.",
+      "suffix": "%",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "BMV",
+          "value": 8.88,
+          "text": "+8.9%",
+          "tone": "up",
+          "cue": "mexicana"
+        },
+        {
+          "name": "Nasdaq en pesos",
+          "value": 18.66,
+          "text": "+18.7%",
+          "tone": "up",
+          "cue": "dieciocho"
+        }
+      ],
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero · Supone el índice sin costos ni impuestos, al tipo de cambio de cierre",
+      "say": "Convierte el Nasdaq a pesos y ya no son siete por ciento: son dieciocho punto siete. Más del doble que la bolsa mexicana."
+    },
+    {
+      "type": "statement",
+      "theme": "sand",
+      "text": "La moneda es parte del rendimiento, para bien y para mal.",
+      "emphasis": "moneda",
+      "icon": "escudo",
+      "icon_tone": "accent",
+      "icon_size": 440,
+      "source": "Yahoo Finance · cierres del 18 dic 2026 · el año desde el 2 de enero · Supone el índice sin costos ni impuestos, al tipo de cambio de cierre",
+      "say": "La moneda es parte del rendimiento. Si el peso se fortalece pasa lo contrario y te come la ganancia. No es un detalle: este año fueron once puntos."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/oficina.jpg",
+      "bg_full": true,
+      "cue_a": "sirvió",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "Si te sirvió para ver tus números como de verdad son, sígueme. Aquí explico lo que pasa con tu dinero sin que tengas que ser un experto."
+    }
+  ]
+}
