@@ -705,3 +705,26 @@ efectos con tiempo absoluto. Se comprueba en un minuto comparando el md5 de `mix
 **Lo que quedó pendiente de esta tanda:** A2, refundir las 24 tomas seguidas del aula (*"dices nada
 más una frase y es un cambio de escena"*), y D, el ponente que no hace nada junto al pizarrón vacío.
 Las dos son el mismo trabajo y las dos siguen abiertas.
+
+---
+
+## La API de Wikimedia y Openverse se quedaron en 429 todo el día (21 dic 2026)
+
+Buscar fotos con `scripts/fetch_images.py` dejó de funcionar: **Openverse** devolvió
+`Request was throttled… Expected available in 58961 seconds` (16 horas) y **`commons.wikimedia.org/w/api.php`**
+contestó 429 a todo, incluso con User-Agent propio y esperando. Lo que SÍ sigue abierto desde este
+contenedor, porque no pasa por la API:
+
+- **Buscar**: `https://commons.wikimedia.org/w/index.php?search=<términos>&title=Special:MediaSearch&type=image`
+  (página normal, 200). De ahí salen los nombres exactos de archivo con un `grep` de `"File:…"`.
+- **Verificar licencia y autor**: la página del archivo, `https://commons.wikimedia.org/wiki/File:<nombre>`
+  (también 200). Ahí vienen "Original file" con el tamaño real, Description, Author, Source, Date y la
+  plantilla de licencia.
+- **Bajar los bytes**: `https://commons.wikimedia.org/wiki/Special:FilePath/<nombre>?width=2400`.
+
+La regla que deja: **cuando la API se cierra, la foto no se da por imposible**; se busca por
+`Special:MediaSearch`, se verifica en la página del archivo y se baja por `Special:FilePath`. Y la
+otra, de contenido: la mejor candidata del día era una casa de cambio **con el dólar a 20,40** que
+resultó ser de **Buenos Aires** (pesos argentinos, 2018). Encajaba perfecto en un video sobre el
+dólar en México y por eso mismo se descartó: una foto que el espectador leería como mexicana sin
+serlo es un dato falso, aunque la licencia sea impecable. Se usó la fachada del Banco de México.

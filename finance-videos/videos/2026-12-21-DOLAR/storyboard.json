@@ -1,0 +1,208 @@
+{
+  "ticker": "DOLAR",
+  "fecha": "2026-12-21",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/banxico.jpg",
+      "kicker": "lo que no se siente",
+      "title": "El dólar está más barato que hace diez años.",
+      "caption": "Y aun así te movió todo.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Yahoo Finance · Cierres diarios",
+      "say": "El dólar vale hoy menos que hace diez años. En diciembre de dos mil dieciséis cerraba en veinte sesenta y dos. El viernes cerró en diecinueve noventa y dos.",
+      "focus": [
+        0.52,
+        0.64
+      ]
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "diez años de tipo de cambio",
+      "title": "El camino para llegar al mismo lugar.",
+      "sub": "Pesos por dólar · diciembre de 2016 a diciembre de 2026",
+      "points": [
+        20.6249,
+        19.6798,
+        18.8662,
+        17.9933,
+        17.6835,
+        19.0626,
+        19.4687,
+        18.7034,
+        18.4469,
+        20.5104,
+        18.8782,
+        18.8656,
+        20.0697,
+        19.2585,
+        18.8658,
+        19.1662,
+        19.5986,
+        19.2306,
+        19.0342,
+        18.6404,
+        25.3362,
+        22.8547,
+        22.4114,
+        21.1486,
+        19.8761,
+        20.1031,
+        20.0989,
+        19.7021,
+        20.0698,
+        20.5575,
+        21.2237,
+        20.5646,
+        19.9826,
+        19.5452,
+        20.4927,
+        20.0067,
+        19.1283,
+        18.8429,
+        18.0392,
+        17.6765,
+        16.7381,
+        17.5389,
+        17.121,
+        17.1686,
+        16.3143,
+        16.6624,
+        18.4399,
+        19.3082,
+        20.3508,
+        20.3788,
+        20.032,
+        19.2527,
+        18.5031,
+        18.4187,
+        18.4936,
+        17.3554,
+        17.9139,
+        17.2961,
+        17.4382,
+        17.5413,
+        19.1738,
+        19.9238
+      ],
+      "zones": [
+        {
+          "i0": 19,
+          "i1": 23,
+          "tone": "down",
+          "label": "marzo 2020",
+          "cue": "línea"
+        },
+        {
+          "i0": 42,
+          "i1": 46,
+          "tone": "up",
+          "label": "abril 2024",
+          "cue": "año"
+        }
+      ],
+      "source": "Yahoo Finance · Cierres diarios, dic 2016 – 18 dic 2026",
+      "say": "Pero mira el camino. No fue una línea recta: fue un sube y baja que te cambia la cuenta según el año en que te toque cambiar."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Mil dólares costaban $25,336. Cuatro años después, $16,314.",
+      "emphasis": "$16,314.",
+      "icon": "billete",
+      "icon_tone": "accent",
+      "icon_size": 420,
+      "source": "Yahoo Finance · Cierres del 24 mar 2020 y del 8 abr 2024",
+      "say": "Ponlo en pesos. Mil dólares costaban veinticinco mil trescientos treinta y seis pesos en marzo de dos mil veinte. En abril de dos mil veinticuatro costaban dieciséis mil trescientos catorce."
+    },
+    {
+      "type": "metric",
+      "theme": "sand",
+      "kicker": "la diferencia",
+      "label": "Pesos de diferencia",
+      "value": 9022,
+      "decimals": 0,
+      "cue_value": "nueve",
+      "explain": "Por los mismos mil dólares. Lo único distinto era el día.",
+      "cue_explain": "día",
+      "source": "Yahoo Finance · Cierres del 24 mar 2020 y del 8 abr 2024",
+      "say": "Nueve mil veintidós pesos de diferencia por exactamente lo mismo, y lo único distinto era el día en que los fuiste a comprar."
+    },
+    {
+      "type": "statement",
+      "theme": "negro",
+      "text": "En diez años el dólar casi no se movió. En el camino, muchísimo.",
+      "emphasis": "camino,",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Yahoo Finance · Cierres de dic 2016 y del 18 dic 2026",
+      "say": "Por eso al tipo de cambio conviene verlo como un péndulo y no como una escalera. En diez años casi no se movió, y en el camino te movió todo."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "año por año",
+      "title": "Y el péndulo no avisa.",
+      "sub": "Cuánto se movió el dólar cada año",
+      "suffix": "%",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "2023",
+          "value": -12.9,
+          "text": "−12.9%",
+          "tone": "up",
+          "cue": "trece"
+        },
+        {
+          "name": "2024",
+          "value": 21.7,
+          "text": "+21.7%",
+          "tone": "down",
+          "cue": "veintidós"
+        },
+        {
+          "name": "2025",
+          "value": -12.9,
+          "text": "−12.9%",
+          "tone": "up",
+          "cue": "otra"
+        },
+        {
+          "name": "2026",
+          "value": 10.8,
+          "text": "+10.8%",
+          "tone": "down",
+          "cue": "este"
+        }
+      ],
+      "note": "Verde: el dólar bajó. Rojo: subió.",
+      "source": "Yahoo Finance · Cierres de fin de año; 2026 al 18 de diciembre",
+      "say": "Mira los últimos cuatro años: bajó trece por ciento, subió veintidós, bajó otra vez trece y este año lleva casi once arriba."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/madero.jpg",
+      "bg_full": true,
+      "sources": "Yahoo Finance",
+      "cue_a": "acuerdas",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "¿Te acuerdas a cómo estaba el dólar la última vez que cambiaste? Sígueme, aquí explico lo que pasa con tu dinero sin rodeos."
+    }
+  ]
+}
