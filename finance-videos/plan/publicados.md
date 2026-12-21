@@ -6,6 +6,7 @@ Fuente: lo que se ve en youtube.com/@jparmendariz (revisado el 7 nov 2026) + lo 
 
 | Publicado | Tipo | Tema / empresa | Carpeta |
 |---|---|---|---|
+| **20 dic 2026 20:56 · subido por Claude, con el OK de JP** | Largo (16:9, 6:06) | Cómo usar una tarjeta de crédito en México (sin pagar intereses) · maqueta 3D, 44 escenas, voz de Francisco (IA) a 160 ppm · **primer largo que Claude subió a YouTube**, tras la revisión de JP y sus once correcciones · https://www.youtube.com/watch?v=EjaCSifQbdM | `largos/2026-12-20/` |
 | **11 dic 2026 16:30 · programado por Claude** | Short educativo | Si tu acción cae 50%, no basta con que suba 50% (**v3**: 70 s, 8 escenas de 7.2–10.5 s, 166 pal/min, voz a velocidad natural) · https://www.youtube.com/watch?v=LFjP7GprNWc · quedaron privados los intentos `P0oMjgwe5QY` (v1, atropellado) y `Ooo3oL-qjBk` (v2, voz frenada) | `videos/2026-12-11-RECUPERAR-v2/` |
 | **11 dic 2026 · subido por Claude** | Short educativo | Si tu acción cae 50%, no basta con que suba 50% (la regla de recuperación: lo que cayó entre lo que quedó) · **primer video que Claude subió solo a YouTube, con el OK de JP** · https://www.youtube.com/watch?v=P0oMjgwe5QY | `videos/2026-12-11-RECUPERAR/` |
 | ~5 nov 2026 | Largo | ¿Qué es una acción y por qué sube o baja? (versión con voz de IA, 8:38) | `largos/publicado-que-es-una-accion-voz/` |

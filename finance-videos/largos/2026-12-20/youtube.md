@@ -1,5 +1,9 @@
 # YouTube · largo del domingo 20 de diciembre de 2026
 
+> **PUBLICADO** el domingo 20 de diciembre de 2026 a las 20:56 CDMX, por Claude, con el OK de JP
+> ("Subelo"). Público, categoría Educación, con la miniatura del gancho.
+> https://www.youtube.com/watch?v=EjaCSifQbdM
+
 **Archivo:** `2026-12-20.mp4` (79 MB) · con voz de Francisco (IA) y cama musical
 **Duración:** 6:06 · 1920×1080 · 44 escenas · maqueta 3D
 **Búsqueda objetivo:** `cómo usar una tarjeta de crédito` — 33,580 búsquedas/mes en México,
@@ -93,10 +97,11 @@ El dato que más me sorprendió al hacer este video: 57.9% de las tarjetas en M�
 ## Antes de subir
 
 - [x] ~~Grabar la voz~~ — el video ya trae la voz de Francisco mezclada. El video ya está corregido con la revisión de JP del 20 de diciembre. La hora prevista (10:00) ya pasó: súbelo en cuanto lo apruebes
-- [ ] La miniatura 16:9 trabajada (hoy solo está el cuadro del gancho a 2.2 s)
-- [ ] Pegar los capítulos en la descripción **tal cual**, con `0:00` en el primero, o YouTube no los crea
-- [ ] **Al subir, marcar el video como apto para todo público en "Elementos del video":** no lleva
-      lenguaje fuerte, sexo, drogas ni violencia gráfica
+- [ ] La miniatura 16:9 trabajada — **subió el cuadro del gancho a 2.2 s**; se puede cambiar cuando quieras sin tocar el video
+- [x] ~~Pegar los capítulos en la descripción~~ — van en la descripción publicada, con `0:00` en el primero
+- [ ] **Pendiente en YouTube Studio:** la pregunta de "contenido alterado o sintético" quedó SIN
+      contestar (la contesta el creador, no Claude). El video es animación de plastilina y la voz es
+      de IA pero no imita a nadie real. Y confirmar que quede marcado como apto para todo público.
 
 ---
 
