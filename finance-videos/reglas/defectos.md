@@ -728,3 +728,35 @@ otra, de contenido: la mejor candidata del día era una casa de cambio **con el 
 resultó ser de **Buenos Aires** (pesos argentinos, 2018). Encajaba perfecto en un video sobre el
 dólar en México y por eso mismo se descartó: una foto que el espectador leería como mexicana sin
 serlo es un dato falso, aunque la licencia sea impecable. Se usó la fachada del Banco de México.
+
+---
+
+## Ningún número encima de su columna, y ningún icono encima del pie de fuente (JP, 24 dic 2026)
+
+Dos correcciones de JP sobre el short del 24 dic, y dijo lo importante: *"eso no nada más con este,
+sino con todos los demás videos. Está pasando exactamente lo mismo."* Las dos eran del motor, no del
+storyboard, así que se arreglaron en `engine/engine.js` y valen para todo lo que se renderice a partir
+de hoy.
+
+**1. El `$303 mil` se leía encimado con la columna (`R.escalera`).** La regla del 19 dic dejaba una
+salida de emergencia: si el número no cabía por encima de la cabeza del personaje, *se metía dentro
+del escalón*. Esa salida era el defecto. JP: *"ningún data label puede estar sobre la columna…
+siempre hay que ponerla encima como las otras dos"*. Se quitó la rama `dentro` entera y ahora el
+hueco se garantiza antes de dibujar: **con personaje, la escalera se hace más baja** (`topY` sube
+hasta `y + 96 + 60 + alto del personaje`), de modo que encima del escalón más alto caben el cuerpo y
+su número sin tocarse ni invadir el bloque de título. Si aun así no cabe, el que se encoge es el
+personaje, nunca el número el que se esconde.
+
+**2. El reloj se metía en el pie de fuente y dejaba un hueco negro enorme arriba (`dibujaVivo`).**
+El icono iba clavado en `cy = 1330` pasara lo que pasara con su tamaño: con `icon_size` 340 su borde
+inferior caía en 1500, justo donde vive la línea de fuente (1508). Ahora `R.statement` le pasa dónde
+acaba el texto y el icono **se centra en el hueco que queda**, con el suelo en 1440. Sube solo, y de
+paso se come el espacio muerto del que se quejó JP.
+
+La regla que dejan las dos juntas: **nada se coloca en una Y fija si lo que tiene encima o debajo
+cambia de tamaño.** Es la tercera vez que el mismo principio aparece en esta bitácora (11 dic, el
+antetítulo; 19 dic, el valor del escalón; hoy, el icono). Cuando un elemento no cabe, se reduce el
+elemento flexible —la escalera, el personaje—, nunca se esconde el dato.
+
+**Lo que NO cambia:** los videos ya publicados se quedan como están; el arreglo solo afecta a lo que
+se renderice de ahora en adelante.

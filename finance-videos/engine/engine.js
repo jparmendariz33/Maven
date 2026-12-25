@@ -341,17 +341,27 @@ R.statement = (s, t) => {
     C.restore();
   });
   if (s.sub) riseLines(wrap(s.sub, F.b, 500, 44, 820), 90, y0 + lines.length * lh + 50, 56, s.t0 + .9, t, { f: F.b, w: 500, s: 44, c: ink, a: .85 });
-  dibujaVivo(s, t, ink, dk);
+  // Dónde acaba el texto, para que el icono se centre en el hueco que queda y no en una Y fija.
+  const yFin = s.sub ? y0 + lines.length * lh + 50 + 44 : y0 + (lines.length - 1) * lh + size * .3;
+  dibujaVivo(s, t, ink, dk, yFin);
 };
 
 // Dibuja el icono vivo o la viñeta de una escena de rótulo, en la banda de abajo.
 // Es lo que permite cumplir "ninguna escena es solo texto" sin depender de encontrar una foto:
 // `"icon": "moneda"` (regalo, tarjeta, billete, vela, moneda, reloj, escudo, paraguas, flecha)
 // o `"vineta": "tormenta" | "curva"`. Los dibuja engine/iconos.js, compartido con los largos.
-function dibujaVivo(s, t, ink, dk) {
+function dibujaVivo(s, t, ink, dk, yFin) {
   const ph = Math.max(0, t - s.t0), acc = s.icon_tone ? toneC(s.icon_tone) : (dk ? B.mostaza : B.azul);
-  const cy = s.icon_y || 1330, k = ex(seg(t, s.t0 + .5, s.t0 + 1.2));
+  const k = ex(seg(t, s.t0 + .5, s.t0 + 1.2));
   if (k <= 0) return;
+  // El icono se centra en el hueco que deja el texto, con su borde de abajo SIEMPRE por encima del
+  // pie de fuente (JP, 24 dic 2026: el reloj se encimaba en la fuente y dejaba un hueco negro
+  // enorme arriba). Antes iba clavado en 1330 pasara lo que pasara con su tamaño.
+  const SUELO = 1440;                                    // el pie de fuente vive en 1508
+  const alto = s.vineta ? (s.icon_size || 520)
+    : (s.icon && typeof ICON !== 'undefined' && ICON[s.icon] ? (s.icon_size || 360) / ICON[s.icon].ar : 0);
+  const techo = (yFin || 1000) + 80;
+  const cy = s.icon_y || Math.min(Math.max((techo + SUELO) / 2, techo + alto / 2), SUELO - alto / 2);
   C.save(); C.globalAlpha *= k;
   if (s.vineta && typeof VINETA !== 'undefined' && VINETA[s.vineta]) {
     VINETA[s.vineta](540, cy, s.icon_size || 520, ph, ink, acc);
@@ -765,6 +775,7 @@ R.columnas = (s, t) => {
 // de largos (`long.js`, 16:9). En vertical no estaba, y es justo el visual de "La cuenta", que es
 // la pieza más vista del canal (104,976 vistas). Portada el 14 dic 2026.
 // pasos: [{label, value, tone?, cue?, icon?}] · el anfitrión sube con `host` (act "camina").
+const AIRE_HOST = 60;      // aire mínimo entre la cabeza del personaje y el número de su escalón
 R.escalera = (s, t) => {
   const th = themeOf(s), dk = isDarkBg(th), ink = dk ? B.arena : B.negro, soft = dk ? rgba(B.arena, .62) : B.g4;
   if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, ink);
@@ -775,7 +786,11 @@ R.escalera = (s, t) => {
     riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
     y += 66 + (sf.lines.length - 1) * slh; }
   const pasos = (s.pasos || []).slice(0, 6), n = pasos.length; if (!n) return;
-  const x0 = 110, x1 = 970, baseY = s.base || 1330, topY = Math.max(y + 180, 840);
+  const x0 = 110, x1 = 970, baseY = s.base || 1330;
+  // Con personaje la escalera se hace MÁS BAJA, para que encima del escalón más alto quepan su
+  // cuerpo y el número de ese escalón sin tocarse ni meterse en el bloque de título (24 dic 2026).
+  const hostPedido = isHost(s) ? ((typeof s.host === 'object' ? s.host.size : 0) || 280) : 0;
+  const topY = Math.min(Math.max(y + 180, 840, hostPedido ? y + 96 + AIRE_HOST + hostPedido : 0), baseY - 200);
   const sw = (x1 - x0) / n, sh = (baseY - topY) / n, HUELLA = 16;
   // El avance se calcula ANTES de dibujar, porque hay que saber en qué escalón va el personaje: el
   // valor de ESE escalón se escribe por encima de su cabeza. Centrado como los demás, JP se paraba
@@ -783,8 +798,16 @@ R.escalera = (s, t) => {
   const ks = pasos.map((p, i) => eo(seg(t, typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0,
     (typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0) + .55)));
   const avance = ks.reduce((a, b) => a + b, 0);
-  const hostSize = isHost(s) ? ((typeof s.host === 'object' ? s.host.size : 0) || 280) : 0;
   const hostPaso = isHost(s) ? Math.round(Math.max(0, Math.min(n - 1, avance - 1))) : -1;
+  // El valor va SIEMPRE encima de su escalón, como los demás: nunca dentro de la columna
+  // (JP, 24 dic 2026: "ningún data label puede estar sobre la columna"). Si el personaje no cabe
+  // entre el escalón y ese número, el que se encoge es el personaje, no el número el que se mete.
+  let hostSize = hostPedido;
+  if (hostPaso >= 0) {
+    const topePaso = baseY - (hostPaso + 1) * sh;          // altura final de SU escalón
+    const libre = topePaso - (y + 96) - AIRE_HOST;         // lo que queda bajo el bloque de título
+    if (libre < hostSize) hostSize = Math.max(110, libre);
+  }
   pasos.forEach((p, i) => {
     const tc = typeof p.cue === 'number' ? p.cue : cueT(s, 'cue_pasos', 1) + i * 1.0;
     const k = ks[i]; if (k <= 0) return;
@@ -805,15 +828,14 @@ R.escalera = (s, t) => {
     const lt = fitLines(p.label || '', F.b, 700, 34, sw - 16, 2, 20);
     lt.lines.forEach((l, j) => txt(l, px + sw / 2, baseY + 62 + j * Math.round(lt.size * 1.16),
       { f: F.b, w: 700, s: lt.size, al: 'center', c: ink, a: seg(t, tc + .15, tc + .55) }));
-    // El valor del escalón donde va el personaje no puede ir donde van los demás: ahí están sus pies.
-    // Sube por encima de su cabeza si cabe bajo el bloque de título, y si no, se mete DENTRO del
-    // escalón, que para eso es el más alto (19 dic 2026).
-    let ly = baseY - h - 24, dentro = false;
-    if (i === hostPaso) { const alto = ly - hostSize - 18;
-      if (alto > y + 70) ly = alto; else { ly = baseY - h + 58; dentro = true; } }
+    // El valor del escalón donde va el personaje sube por encima de su cabeza, con aire medido.
+    // Nunca se mete dentro del escalón: el hueco ya se garantizó encogiendo al personaje arriba
+    // (24 dic 2026; antes se metía dentro y se leía encimado con la columna).
+    let ly = baseY - h - 24;
+    if (i === hostPaso) ly = Math.max(Math.min(ly, baseY - h - hostSize - AIRE_HOST), y + 96);
     if (p.value != null) txt(String(p.value), px + sw / 2, ly + vaiven(t, .4, 3, i * .5),
       { f: F.d, w: 800, s: fit(String(p.value), F.d, 800, 44, sw + 20, 24), al: 'center',
-        c: dentro ? ink : col, a: seg(t, tc + .35, tc + .75) });
+        c: col, a: seg(t, tc + .35, tc + .75) });
     C.restore();
   });
   C.fillStyle = ink; C.fillRect(x0 - 24, baseY, x1 - x0 + 24, 5);                 // eje X: nadie flota

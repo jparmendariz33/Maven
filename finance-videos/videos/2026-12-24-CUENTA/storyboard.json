@@ -1,0 +1,151 @@
+{
+  "ticker": "CUENTA",
+  "fecha": "2026-12-24",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/navidad.jpg",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "kicker": "la cuenta de nochebuena",
+      "title": "Quinientos pesos al mes, desde que nace.",
+      "caption": "A los 18 años son $302,784.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Cálculo propio · Supone 10% anual",
+      "say": "Esta noche vas a dar regalos. Te propongo uno distinto: quinientos pesos al mes, invertidos a nombre de un niño, desde que nace."
+    },
+    {
+      "type": "escalera",
+      "theme": "sand",
+      "title": "Lo que hacen esos $500 al mes.",
+      "sub": "Supone 10% anual, aportando sin fallar.",
+      "pila": "moneda",
+      "pasos": [
+        {
+          "label": "10 años",
+          "value": "$103 mil"
+        },
+        {
+          "label": "15 años",
+          "value": "$209 mil"
+        },
+        {
+          "label": "18 años",
+          "value": "$303 mil",
+          "tone": "up"
+        }
+      ],
+      "cue_pasos": "diez",
+      "host": {
+        "act": "camina",
+        "size": 190
+      },
+      "source": "Cálculo propio · Supone $500 al mes y 10% anual",
+      "say": "A los diez años lleva ciento tres mil pesos. A los quince, doscientos nueve mil. Y a los dieciocho, trescientos tres mil pesos."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Supone $500 cada mes, sin fallar uno, y 10% de rendimiento al año.",
+      "emphasis": "10%",
+      "icon": "moneda",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Cálculo propio · No es una promesa de rendimiento",
+      "say": "Es una cuenta, no una promesa. Supone quinientos pesos cada mes sin fallar uno, y un rendimiento de diez por ciento al año."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "de dónde sale ese dinero",
+      "title": "Los $302,784 de los 18 años",
+      "sub": "Supone $500 al mes y 10% anual",
+      "slices": [
+        {
+          "name": "Lo que pusiste tú",
+          "value": 108000,
+          "text": "36%"
+        },
+        {
+          "name": "Lo que puso el tiempo",
+          "value": 194784,
+          "tone": "up",
+          "text": "64%"
+        }
+      ],
+      "center": "64%",
+      "center_sub": "lo puso el tiempo",
+      "cue_pie": "ciento",
+      "source": "Cálculo propio · Supone $500 al mes y 10% anual",
+      "say": "Tú pusiste ciento ocho mil pesos en total. Los otros ciento noventa y cuatro mil los puso el tiempo que ese dinero estuvo invertido."
+    },
+    {
+      "type": "statement",
+      "theme": "negro",
+      "text": "Casi dos de cada tres pesos los puso el tiempo.",
+      "emphasis": "tiempo.",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Cálculo propio · Supone $500 al mes y 10% anual",
+      "say": "Casi dos de cada tres pesos de esa cuenta los puso el tiempo. Por eso el día en que empiezas pesa más que la cantidad."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "empezar tarde",
+      "title": "Los mismos $500, empezando después.",
+      "sub": "Cuánto hay a los 18 años",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "Al nacer",
+          "value": 302784,
+          "text": "$303 mil",
+          "tone": "up",
+          "cue": "nacer"
+        },
+        {
+          "name": "A los 6",
+          "value": 139371,
+          "text": "$139 mil",
+          "cue": "seis"
+        },
+        {
+          "name": "A los 12",
+          "value": 49464,
+          "text": "$49 mil",
+          "tone": "down",
+          "cue": "doce"
+        }
+      ],
+      "note": "Supone $500 al mes y 10% anual.",
+      "source": "Cálculo propio · Supone $500 al mes y 10% anual",
+      "say": "Mira lo que cuesta esperar. Empezando al nacer son trescientos tres mil. Empezando a los seis, ciento treinta y nueve mil. A los doce, cuarenta y nueve mil."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/regalo.jpg",
+      "bg_full": true,
+      "sources": "Cálculo propio",
+      "cue_a": "llevaría",
+      "cue_b": "dinero",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "¿Cuánto llevaría hoy una cuenta que alguien te hubiera abierto a ti cuando naciste? Sígueme, aquí explico lo que pasa con tu dinero."
+    }
+  ]
+}
