@@ -1,0 +1,221 @@
+{
+  "ticker": "REGLA72",
+  "fecha": "2026-12-26",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/reforma_dia.jpg",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "kicker": "una cuenta de cabeza",
+      "title": "La regla del 72.",
+      "caption": "72 ÷ rendimiento = años en duplicarse.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "Hay una división que puedes hacer de cabeza y te dice en qué año se duplica tu dinero. Nada más son dos números."
+    },
+    {
+      "type": "formula",
+      "theme": "sand",
+      "kicker": "la regla, en una línea",
+      "title": "72 entre el rendimiento",
+      "num": "72",
+      "den": "el rendimiento anual",
+      "result": "los años en duplicarse",
+      "example": {
+        "num": "72",
+        "den": "10%",
+        "result": "7.2 años"
+      },
+      "cue_num": "Divides",
+      "cue_den": "anual",
+      "cue_result": "duplica.",
+      "cue_example": "diez",
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "Divides setenta y dos entre el rendimiento anual y te salen los años en que tu dinero se duplica. Al diez por ciento, siete años."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "según el rendimiento",
+      "title": "Lo que tarda en duplicarse.",
+      "sub": "Años, por la regla del 72",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "6% anual",
+          "value": 12,
+          "text": "12 años",
+          "tone": "down",
+          "cue": "seis"
+        },
+        {
+          "name": "10% anual",
+          "value": 7.2,
+          "text": "7.2 años",
+          "cue": "siete"
+        },
+        {
+          "name": "12% anual",
+          "value": 6,
+          "text": "6 años",
+          "tone": "up",
+          "cue": "justos."
+        }
+      ],
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "Al seis por ciento tarda doce años. Al diez, siete años y dos meses. Al doce, seis años justos. Esa es toda la cuenta."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Al 8% la regla se equivoca por dos días.",
+      "emphasis": "días.",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Cálculo propio · 72÷8 = 9 años; el exacto es 9.0065",
+      "say": "Y no es un truco que falle. Hice la cuenta: al ocho por ciento la regla se equivoca por dos días en nueve años."
+    },
+    {
+      "type": "statement",
+      "theme": "negro",
+      "text": "La misma cuenta, con la inflación, dice cuándo vale la mitad.",
+      "emphasis": "mitad.",
+      "icon": "paraguas",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "Y la regla funciona al revés. Si en lugar del rendimiento pones la inflación, te dice cuándo tu dinero vale la mitad."
+    },
+    {
+      "type": "metric",
+      "theme": "sand",
+      "kicker": "con el objetivo de Banxico",
+      "label": "Años en perder la mitad",
+      "value": 24,
+      "decimals": 0,
+      "explain": "72 ÷ 3% = 24 años. Es el objetivo de Banxico, no un pronóstico.",
+      "cue_value": "Setenta",
+      "source": "Banco de México · Objetivo de inflación de 3% ±1 punto",
+      "say": "El objetivo del Banco de México es tres por ciento anual. Setenta y dos entre tres: veinticuatro años para valer la mitad."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "la regla, en la vida real",
+      "title": "Cien mil pesos al 10% anual.",
+      "sub": "Supone 10% anual, sin aportar nada más",
+      "points": [
+        100000.0,
+        103228.01,
+        106560.22,
+        110000.0,
+        113550.81,
+        117216.25,
+        121000.0,
+        124905.89,
+        128937.87,
+        133100.0,
+        137396.48,
+        141831.66,
+        146410.0,
+        151136.13,
+        156014.82,
+        161051.0,
+        166249.74,
+        171616.31,
+        177156.1,
+        182874.72,
+        188777.94,
+        194871.71,
+        201162.19,
+        207655.73,
+        214358.88,
+        221278.41,
+        228421.3,
+        235794.77,
+        243406.25,
+        251263.43,
+        259374.25,
+        267746.88,
+        276389.78,
+        285311.67,
+        294521.56,
+        304028.75,
+        313842.84,
+        323973.72,
+        334431.63,
+        345227.12,
+        356371.09,
+        367874.79,
+        379749.83,
+        392008.2,
+        404662.27,
+        417724.82,
+        431209.02,
+        445128.5,
+        459497.3,
+        474329.92,
+        489641.35,
+        505447.03,
+        521762.92,
+        538605.48,
+        555991.73,
+        573939.21,
+        592466.03,
+        611590.9,
+        631333.13,
+        651712.64,
+        672749.99,
+        694466.44,
+        716883.9,
+        740024.99,
+        763913.09,
+        788572.29
+      ],
+      "zones": [
+        {
+          "i0": 20,
+          "i1": 23,
+          "tone": "up",
+          "label": "$200 mil",
+          "cue": "doscientos"
+        },
+        {
+          "i0": 62,
+          "i1": 65,
+          "tone": "up",
+          "label": "$800 mil",
+          "cue": "ochocientos"
+        }
+      ],
+      "source": "Cálculo propio · Supone 10% anual",
+      "say": "Cien mil pesos al diez por ciento: doscientos mil a los siete años, cuatrocientos mil a los catorce, y ochocientos mil a los veintiuno. La misma cuenta."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/madero.jpg",
+      "bg_full": true,
+      "sources": "Cálculo propio · Banco de México",
+      "cue_a": "antes",
+      "cue_b": "duplica",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "Haz la división con el rendimiento que te ofrezcan, y antes de decidir vas a saber en cuántos años se duplica. Sígueme."
+    }
+  ]
+}

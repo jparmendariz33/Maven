@@ -1,0 +1,18 @@
+{
+  "images/reforma_dia.jpg": {
+    "title": "Avenida Paseo de la Reforma, CDMX",
+    "creator": "Kajuy-FUO-3365",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Avenida_Paseo_de_la_Reforma-03112026-CDMX-1.jpg",
+    "provider": "Wikimedia Commons"
+  },
+  "images/madero.jpg": {
+    "title": "Calle Madero - Mexico City",
+    "creator": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Calle_Madero_-_Mexico_City.jpg",
+    "provider": "Wikimedia Commons"
+  }
+}

@@ -1,0 +1,15 @@
+Hay una división que puedes hacer de cabeza y te dice en qué año se duplica tu dinero. Nada más son dos números.
+
+Divides setenta y dos entre el rendimiento anual y te salen los años en que tu dinero se duplica. Al diez por ciento, siete años.
+
+Al seis por ciento tarda doce años. Al diez, siete años y dos meses. Al doce, seis años justos. Esa es toda la cuenta.
+
+Y no es un truco que falle. Hice la cuenta: al ocho por ciento la regla se equivoca por dos días en nueve años.
+
+Y la regla funciona al revés. Si en lugar del rendimiento pones la inflación, te dice cuándo tu dinero vale la mitad.
+
+El objetivo del Banco de México es tres por ciento anual. Setenta y dos entre tres: veinticuatro años para valer la mitad.
+
+Cien mil pesos al diez por ciento: doscientos mil a los siete años, cuatrocientos mil a los catorce, y ochocientos mil a los veintiuno. La misma cuenta.
+
+Haz la división con el rendimiento que te ofrezcan, y antes de decidir vas a saber en cuántos años se duplica. Sígueme.
