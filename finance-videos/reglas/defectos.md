@@ -760,3 +760,57 @@ elemento flexible —la escalera, el personaje—, nunca se esconde el dato.
 
 **Lo que NO cambia:** los videos ya publicados se quedan como están; el arreglo solo afecta a lo que
 se renderice de ahora en adelante.
+
+---
+
+## Las fotos libres, cuando la búsqueda de Commons está caída (25 dic 2026)
+
+Segundo día seguido sin la API de imágenes, y esta vez falló TAMBIÉN la salida de emergencia que
+dejé anotada ayer. Lo que pasó, en orden:
+
+1. `scripts/fetch_images.py` → **429** de Openverse, igual que el 21 dic.
+2. `Special:MediaSearch` → página de 43 KB **sin un solo nombre de archivo**. Ayer sí los traía.
+3. La búsqueda normal de Commons (`index.php?search=…&ns6=1`) → lo mismo, página sin resultados.
+4. La API (`/w/api.php?action=query&list=search`) → `cirrussearch-too-busy-error`,
+   *"Search is currently too busy"*.
+
+Las cuatro son la misma causa: **el buscador de Wikimedia (CirrusSearch) estaba saturado**, no es un
+bloqueo por abuso. Por eso MediaSearch devolvía una página vacía en vez de un error: la página carga,
+la búsqueda detrás no.
+
+**La ruta que sí funciona cuando el buscador está caído: las páginas de CATEGORÍA.** No pasan por el
+buscador, son HTML plano:
+
+```
+https://commons.wikimedia.org/wiki/Category:Christmas_in_Mexico_City
+grep -oE 'File:[^"&<]{5,85}\.(jpg|jpeg|JPG)'
+```
+
+De ahí salieron las dos fotos del short del aguinaldo. El resto igual que siempre: la página del
+archivo para licencia y autor, `Special:FilePath/<nombre>?width=2400` para los bytes, y `file`/PIL
+antes de incrustarla. **Las categorías de Commons son la fuente de respaldo real**, no MediaSearch.
+
+Y una de contenido que se repite: la primera búsqueda de "billetes mexicanos" devolvió **puros
+billetes de 1914**, de la Revolución. Habrían leído como dinero de museo. Es el mismo error que la
+casa de cambio de Buenos Aires del 21 dic: la foto era correcta y el significado no.
+
+---
+
+## Seis slots caídos y luego dos más: el contenedor se congela (21–25 dic 2026)
+
+No es un defecto de diseño, es el que más caro sale. Entre el 21 y el 25 de diciembre se cayeron
+**ocho slots**: 21 dic 19:30, los dos del 22, los dos del 23, el de las 16:30 del 24, y los dos del
+25. En cada caso el contenedor se durmió a media producción y despertó horas después, con la hora ya
+pasada.
+
+**La pieza del aguinaldo se hizo a tiempo para las 16:30 del 25 y no salió por esto**: la voz se
+generó a las 14:35 y el contenedor despertó a las 23:15. Se reprogramó para el 26 a las 16:30.
+
+Lo único que lo arregla no está en este repo: **las dos tareas diarias (7:43 y 15:26 CDMX) no tienen
+el conector de vidIQ ni permiso de escritura al repo**, así que no pueden producir ni publicar
+cuando esta sesión no está despierta. Solo JP puede dárselos, en https://claude.ai/code/routines.
+Mientras siga así, cada congelamiento es un slot perdido.
+
+**La regla que deja:** cuando una pieza ya esté renderizada, **se sube y se programa de inmediato**,
+aunque falten horas para su slot. Un video programado sobrevive al congelamiento; uno a medio
+camino, no.

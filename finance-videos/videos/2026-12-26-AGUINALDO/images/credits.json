@@ -1,0 +1,18 @@
+{
+  "images/antara.jpg": {
+    "title": "Antara Polanco, Ciudad de México",
+    "creator": "cezzie901",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Antara_Polanco,_Ciudad_de_Mexico.jpg",
+    "provider": "Wikimedia Commons (original: Flickr)"
+  },
+  "images/coyoacan.jpg": {
+    "title": "Época navideña en Coyoacán",
+    "creator": "Nia Ran01",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%C3%89poca_navide%C3%B1a_en_Coyoac%C3%A1n.jpg",
+    "provider": "Wikimedia Commons (Wiki Loves México)"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "ticker": "AGUINALDO",
+  "fecha": "2026-12-26",
+  "host": {
+    "outfit": "sueter",
+    "accessory": "ninguno"
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "layout": "card",
+      "image": "images/antara.jpg",
+      "focus": [
+        0.3,
+        0.4
+      ],
+      "kicker": "lo que no se gasta",
+      "title": "Tu aguinaldo de este año.",
+      "caption": "En veinte años, $67,275.",
+      "host": {
+        "act": "gancho",
+        "pos": "br"
+      },
+      "source": "Cálculo propio · Supone 10% anual",
+      "say": "Ya te cayó el aguinaldo. Antes de que se te vaya todo en diciembre, déjame enseñarte lo que puede llegar a valer."
+    },
+    {
+      "type": "curva",
+      "theme": "sand",
+      "kicker": "un solo aguinaldo",
+      "title": "Diez mil pesos, una sola vez.",
+      "sub": "Supone 10% anual, sin volver a aportar",
+      "points": [
+        10000.0,
+        10322.8,
+        10656.02,
+        11000.0,
+        11355.08,
+        11721.62,
+        12100.0,
+        12490.59,
+        12893.79,
+        13310.0,
+        13739.65,
+        14183.17,
+        14641.0,
+        15113.61,
+        15601.48,
+        16105.1,
+        16624.97,
+        17161.63,
+        17715.61,
+        18287.47,
+        18877.79,
+        19487.17,
+        20116.22,
+        20765.57,
+        21435.89,
+        22127.84,
+        22842.13,
+        23579.48,
+        24340.63,
+        25126.34,
+        25937.42,
+        26774.69,
+        27638.98,
+        28531.17,
+        29452.16,
+        30402.88,
+        31384.28,
+        32397.37,
+        33443.16,
+        34522.71,
+        35637.11,
+        36787.48,
+        37974.98,
+        39200.82,
+        40466.23,
+        41772.48,
+        43120.9,
+        44512.85,
+        45949.73,
+        47432.99,
+        48964.13,
+        50544.7,
+        52176.29,
+        53860.55,
+        55599.17,
+        57393.92,
+        59246.6,
+        61159.09,
+        63133.31,
+        65171.26,
+        67275.0
+      ],
+      "zones": [
+        {
+          "i0": 56,
+          "i1": 60,
+          "tone": "up",
+          "label": "$67,275",
+          "cue": "vez"
+        }
+      ],
+      "source": "Cálculo propio · Supone 10% anual",
+      "say": "Diez mil pesos de aguinaldo, invertidos una sola vez al diez por ciento anual, se vuelven sesenta y siete mil a los veinte años."
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "La ley lo obliga: quince días de salario, cuando menos.",
+      "emphasis": "obliga:",
+      "icon": "billete",
+      "icon_tone": "accent",
+      "icon_size": 380,
+      "source": "Ley Federal del Trabajo, artículo 87",
+      "say": "Y no es un bono que alguien regala: la ley obliga a pagarlo. Quince días de salario, cuando menos, antes del veinte de diciembre."
+    },
+    {
+      "type": "escalera",
+      "theme": "sand",
+      "title": "Y si lo haces cada diciembre.",
+      "sub": "Supone $10,000 al año y 10% anual",
+      "pila": "billete",
+      "pasos": [
+        {
+          "label": "10 años",
+          "value": "$159 mil"
+        },
+        {
+          "label": "15 años",
+          "value": "$318 mil"
+        },
+        {
+          "label": "20 años",
+          "value": "$573 mil",
+          "tone": "up"
+        }
+      ],
+      "cue_pasos": "diez",
+      "host": {
+        "act": "camina",
+        "size": 190
+      },
+      "source": "Cálculo propio · Supone $10,000 al año y 10% anual",
+      "say": "A los diez años llevas ciento cincuenta y nueve mil. A los quince, trescientos dieciocho mil. A los veinte, quinientos setenta y tres mil."
+    },
+    {
+      "type": "pie",
+      "theme": "sand",
+      "kicker": "de dónde salen",
+      "title": "Los $572,750 de los 20 años",
+      "sub": "Supone $10,000 al año y 10% anual",
+      "slices": [
+        {
+          "name": "Lo que pusiste tú",
+          "value": 200000,
+          "text": "35%"
+        },
+        {
+          "name": "Lo que puso el tiempo",
+          "value": 372750,
+          "tone": "up",
+          "text": "65%"
+        }
+      ],
+      "center": "65%",
+      "center_sub": "lo puso el tiempo",
+      "cue_pie": "pusiste",
+      "source": "Cálculo propio · Supone $10,000 al año y 10% anual",
+      "say": "Tú pusiste doscientos mil pesos en veinte aguinaldos, uno por cada diciembre. Los otros trescientos setenta y dos mil los puso el tiempo."
+    },
+    {
+      "type": "statement",
+      "theme": "negro",
+      "text": "Tú lo pones una vez al año. El tiempo lo pone todos los días.",
+      "emphasis": "días.",
+      "icon": "reloj",
+      "icon_tone": "accent",
+      "icon_size": 340,
+      "source": "Cálculo propio · Supone $10,000 al año y 10% anual",
+      "say": "Esa es la parte que no se siente. Tú pones dinero una vez al año, y el tiempo lo pone todos los días."
+    },
+    {
+      "type": "columnas",
+      "theme": "sand",
+      "kicker": "empezar tarde",
+      "title": "Los mismos aguinaldos, diez años después.",
+      "sub": "Cuánto hay al final",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "20 aguinaldos",
+          "value": 572750,
+          "text": "$573 mil",
+          "tone": "up",
+          "cue": "empiezas"
+        },
+        {
+          "name": "10 aguinaldos",
+          "value": 159374,
+          "text": "$159 mil",
+          "tone": "down",
+          "cue": "tarde"
+        }
+      ],
+      "source": "Cálculo propio · Supone $10,000 al año y 10% anual",
+      "say": "Y si empiezas diez años tarde no te queda la mitad: te quedan ciento cincuenta y nueve mil. Menos de una tercera parte."
+    },
+    {
+      "type": "outro",
+      "theme": "negro",
+      "bg_image": "images/coyoacan.jpg",
+      "bg_full": true,
+      "sources": "Cálculo propio · Ley Federal del Trabajo",
+      "cue_a": "gastes",
+      "cue_b": "aparta",
+      "host": {
+        "act": "cierre",
+        "pos": "br"
+      },
+      "say": "No te digo que no gastes nada en diciembre. Nada más aparta una parte antes de que el aguinaldo se vaya solo. Sígueme."
+    }
+  ]
+}
