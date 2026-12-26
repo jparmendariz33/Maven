@@ -26,7 +26,7 @@
     },
     {
       "type": "formula",
-      "theme": "sand",
+      "theme": "blue",
       "kicker": "la regla, en una línea",
       "title": "72 entre el rendimiento",
       "num": "72",
@@ -77,38 +77,16 @@
       "say": "Al seis por ciento tarda doce años. Al diez, siete años y dos meses. Al doce, seis años justos. Esa es toda la cuenta."
     },
     {
-      "type": "statement",
-      "theme": "blue",
-      "text": "Al 8% la regla se equivoca por dos días.",
-      "emphasis": "días.",
-      "icon": "reloj",
-      "icon_tone": "accent",
-      "icon_size": 340,
-      "source": "Cálculo propio · 72÷8 = 9 años; el exacto es 9.0065",
-      "say": "Y no es un truco que falle. Hice la cuenta: al ocho por ciento la regla se equivoca por dos días en nueve años."
-    },
-    {
-      "type": "statement",
-      "theme": "negro",
-      "text": "La misma cuenta, con la inflación, dice cuándo vale la mitad.",
-      "emphasis": "mitad.",
-      "icon": "paraguas",
-      "icon_tone": "accent",
-      "icon_size": 340,
-      "source": "Cálculo propio · Aritmética de interés compuesto",
-      "say": "Y la regla funciona al revés. Si en lugar del rendimiento pones la inflación, te dice cuándo tu dinero vale la mitad."
-    },
-    {
       "type": "metric",
-      "theme": "sand",
-      "kicker": "con el objetivo de Banxico",
-      "label": "Años en perder la mitad",
-      "value": 24,
+      "theme": "blue",
+      "kicker": "qué tan exacta es",
+      "label": "Lo que se equivoca, en días",
+      "value": 2,
       "decimals": 0,
-      "explain": "72 ÷ 3% = 24 años. Es el objetivo de Banxico, no un pronóstico.",
-      "cue_value": "Setenta",
-      "source": "Banco de México · Objetivo de inflación de 3% ±1 punto",
-      "say": "El objetivo del Banco de México es tres por ciento anual. Setenta y dos entre tres: veinticuatro años para valer la mitad."
+      "explain": "Al 8%: la regla da 9 años y el exacto es 9.0065.",
+      "cue_value": "cuenta:",
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "Y no es un truco que falle. Hice la cuenta: al ocho por ciento la regla se equivoca por dos días en nueve años."
     },
     {
       "type": "curva",
@@ -201,7 +179,47 @@
         }
       ],
       "source": "Cálculo propio · Supone 10% anual",
-      "say": "Cien mil pesos al diez por ciento: doscientos mil a los siete años, cuatrocientos mil a los catorce, y ochocientos mil a los veintiuno. La misma cuenta."
+      "say": "Cien mil pesos al diez por ciento: doscientos mil a los siete años, cuatrocientos mil a los catorce, y ochocientos mil a los veintiuno."
+    },
+    {
+      "type": "formula",
+      "theme": "negro",
+      "kicker": "la misma cuenta, al revés",
+      "title": "72 entre la inflación",
+      "num": "72",
+      "den": "la inflación anual",
+      "result": "los años en valer la mitad",
+      "cue_num": "división",
+      "cue_den": "inflación",
+      "cue_result": "mitad.",
+      "source": "Cálculo propio · Aritmética de interés compuesto",
+      "say": "La misma división sirve al revés. Setenta y dos entre la inflación anual te dice en cuántos años tu dinero vale la mitad."
+    },
+    {
+      "type": "columnas",
+      "theme": "blue",
+      "kicker": "las dos cuentas",
+      "title": "Duplicarse y valer la mitad.",
+      "sub": "Supone 10% de rendimiento y el objetivo de 3% de Banxico",
+      "unidades": 5,
+      "rows": [
+        {
+          "name": "Se duplica al 10%",
+          "value": 7.2,
+          "text": "7.2 años",
+          "tone": "up",
+          "cue": "duplica"
+        },
+        {
+          "name": "Vale la mitad al 3%",
+          "value": 24,
+          "text": "24 años",
+          "tone": "down",
+          "cue": "mitad"
+        }
+      ],
+      "source": "Banco de México · Objetivo de inflación de 3% ±1 punto · Cálculo propio",
+      "say": "Ponlo junto: al diez por ciento tu dinero se duplica en siete años, y con una inflación de tres vale la mitad en veinticuatro."
     },
     {
       "type": "outro",

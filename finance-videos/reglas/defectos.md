@@ -814,3 +814,37 @@ Mientras siga así, cada congelamiento es un slot perdido.
 **La regla que deja:** cuando una pieza ya esté renderizada, **se sube y se programa de inmediato**,
 aunque falten horas para su slot. Un video programado sobrevive al congelamiento; uno a medio
 camino, no.
+
+---
+
+## Nada se transpone con texto, los fondos se mezclan y los iconos se agotan (JP, 26 dic 2026)
+
+Tres reglas nuevas y tres defectos concretos del short de la regla del 72, todos de la misma
+revisión. Las reglas quedaron en `CLAUDE.md`; aquí va la causa de cada defecto.
+
+**1. El `$200 mil` encima de la línea de la curva.** `R.curva` dibujaba la etiqueta de cada zona en
+`box.y1 - 54`, una Y fija pegada al suelo de la gráfica. En los tramos donde la curva va baja —que
+es justo donde está el primer punto de duplicación— la línea negra pasaba por encima del número.
+Ahora la etiqueta **se coloca respecto a la línea**: `G.py()` dice a qué altura va la curva en el
+centro de la zona, y el número se pone 46 px por encima si hay sitio y 46 px por debajo si no.
+Tropiezo al implementarlo: `pts` en `R.curva` son pares `[x, y]`, no números, así que `G.py(pts[i])`
+devolvía `NaN` y las dos etiquetas **desaparecían** sin error. Se arregló con `pts[i][1]`.
+
+**2. El personaje 3D tapando la palabra "duplicarse".** El pie de la tarjeta ya tenía su carril
+medido (490 px cuando el muñeco está en `br`), pero `fit()` tiene un tamaño mínimo: cuando el texto
+no cabe ni al mínimo, **se sale del carril** en vez de partirse. Ahora el pie se mide con `fitLines`
+a dos renglones ANTES de repartir el alto de la escena, y la foto se encoge lo necesario para
+hacerle sitio. El texto manda; la imagen cede.
+
+**3. El fondo negro vacío, y "cuándo".** La escena de la inflación era un rectángulo negro con una
+frase y una sombrilla. JP: *"no entiendo la palabra cuándo"* y *"no sé por qué el fondo es negro,
+tiene que haber siempre algo"*. Las dos cosas tenían la misma raíz: la escena no tenía nada que
+mostrar, así que se llenó con un icono. Se cambió por una `formula` —la misma de la escena 2, pero
+con la inflación abajo— y la frase pasó a decir **"en cuántos años"**, que es concreto. Y el remate,
+que también era un icono, pasó a ser una `columnas` que compara las dos cuentas lado a lado:
+7.2 años en duplicarse contra 24 en valer la mitad. El video acabó con **un solo icono menos, cero**,
+y con ocho escenas de seis tipos distintos.
+
+**La regla que dejan:** cuando una escena no tiene nada que dibujar, el problema no es que le falte
+un icono: es que le falta un dato. Y el reparto de fondos (arena/azul/negro) se decide al escribir el
+storyboard, no al final.

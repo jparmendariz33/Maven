@@ -892,8 +892,14 @@ R.curva = (s, t) => {
     // y la mitad del número se salía del lienzo (17 dic 2026). La etiqueta se recorre lo justo para
     // caber: vale más leerla un poco corrida que no leerla.
     const cx = cl((xa + xb) / 2, 90 + w / 2, 990 - w / 2);
-    if (z.label) rise(z.label, cx, box.y1 - 54, k,
-      { f: F.d, w: 800, s: fit(z.label, F.d, 800, 76, w, 40), al: 'center', c: col });
+    // La etiqueta se coloca RESPECTO A LA LÍNEA, no en una Y fija: por encima si hay sitio arriba,
+    // y si no, por debajo. Clavada en box.y1 - 54 se montaba sobre la curva en los tramos bajos
+    // (JP, 26 dic 2026: "los 200,000 se están transponiendo con la línea negra").
+    if (z.label) { const ls = fit(z.label, F.d, 800, 76, w, 40);
+      const yc = G.py(pts[Math.max(0, Math.min(pts.length - 1, Math.round((z.i0 + z.i1) / 2)))][1]);
+      const ly = (yc - box.y0 >= ls + 62) ? yc - 46 : yc + ls + 46;
+      rise(z.label, cx, cl(ly, box.y0 + ls, box.y1 + ls + 10), k,
+        { f: F.d, w: 800, s: ls, al: 'center', c: col }); }
     if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
       { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
   });
@@ -1140,16 +1146,23 @@ R.photo = (s, t) => {
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);
     const tf = fitLines(s.title || '', F.d, 800, 70, AW, 2, 44), tl = tf.lines, tlh2 = Math.round(tf.size * 1.17);
     riseLines(tl, 90, 470, tlh2, s.t0 + .2, t, { f: F.d, w: 800, s: tf.size });
-    const y = 470 + tl.length * tlh2 + 10, h = 1440 - y - (s.caption ? 120 : 40), k = seg(t, s.t0 + .3, s.t0 + 1.1);
+    // El pie se mide ANTES de repartir el alto: si no cabe de un renglón en su carril, se parte en
+    // dos y la foto se encoge para hacerle sitio. Antes se encogía la letra hasta el tope y, cuando
+    // ni así cabía, se salía del carril y el personaje le tapaba la última palabra
+    // (JP, 26 dic 2026: "nada puede transponerse con texto").
+    const capW0 = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 490 : 900;
+    const cf = s.caption ? fitLines(s.caption, F.b, 700, 46, capW0, 2, 30) : null;
+    const clh = cf ? Math.round(cf.size * 1.2) : 0, capH = cf ? (cf.lines.length - 1) * clh : 0;
+    const y = 470 + tl.length * tlh2 + 10, h = 1440 - y - (s.caption ? 120 + capH : 40), k = seg(t, s.t0 + .3, s.t0 + 1.1);
     if (im) { C.save(); rr(90, y, 900, h * ex(k), 30); C.clip(); cover(im, 90, y, 900, h, kb(s, t), fx, fy); C.restore(); }
     // Con JP en 3D abajo a la derecha, el pie de la tarjeta ya no tiene los 900 px de siempre: el
     // muñeco ocupa el tercio derecho y le comía la última palabra al pie (17 dic 2026). El ancho lo
     // decide quién más está en esa banda, no una constante.
     // 610 era el ancho del muñeco DE PIE. Con el acto de escritorio el mueble empieza en x≈575 y se
     // comía la última palabra igual, así que el carril libre se mide por el más ancho de los actos.
-    const capW = (isHost(s) && (typeof s.host === 'object' ? s.host.pos : '') === 'br') ? 490 : 900;
-    if (s.caption) rise(s.caption, 90, y + h + 74, seg(t, cueT(s, 'cue_caption', 1), cueT(s, 'cue_caption', 1) + .6), { f: F.b, w: 700, s: fit(s.caption, F.b, 700, 46, capW, 30) });
-    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 : 40)), B.g4, 'left', .8 * k, capW);
+    const capW = capW0;
+    if (cf) riseLines(cf.lines, 90, y + h + 74, clh, cueT(s, 'cue_caption', 1), t, { f: F.b, w: 700, s: cf.size });
+    credit(s, s.image, 90, Math.min(1545, y + h + (s.caption ? 124 + capH : 40)), B.g4, 'left', .8 * k, capW);
   } else { // logo
     const k = seg(t, s.t0 + .15, s.t0 + .8);
     if (s.kicker) kicker(s.kicker, 90, 360, s.t0 + .1, t, B.negro);

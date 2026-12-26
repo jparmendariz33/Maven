@@ -55,6 +55,29 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
    crédito de voz antes de esa maqueta.
 10. **El archivo final nunca viaja solo:** el mensaje lleva pegados el TÍTULO, la DESCRIPCIÓN y las etiquetas.
 
+---
+
+## 🧱 LAS TRES DE COMPOSICIÓN (JP, 26 dic 2026)
+
+**1. Nada se transpone con TEXTO. Nada.** Ni un data label sobre su columna o sobre la línea de la
+gráfica, ni un título sobre su subtítulo, ni el personaje 3D sobre una palabra, ni el pie de una
+tarjeta bajo el muñeco. Si algo no cabe, se encoge o se mueve **lo que no es el dato**: la foto, la
+escalera, el personaje. El texto nunca se esconde ni se deja tapar.
+
+**2. La excepción, y solo esa: las FOTOS.** Transponer sobre una imagen está bien y además queda
+bien — el personaje 3D trabajando en su escritorio sobre la foto del gancho es exactamente lo que
+JP quiere, en este y en todos los videos. Lo que no puede es tapar **texto** que esté sobre esa foto.
+
+**3. Los fondos se mezclan.** Arena, azul y negro, alternados, nunca dos iguales seguidos y nunca
+cuatro escenas de arena en un video. El azul se usa poco y debería usarse mucho más; el negro, al
+revés: un fondo negro con una frase y un icono y nada más no es una escena, es un hueco. Si una
+escena va en negro, que pase algo dentro.
+
+Y una cuarta, de la misma conversación: **los iconos se agotan.** El reloj llevaba ocho apariciones
+y la moneda seis cuando JP lo señaló. Antes de poner un icono, revisa si ya se usó este mes y
+pregúntate si la escena no estaría mejor como `formula`, `metric`, `columnas` o `curva` — un dato
+dibujado siempre gana a un pictograma repetido.
+
 Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`), y
 **`plan/posiciones-jp.md` solo lo llena JP**.
 
