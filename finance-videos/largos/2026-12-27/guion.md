@@ -681,9 +681,28 @@ nunca en dos seguidas. La escena 12 lleva logo de Alpek, no host.
 
 ## 5 · Decisiones de estilo
 
-- **Paleta:** una sola familia, la azul de la casa. Fondo azul profundo en gancho, capítulos, `statement`,
-  `personal` y `outro`; arena en las tarjetas y las barras; blanco solo en la tabla de la escena 23. Nada
-  de verde o rojo de fondo: el color del dato va en la cifra, no en el lienzo.
+- **Paleta:** una sola familia, la azul de la casa. Nada de verde o rojo de fondo: el color del dato va en
+  la cifra, no en el lienzo.
+- **Reparto de fondos, escena por escena** (rehecho el 30 dic para cumplir la regla 3 de composición del
+  26 dic: alternados, nunca dos iguales seguidos, la arena sin dominar y el azul usado mucho más):
+
+  | Escena | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Fondo | azul | arena | azul | **negro** | azul | arena | azul | **negro** | foto | azul | arena | azul | arena |
+
+  | Escena | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Fondo | azul | **negro** | azul | arena | azul | **negro** | azul | arena | azul | **negro** | azul | arena | azul |
+
+  **Total: 13 azules, 7 arenas, 5 negros y una foto.** Ninguna repetida seguida.
+  **Las cinco negras son justo aquellas donde pasa algo dentro del cuadro**, nunca una frase sola: la 4
+  dibuja la línea del año, la 8 hace crecer las barras, la 15 y la 23 meten las tarjetas y las filas una
+  por una, y la 19 es la única en que el host mira a cámara. Ninguna carátula de capítulo va en negro.
+- **El host nunca se transpone con texto (regla 1 del 26 dic).** En las nueve escenas donde sale
+  (2, 5, 6, 10, 15, 19, 21, 24 y 26) va **fuera del carril del texto**, no "junto a él": en `compare` se
+  queda bajo el espacio entre las dos tarjetas y nunca bajo el pie de una, y en `bignum` va a `bl` con el
+  sub medido a dos renglones antes de repartir el alto. Si en la hoja de QA pisa una palabra, **se encoge
+  el host, nunca el texto.** Sobre las fotos sí puede transponerse: eso es la excepción 2.
 - **Tipos de escena, en orden:** hook, statement, chapter, line, compare, bignum, chapter, bars, photo,
   bignum, bars, bignum, chapter, bars, compare, statement, bars, compare, personal, chapter, compare,
   bignum, table, statement, list, outro. **Ningún tipo se repite dos veces seguidas.**
@@ -772,3 +791,5 @@ empezara desde cero"*.
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
 | v1 | martes 22 dic 2026 | Primera versión completa, con las cifras del cierre del lunes 21 de diciembre. Tema aprobado por JP ("Sip") el domingo 20. Pendiente su OK de la primera puerta. |
+| v2 | miércoles 30 dic 2026 | **El domingo 27 pasó sin publicarse**: el guion nunca recibió el OK de la primera puerta. Dos correcciones por las **tres reglas de composición que JP escribió el 26 de diciembre**, posteriores a la v1: (1) el reparto de fondos se rehízo escena por escena —antes agrupaba arena en bloques de barras y tarjetas, lo que daba ocho arenas y tres azules seguidos al arranque; ahora son 13 azules, 7 arenas y 5 negros alternados, y las negras son solo aquellas donde pasa algo dentro del cuadro; (2) el host se aparta del carril del texto en las nueve escenas donde sale, y si pisa una palabra se encoge el host, no el texto. **Ni una cifra cambió.** |
+| — | pendiente | Si JP aprueba moverlo al domingo 3 de enero, hay que recalcular con `anual.py` (toma solo el último cierre, así que corriéndolo el viernes 2 trae **el año 2026 completo** al cierre del 31 de diciembre) y actualizar: los cuatro índices, la estadística de las 498, el top y bottom de los dos mercados, y los rótulos de fecha de las escenas 5 y 23. El corte del 30 de septiembre no cambia. |

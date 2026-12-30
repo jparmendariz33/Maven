@@ -848,3 +848,67 @@ y con ocho escenas de seis tipos distintos.
 **La regla que dejan:** cuando una escena no tiene nada que dibujar, el problema no es que le falte
 un icono: es que le falta un dato. Y el reparto de fondos (arena/azul/negro) se decide al escribir el
 storyboard, no al final.
+
+---
+
+## La búsqueda objetivo del calendario no se midió nunca (30 dic 2026)
+
+**Dos semanas seguidas, la búsqueda objetivo que el calendario fijó mide VOLUMEN 0 en `keyword_research`.**
+
+| Semana | Búsqueda objetivo del calendario | Volumen | Búsquedas/mes |
+|---|---|---|---|
+| 7 · 27 dic | "acciones 2026" | **0** | <750 |
+| 8 · 3 ene | "como hacer un plan financiero personal" | **0** | <750 |
+
+**La causa real:** las búsquedas objetivo del calendario están escritas **como títulos**, no como búsquedas.
+Una persona no teclea "como hacer un plan financiero personal": teclea "plan financiero". Nadie midió esas
+frases al armar el calendario, así que doce semanas apuntan a frases que pueden no existir.
+
+**Lo que sí tiene demanda** (medido el 30 dic 2026, mercado México):
+
+| Frase | Búsquedas/mes | Competencia | Nota |
+|---|---|---|---|
+| "plan financiero" | **23,695** | 33 | la corta gana a la larga |
+| "como crear un plan financiero" | 11,823 | 31 | |
+| "educacion financiera" (sin tilde) | 136,836 | 52 | **MX es el mercado #1 (24%) y crece +42.2%** |
+| "educación financiera" (con tilde) | 79,652 | 52 | **cae −49.9%** |
+| "finanzas personales" | 807,476 | 59 | MX 15% |
+| "finanzas personales para principiantes" | 74,798 | 35 | competencia baja para su tamaño |
+
+**La regla que deja:** la búsqueda objetivo se **mide antes de escribir**, no se hereda del calendario. Si da
+volumen 0, el título se cuelga de la frase corta que sí se busca y se le avisa a JP en el mismo mensaje. Y
+pendiente: repasar las doce semanas del calendario con el medidor en la mano.
+
+**Hallazgo lateral que vale por sí solo:** "educacion financiera" sin tilde y "educación financiera" con tilde
+son dos búsquedas distintas, y van en direcciones opuestas: la de sin tilde crece 42% y la de con tilde cae 50%.
+En los títulos conviene la forma que la gente teclea de verdad.
+
+## Tres datos muy citados que NO aguantan fuente primaria (28–30 dic 2026)
+
+Los tres se verificaron antes de escribir y los tres se cayeron. Queda anotado para no volver a gastarlos:
+
+1. **La historia de la fundación de Fair Isaac** (Bill Fair y Earl Isaac, 1956, San Rafael, $400 cada uno,
+   cartas a 50 financieras, el primer FICO Score en 1989 con Equifax). **La propia FICO solo publica el año
+   1956.** Ni los nombres de los fundadores, ni la ciudad, ni el capital, ni las cartas, ni 1989 ni Equifax
+   aparecen en ninguna página suya. Su línea de tiempo es una imagen, no texto. → **La historia 3D sobre
+   Fair Isaac se descartó por esto.**
+2. **"La FHFA rompió el monopolio de FICO"** o "FICO Classic quedó a la par". **No existe en fuente primaria.**
+   Los dos comunicados de la FHFA (22 abr y 24 nov de 2026) no mencionan "FICO Classic" ni hablan de paridad.
+   Lo único verificable: Fannie Mae y Freddie Mac adoptan VantageScore 4.0 y FICO 10T y aceptan desde ya
+   hipotecas calificadas con VantageScore. → En el largo se dice **solo eso**: "FICO dejó de ser la única opción".
+3. **Las cifras de "Save More Tomorrow"** (de 3.5% a 13.6% de tasa de ahorro, 78% de inscripción, 80% de
+   permanencia). **No salen del paper de Thaler y Benartzi** (JPE 2004, 112(S1), pp. S164–S187): salen del
+   testimonio de Thaler ante el Comité Económico Conjunto del Senado de EE. UU. del 10 de marzo de 2004, y
+   **ese documento ya no existe en jec.senate.gov (404)**. El working paper de 2001 da cifras distintas
+   (3.5% a 11.6% en 28 meses). Además, la revisión CLEAR del Departamento del Trabajo califica la evidencia
+   causal del estudio como **baja**, porque la comparación no controla las diferencias previas entre quienes
+   se inscribieron y quienes no. → **El largo del plan financiero no puede apoyarse en esas cifras.**
+
+**Lo que sí quedó verificado de ese tema:** el paper de Laibson existe y está bien citado — "Golden Eggs and
+Hyperbolic Discounting", *Quarterly Journal of Economics*, vol. 112, núm. 2, mayo de 1997, pp. 443–478,
+DOI 10.1162/003355397555253.
+
+**La regla que dejan los tres:** la historia conocida de una empresa **no es una fuente**. Antes de montar un
+guion sobre una anécdota de fundación, se abre la página de la propia empresa y se comprueba que la cuente
+ella. Y una cifra que todo el mundo repite necesita que alguien enseñe de dónde salió: si el documento
+original no aparece, la cifra no entra.
