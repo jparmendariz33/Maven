@@ -1,14 +1,22 @@
-# Largo · LAS ACCIONES QUE MÁS SUBIERON Y BAJARON EN 2026 · domingo 27 de diciembre de 2026
+# Largo · LAS ACCIONES QUE MÁS SUBIERON Y BAJARON EN 2026 · domingo 3 de enero de 2027
 
 **Formato:** `/largo` · motor 2D (`engine/long.js`, 1920×1080) · 26 escenas · **792 palabras**
 (ninguna escena pasa de 45 palabras; la más larga es la 2, con 43)
 **Duración estimada:** **6 min 36 s** de voz (792 palabras a ~120 ppm), más las pausas que mete
 `no_voice.py`. Queda en el borde alto del rango de 6–7 minutos: **si se pasa de 7:00 se recorta la escena
 6** (el hoyo de marzo, 25 palabras) y se acorta la 16, que ya está marcada.
-**Se publica:** domingo 27 de diciembre · **falta decidir quién pone la voz** (ver §5)
-**Datos medidos al:** cierre del **lunes 21 de diciembre de 2026** (así lo aprobó JP)
+**Se publica:** **domingo 3 de enero de 2027** · **falta decidir quién pone la voz** (ver §5)
+**Datos medidos al:** cierre del **jueves 31 de diciembre de 2026** — el **año 2026 completo**.
 **Estado:** 🚦 PRIMERA PUERTA — esperando OK. No se ha construido nada: no hay `storyboard.json`,
 no se han bajado imágenes y no se ha gastado un solo crédito de voz.
+
+> **⚠️ LAS CIFRAS DE ESTE DOCUMENTO TODAVÍA SON LAS DEL 21 DE DICIEMBRE.** JP aprobó el tema y la fecha
+> el 30 de diciembre (eligió "El cierre de año" entre tres opciones), y con eso el video se movió del
+> domingo 27 —que se perdió por falta del OK— al domingo 3 de enero. El mercado cierra el año hoy jueves
+> 31 a las 15:11 CDMX; el recálculo está programado para las 15:27 y entonces se actualizan **los cuatro
+> índices, la estadística de las ~498 empresas, el top y el bottom de los dos mercados y los rótulos de
+> fecha de las escenas 5 y 23**. El corte del 30 de septiembre no cambia. Ninguna cifra de este guion se
+> pone en pantalla antes de ese recálculo.
 
 ---
 
