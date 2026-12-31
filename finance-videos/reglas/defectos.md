@@ -883,6 +883,31 @@ pendiente: repasar las doce semanas del calendario con el medidor en la mano.
 son dos búsquedas distintas, y van en direcciones opuestas: la de sin tilde crece 42% y la de con tilde cae 50%.
 En los títulos conviene la forma que la gente teclea de verdad.
 
+**TERCER caso, medido el 31 dic 2026.** Al empezar el largo del 10 de enero (CETES vs. bolsa vs. inflación)
+medí su búsqueda objetivo, *"cuanto rendimiento dan los cetes"*: **volumen 0, menos de 750 al mes**. Van tres
+de tres. Ya no es casualidad ni mala suerte de dos semanas: **toda columna "búsqueda objetivo" del calendario
+está escrita como título y ninguna se midió nunca.** Lo que sí se busca en México sobre este tema:
+
+| Frase | Al mes (global) | En México | Competencia | Crecimiento |
+|---|---|---|---|---|
+| **"cetes"** (sola) | 82,716 | **53,175** (68%) | 70 (alta) | — |
+| "cetes directo" | 35,243 | 16,266 (55%) | 56 | **−40.3%** |
+| "como invertir en cetes" | 11,025 | sin dato | 53 | — |
+| "que son los cetes" | <750 | — | 51 | — |
+| "rendimiento cetes" | <750 | — | 46 | — |
+
+**El patrón que ya se puede nombrar:** en los tres casos la frase larga y explicativa da cero y la **palabra
+sola** (plan financiero, cetes) se lleva todo el volumen. La gente teclea el sustantivo, no la pregunta. Y
+otra vez aparece una frase cayendo 40% ("cetes directo", igual que "educación financiera" con tilde): conviene
+mirar el crecimiento, no solo el volumen, porque un término grande y en caída es peor apuesta que uno mediano
+y estable.
+
+**Y un defecto de dato, no de búsqueda, hallado el mismo día:** la tasa que Banxico publica para CETES es la
+**tasa de descuento de venta**, no el rendimiento. A 28 días, 6.47% de descuento son **6.50% de rendimiento**,
+porque la ganancia se calcula sobre lo que pagaste, que es menos que el valor nominal. Casi todos los videos
+de CETES copian la tasa de descuento y la llaman rendimiento. En el largo del 10 de enero van las dos cifras y
+el porqué; el cálculo completo está en `largos/2027-01-10/fuentes.md`.
+
 ## Tres datos muy citados que NO aguantan fuente primaria (28–30 dic 2026)
 
 Los tres se verificaron antes de escribir y los tres se cayeron. Queda anotado para no volver a gastarlos:
