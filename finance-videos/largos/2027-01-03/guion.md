@@ -5,7 +5,7 @@
 **Duración estimada:** **6 min 36 s** de voz (792 palabras a ~120 ppm), más las pausas que mete
 `no_voice.py`. Queda en el borde alto del rango de 6–7 minutos: **si se pasa de 7:00 se recorta la escena
 6** (el hoyo de marzo, 25 palabras) y se acorta la 16, que ya está marcada.
-**Se publica:** **domingo 3 de enero de 2027** · **falta decidir quién pone la voz** (ver §5)
+**Se publica:** **domingo 3 de enero de 2027** · **voz de IA (Daniel), decidido por JP el 31 dic** (ver §5)
 **Datos medidos al:** cierre del **jueves 31 de diciembre de 2026** — el **año 2026 completo**.
 **Estado:** 🚦 PRIMERA PUERTA — esperando OK. No se ha construido nada: no hay `storyboard.json`,
 no se han bajado imágenes y no se ha gastado un solo crédito de voz.
@@ -723,7 +723,16 @@ nunca en dos seguidas. La escena 12 lleva logo de Alpek, no host.
 - **Vestuario del host:** distinto al del largo del 20 de diciembre (que fue el de la maqueta 3D). Propongo
   `hoodie`. Actos usados: senala, aplaude, piensa, explica, sorprende, pregunta, compara, despide — ocho
   distintos en nueve apariciones.
-- **Voz:** sin presentación al inicio. El video arranca con el número 189.
+- **Voz: de IA, la de Daniel** (`onwK4e9ZLuTAKqWW03F9`), decidido por JP el 31 de diciembre: *"Tú haz la
+  voz"*. Cuesta ~141 créditos de vidIQ, y el saldo al momento de decidirlo era de 1,590 de 2,000, con
+  renovación el 17 de enero, así que no aprieta. Tres cosas que arrastra esa decisión:
+  **(1) sin presentación al inicio** — la regla del 28 nov vale igual con voz de IA, y el video arranca con
+  el número 189, no con quién habla; **(2) nada de muletillas de JP** (su regla del 17 nov: con voz de IA no
+  se usan), así que el guion se lee tal cual está escrito; y **(3) en YouTube Studio, "contenido alterado o
+  sintético" se responde SÍ**, que es lo que exige declarar una voz sintética.
+  La tubería es `tts_prep.py` → se manda primero la pieza 1 como prueba y se transcribe con whisper para
+  revisar la pronunciación (sobre todo los tickers y los porcentajes) antes de pagar el resto.
+  **La voz se genera después del OK de la maqueta, no antes:** es justo el crédito que la puerta protege.
 - **Reglas que se rompen a propósito:** (1) **no hay `cascade`** aunque el video hable de márgenes — el
   porqué está en la escena 18; (2) **el gancho no lleva host**, que es lo normal en los largos de JP, pero
   aquí es deliberado para que el 189 sea lo único en el cuadro 1.
