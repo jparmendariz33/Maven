@@ -1,5 +1,36 @@
 # Fuentes · Largo del domingo 27 de diciembre de 2026
 
+> **⚠️ ACTUALIZADO EL 31 DE DICIEMBRE DE 2026 (v3).** Todas las cifras de precio de este documento eran del
+> cierre del **lunes 21 de diciembre**. El video se movió al domingo 3 de enero y se recalculó con el
+> **año 2026 completo**, al cierre del **jueves 31 de diciembre**. Las cifras vigentes son:
+>
+> | Dato | v1 (21 dic) | **v3 (31 dic, año completo)** |
+> |---|---|---|
+> | S&P 500 | +7.36% | **+6.14%** (6,845.50 → 7,265.61) |
+> | Nasdaq | +7.64% | **+5.38%** (23,241.99 → 24,493.17) |
+> | BMV IPC | +8.31% | **+9.69%** (64,308.29 → 70,541.17) |
+> | Dólar (MXN=X) | +10.90% | **+11.29%** (17.98 → 20.01) |
+> | Mediana del S&P | +7.08% | **+7.03%** |
+> | Promedio simple | +12.94% | **+12.31%** |
+> | En rojo | 189 de 498 (38%) | **192 de 498 (39%)** |
+> | Cayeron >20% / >30% | 63 / 33 | **69 / 37** |
+> | Subieron >50% / >100% | 46 / 18 | **44 / 18** |
+> | Q1 / Q3 | −6.65% / +23.98% | **−7.92% / +23.45%** |
+> | Top 5 S&P | MRNA +733.0, SNDK +209.6, DELL +182.4, MU +180.3, PANW +167.8 | **MRNA +764.7, OKTA +187.9, DELL +184.1, SNDK +182.3, PANW +179.1** |
+> | Bottom 5 S&P | FICO −63.7, FIS −63.1, INTU −58.3, COIN −57.2, LULU −56.7 | **FICO −64.5, FIS −63.9, INTU −58.5, COIN −58.2, RDDT −54.4** |
+> | Top 5 BMV | ALPEK +51.8, GCARSO +45.5, AMX +33.0, FEMSA +32.4, KOF +31.0 | **ALPEK +57.2, GCARSO +45.1, AMX +36.1, FEMSA +31.4, BIMBOA +30.9** |
+> | Bottom 5 BMV | CUERVO −37.9, PEÑOLES −27.9, TELEVISA −26.9, LABB −26.2, LACOMER −23.7 | **CUERVO −37.5, PEÑOLES −26.9, LABB −26.7, TELEVISA −25.7, LACOMER −21.6** |
+> | GAPB (posición de JP) | −5.6% | **−8.8%** |
+>
+> **Las cuatro verificaciones en fuente primaria NO cambian**, porque son reportes de empresa y no precios:
+> el ensayo de Moderna y Merck, el 10-K de FICO, el 3T26 de Alpek y el 3T26 de Becle siguen diciendo
+> exactamente lo mismo. Lo único que se movió es cuánto se movió cada acción.
+>
+> **El giro del video mejoró.** Al 21 de diciembre el índice (+7.4%) y la mediana (+7.08%) estaban
+> empatados. Con el año completo la **mediana (+7.03%) quedó por encima del índice (+6.14%)**: la empresa
+> típica le ganó al índice por 0.89 puntos. Los cortes del año, sobre las mismas 498 emisoras:
+> 31 mar mediana −1.60% · 30 jun +7.63% · 30 sep +2.13% · **31 dic +7.03%**.
+
 **Las acciones que más subieron y bajaron en 2026 (y qué nos enseñan)**
 Datos medidos al **cierre del lunes 21 de diciembre de 2026**.
 
