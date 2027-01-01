@@ -1123,3 +1123,16 @@ dicen lo mismo, que es la regla de siempre: **lo narrado se ve**.
 Efecto secundario que hubo que arreglar: el número empuja el nombre 72 px a la derecha, y
 "Bolsa Mexicana (IPC)" se encogía para caber y salía más pequeño que los demás. Se acortó a
 "Bolsa Mexicana". **Si meter el puesto encoge un nombre, se acorta el nombre, no el número.**
+
+## Por qué seguían saliendo números encimados: nadie los medía (1 ene 2027)
+
+Medido: 19 de 31 shorts publicados tienen un texto encimado o cortado, y al pasar los mismos guiones por el motor
+ya "corregido", 20 siguen fallando. La regla estaba escrita cinco veces y ningún render la comprobaba.
+- **`scripts/qc2d.js`** mide cada texto contra cada trazo, figura y borde. **`render.js` ya no renderiza si falla**
+  (`--qa` solo avisa; `--sin-qc` lo salta y exige el OK de JP).
+- `engine3d/qc3d.js` comparaba brillos sRGB crudos: blanco sobre azul Costa daba 2.3:1 (real, 4.6:1). Corregido.
+  Sigue siendo opcional hasta calibrarlo.
+- `line` en `engine/long.js` usaba `niceStep`, que vivía solo en `engine.js`. Copiada. **Pendiente:** le falta también
+  `pin` (solo afecta a `line` con `annotations`).
+- **Pendiente de origen:** `R.curva` (10 de 13 escenas) y `R.bars` tienen que reservarle su espacio al número.
+Diagnóstico completo y plan: `plan/diagnostico-2027-01/`.

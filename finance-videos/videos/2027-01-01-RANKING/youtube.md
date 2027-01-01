@@ -1,4 +1,4 @@
-> **SUBIDO Y PROGRAMADO** · https://www.youtube.com/watch?v=LY4lh2KbW8M · privado hasta el viernes 1 de enero de 2027 a las 19:00 CDMX.
+> **SUBIDO Y PROGRAMADO** · https://www.youtube.com/watch?v=mkAEZKeMKCo · privado hasta el viernes 1 de enero de 2027 a las 19:00 CDMX.
 
 # Short — viernes 1 de enero de 2027 · el ranking del año
 
@@ -46,7 +46,7 @@ dolar 2026, tipo de cambio, peso mexicano, bolsa mexicana, ipc, s&p 500, nasdaq,
 
 | | |
 |---|---|
-| Duración | 83 s |
+| Duración | 81 s |
 | Voz | IA, Francisco (`EK54is7sa3aPFLD9BwCC`) · 28 créditos |
 | Escenas | 8 · fondos azul/arena alternados, ninguno negro |
 | Fotos | 2 · gancho: piso del NYSE · cierre: Calle Madero |

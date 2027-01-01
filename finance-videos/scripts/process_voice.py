@@ -83,10 +83,18 @@ def main(vdir, wpm_meta=None, aire=None):
     if pos is not None: parts.append(x[int(pos * SR):])
     y = np.concatenate(parts); tight = os.path.join(a, '_tight.wav'); write_wav(tight, y)
     dur = len(y) / SR
-    tempo = 1.0 if LONG else min(1.10, max(1.00, dur / OBJETIVO))   # largos: sin acelerar la voz
-    # --wpm: el tempo deja de apuntar a una duración y apunta a un RITMO HABLADO. Francisco lee a
-    # ~200 palabras/min de fábrica y la regla de JP (11 dic 2026) son 150: eso no se arregla con
-    # silencios entre escenas, se arregla alentando la locución (tempo por debajo de 1).
+    # LA VOZ NO SE TOCA (JP, 1 ene 2027: "te estás yendo a los dos extremos, te estás yendo al extremo
+    # de que hable muy rápido y ahora habla muy lento y no se escucha natural").
+    # Hasta hoy, en shorts el tempo apuntaba a una DURACIÓN (~56 s) y PODÍA subir hasta 1.10x para que
+    # el guion cupiera. (No se sabe cuántos salieron acelerados: plan/publicados.md registra los de
+    # diciembre a velocidad natural.) Al corregirlo me fui al otro lado y la frené a 0.898x,
+    # que es una grabación ralentizada y suena igual de artificial — justo lo que la regla del 11 dic
+    # ya advertía: "alentar sola la voz pide atempo 0.79, que suena a grabación frenada".
+    # Por defecto, en los cuatro formatos, el tempo es 1.0: la voz sale como la grabó el modelo.
+    # El ritmo se arregla donde de verdad se nota: el AIRE entre escenas (--aire) y la longitud del
+    # guion. Si un guion no cabe en su duración, se recorta el guion.
+    tempo = 1.0
+    # --wpm queda para casos puntuales, y avisa cuando lo que pide es manipular la locución.
     if wpm_meta:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from no_voice import spoken
@@ -97,6 +105,10 @@ def main(vdir, wpm_meta=None, aire=None):
             objetivo = nw / wpm_meta * 60.0
             tempo = max(.75, min(1.10, dur / objetivo))
             print(f'ritmo pedido: {wpm_meta:.0f} pal/min · {nw} palabras → {objetivo:.1f}s de voz → tempo {tempo:.3f}x')
+            if abs(tempo - 1.0) > .05:
+                print(f'  ⚠️  tempo {tempo:.3f}x: eso es {"acelerar" if tempo > 1 else "frenar"} la locución '
+                      f'un {abs(tempo - 1) * 100:.0f}% y se OYE. Lo natural es 1.0 (aquí, --wpm '
+                      f'{nw / dur * 60:.0f}). Mete aire con --aire o cambia el guion, no la voz.')
     out = os.path.join(a, 'voice.wav')
     run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tight, '-af',
          f'atempo={tempo:.3f},highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=7',

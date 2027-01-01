@@ -4,6 +4,7 @@
  *   node scripts/render.js videos/<id>             → short: <TICKER>_short.mp4 · largo: <slug>_largo.mp4
  *   node scripts/render.js videos/<id> --qa        → build/qa.jpg (hoja de contacto)
  *   node scripts/render.js videos/<id> --at 3.5 12 → build/frame_3.5.jpg ...
+ *   node scripts/render.js videos/<id> --sin-qc    → renderiza aunque qc2d.js encuentre choques (solo con el OK de JP)
  *   node scripts/render.js videos/<id> --thumb     → miniatura.jpg (1280x720, solo largos)
  * Largos: se renderizan en paralelo (WORKERS=3 por defecto) y se unen sin recomprimir.
  */
@@ -62,6 +63,15 @@ async function renderRange(b, vjs, long, f0, f1, out, audio, label, opts) {
   const build = path.join(vdir, 'build'), vjs = path.join(build, 'video.js');
   if (!fs.existsSync(vjs)) { console.error('Falta ' + vjs + ' (corre build_timeline.py)'); process.exit(1); }
   const tl = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json'))), long = tl.format === 'long';
+
+  // LA PUERTA QUE FALTABA (1 ene 2027). La regla "ningún número toca su gráfica" estaba escrita desde
+  // diciembre y se siguió rompiendo porque nada la comprobaba. Ahora el render final NO arranca si hay un
+  // texto encimado o cortado. En --qa se avisa pero no se bloquea: esa hoja es justo para arreglarlo.
+  if (mode === '--qa' || mode === 'video' || mode === '--sin-qc') {
+    const qc = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'qc2d.js'), vdir], { encoding: 'utf8' });
+    process.stdout.write(qc.stdout || ''); if (qc.status > 1 || qc.error) process.stderr.write(qc.stderr || String(qc.error || ''));
+    if (qc.status !== 0 && mode === 'video') { console.error('\nNo se renderiza: corrige lo de arriba (o usa --sin-qc con el OK de JP).'); process.exit(1); }
+  }
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
 
   if (mode === '--thumb') {

@@ -33,6 +33,8 @@ const fmtV = (v, s) => (s.prefix || '') + fmtNum(v, s.decimals ?? 0) + (s.suffix
 
 let C;
 if (typeof iconosInit === 'function') iconosInit({ rr, txt, rgba, F, B });
+// Vivía solo en engine.js: cualquier largo con escena `line` tronaba aquí (1 ene 2027, lo encontró qc2d.js).
+function niceStep(r) { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
 function font(f, w, s) { C.font = `${w} ${s}px ${f}`; }
 function txt(s, x, y, o = {}) {
   C.save(); font(o.f || F.b, o.w || 500, o.s || 40);

@@ -7,7 +7,7 @@
 6** (el hoyo de marzo, 25 palabras) y se acorta la 16, que ya está marcada.
 **Se publica:** **domingo 3 de enero de 2027** · **voz de IA (Daniel), decidido por JP el 31 dic** (ver §5)
 **Datos medidos al:** cierre del **jueves 31 de diciembre de 2026** — el **año 2026 completo**.
-**Estado:** 🚦 PRIMERA PUERTA — esperando OK. No se ha construido nada: no hay `storyboard.json`,
+**Estado:** 🚦 PRIMERA PUERTA — esperando OK · **v4, revisada contra el reglamento completo el 1 de enero**. No se ha construido nada: no hay `storyboard.json`,
 no se han bajado imágenes y no se ha gastado un solo crédito de voz.
 
 > **✅ CIFRAS AL AÑO 2026 COMPLETO (v3, 31 dic).** Todas las cifras de precio de este guion son del cierre
@@ -124,7 +124,7 @@ BMV, así que no aparece.
 
 **NARRACIÓN**
 > «De las 500 empresas más grandes de Estados Unidos, 192 **cerraron** 2026 en números rojos. Y el
-> índice que las **junta** a todas subió siete por ciento.»
+> índice que las **junta** a todas subió seis por ciento.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
@@ -278,8 +278,9 @@ ranking, que es donde la gente suele irse.
 ### ESCENA 8 · `bars` · [01:21 – 01:40] · dur ~19 s · TIPO: barras
 
 **NARRACIÓN**
-> «Arriba del todo, **Moderna**, con setecientos treinta y tres por ciento. Luego SanDisk, Dell, Micron
-> y Palo Alto Networks. Cuatro de esas cinco son **memoria**, servidores o seguridad informática.»
+> «Número uno: **Moderna**, setecientos sesenta y cinco por ciento. Dos, Okta. Tres, Dell. Cuatro,
+> SanDisk. Y cinco, Palo Alto Networks. Cuatro de esas cinco son **memoria**, servidores o seguridad
+> informática.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
@@ -349,8 +350,9 @@ palabrería.
 ### ESCENA 11 · `bars` · [02:17 – 02:38] · dur ~21 s · TIPO: barras
 
 **NARRACIÓN**
-> «En **México** la lista se ve muy distinta. Alpek casi cincuenta y dos por ciento, Grupo Carso cuarenta
-> y cinco, América Móvil treinta y tres, y luego FEMSA y **Coca-Cola** FEMSA, las dos arriba de treinta.»
+> «En **México** la lista se ve muy distinta. Número uno, Alpek, cincuenta y siete por ciento. Dos,
+> Grupo Carso, cuarenta y cinco. Tres, América Móvil, treinta y seis. Y luego FEMSA y **Bimbo**, las
+> dos arriba de treinta.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
@@ -408,14 +410,14 @@ Las dos juntas arman la tesis del final.
 
 **NARRACIÓN**
 > «La peor del S&P 500 fue **Fair** Isaac, la del buró de crédito gringo, con sesenta y cuatro por ciento
-> abajo. Atrás van FIS, Intuit, Coinbase y **Lululemon**, todas arriba de cincuenta y seis.»
+> abajo. Atrás van FIS, Intuit, Coinbase y **Reddit**, todas con más de la mitad perdida en el año.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
 |---|---|---|---|---|---|
 | kicker | `S&P 500 · las 5 que más cayeron en 2026` | Arriba | Mostaza | +0.0 | fin |
 | barras | `Fair Isaac −64.5%` · `FIS −63.9%` · `Intuit −58.5%` · `Coinbase −58.2%` · `Reddit −54.4%` | Centro | Rojo | de cue **Fair** (+1.4) a +6.0 | fin |
-| nota | `63 empresas perdieron más de 20% en el año` | Abajo izquierda | Gris | +13.0 | fin |
+| nota | `69 empresas perdieron más de 20% en el año` | Abajo izquierda | Gris | +13.0 | fin |
 
 **ELEMENTOS** — sin host.
 
@@ -477,7 +479,7 @@ dejan solo en el rótulo.
 
 **NARRACIÓN**
 > «En la Bolsa Mexicana, la peor fue **Cuervo**, con casi treinta y ocho por ciento abajo. Luego Peñoles,
-> Televisa, Genomma **Lab** y La Comer.»
+> Genomma **Lab**, Televisa y La Comer.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
@@ -556,8 +558,8 @@ explica cómo se mide. Engancha el comentario con lo que sigue.
 ### ESCENA 21 · `compare` · [05:12 – 05:33] · dur ~21 s · TIPO: dos tarjetas
 
 **NARRACIÓN**
-> «La primera. Si sumas las quinientas y **divides**, el promedio da casi trece por ciento. Pero la
-> empresa que quedó justo a la **mitad** subió siete. Esa diferencia de seis puntos son unas pocas
+> «La primera. Si sumas las quinientas y **divides**, el promedio da doce por ciento. Pero la
+> empresa que quedó justo a la **mitad** subió siete. Esa diferencia de cinco puntos son unas pocas
 > ganadoras enormes jalando la cuenta.»
 
 **EN PANTALLA**
@@ -580,8 +582,8 @@ ya la entendió.
 ### ESCENA 22 · `bignum` · [05:33 – 05:52] · dur ~19 s · TIPO: cifra gigante
 
 **NARRACIÓN**
-> «La segunda. Ciento ochenta y nueve de las cuatrocientas noventa y ocho cerraron **abajo**, y sesenta y
-> tres perdieron más de veinte por ciento. En un año que todo mundo va a **recordar** como bueno.»
+> «La segunda. Ciento noventa y dos de las cuatrocientas noventa y ocho cerraron **abajo**, y sesenta y
+> nueve perdieron más de veinte por ciento. En un año que todo mundo va a **recordar** como bueno.»
 
 **EN PANTALLA**
 | Elemento | Texto literal | Banda | Color | Entra | Sale |
@@ -707,16 +709,20 @@ nunca en dos seguidas. La escena 12 lleva logo de Alpek, no host.
 
   | Escena | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | Fondo | azul | arena | azul | **negro** | azul | arena | azul | **negro** | foto | azul | arena | azul | arena |
+  | Fondo | azul | arena | azul | **arena** | azul | arena | azul | **arena** | foto | azul | arena | azul | arena |
 
   | Escena | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | Fondo | azul | **negro** | azul | arena | azul | **negro** | azul | arena | azul | **negro** | azul | arena | azul |
+  | Fondo | azul | **foto** | azul | arena | azul | **foto** | azul | arena | azul | **arena** | azul | arena | azul |
 
-  **Total: 13 azules, 7 arenas, 5 negros y una foto.** Ninguna repetida seguida.
-  **Las cinco negras son justo aquellas donde pasa algo dentro del cuadro**, nunca una frase sola: la 4
-  dibuja la línea del año, la 8 hace crecer las barras, la 15 y la 23 meten las tarjetas y las filas una
-  por una, y la 19 es la única en que el host mira a cámara. Ninguna carátula de capítulo va en negro.
+  **Total: 13 azules, 10 arenas y 3 fotos de fondo.** Ninguna repetida seguida.
+  **Rehecho el 1 de enero de 2027: el negro queda PROHIBIDO** (JP: *"el fondo está de color negro y eso
+  nunca debe pasar… tiene que siempre estar el fondo de los colores institucionales o en todo caso una
+  foto, pero nunca en negro"*). Las cinco que eran negras se reparten así: la **4** (línea del año), la
+  **8** (barras que crecen) y la **23** (tabla) pasan a **arena**, y la **15** y la **19** a **foto de
+  fondo** —la gráfica de cotizaciones y la Bolsa Mexicana—, que es lo que la regla pide cuando sobra
+  arena. `ritmo_check.py` rechaza un tema negro en la primera puerta, así que esto ya no depende de que
+  yo me acuerde.
 - **El host nunca se transpone con texto (regla 1 del 26 dic).** En las nueve escenas donde sale
   (2, 5, 6, 10, 15, 19, 21, 24 y 26) va **fuera del carril del texto**, no "junto a él": en `compare` se
   queda bajo el espacio entre las dos tarjetas y nunca bajo el pie de una, y en `bignum` va a `bl` con el
@@ -744,6 +750,21 @@ nunca en dos seguidas. La escena 12 lleva logo de Alpek, no host.
   La tubería es `tts_prep.py` → se manda primero la pieza 1 como prueba y se transcribe con whisper para
   revisar la pronunciación (sobre todo los tickers y los porcentajes) antes de pagar el resto.
   **La voz se genera después del OK de la maqueta, no antes:** es justo el crédito que la puerta protege.
+- **Los rankings enseñan y dicen su puesto** *(JP, 1 ene 2027: "hay que poner el número 4 y luego el
+  número 3, como un bullet… empiezas como cuarto y yo no entendí")*. En las cuatro escenas de barras
+  (8, 11, 14 y 17) cada fila lleva **su número de puesto** delante del nombre, y la voz los enumera
+  ("número uno… dos… tres"), nunca en ordinal suelto. Y antes de cada lista, la escena anterior la
+  **anuncia**: las carátulas 7 y 13 ya lo hacen, y las de México abren con "en México la lista se ve
+  muy distinta" y "en la Bolsa Mexicana, la peor fue…".
+- **Prosodia, porque la voz es de IA** *(JP, 1 ene 2027: "se escucha muy robotizado… no se escucha
+  orgánico")*. La regla del 17 nov dice que con voz sintética lo humano se consigue con prosodia, no
+  con muletillas, y yo no la estaba aplicando: el short del 1 de enero salió con **cero** pausas
+  escritas. **PENDIENTE, no está hecho:** faltan los **seis `…`** repartidos, siempre justo antes del dato que importa (escenas 1, 8,
+  14, 21, 22 y 26), frases de largo desigual y las dos preguntas reales del cierre. Ni una más: la
+  regla dice 2–3 en un short, y en un largo de 26 escenas seis es la misma proporción.
+- **El tempo de la voz se queda en 1.0.** No se acelera para que quepa ni se frena para alargar. Si al
+  generar la voz el guion no cabe en 6–7 minutos, se recorta el guion. `process_voice.py` ya lo trae
+  por defecto desde el 1 de enero y avisa si algún `--wpm` pide manipular la locución.
 - **Reglas que se rompen a propósito:** (1) **no hay `cascade`** aunque el video hable de márgenes — el
   porqué está en la escena 18; (2) **el gancho no lleva host**, que es lo normal en los largos de JP, pero
   aquí es deliberado para que el 192 sea lo único en el cuadro 1.
@@ -826,4 +847,5 @@ empezara desde cero"*.
 | v1 | martes 22 dic 2026 | Primera versión completa, con las cifras del cierre del lunes 21 de diciembre. Tema aprobado por JP ("Sip") el domingo 20. Pendiente su OK de la primera puerta. |
 | v2 | miércoles 30 dic 2026 | **El domingo 27 pasó sin publicarse**: el guion nunca recibió el OK de la primera puerta. Dos correcciones por las **tres reglas de composición que JP escribió el 26 de diciembre**, posteriores a la v1: (1) el reparto de fondos se rehízo escena por escena —antes agrupaba arena en bloques de barras y tarjetas, lo que daba ocho arenas y tres azules seguidos al arranque; ahora son 13 azules, 7 arenas y 5 negros alternados, y las negras son solo aquellas donde pasa algo dentro del cuadro; (2) el host se aparta del carril del texto en las nueve escenas donde sale, y si pisa una palabra se encoge el host, no el texto. **Ni una cifra cambió.** |
 | **v3** | **jueves 31 dic 2026** | **Recalculado con el año 2026 COMPLETO** (cierre del jueves 31 de diciembre), que es lo que prometía la opción que JP eligió. Cambian: los cuatro índices (S&P de +7.36% a **+6.14%**, Nasdaq de +7.64% a **+5.38%**, BMV de +8.31% a **+9.69%**, dólar de +10.90% a **+11.29%**); la estadística (mediana +7.08% → **+7.03%**, promedio +12.94% → **+12.31%**, en rojo 189 → **192**, el 38% → **39%**, los que cayeron >20% de 63 → **69**); el top y el bottom de los dos mercados (**Okta entra** al top del S&P y sale Micron; **Reddit entra** al bottom y sale Lululemon; **Bimbo entra** al top de la BMV y sale Coca-Cola FEMSA); los rótulos de fecha; y el título, porque el 7% dejó de ser cierto. **El giro del video MEJORÓ:** al 21 de diciembre el índice y la mediana iban empatados (+7.4% contra +7.08%); con el año completo la mediana (+7.03%) **rebasó al índice** (+6.14%), así que la escena 23 pasó de contar un empate a contar un cruce, y el video gana un remate: "la rebasó". Los cuatro porqués en fuente primaria **no cambian**, porque son reportes, no precios. |
+| **v4** | **viernes 1 ene 2027** | **Revisión completa contra el reglamento, después de que JP pidiera explorar todos los archivos antes de producir.** Lo que apareció: **(1) la v3 actualizó las tablas y los rótulos pero NO la narración hablada**, así que la voz llevaba nueve cifras y tres empresas de la v2 — decía "subió siete por ciento" mientras la pantalla ponía 6.1%, nombraba a **Micron**, a **Coca-Cola FEMSA** y a **Lululemon**, que la v3 había sacado de los tres rankings, y daba 63, 189 y "casi trece por ciento" donde van 69, 192 y doce. Corregidas las cinco escenas. **(2) Los cinco fondos negros** quedaron prohibidos por JP el 1 de enero: las escenas 4, 8 y 23 pasan a arena, y la 15 y la 19 a foto de fondo. **(3) Los rankings** ahora enseñan y dicen su número de puesto. **(4) Prosodia**: pendiente; los seis `…` se anunciaron aquí pero NO están escritos en la narración (comprobado el 1 ene). **(5) El tempo de la voz** se fija en 1.0. Ni una cifra de la tabla de datos cambió: lo que cambió es que la voz por fin dice lo mismo que la pantalla. |
 | — | pendiente | Falta el OK de JP de la primera puerta para construir el `storyboard.json`. La voz ya está decidida: la pone la IA (JP, 31 dic: "Tú haz la voz"). |

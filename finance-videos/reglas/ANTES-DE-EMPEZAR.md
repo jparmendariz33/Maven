@@ -62,6 +62,7 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
    y si se reconoce de un vistazo **al tamaño al que sale**. Si no, se rehace o se cambia por un dato
    dibujado. Una **punta de flecha es un triángulo**, no una campana: el trazo acaba ANTES de la punta.
 5. **Toda frase en pantalla empieza con mayúscula.**
+   **El render 2D se niega a salir si un texto toca algo** (`node scripts/qc2d.js <carpeta>`): se corrige, no se salta.
 6. Gráficas: crece algo → **escaleras con el personaje** · curva con movimiento → **personaje en
    carrito** · comparar cantidades → **columnas verticales con ejes visibles**. Una gráfica donde solo
    se mueve la línea está prohibida. **Un video, UNA paleta.**

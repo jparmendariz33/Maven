@@ -41,7 +41,11 @@ const U = {
 };
 
 const lum = (r, g, b) => .2126 * r + .7152 * g + .0722 * b;
-const ratio = (a, b) => { const x = (Math.max(a, b) + 12.75) / (Math.min(a, b) + 12.75); return x; };
+// 1 ene 2027 · La fórmula comparaba brillos sRGB crudos (0-255) como si fueran luz. El contraste WCAG se
+// calcula con luminancia LINEAL: sin ese paso, blanco sobre azul Costa daba 2.3:1 cuando en realidad es ~4.6:1,
+// y una historia entera salía con 60 errores que no existían. Un control que grita en falso se deja de mirar.
+const lineal = (g) => { const v = g / 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+const ratio = (a, b) => (lineal(Math.max(a, b)) + .05) / (lineal(Math.min(a, b)) + .05);
 
 (async () => {
   const vdir = path.resolve(process.argv[2] || '');
