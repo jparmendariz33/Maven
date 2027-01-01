@@ -21,7 +21,7 @@ Y falta descontar la inflación, que en México cerró el año en 4.68%. Descont
 
 Fuentes: Yahoo Finance (MXN=X, ^MXX, ^GSPC, ^IXIC), cierres del 31 de diciembre de 2025 y del 31 de diciembre de 2026 · INEGI, boletín 807/26, inflación anual de la 1.ª quincena de diciembre de 2026.
 
-Foto: ProtoplasmaKid · CC BY-SA 4.0 · Wikimedia Commons.
+Fotos: Carol M. Highsmith · Library of Congress · dominio público (piso del NYSE, vía pingnews en Wikimedia Commons) · ProtoplasmaKid · CC BY-SA 4.0 · Wikimedia Commons (Calle Madero).
 
 Contenido educativo. No es asesoría financiera.
 Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa Studio.
@@ -47,7 +47,7 @@ dolar 2026, tipo de cambio, peso mexicano, bolsa mexicana, ipc, s&p 500, nasdaq,
 | Duración | 60.3 s |
 | Voz | IA, Francisco (`EK54is7sa3aPFLD9BwCC`) · 28 créditos |
 | Escenas | 8 · fondos azul/arena alternados, ninguno negro |
-| Fotos | 1 (Calle Madero, en el cierre) |
+| Fotos | 2 · gancho: piso del NYSE · cierre: Calle Madero |
 | Comentario fijado | ¿Tú en qué moneda ahorras? Te leo 👇 |
 
 ## Cifras y su fuente
@@ -63,10 +63,7 @@ dolar 2026, tipo de cambio, peso mexicano, bolsa mexicana, ipc, s&p 500, nasdaq,
 
 ## Pendiente
 
-- **El gancho va sin foto.** Llevaba la fachada de Banxico y JP lo corrigió: la escena habla del dólar,
-  no del banco central. No se pudo sustituir porque **Wikimedia devolvió 429 a todo** (Openverse, su
-  API y `Special:FilePath`). Cuando se libere, entra una foto del dólar (hay material CC0) y se
-  re-renderiza. **Los billetes de peso no son opción:** Commons exige autorización de Hacienda para
-  reproducir diseños posteriores a 1928.
-- **Detalle menor:** el teleprompter enseña un instante `500,` suelto, porque la transcripción de la
-  voz convirtió "quinientos" a dígitos y el trozo quedó solo. No afecta a ningún dato.
+- **Detalle menor:** ninguno pendiente. El teleprompter se corrigió a mano en `build/whisper.json`
+  (whisper escribía `ESANP`, `1.798` y `2001.`).
+- Cuando Wikimedia deje de responder 429, se puede valorar una foto del dólar para el gancho; la del
+  piso del NYSE encaja con el titular ("le ganó a las bolsas") y de momento se queda.

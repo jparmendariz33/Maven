@@ -1038,3 +1038,35 @@ posteriores a 1928 están protegidos** (Commons pide autorización de la Secreta
 reproducir sus diseños), así que una foto de billetes de peso **no es una opción** ni aunque se
 encuentre. Para el dólar sí hay material CC0 (p. ej. `Money-1428594_1920.jpg`, de Pixabay vía Commons)
 en cuanto el límite de peticiones se libere.
+
+### 6. Sin foto no se queda: el gancho SIEMPRE lleva imagen.
+> *"Sí pone imágenes de fondo. O sea, no sé por qué las quitaste. Obviamente quita esas, porque no
+> tiene nada que ver con la historia. Pero sí es muy importante que hayan imágenes, hacerlo visualmente
+> impactante. Sobre todo en el inicio: la primera escena tiene que tener esa imagen."*
+
+Corrección de mi corrección. Al quitar la foto de Banxico **dejé el hueco**, y eso fue media solución:
+la regla no es "quita la foto que no corresponde", es **"pon la que sí corresponde"**. El gancho lleva
+foto siempre. Si no aparece ninguna a la primera, se busca hasta encontrarla.
+
+Entró el piso del **New York Stock Exchange** (Carol M. Highsmith · Library of Congress · dominio
+público), que sí es de lo que dice el titular: *"El dólar le ganó a las bolsas"*. Estaba ya en el repo,
+en dos carpetas y con **dos créditos distintos para el mismo archivo** (md5 idéntico): uno decía
+Highsmith/LoC y el otro pingnews/CC BY-SA. El nombre del archivo lo resolvió —
+`No_Known_Restrictions_Trading_Floor,_New_York_Stock_Exchange_(Highsmith_LOC)` — es de Highsmith y
+pingnews solo la resubió.
+
+**Dos cosas que salieron de ahí y valen para siempre:**
+- **El crédito no se escribe a mano en el storyboard.** La escena 1 traía `credit` fijo, así que al
+  cambiar la foto siguió acreditando al autor de la anterior. Sale de `images/credits.json` y punto.
+- **Un crédito demasiado largo lo tapa el personaje**, y eso es texto tapado, que la segunda de
+  composición prohíbe. Se acorta el crédito, no se mueve el texto.
+
+### 7. El teleprompter sale de `whisper.json`, y whisper oye mal.
+Revisando esa misma maqueta: el teleprompter mostraba **`ESANP`** y **`ESANPY`** (whisper oyendo el
+"es and pi" que `tts_prep.py` escribe en fonética para que la voz pronuncie "S&P"), **`1.798`** por
+"mil setecientos noventa y ocho" y **`2001.`** por "dos mil uno" — que en pantalla se lee como el año,
+no como $2,001.
+
+**La regla:** con voz de IA, **antes de renderizar se abre `build/whisper.json`** y se corrigen las
+palabras mal oídas y los números mal formateados; después, `build_timeline.py` otra vez. Es gratis y
+son dos minutos; el render son cuarenta.

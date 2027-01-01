@@ -22,7 +22,8 @@
    "caption": "Lo que subió el dólar frente al peso en 2026.",
    "cue_value": "once",
    "say": "En 2026 el dólar subió once punto tres por ciento. Le ganó al S&P 500, al Nasdaq y a la Bolsa Mexicana.",
-   "credit": "Foto: Juan Carlos Fonseca Mata · CC BY-SA 4.0 · Wikimedia Commons"
+   "bg_image": "images/bolsa.jpg",
+   "bg_full": true
   },
   {
    "type": "curva",
@@ -203,8 +204,7 @@
    "say": "El tipo de cambio no es rendimiento: es el precio de tener tu dinero en otra moneda. ¿En qué moneda ahorras? Contenido educativo, no asesoría financiera.",
    "icon": "escudo",
    "bg_image": "images/madero.jpg",
-   "bg_full": true,
-   "credit": "Foto: ProtoplasmaKid · CC BY-SA 4.0 · Wikimedia Commons"
+   "bg_full": true
   }
  ]
 }

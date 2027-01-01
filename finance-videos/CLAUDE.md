@@ -82,6 +82,12 @@ escalera, el personaje. El texto nunca se esconde ni se deja tapar.
 **2. La excepción, y solo esa: las FOTOS.** Transponer sobre una imagen está bien y además queda
 bien — el personaje 3D trabajando en su escritorio sobre la foto del gancho es exactamente lo que
 JP quiere, en este y en todos los videos. Lo que no puede es tapar **texto** que esté sobre esa foto.
+> **Ampliada el 1 ene 2027:** *"Es muy importante que hayan imágenes, hacerlo visualmente impactante.
+> Sobre todo en el inicio: la primera escena tiene que tener esa imagen."* **El gancho lleva foto
+> siempre**, y la foto tiene que ser **de lo que dice esa escena** — si no aparece una a la primera,
+> se busca hasta encontrarla, no se deja el hueco. El **crédito sale de `images/credits.json`**, nunca
+> escrito a mano en el storyboard (sobrevive al cambio de foto y acredita a quien no es), y si es tan
+> largo que el personaje lo tapa, se acorta el crédito.
 
 **3. Los fondos se mezclan — y el NEGRO ya no existe.** *(Corregida el 1 ene 2027 por JP: "el fondo
 está de color negro y eso nunca debe pasar… tiene que siempre estar el fondo de los colores

@@ -44,11 +44,17 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
    sale del área de la gráfica: vale más leerlo fuera que encimado. *(1 ene 2027)*
 2. **Única excepción: las FOTOS.** Transponer sobre una imagen está bien; tapar **texto** sobre esa
    foto, no.
-   → **Y la foto tiene que ser DE LO QUE SE ESTÁ DICIENDO.** *(1 ene 2027)* No vale una foto bonita
-   del mundo financiero: si la escena habla del dólar, no va la fachada de Banxico. **Antes de poner
-   una foto, léete el `say` de esa escena y pregúntate si la foto es de eso.** Si no hay ninguna que
-   corresponda, **la escena va sin foto** — mejor fondo institucional limpio que una foto que no es
-   del tema.
+   → **TIENE que haber fotos, y sobre todo en la PRIMERA ESCENA.** *(1 ene 2027)* **El gancho lleva
+   foto de fondo siempre.** Las imágenes son lo que hace la pieza visualmente impactante; un video sin
+   ellas se cae. Donde no pueden entrar es sobre una gráfica, porque taparían datos.
+   → **Y la foto tiene que ser DE LO QUE SE ESTÁ DICIENDO.** No vale una foto bonita del mundo
+   financiero: si la escena habla del dólar, no va la fachada de Banxico. **Antes de poner una foto,
+   léete el `say` de esa escena y pregúntate si la foto es de eso.** Las dos cosas a la vez: si no
+   encuentras una que corresponda, **no se deja el hueco — se busca hasta encontrarla**.
+   → **El crédito NO se escribe a mano en el storyboard.** Sale de `images/credits.json`, que es la
+   fuente real. Un `credit` escrito a mano sobrevive al cambio de foto y acaba acreditando a quien no
+   es. Y si el crédito es tan largo que el personaje lo tapa, se acorta: el muñeco puede ir sobre la
+   foto, nunca sobre texto.
 3. **FONDOS: solo arena, azul o una foto. EL NEGRO ESTÁ PROHIBIDO.** *(1 ene 2027)* Alternados, nunca
    dos iguales seguidos. El azul se usa poco y debería usarse más. Si sobra arena, entra una foto de
    fondo (`bg_image`), nunca un negro. `ritmo_check.py` lo rechaza solo.
@@ -93,6 +99,10 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 
 - **Un cuadro suelto (`--at N`) cuesta ~40 s y cero créditos. Un render completo, 36–68 min.** Junta
   las correcciones, compruébalas en cuadros, y renderiza UNA vez.
+- **Con voz de IA, revisa `build/whisper.json` antes de renderizar.** El teleprompter sale de ahí, y la
+  transcripción oye mal lo que `tts_prep.py` escribió en fonética ("es and pi" → `ESANP`) y pasa los
+  números a dígitos ("dos mil uno" → `2001`, que se lee como el año). Se corrigen las palabras en ese
+  archivo y se vuelve a correr `build_timeline.py`. *(1 ene 2027)*
 - El tema y el título se eligen con **`keyword_research`**, no por intuición. *(Ojo: van tres búsquedas
   objetivo seguidas con volumen 0 — la palabra sola se lleva el volumen, la frase larga da cero.)*
 - Maqueta 3D: `node engine3d/qc3d.js <carpeta>` en **cero errores** antes de cualquier render.
