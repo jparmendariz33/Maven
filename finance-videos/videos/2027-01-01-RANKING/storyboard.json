@@ -1,0 +1,210 @@
+{
+ "slug": "ranking-2026-dolar",
+ "format": "short",
+ "scenes": [
+  {
+   "type": "hook",
+   "theme": "blue",
+   "host": {
+    "act": "senala",
+    "mood": "up",
+    "outfit": "hoodie",
+    "accessory": "ninguno"
+   },
+   "kicker": "MERCADOS · CIERRE DEL 31 DE DICIEMBRE DE 2026",
+   "title": "El dólar le ganó a las bolsas",
+   "value": 11.29,
+   "prefix": "+",
+   "decimals": 2,
+   "unit": "%",
+   "tone": "up",
+   "signed": false,
+   "caption": "Lo que subió el dólar frente al peso en 2026.",
+   "cue_value": "once",
+   "say": "En 2026 el dólar subió once punto tres por ciento. Le ganó al S&P 500, al Nasdaq y a la Bolsa Mexicana.",
+   "credit": "Foto: Juan Carlos Fonseca Mata · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "type": "curva",
+   "theme": "sand",
+   "kicker": "el dólar en 2026",
+   "title": "Se abarató hasta julio. Después se disparó.",
+   "sub": "Pesos por dólar, cierre de cada mes",
+   "points": [
+    17.98,
+    17.45,
+    17.2,
+    18.14,
+    17.53,
+    17.34,
+    17.47,
+    17.34,
+    17.03,
+    18.04,
+    18.77,
+    19.64,
+    19.91,
+    20.01
+   ],
+   "source": "Yahoo Finance · MXN=X",
+   "zones": [
+    {
+     "i0": 0,
+     "i1": 8,
+     "tone": "down",
+     "label": "−5.3%",
+     "sub": "de 17.98 a 17.03",
+     "cue": "julio"
+    },
+    {
+     "i0": 8,
+     "i1": 13,
+     "tone": "up",
+     "label": "+17.5%",
+     "sub": "de 17.03 a 20.01",
+     "cue": "disparó"
+    }
+   ],
+   "say": "Pero el dólar no subió parejo. Se abarató hasta julio, cuando llegó a diecisiete pesos, y de ahí se disparó a los veinte."
+  },
+  {
+   "type": "ranking",
+   "theme": "blue",
+   "kicker": "CÓMO CERRARON 2026",
+   "title": "El ranking del año",
+   "sub": "Variación del 31 de diciembre de 2025 al 31 de diciembre de 2026.",
+   "suffix": "%",
+   "rows": [
+    {
+     "name": "El dólar frente al peso",
+     "value": 11.29,
+     "text": "+11.29%",
+     "cue": "dólar"
+    },
+    {
+     "name": "Bolsa Mexicana (IPC)",
+     "value": 9.69,
+     "text": "+9.69%",
+     "cue": "Mexicana"
+    },
+    {
+     "name": "S&P 500",
+     "value": 6.14,
+     "text": "+6.14%",
+     "cue": "quinientos"
+    },
+    {
+     "name": "Nasdaq",
+     "value": 5.38,
+     "text": "+5.38%",
+     "cue": "Nasdaq"
+    }
+   ],
+   "note": "Yahoo Finance · MXN=X, ^MXX, ^GSPC, ^IXIC",
+   "say": "Cuarto el Nasdaq, cinco punto cuatro. Tercero el S&P, seis punto uno. Segunda la Bolsa Mexicana, nueve punto siete. Y primero el dólar."
+  },
+  {
+   "type": "statement",
+   "theme": "sand",
+   "text": "El dólar sube porque el peso vale menos.",
+   "emphasis": "el peso vale menos",
+   "sub": "Una bolsa sube porque las empresas valen más. No es lo mismo.",
+   "size": 84,
+   "say": "No es un ranking de inversiones. Una bolsa sube porque las empresas valen más. El dólar sube porque el peso vale menos.",
+   "icon": "flecha"
+  },
+  {
+   "type": "columnas",
+   "theme": "blue",
+   "kicker": "cien dólares guardados",
+   "title": "El mismo billete, más pesos",
+   "sub": "Lo que valían 100 dólares al abrir y al cerrar 2026",
+   "rows": [
+    {
+     "name": "Enero",
+     "value": 1798,
+     "text": "$1,798",
+     "tone": "neutral",
+     "cue": "enero"
+    },
+    {
+     "name": "Diciembre",
+     "value": 2001,
+     "text": "$2,001",
+     "tone": "up",
+     "cue": "mismos"
+    }
+   ],
+   "suffix": "",
+   "source": "Yahoo Finance · MXN=X · 17.98 y 20.01 pesos por dólar",
+   "say": "Cien dólares valían mil setecientos noventa y ocho pesos en enero. Los mismos cien billetes cerraron el año en dos mil uno."
+  },
+  {
+   "type": "columnas",
+   "theme": "sand",
+   "kicker": "lo que de verdad ganaste",
+   "title": "Súbele lo que subieron los precios",
+   "sub": "El dólar, antes y después de la inflación",
+   "rows": [
+    {
+     "name": "Subió el dólar",
+     "value": 11.29,
+     "text": "+11.29%",
+     "tone": "up",
+     "cue": "todavía"
+    },
+    {
+     "name": "Subieron los precios",
+     "value": 4.68,
+     "text": "−4.68%",
+     "tone": "down",
+     "cue": "precios"
+    },
+    {
+     "name": "Te quedó",
+     "value": 6.61,
+     "text": "+6.61%",
+     "tone": "accent",
+     "cue": "ganaste"
+    }
+   ],
+   "suffix": "%",
+   "source": "INEGI, boletín 807/26 · inflación anual, 1.ª quincena de diciembre",
+   "say": "Y todavía falta descontar los precios, que en México subieron cuatro punto siete por ciento. Eso es lo que de verdad ganaste."
+  },
+  {
+   "type": "metric",
+   "theme": "blue",
+   "kicker": "DESCONTANDO LA INFLACIÓN",
+   "label": "La Bolsa Mexicana",
+   "fullname": "9.69% menos 4.68%",
+   "value": 5.01,
+   "prefix": "+",
+   "decimals": 2,
+   "suffix": "%",
+   "cue_value": "cinco",
+   "explain": "El dólar dejó +6.61% real. La diferencia se encoge mucho.",
+   "cue_explain": "encoge",
+   "say": "Y la Bolsa Mexicana dejó cinco por ciento real, contra seis punto seis del dólar. La diferencia entre las dos se encoge."
+  },
+  {
+   "type": "outro",
+   "theme": "sand",
+   "host": {
+    "act": "cierre",
+    "outfit": "hoodie",
+    "accessory": "ninguno"
+   },
+   "question_a": "¿Tú en qué moneda ahorras?",
+   "question_b": "",
+   "cue_a": "moneda",
+   "cue_b": "moneda",
+   "sources": "Yahoo Finance (MXN=X, ^MXX, ^GSPC, ^IXIC) · INEGI, boletín 807/26 · cierres del 31 de diciembre de 2025 y 2026",
+   "say": "El tipo de cambio no es rendimiento: es el precio de tener tu dinero en otra moneda. ¿En qué moneda ahorras? Contenido educativo, no asesoría financiera.",
+   "icon": "escudo",
+   "bg_image": "images/madero.jpg",
+   "bg_full": true,
+   "credit": "Foto: ProtoplasmaKid · CC BY-SA 4.0 · Wikimedia Commons"
+  }
+ ]
+}

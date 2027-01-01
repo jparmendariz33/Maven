@@ -48,6 +48,7 @@ MIN_SEC = 7.0          # duración mínima de una escena (JP, 11 dic 2026) — E
 # un número: alentar a Francisco un 16% se oye como una grabación trabada.
 WPM_META = 185.0       # ritmo real de la voz: con esto se calculan los segundos estimados
 WPM_MAX = 190.0        # por encima de esto sí atropella
+TEMAS_NEGROS = {'negro', 'black', 'dark', 'noir'}   # fondos prohibidos (JP, 1 ene 2027)
 MIN_WORDS = 18         # 7 s a 150 palabras/min
 
 # Tipos de escena que YA son un visual: la gráfica o la foto es la escena.
@@ -109,6 +110,13 @@ def revisa(vdir, real=False):
             marcas += ' 🏃'
             fallos.append(f'escena {i} ({s["type"]}): va a {wpm:.0f} palabras/min, el tope son {WPM_MAX:.0f}. '
                           f'Quítale palabras o dale más segundos.')
+        # FONDO NEGRO: PROHIBIDO (JP, 1 ene 2027). "Eso nunca debe pasar. Tiene que siempre estar el
+        # fondo de los colores institucionales o en todo caso una foto, pero nunca en negro." Se
+        # comprueba aquí, en la primera puerta, para no depender de que me acuerde al maquetar.
+        if str(s.get('theme', '')).strip().lower() in TEMAS_NEGROS:
+            marcas += ' ⬛'
+            fallos.append(f'escena {i} ({s["type"]}): fondo negro, y el negro está prohibido. '
+                          f'Usa "sand" o "blue", o una foto de fondo con bg_image.')
         print('  %-2d %-11s %5.1f s %5d %8.0f  %s%s'
               % (i, s['type'], d, w, wpm, vis or '— SOLO TEXTO', marcas))
 

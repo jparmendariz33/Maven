@@ -762,7 +762,9 @@ R.columnas = (s, t) => {
     } else { C.fillStyle = col; rr(cx - bw / 2, base - h, bw, h, [14, 14, 0, 0]); C.fill(); }
     C.fillStyle = ink; C.fillRect(cx - 2, base, 4, 14);            // marca del eje X, una por categoría
     const nm = r.name || ''; txt(nm, cx, base + 66, { f: F.b, w: 700, s: fit(nm, F.b, 700, 32, gw - 14, 20), al: 'center', c: ink, a: k });
-    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 26 + vaiven(t, .4, 3, i * .5),
+    // 48 px de aire, no 26, y sin vaivén: pegado al tope de la barra el número se leía montado
+    // (JP, 1 ene 2027: "tiene que estar totalmente separado una de otra en todos los videos").
+    if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 48,
       { f: F.d, w: 800, s: 46, al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
   });
   if (s.note) { const tc = cueT(s, 'cue_note', 3.2);
@@ -895,12 +897,24 @@ R.curva = (s, t) => {
     // La etiqueta se coloca RESPECTO A LA LÍNEA, no en una Y fija: por encima si hay sitio arriba,
     // y si no, por debajo. Clavada en box.y1 - 54 se montaba sobre la curva en los tramos bajos
     // (JP, 26 dic 2026: "los 200,000 se están transponiendo con la línea negra").
+    // La etiqueta de la zona NUNCA toca la línea. Se mide contra el punto MÁS ALTO y el MÁS BAJO
+    // de todo el tramo, no contra el del medio: una zona que sube cruza por encima de su propia
+    // etiqueta si solo se mira el centro (JP, 1 ene 2027: "se está transponiendo los números
+    // encima de la gráfica, o al revés… tiene que estar totalmente separado una de otra").
+    // Si no cabe ni arriba ni abajo, la etiqueta SALE del área de la curva y se va bajo el eje:
+    // vale más leerla fuera que encimada.
+    let fuera = false;
     if (z.label) { const ls = fit(z.label, F.d, 800, 76, w, 40);
-      const yc = G.py(pts[Math.max(0, Math.min(pts.length - 1, Math.round((z.i0 + z.i1) / 2)))][1]);
-      const ly = (yc - box.y0 >= ls + 62) ? yc - 46 : yc + ls + 46;
-      rise(z.label, cx, cl(ly, box.y0 + ls, box.y1 + ls + 10), k,
-        { f: F.d, w: 800, s: ls, al: 'center', c: col }); }
-    if (z.sub) rise(z.sub, cx, box.y1 + 66, seg(t, z.t + .15, z.t + .65),
+      let yAlto = Infinity, yBajo = -Infinity;
+      for (let i = z.i0; i <= z.i1; i++) { const yy = G.py(pts[i][1]);
+        if (yy < yAlto) yAlto = yy; if (yy > yBajo) yBajo = yy; }
+      const HOL = 30;                                    // aire mínimo entre el número y el trazo
+      let ly;
+      if (yAlto - box.y0 >= ls + HOL) ly = yAlto - HOL;            // cabe sobre el punto más alto
+      else if (box.y1 - yBajo >= ls + HOL) ly = yBajo + ls + HOL;  // cabe bajo el punto más bajo
+      else { ly = box.y1 + 66 + ls; fuera = true; }                // no cabe: fuera del área
+      rise(z.label, cx, ly, k, { f: F.d, w: 800, s: ls, al: 'center', c: col }); }
+    if (z.sub) rise(z.sub, cx, box.y1 + 66 + (fuera ? 130 : 0), seg(t, z.t + .15, z.t + .65),
       { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
   });
   // EL CARRITO (JP, 20 nov 2026, regla permanente: "una curva con movimiento → el personaje va en

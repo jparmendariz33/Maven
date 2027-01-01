@@ -937,3 +937,104 @@ DOI 10.1162/003355397555253.
 guion sobre una anécdota de fundación, se abre la página de la propia empresa y se comprueba que la cuente
 ella. Y una cifra que todo el mundo repite necesita que alguien enseñe de dónde salió: si el documento
 original no aparece, la cifra no entra.
+
+---
+
+## 1 de enero de 2027 — los números encimados con la gráfica (JP, tres mensajes seguidos)
+
+JP vio la maqueta del short del ranking y mandó tres correcciones. Las tres son de composición y las
+tres valen **para todos los formatos**, no solo para ese short.
+
+### 1. Ningún número toca su gráfica. Nunca.
+> *"Se está transponiendo los números encima de la gráfica, o al revés, o sea, la gráfica encima de
+> los números, entonces se ve muy mal. Tiene que estar totalmente separado una de otra en todos los
+> videos y ponlo como regla."*
+
+Ya existía como la **primera de las tres de composición** del 26 dic ("ni un data label sobre su
+columna o sobre la línea"), y **aun así volvió a pasar**. Por eso esta vez no se arregló el video: se
+arregló el motor, que es donde la regla se puede garantizar.
+
+**Las dos causas reales, ambas en `engine/engine.js`:**
+
+| Dónde | Qué hacía mal | Arreglo |
+|---|---|---|
+| `R.curva`, etiqueta de zona | Decidía arriba/abajo mirando la Y del **punto medio** del tramo. Una zona que sube pasa por encima de su propia etiqueta: el `+17.5%` quedó cruzado por la línea. | Se mide contra el punto **más alto** y el **más bajo** de todo el tramo. Si no cabe ni arriba ni abajo, la etiqueta **sale del área** y se va bajo el eje. |
+| `R.columnas`, valor de la barra | Se dibujaba a **26 px** del tope de la columna y encima oscilaba 3 px con `vaiven`. | **48 px** fijos y sin vaivén. |
+
+**La regla, para escribir y para revisar:** un número y el trazo al que pertenece nunca se tocan. Si no
+hay sitio, lo que se mueve es el número, hasta fuera del área de la gráfica si hace falta — **vale más
+leerlo fuera que encimado**. El arreglo del 26 dic falló por mirar un solo punto; al revisar una hoja de
+QA, la pregunta no es "¿está separado aquí?" sino "¿lo está en **todo** el recorrido del trazo?".
+
+### 2. Un icono que se lee como garabato no va.
+> *"También la flecha se ve muy mal. Pon una diferente, pero que sí sea flecha. O una gráfica que vaya
+> creciendo o algo así, ¿sabes?"* · *"Igual pon eso como regla."*
+
+La `flecha` de `engine/iconos.js` era un zigzag de cuatro puntos con una punta pegada: a tamaño de
+escena se leía como un garabato, no como una flecha. **Rehecha**: tres barras que crecen (traslúcidas,
+respirando) y una flecha diagonal limpia subiendo por encima. Son las dos cosas que JP ofreció, juntas.
+
+**La regla:** antes de poner un icono, míralo al tamaño al que va a salir, no en el código. Si no se
+reconoce de un vistazo lo que es, no se usa: se rehace o se cambia por un dato dibujado. Esto se suma a
+la cuarta de composición del 26 dic ("los iconos se agotan"): ahora son dos filtros, **cuántas veces se
+ha usado** y **si de verdad se lee**.
+
+### 3. Una punta de flecha es un TRIÁNGULO, no una campana.
+> *"La punta de la flecha, por ejemplo, es una campana y debería ser un triángulo, ¿sabes? Entonces,
+> y eso también ponlo como regla. No sé por qué se ve así."*
+
+**Por qué se veía así, que es lo que hay que recordar:** el trazo de la flecha terminaba **en el centro
+del triángulo** y llevaba `lineCap = 'round'`. El semicírculo del remate asomaba por los dos lados de la
+punta, y el triángulo más los dos bultos del remate dan exactamente una campana. No era el triángulo:
+era el remate de la línea asomando detrás de él.
+
+**La regla, para cualquier flecha que se dibuje en canvas:** el trazo **acaba antes de donde empieza la
+punta** (aquí, al 90% del largo del triángulo), nunca dentro de ella ni en su vértice. La punta se dibuja
+aparte, como triángulo isósceles con la base plana, y su media base se mide contra el grosor de la línea
+(≈1.15×) para que el remate quede escondido dentro. Si una punta se ve abultada, redonda o con "hombros",
+la causa es casi siempre ésta: no toques el triángulo, acorta la línea.
+
+*(La flecha 3D del personaje, `engine3d/host.js`, usa un `ConeGeometry` de verdad y no tiene este
+problema. El defecto era solo de `engine/iconos.js`.)*
+
+### 4. El fondo negro queda prohibido.
+> *"El fondo está de color negro y eso nunca debe pasar. O sea, tiene que siempre estar el fondo de los
+> colores institucionales o en todo caso una foto o algo así, ¿sabes? Pero nunca en negro, se ve muy
+> mal. Entonces también eso ponlo como regla."*
+
+**Esto corrige la tercera de composición del 26 dic**, que sí permitía el negro ("si una escena va en
+negro, que pase algo dentro"). Ya no: no hay versión buena de un fondo negro. Los fondos son **arena**,
+**azul** y **una foto**, y nada más.
+
+Y como ya había fallado dos veces hoy confiar en que yo me acuerde, no se quedó escrito solamente:
+**`scripts/ritmo_check.py` rechaza cualquier escena con `theme` negro** (`negro`, `black`, `dark`,
+`noir`) en la primera puerta, con el mensaje de qué poner en su lugar. Probado haciéndolo fallar a
+propósito antes de darlo por bueno.
+
+**Nota de paso:** con solo dos colores y ocho escenas, la alternancia perfecta da cuatro de arena, así
+que el viejo tope de "nunca cuatro escenas de arena" ya no aplica tal cual; lo que rompe la monotonía
+cuando hay muchas escenas es una **foto de fondo**, no un tercer color.
+
+### 5. La foto de fondo tiene que ser DE LO QUE SE ESTÁ DICIENDO.
+> *"Las fotos de fondo siempre tienen que ir acorde a lo que estamos diciendo. Entonces, por ejemplo,
+> en la primera imagen o la primera escena estás poniendo de fondo la imagen del Banco de México, pero
+> pues realmente no estamos hablando del Banco de México ni nada parecido, estamos hablando del dólar."*
+
+**La causa real, y conviene decirla sin adornos:** esa foto no se eligió por el tema, se eligió porque
+ya estaba verificada en la carpeta de otro video y evitaba una descarga. Eso es elegir por comodidad de
+producción, no por lo que dice la escena. Banxico es "del mundo financiero mexicano", que no es lo
+mismo que ser del dólar.
+
+**La regla:** antes de poner una foto, se lee el `say` de esa escena y se comprueba que la foto sea de
+**eso**. Vale igual para `bg_image`, para las escenas `photo` y para las portadas de publicación.
+**Si no hay ninguna foto que corresponda, la escena va sin foto:** un fondo institucional limpio es
+mejor que una imagen que no es del tema. Reutilizar una foto ya verificada está bien, pero solo si
+además encaja.
+
+**Lo que pasó al arreglarlo (para la próxima):** Wikimedia devolvió **HTTP 429 a todo** — Openverse, su
+API y hasta `Special:FilePath` — así que no se pudo bajar una foto del dólar y el gancho quedó sin foto,
+que es lo correcto según la regla. Dato útil encontrado en el camino: **los billetes mexicanos
+posteriores a 1928 están protegidos** (Commons pide autorización de la Secretaría de Hacienda para
+reproducir sus diseños), así que una foto de billetes de peso **no es una opción** ni aunque se
+encuentre. Para el dólar sí hay material CC0 (p. ej. `Money-1428594_1920.jpg`, de Pixabay vía Commons)
+en cuanto el límite de peticiones se libere.

@@ -11,8 +11,16 @@ en español, para público mexicano. Todo vive en la rama **`costa-studio-financ
 
 ## 🚦 LA TABLA DE RUTEO — antes de trabajar, abre el archivo que toca
 
+> # 0. SIEMPRE, ANTES DE PLANEAR NADA: **`reglas/ANTES-DE-EMPEZAR.md`**
+> Regla de JP del **1 ene 2027**: *"Cada vez que vayas a empezar a hacer o planear un video, cualquiera
+> que sea, siempre tienes que explorar todos los archivos para ver cuáles son las reglas, qué hacer,
+> qué no hacer."* Esa hoja es la condensación de todo — una sola lectura corta, en vez de abrir media
+> docena de archivos. **Se lee entera antes del primer mensaje a JP sobre la pieza**, no a mitad de
+> camino. El detalle sigue en los archivos de abajo, para cuando una regla necesite su porqué.
+
 | Antes de… | Abre |
 |---|---|
+| **planear o empezar CUALQUIER pieza** | **`reglas/ANTES-DE-EMPEZAR.md`** (la hoja única) |
 | escribir un `guion.md` (cualquier formato) | **`reglas/editorial.md`** |
 | **tocar un `story.js` o cualquier maqueta 3D** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
 | generar voz, meter aire o mezclar música | **`reglas/audio.md`** |
@@ -63,15 +71,25 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 gráfica, ni un título sobre su subtítulo, ni el personaje 3D sobre una palabra, ni el pie de una
 tarjeta bajo el muñeco. Si algo no cabe, se encoge o se mueve **lo que no es el dato**: la foto, la
 escalera, el personaje. El texto nunca se esconde ni se deja tapar.
+> **Reforzada el 1 ene 2027, porque volvió a pasar** (*"tiene que estar totalmente separado una de otra
+> en todos los videos"*): un número y el trazo al que pertenece **nunca se tocan, en ningún punto del
+> recorrido**. Si no hay sitio, el número sale del área de la gráfica: vale más leerlo fuera que
+> encimado. Está garantizado en el motor (zonas de `curva` y valores de `columnas`); el detalle y las
+> dos causas, en `reglas/defectos.md`.
+> Y **un icono que no se reconoce de un vistazo al tamaño al que sale, no se usa**: se rehace o se
+> cambia por un dato dibujado. Dos filtros ahora, no uno: cuántas veces se usó este mes y si se lee.
 
 **2. La excepción, y solo esa: las FOTOS.** Transponer sobre una imagen está bien y además queda
 bien — el personaje 3D trabajando en su escritorio sobre la foto del gancho es exactamente lo que
 JP quiere, en este y en todos los videos. Lo que no puede es tapar **texto** que esté sobre esa foto.
 
-**3. Los fondos se mezclan.** Arena, azul y negro, alternados, nunca dos iguales seguidos y nunca
-cuatro escenas de arena en un video. El azul se usa poco y debería usarse mucho más; el negro, al
-revés: un fondo negro con una frase y un icono y nada más no es una escena, es un hueco. Si una
-escena va en negro, que pase algo dentro.
+**3. Los fondos se mezclan — y el NEGRO ya no existe.** *(Corregida el 1 ene 2027 por JP: "el fondo
+está de color negro y eso nunca debe pasar… tiene que siempre estar el fondo de los colores
+institucionales o en todo caso una foto, pero nunca en negro, se ve muy mal".)* Los únicos fondos son
+**arena**, **azul** y **una foto**, alternados y nunca dos iguales seguidos. El azul se usa poco y
+debería usarse mucho más. Si tanta alternancia deja demasiada arena, lo que entra no es negro: es una
+foto de fondo (`bg_image`). **`scripts/ritmo_check.py` lo rechaza en la primera puerta**, antes de que
+se gaste un crédito de voz.
 
 Y una cuarta, de la misma conversación: **los iconos se agotan.** El reloj llevaba ocho apariciones
 y la moneda seis cuando JP lo señaló. Antes de poner un icono, revisa si ya se usó este mes y

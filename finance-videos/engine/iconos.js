@@ -110,19 +110,33 @@ const ICON = {
     C.quadraticCurveTo(x + w / 2, y + h, x + w * .33, y + h); C.stroke();
     C.restore();
   } },
-  flecha: { ar: .70, draw(x, y, w, h, c, ink, ph = 0) {
-    C.save(); C.translate(x + w / 2, y + h / 2); C.rotate(Math.sin(ph * 1.5 + .4) * .06); C.translate(-x - w / 2, -y - h / 2);
-    C.translate(0, Math.sin(ph * 1.9) * h * .085);
-    const gx = w * .10, gw2 = w * .80, gy = y + h * .86, gh = h * .62;
-    const P = [[0, 0], [.34, .34], [.56, .20], [1, 1]].map(([u, v]) => [x + gx + gw2 * u, gy - gh * v]);
-    C.strokeStyle = c; C.lineWidth = Math.max(3, w * .15); C.lineCap = 'round'; C.lineJoin = 'round';
-    C.beginPath(); C.moveTo(...P[0]); for (let i = 1; i < P.length; i++) C.lineTo(...P[i]); C.stroke();
-    // punta: triángulo isósceles centrado en el último punto y girado hacia la dirección del trazo
-    const [ax, ay] = P[2], [bx, by] = P[3], an = Math.atan2(by - ay, bx - ax), L2 = w * .30;
-    C.save(); C.translate(bx, by); C.rotate(an);
-    C.beginPath(); C.moveTo(L2 * .34, 0); C.lineTo(-L2 * .52, -L2 * .40); C.lineTo(-L2 * .52, L2 * .40);
+  // FLECHA (rehecha el 1 ene 2027). El zigzag con punta se leía como un garabato: JP, viéndolo en
+  // el short del ranking, pidió "una diferente, pero que sí sea flecha. O una gráfica que vaya
+  // creciendo". Es las dos cosas: tres barras que suben y una flecha diagonal limpia por encima.
+  flecha: { ar: .92, draw(x, y, w, h, c, ink, ph = 0) {
+    const bw = w * .19, gap = w * .085, x0 = x + w * .06, suelo = y + h * .94;
+    const alt = [.34, .58, .86];                                   // las tres barras, de menor a mayor
+    alt.forEach((a, i) => {
+      const crece = .82 + .18 * Math.sin(ph * 1.6 + i * .7);       // respiran, no se quedan muertas
+      const bh = h * a * crece;
+      C.save(); C.globalAlpha *= .34; C.fillStyle = c;
+      rr(x0 + i * (bw + gap), suelo - bh, bw, bh, [6, 6, 0, 0]); C.fill(); C.restore();
+    });
+    // la flecha sube por encima de las barras, de abajo-izquierda a arriba-derecha
+    const ax = x + w * .10, ay = suelo - h * .20, bx = x + w * .86, by = y + h * .10;
+    C.save(); C.translate(0, Math.sin(ph * 1.9) * h * .035);
+    const lw = Math.max(4, w * .12), an = Math.atan2(by - ay, bx - ax);
+    const L = w * .26, B = lw * 1.15;                  // largo de la punta y media base
+    // EL TRAZO ACABA ANTES DE LA PUNTA, no en su centro. Terminándolo en (bx,by) con lineCap
+    // 'round', el semicírculo del remate asomaba por los lados del triángulo y los dos juntos se
+    // leían como una campana (JP, 1 ene 2027: "la punta de la flecha es una campana y debería ser
+    // un triángulo"). Ahora el remate queda escondido DENTRO del triángulo.
+    C.strokeStyle = c; C.lineWidth = lw; C.lineCap = 'round';
+    C.beginPath(); C.moveTo(ax, ay);
+    C.lineTo(bx - Math.cos(an) * L * .90, by - Math.sin(an) * L * .90); C.stroke();
+    C.translate(bx, by); C.rotate(an);                 // triángulo isósceles: punta, base plana
+    C.beginPath(); C.moveTo(0, 0); C.lineTo(-L, -B); C.lineTo(-L, B);
     C.closePath(); C.fillStyle = c; C.fill(); C.restore();
-    C.restore();
   } },
 };
 

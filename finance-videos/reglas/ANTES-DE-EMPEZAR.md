@@ -1,0 +1,114 @@
+# ⛔ ANTES DE EMPEZAR — la hoja única
+
+**Se lee ENTERA antes de planear o tocar cualquier pieza, del formato que sea.** Es la condensación de
+`CLAUDE.md` + `reglas/*` + lo que JP ha corregido. Está hecha para caber en una lectura: si una regla
+necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumplirla basta esta hoja**.
+
+> Regla de JP, 1 ene 2027: *"Cada vez que vayas a empezar a hacer o planear un video, cualquiera que
+> sea, siempre tienes que explorar todos los archivos para ver cuáles son las reglas."* Esta hoja es
+> la forma eficiente de cumplirlo. Si la hoja y otro archivo se contradicen, **manda el más reciente**,
+> y esta hoja se corrige el mismo día.
+
+---
+
+## 1. Las puertas (lo que NO se hace sin OK)
+
+1. **tema → OK → `guion.md` → OK → maqueta/QA → OK → voz y render.** *"Haz el contenido de hoy" no es
+   luz verde de ninguna.*
+2. **Shorts 2D:** las dos últimas son UNA. JP pidió ver solo la maqueta. Sigue sin gastarse voz antes.
+3. **Nunca publiques tú.** Excepción vigente, solo shorts 2D: si JP no contesta, se programa con
+   `publishAt`. **El largo y la historia 3D los sube él.**
+4. **Nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`).
+   **`plan/posiciones-jp.md` solo lo llena JP.**
+5. El calendario es **propuesta**, no orden. Dos piezas al día: 16:30 y 19:30 CDMX.
+
+## 2. Contenido: lo que no se publica jamás
+
+- Recomendaciones de compra/venta o precios objetivo.
+- Un número sin **fuente primaria**. Si no se puede verificar, no se publica.
+- Empresas que no coticen (ni cerca de su IPO). Nada de religión ni política.
+- Imágenes de IA de marcas o personas reales; fotos de agencia (Getty, Bloomberg, Reuters).
+  Capturas de la app de JP: ni se usan ni se guardan.
+  *Sí* se permiten logos reales (Wikimedia / sala de prensa) en maqueta 3D cuando el video compara
+  productos con nombre: nunca generados ni redibujados, sin deformar, sin sugerir patrocinio.
+- Un portafolio con nombres de empresas reales (va por sectores).
+- Un número proyectado sin su **SUPUESTO** rotulado. Nunca la palabra `ilustrativo`.
+- **Posiciones de JP: GAPB.MX / PAC y MELI.** Si salen, se declara en pantalla y en la descripción.
+  Cualquier relación con la empresa analizada se declara aunque nadie pregunte.
+
+## 3. Composición: lo que se revisa en CADA hoja de QA
+
+1. **Nada se transpone con TEXTO. Nada.** Ni un data label sobre su columna o su línea, ni el
+   personaje sobre una palabra. Si no cabe, se mueve **lo que no es el dato**.
+   → **Un número y su trazo no se tocan en NINGÚN punto del recorrido.** Si no hay sitio, el número
+   sale del área de la gráfica: vale más leerlo fuera que encimado. *(1 ene 2027)*
+2. **Única excepción: las FOTOS.** Transponer sobre una imagen está bien; tapar **texto** sobre esa
+   foto, no.
+   → **Y la foto tiene que ser DE LO QUE SE ESTÁ DICIENDO.** *(1 ene 2027)* No vale una foto bonita
+   del mundo financiero: si la escena habla del dólar, no va la fachada de Banxico. **Antes de poner
+   una foto, léete el `say` de esa escena y pregúntate si la foto es de eso.** Si no hay ninguna que
+   corresponda, **la escena va sin foto** — mejor fondo institucional limpio que una foto que no es
+   del tema.
+3. **FONDOS: solo arena, azul o una foto. EL NEGRO ESTÁ PROHIBIDO.** *(1 ene 2027)* Alternados, nunca
+   dos iguales seguidos. El azul se usa poco y debería usarse más. Si sobra arena, entra una foto de
+   fondo (`bg_image`), nunca un negro. `ritmo_check.py` lo rechaza solo.
+4. **Los iconos se agotan**, y además **tienen que leerse**. Dos filtros: cuántas veces se usó este mes
+   y si se reconoce de un vistazo **al tamaño al que sale**. Si no, se rehace o se cambia por un dato
+   dibujado. Una **punta de flecha es un triángulo**, no una campana: el trazo acaba ANTES de la punta.
+5. **Toda frase en pantalla empieza con mayúscula.**
+6. Gráficas: crece algo → **escaleras con el personaje** · curva con movimiento → **personaje en
+   carrito** · comparar cantidades → **columnas verticales con ejes visibles**. Una gráfica donde solo
+   se mueve la línea está prohibida. **Un video, UNA paleta.**
+7. Estado de resultados / márgenes / cómo gana dinero → lleva **cascada**. Negativos entre paréntesis
+   y sin signo: `($709 M)`.
+
+## 4. Escritura
+
+- Español de México, tuteo, frases cortas, tono sereno. **Lee `plan/voz-jp.md`: no debe sonar a IA.**
+- **Gancho de 3 segundos**, tres capas juntas (voz, texto que se basta solo, música con cuerpo). Una
+  cifra que choque o una contradicción. En los largos, la promesa en una línea justo después.
+- **NADA de presentación al inicio**, tampoco con voz de IA. Sin muletillas de JP si la voz es de IA.
+- Cada escena partida en trozos de frase, y cada trozo con lo que se ve al lado. Si un trozo no tiene
+  nada que poner al lado, sobra.
+- **Nunca "hoy" ni "ayer" en shorts**: fechas explícitas. La fecha se comprueba **en hora de México**,
+  no la del contenedor (UTC).
+- Cierra siempre con una pregunta y con *"Contenido educativo. No es asesoría financiera."*
+- Antes del gancho de una pieza de noticia: busca titulares (ES + EN) y anota qué dijeron **todos**,
+  qué dijo **casi nadie** y en qué cifras **no coinciden** (esas se verifican o se omiten).
+
+## 5. Números duros del flujo
+
+| | |
+|---|---|
+| Short: escena mínima | **7 s** → ≥ **22 palabras** (`ritmo_check.py`, 185 wpm, tope 190) |
+| Short: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse **duplica** el coste de voz) |
+| Largo | 720–850 palabras (6–7 min) · cada `say` ≤ 45 palabras |
+| Historia 3D | 75–90 s |
+| Voz | corta (Francisco `EK54is7sa3aPFLD9BwCC`) · largos (Daniel `onwK4e9ZLuTAKqWW03F9`, ~141 créd.) |
+| Coste voz | 28 créditos por cada 1,000 caracteres · `scriptLines` los cobra **juntos** |
+| vidIQ | `score_title` y `keyword_research`: 5 créditos cada llamada |
+| Efectos de sonido | máximo 6–8 por pieza, ninguno repetido seguido |
+
+## 6. Antes de gastar máquina o créditos
+
+- **Un cuadro suelto (`--at N`) cuesta ~40 s y cero créditos. Un render completo, 36–68 min.** Junta
+  las correcciones, compruébalas en cuadros, y renderiza UNA vez.
+- El tema y el título se eligen con **`keyword_research`**, no por intuición. *(Ojo: van tres búsquedas
+  objetivo seguidas con volumen 0 — la palabra sola se lleva el volumen, la frase larga da cero.)*
+- Maqueta 3D: `node engine3d/qc3d.js <carpeta>` en **cero errores** antes de cualquier render.
+- Comprueba la duración del MP4 con `ffprobe` antes de entregar.
+- **Un solo MP4 por pieza en GitHub:** sin renders de prueba ni versiones alternas.
+
+## 7. Al entregar
+
+- **El archivo final nunca viaja solo:** el mensaje lleva pegados **TÍTULO, DESCRIPCIÓN y etiquetas**.
+- Commit + push a `costa-studio-finance` (sin `build/`, `images/_cand/` ni .wav) y espejo a `main`.
+- Cada corrección nueva de JP se anota en **`reglas/defectos.md` el mismo día**, con su causa real, y
+  si cambia una regla, **esta hoja se actualiza en el mismo commit**.
+
+---
+
+### Dónde está el detalle, si hace falta
+`reglas/editorial.md` (guion) · `reglas/maqueta-3d.md` (motor 3D) · `reglas/defectos.md` (la bitácora,
+con la causa de cada defecto) · `reglas/audio.md` · `reglas/produccion.md` · las skills `/short`,
+`/largo`, `/historia`, `/publicacion` para los comandos en orden.
