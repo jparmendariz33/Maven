@@ -1,3 +1,5 @@
+> **SUBIDO Y PROGRAMADO** · https://www.youtube.com/watch?v=LY4lh2KbW8M · privado hasta el viernes 1 de enero de 2027 a las 19:00 CDMX.
+
 # Short — viernes 1 de enero de 2027 · el ranking del año
 
 ## ✅ Para copiar y pegar
