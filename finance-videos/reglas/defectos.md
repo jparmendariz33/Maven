@@ -1070,3 +1070,56 @@ no como $2,001.
 **La regla:** con voz de IA, **antes de renderizar se abre `build/whisper.json`** y se corrigen las
 palabras mal oídas y los números mal formateados; después, `build_timeline.py` otra vez. Es gratis y
 son dos minutos; el render son cuarenta.
+
+### 8. Habla muy rápido: la voz NO se acelera, y las escenas respiran.
+> *"Como que está hablando muy rápido, ¿no? ¿Qué pasó con las pausas y todo eso que ya teníamos antes?"*
+
+Tenía razón en las dos mitades de la pregunta, y la causa no era la que yo habría dicho:
+
+**1. La voz iba acelerada un 10%.** `process_voice.py`, en formato short, apunta a una duración fija
+(~56 s) y estira el tempo hasta **1.10x** para que quepa. Francisco ya lee a ~162 palabras/min; a 1.10
+son ~178. `build/whisper.json` lo decía: `"tempo": 1.1`. No era falta de silencios: era la pista entera
+corriendo.
+
+**2. No había pausa entre escenas.** Descargué el MP3 **combinado** de vidIQ, que pega las ocho líneas
+sin aire. Las líneas vienen también **una por una** en `result.lines[].audioUrl`.
+
+**Lo que se hace desde ahora, en todo short con voz de IA:**
+- Descargar la voz **en piezas, una por escena** → `audio/voice_part1.mp3`, `voice_part2.mp3`… y
+  `process_voice.py` las une metiendo silencio entre ellas.
+- Correr `process_voice.py --wpm 155 --aire 0.55`. `--wpm` hace que el tempo apunte a un **ritmo hablado**
+  en vez de a una duración, así que la voz se alenta en vez de acelerarse; `--aire` ensancha la pausa
+  donde cambia la escena. En este short: tempo **0.898x** (más lento que el original) y 83 s de video.
+- **Y se comprueba en `whisper.json` que `tempo` no pase de 1.0.** Si pasa, el guion es largo para la
+  duración objetivo: se recorta el guion, no se acelera la voz.
+
+El tope de 56 s que empujaba el tempo a 1.10 ya no manda: un short de 83 s está bien si respira.
+
+### 9. El puente: se anuncia lo que viene antes de decirlo.
+> *"Siempre tienes que dar un puente de lo que vas a explicar después. Por ejemplo, cuando dices lo del
+> ranking, tienes que decir 'a continuación, el ranking de los mejores ganadores del año'. Porque
+> empiezas como 'cuarto' y yo no entendí."*
+
+La escena 3 arrancaba en seco con *"Cuarto el Nasdaq…"*. Cuarto ¿de qué, contado desde dónde? El
+espectador no sabe que empezó un ranking hasta la segunda o tercera fila, y para entonces ya se perdió
+la primera.
+
+**La regla:** **antes de una lista, un ranking, una comparación o una cuenta atrás, la voz anuncia lo
+que viene** — *"Ahora sí, el ranking del año, del cuarto lugar al primero"* — y el anuncio va **al final
+de la escena anterior**, no al principio de la que enumera: así el puente entra con el visual de la
+escena previa y la lista arranca ya con el espectador dentro.
+
+**Y los puestos se dicen con su número:** *"Número cuatro… número tres… número dos… y número uno"*, no
+"cuarto, tercero, segunda". El ordinal suelto se confunde con cualquier otra cosa; el número no.
+
+### 10. Un ranking enseña sus números de puesto.
+> *"También hay que poner el número 4 y luego el número 3, como un bullet o cosas así."*
+
+El tipo `ranking` dibujaba nombre · barra · valor, y el puesto había que contarlo. Ahora **cada fila
+lleva su número en un círculo a la izquierda** (`R.ranking` en `engine/engine.js`; `"numerar": false`
+lo apaga si alguna vez estorba). Con la voz diciendo "número cuatro" y el 4 en pantalla, las dos capas
+dicen lo mismo, que es la regla de siempre: **lo narrado se ve**.
+
+Efecto secundario que hubo que arreglar: el número empuja el nombre 72 px a la derecha, y
+"Bolsa Mexicana (IPC)" se encogía para caber y salía más pequeño que los demás. Se acortó a
+"Bolsa Mexicana". **Si meter el puesto encoge un nombre, se acorta el nombre, no el número.**

@@ -99,6 +99,12 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 
 - **Un cuadro suelto (`--at N`) cuesta ~40 s y cero créditos. Un render completo, 36–68 min.** Junta
   las correcciones, compruébalas en cuadros, y renderiza UNA vez.
+- **La voz NUNCA se acelera, y las escenas respiran.** *(1 ene 2027: "está hablando muy rápido, ¿qué
+  pasó con las pausas?")* Descarga la voz **en piezas, una por escena** (`result.lines[].audioUrl` →
+  `audio/voice_part1.mp3`…), no el MP3 combinado, que las pega sin aire. Y corre
+  `process_voice.py --wpm 155 --aire 0.55`: sin `--wpm`, el script estira el tempo hasta **1.10x** para
+  cuadrar una duración fija. **Comprueba que `whisper.json` no traiga `tempo` mayor que 1.0**; si lo trae,
+  recorta el guion, no aceleres la voz.
 - **Con voz de IA, revisa `build/whisper.json` antes de renderizar.** El teleprompter sale de ahí, y la
   transcripción oye mal lo que `tts_prep.py` escribió en fonética ("es and pi" → `ESANP`) y pasa los
   números a dígitos ("dos mil uno" → `2001`, que se lee como el año). Se corrigen las palabras en ese

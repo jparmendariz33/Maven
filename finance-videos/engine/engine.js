@@ -431,13 +431,21 @@ R.ranking = (s, t) => {
     const tc = typeof r.cue === 'number' ? r.cue : s.t0 + .9 + i * .45, k = ex(seg(t, tc, tc + .5)); if (k <= 0) return;
     const y = y0 + i * H2, neg = r.value < 0;
     C.save(); C.globalAlpha *= Math.min(1, k * 1.2); if (r.ref) C.globalAlpha *= .72;
-    const lg = img(r.logo);
-    if (lg) contain(lg, x0, y + 8, 104, 76);
-    else if (hasLogo) {                       // sin logo propio: placa con la inicial, para no dejar el hueco
-      C.save(); rr(x0 + 10, y + 10, 72, 72, 18); C.fillStyle = rgba(ink, .14); C.fill();
-      txt((r.badge || r.name).slice(0, 2).toUpperCase(), x0 + 46, y + 61, { f: F.d, w: 800, s: 30, al: 'center', c: rgba(ink, .85) });
+    // EL PUESTO SE ESCRIBE (JP, 1 ene 2027): "hay que poner el número 4 y luego el número 3, como un
+    // bullet". Un ranking sin su número obliga al espectador a contar filas para saber en qué puesto
+    // va, y si la voz entra diciendo "número cuatro" sin nada que lo sostenga en pantalla, se pierde.
+    const numW = s.numerar === false ? 0 : 72;
+    if (numW) { C.save();
+      C.beginPath(); C.arc(x0 + 28, y + 48, 28, 0, 7); C.fillStyle = rgba(ink, .15); C.fill();
+      txt(String(i + 1), x0 + 28, y + 60, { f: F.d, w: 800, s: 34, al: 'center', c: ink });
       C.restore(); }
-    const nx = x0 + (hasLogo ? 118 : 0);
+    const lg = img(r.logo);
+    if (lg) contain(lg, x0 + numW, y + 8, 104, 76);
+    else if (hasLogo) {                       // sin logo propio: placa con la inicial, para no dejar el hueco
+      C.save(); rr(x0 + numW + 10, y + 10, 72, 72, 18); C.fillStyle = rgba(ink, .14); C.fill();
+      txt((r.badge || r.name).slice(0, 2).toUpperCase(), x0 + numW + 46, y + 61, { f: F.d, w: 800, s: 30, al: 'center', c: rgba(ink, .85) });
+      C.restore(); }
+    const nx = x0 + numW + (hasLogo ? 118 : 0);
     txt(r.name, nx, y + 60, { f: F.d, w: 800, s: fit(r.name, F.d, 800, 36, bx - nx - 24, 20), c: ink });
     const w = Math.max(6, bw * (Math.abs(r.value) / mx) * k);
     rr(bx, y + 26, w, 44, 12);

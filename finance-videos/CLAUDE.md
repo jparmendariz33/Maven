@@ -192,7 +192,11 @@ Están desarrolladas en `reglas/editorial.md`, pero aquí van para no tener que 
 2. **Cada escena se escribe partida en trozos de frase, y cada trozo lleva al lado lo que se ve justo ahí.**
    Si un trozo no tiene nada que poner al lado, esa frase sobra.
 3. **Lo narrado se ve, y lo que se ve tiene un porqué.** Que aparezca el avión no basta: aparece porque alguien
-   canjeó sus puntos.
+   canjeó sus puntos. **Y antes de una lista, un ranking o una comparación, la voz ANUNCIA lo que viene**
+   *(JP, 1 ene 2027: "tienes que decir 'a continuación, el ranking de los mejores ganadores del año'…
+   porque empiezas como cuarto y yo no entendí")*: el puente va al final de la escena ANTERIOR, y los
+   puestos se dicen con su número ("número cuatro"), no en ordinal suelto ("cuarto"). En pantalla, cada
+   fila del ranking lleva su número; lo pone el motor.
 4. **El mundo se escribe con detalle, no se nombra.** Qué hay dentro y qué se mueve, en dos párrafos.
 5. **Que se entienda sin saber nada de finanzas.** Si la frase le pide al espectador que deduzca algo, está mal.
 

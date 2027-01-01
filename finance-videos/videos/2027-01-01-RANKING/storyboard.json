@@ -66,7 +66,7 @@
      "cue": "disparó"
     }
    ],
-   "say": "Pero el dólar no subió parejo. Se abarató hasta julio, cuando llegó a diecisiete pesos, y de ahí se disparó a los veinte."
+   "say": "Pero el dólar no subió parejo. Se abarató hasta julio, cuando llegó a diecisiete pesos, y de ahí se disparó a los veinte. Ahora sí, el ranking del año, del cuarto lugar al primero."
   },
   {
    "type": "ranking",
@@ -83,7 +83,7 @@
      "cue": "dólar"
     },
     {
-     "name": "Bolsa Mexicana (IPC)",
+     "name": "Bolsa Mexicana",
      "value": 9.69,
      "text": "+9.69%",
      "cue": "Mexicana"
@@ -102,7 +102,7 @@
     }
    ],
    "note": "Yahoo Finance · MXN=X, ^MXX, ^GSPC, ^IXIC",
-   "say": "Cuarto el Nasdaq, cinco punto cuatro. Tercero el S&P, seis punto uno. Segunda la Bolsa Mexicana, nueve punto siete. Y primero el dólar."
+   "say": "Número cuatro, el Nasdaq, con cinco punto cuatro por ciento. Número tres, el S&P quinientos, con seis punto uno. Número dos, la Bolsa Mexicana, nueve punto siete. Y número uno, el dólar."
   },
   {
    "type": "statement",
@@ -125,7 +125,6 @@
      "name": "Enero",
      "value": 1798,
      "text": "$1,798",
-     "tone": "neutral",
      "cue": "enero"
     },
     {
@@ -200,7 +199,7 @@
    "question_b": "",
    "cue_a": "moneda",
    "cue_b": "moneda",
-   "sources": "Yahoo Finance (MXN=X, ^MXX, ^GSPC, ^IXIC) · INEGI, boletín 807/26 · cierres del 31 de diciembre de 2025 y 2026",
+   "sources": "Yahoo Finance · INEGI, boletín 807/26 · cierres del 31 de diciembre de 2025 y 2026",
    "say": "El tipo de cambio no es rendimiento: es el precio de tener tu dinero en otra moneda. ¿En qué moneda ahorras? Contenido educativo, no asesoría financiera.",
    "icon": "escudo",
    "bg_image": "images/madero.jpg",

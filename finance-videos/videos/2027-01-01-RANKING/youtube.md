@@ -44,7 +44,7 @@ dolar 2026, tipo de cambio, peso mexicano, bolsa mexicana, ipc, s&p 500, nasdaq,
 
 | | |
 |---|---|
-| Duración | 60.3 s |
+| Duración | 83 s |
 | Voz | IA, Francisco (`EK54is7sa3aPFLD9BwCC`) · 28 créditos |
 | Escenas | 8 · fondos azul/arena alternados, ninguno negro |
 | Fotos | 2 · gancho: piso del NYSE · cierre: Calle Madero |

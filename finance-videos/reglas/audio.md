@@ -121,3 +121,28 @@ defecto que JP marcó el 19 nov ("estaba en 8% y casi no la oía"). El `2.50` do
 ---
 
 # 5. Producción: calendario, aprobaciones y créditos
+
+## La voz de un short NO se acelera (JP, 1 ene 2027)
+*"Como que está hablando muy rápido, ¿no? ¿Qué pasó con las pausas y todo eso que ya teníamos antes?"*
+
+Dos causas, las dos mías, las dos con arreglo fijo:
+
+**1. El tempo.** `process_voice.py` en formato short apunta a una **duración** (~56 s) y estira la voz
+hasta **1.10x** para que quepa. Francisco ya lee a ~162 pal/min; a 1.10 van ~178. Se veía en
+`build/whisper.json`: `"tempo": 1.1`.
+→ **Siempre con `--wpm`**, que hace que el tempo apunte a un **ritmo hablado** y no a una duración:
+`process_voice.py <carpeta> --wpm 155 --aire 0.55`. En el ranking del 1 de enero dejó tempo **0.898x**
+—más lento que la locución original— y 83 s de video.
+→ **Puerta:** si `whisper.json` trae `tempo` > 1.0, el guion es largo para la duración objetivo. Se
+recorta el guion. No se acelera la voz.
+
+**2. El aire entre escenas.** Bajé el MP3 **combinado** de vidIQ, que pega las líneas sin silencio.
+→ La respuesta viene con las líneas separadas: **`result.lines[].audioUrl`**, una por escena. Se
+guardan como `audio/voice_part1.mp3`, `voice_part2.mp3`… y `process_voice.py` las une metiendo aire
+entre ellas (y `--aire` lo ensancha). Cuesta lo mismo: `scriptLines` cobra todas las líneas juntas.
+
+**Nota sobre las 190 pal/min de referencia (20 nov 2026):** los tres shorts que JP trajo como ejemplo
+iban a 190, 177 y 197 pal/min y yo anoté que me quedaba corto con `--aire 0.7`. Hoy JP dijo lo
+contrario oyendo el nuestro. **Manda su oído sobre el mío y sobre la estadística:** en velocidad de
+locución ganan las pausas, y lo que media rápido en pal/min no es lo mismo que una pista acelerada al
+1.10x, que suena comprimida aunque el conteo salga igual.
