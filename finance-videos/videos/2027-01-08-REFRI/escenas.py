@@ -93,7 +93,7 @@ def e4():
 def e5a():
     cielo_tienda(.35); R,bot=refri(0,0,ROJO,lleno=False); R.location=(3,0,0); met=mat('charola','#C9CCD2',.3,1); fr=mat('fondofrio','#DCEBFF',.5,emi=.55); caja(0,.34,1.2,1.4,.02,1.2,fr,0)
     for z in (1.0,1.43):
-        caja(0,.12,z-.006,1.4,.40,.012,met,.002)
+        caja(0,.12 if z>1.2 else .035,z-.006,1.4,.40 if z>1.2 else .57,.012,met,.002)   # la de abajo sale más: la botella avanza SOBRE ella
         for i in range(24): caja(-.66+i*.0575,-.085,z+.012,.006,.006,.030,met,.001) if z>1.2 else None
     rs=np.random.RandomState(8); orden=[3,1,0,2,0,5,3,2,1,4]
     for i in range(9):
@@ -103,9 +103,15 @@ def e5a():
     h=vacio('heroe',(0,-.03,1.0))
     for me in bot[0]: o=pon(me,(0,0,0),0,1.30); o.parent=h
     gota=mat('gota','#F4FAFF',.02); B=gota.node_tree.nodes['Principled BSDF']; B.inputs['Transmission Weight'].default_value=.85; B.inputs['IOR'].default_value=1.33; bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=12,ring_count=8,location=(0,0,-5)); g=bpy.context.object; g.data.materials.append(gota); bpy.ops.object.shade_smooth()
-    perf=lambda z: np.interp(z,[0,.01,.082,.10,.125,.144,.187,.211,.228],[.033,.0345,.0345,.0322,.0345,.0338,.0215,.0125,.0125])*1.30
+    # cada gota se pega donde un rayo toca la botella de verdad: así ninguna queda separada del vidrio
+    from mathutils.bvhtree import BVHTree
+    vs,ps=[],[]
+    for me in bot[0]: n0=len(vs); vs+=[x.co*1.30 for x in me.vertices]; ps+=[[n0+q for q in pl.vertices] for pl in me.polygons]
+    BV=BVHTree.FromPolygons(vs,ps)
     for i in range(760):
-        a=rs.uniform(0,math.tau); z=rs.uniform(.006,.205); r=perf(z); s=rs.choice([.0008,.0012,.0018,.0026],p=[.45,.3,.17,.08]); o=pon(g.data,(math.cos(a)*r,math.sin(a)*r,z*1.30),0,1); o.scale=(s,s*.8,s*1.25); o.parent=h
+        a=rs.uniform(0,math.tau); z=rs.uniform(.006,.205)*1.30; s=rs.choice([.0008,.0012,.0018,.0026],p=[.45,.3,.17,.08]); d=Vector((math.cos(a),math.sin(a),0)); q,_,_,_=BV.ray_cast(d*.3+Vector((0,0,z)),-d)
+        if q is None: continue
+        o=pon(g.data,tuple(q),0,1); o.scale=(s,s*.8,s*1.25); o.parent=h
     vap=bpy.data.materials.new('vaho'); vap.use_nodes=True; nt=vap.node_tree; nt.nodes.clear(); N=nt.nodes.new; K=nt.links.new; o_=N('ShaderNodeOutputMaterial'); em=N('ShaderNodeEmission'); em.inputs[0].default_value=(.85,.93,1,1); em.inputs[1].default_value=.9; tr=N('ShaderNodeBsdfTransparent'); mx=N('ShaderNodeMixShader'); co=N('ShaderNodeTexCoord'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(2.2,2.2,1); no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=2.4; no.inputs['Detail'].default_value=5; gr=N('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; m2=N('ShaderNodeMapping'); m2.inputs['Location'].default_value=(-1,-1,0); m2.inputs['Scale'].default_value=(2,2,1); mu=N('ShaderNodeMath'); mu.operation='MULTIPLY'; rp=N('ShaderNodeMapRange'); rp.inputs['From Min'].default_value=.42; rp.inputs['From Max'].default_value=.78; rp.inputs['To Max'].default_value=.75
     K(co.outputs['UV'],mp.inputs[0]); K(mp.outputs[0],no.inputs[0]); K(no.outputs[0],rp.inputs[0]); K(co.outputs['UV'],m2.inputs[0]); K(m2.outputs[0],gr.inputs[0]); K(gr.outputs[1],mu.inputs[0]); K(rp.outputs[0],mu.inputs[1]); K(mu.outputs[0],mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(em.outputs[0],mx.inputs[2]); K(mx.outputs[0],o_.inputs[0])
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,-.20,1.03),rotation=(math.pi/2,0,0)); v=bpy.context.object; v.scale=(.75,.26,1); v.data.materials.append(vap); v.location.y=.02

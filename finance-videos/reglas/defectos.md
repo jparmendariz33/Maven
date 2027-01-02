@@ -1171,4 +1171,5 @@ mal en el camino está en su `LEEME.md` (párpados dentro del ojo, pupila perdid
 | Cinco monedas flotando quietas cuatro segundos | `pila(0)` ya dejaba cinco en el aire | con 0 no hay ninguna en el aire; con n, todas abajo |
 | El letrero decía «$74 mil» con la pila todavía en 48 | salía antes que las monedas que lo justifican | una cifra sale cuando su pila ya va por ahí: primero «$48 mil», luego «$74 mil» |
 | «$0» cortaba el anaquel al voltear y «¿Tú qué harías?» iba metido 1 cm en el refri | nadie lo veía a simple vista; lo encontró el control nuevo | el letrero se adelanta mientras gira; el del cierre va delante del refri |
+| La botella salía de la repisa y quedaba en el aire, con gotas separadas del vidrio | la repisa terminaba donde la botella empezaba a avanzar; las gotas seguían un perfil calculado, no la malla | la repisa llega hasta donde llega el objeto; lo que va pegado a algo se pega con un rayo a la malla real |
 | El control nuevo aprobó la versión mala | solo miraba mallas, y la base del letrero es una curva | **un control se prueba primero contra el error que debe atrapar**; si no lo atrapa, no existe |
