@@ -17,8 +17,8 @@ def curva():
     return dict(t0=0,t1=5,cuadro=cuadro,f=4.5,cam=[(0,(-.25,-3.45,1.35),(0,.1,1.40),42,3.5),(5,(.10,-3.35,1.38),(0,.1,1.42),42,3.45)])
 def anfitrion():
     cielo_tienda(); foro(yp=1.3); J=jp(); pl=pila(.46,-.05,14,g=.030); c=cartel('+11.29%',(.44,-.10,.95),'Subió el dólar en 2026',tam=.10,tsub=.46)
-    A=actor(J,-.26,.10,8,1.50,[(0,dict(manoL=(.40,-.28,1.28),munL=(.75,-.2,.45),codoL=(.6,.4,-1),dedosL=6,cara=(6,-4,4),ojos=(.05,-4,1.5),f_mouthSmile=.85,f_cheekSquint=.25,f_browOuterUp=.8,f_browInnerUp=.55,f_eyeWide=.55,f_jawOpen=.14)),(3,dict())],parpadeos=())
-    luces(J,.5,1.0); relleno=luz('AREA',(-.1,-2.9,1.9),9,.3,(1,.97,.92),mira=cabeza_mundo(J))
+    A=actor(J,-.26,.10,8,1.50,[(0,dict(manoL=(.40,-.28,1.28),munL=(.75,-.2,.45),codoL=(.6,.4,-1),dedosL=6,cara=(6,-4,4),ojos=(-.02,-3.2,1.40),f_mouthSmile=.72,f_cheekSquint=.30,f_browOuterUp=.55,f_browInnerUp=.30,f_eyeWide=.35,f_jawOpen=.12)),(3,dict())],parpadeos=())
+    luces(J,.5,1.0); relleno=luz('AREA',(-.1,-2.6,1.75),22,.5,(1,.97,.92),mira=cabeza_mundo(J))
     def cuadro(t): pl.pon(14); c.location.z=pl.alto()+c['h']/2+.08
     return dict(t0=0,t1=3,actores=[A],cuadro=cuadro,f=3.2,cam=[(0,(.02,-3.1,1.45),(.02,.1,1.16),42,3.1)])
 # Las cuatro de abajo llevan cifras DE MUESTRA, redondas a propósito: son plantillas, no datos.

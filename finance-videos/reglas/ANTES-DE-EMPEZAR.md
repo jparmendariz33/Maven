@@ -71,7 +71,13 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 7. Estado de resultados / márgenes / cómo gana dinero → lleva **cascada**. Negativos entre paréntesis
    y sin signo: `($709 M)`.
 
-## 3b. Personajes y escenarios 3D *(1 ene 2027)*
+## 3b. TODO va en el 3D nuevo *(JP, 1 ene 2027: "actualiza absolutamente todo para que mantengamos este diseño en 3D")*
+
+**Ningún video nuevo sale del motor 2D ni de los muñecos de cápsulas.** También los de datos: la gráfica se vuelve objeto (monedas, repisas,
+listón, maqueta, calendario). La tabla "antes → ahora" está en `blender3d/LEEME.md`. La regla de la imagen en el
+gancho sigue en pie y aquí se cumple con la escena misma: **el primer cuadro enseña el tema, con alguien haciendo algo y un cartel que se lee solo.**
+**La puerta:** `taller.py qc` limpio, o `taller.py render` se niega. Plantilla de video completo: `videos/2027-01-08-REFRI/`.
+
 
 *"Que parezcan lo más humanos posible o lo más realistas posibles, manteniendo este diseño 3D."* Todo personaje nuevo sale de
 `blender3d/` (`LEEME.md`), no de los muñecos de cápsulas. **Un personaje tiene nombre, edad, oficio y un gesto propio**, y
@@ -101,7 +107,7 @@ actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. 
 | Short 2D: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse sube un escalón el coste de voz) |
 | Largo | 720–850 palabras (6–7 min) · cada `say` ≤ 45 palabras |
 | Historia 3D | 75–90 s |
-| Voz | corta (Francisco `EK54is7sa3aPFLD9BwCC`) · largos (Daniel `onwK4e9ZLuTAKqWW03F9`, ~141 créd.) |
+| **Voz** | **Francisco ACTUADO** (`EK54is7sa3aPFLD9BwCC`) en todos los formatos, una sola llamada con etiquetas. La eligió JP a ciegas el 1 ene 2027. Ver `reglas/audio.md` |
 | Coste voz | Una voz: **14 créditos por cada 1,000 caracteres** (medido el 1 ene 2027; la herramienta anuncia 28 como máximo) · **diálogo: 1 por cada 100 caracteres** |
 | vidIQ | `score_title` y `keyword_research`: 5 créditos cada llamada |
 | Efectos de sonido | máximo 6–8 por pieza, ninguno repetido seguido |
@@ -110,8 +116,8 @@ actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. 
 
 - **Un cuadro suelto (`--at N`) cuesta ~40 s y cero créditos. Un render completo, 36–68 min.** Junta
   las correcciones, compruébalas en cuadros, y renderiza UNA vez.
-- **La voz NUNCA se acelera, y las escenas respiran.** *(1 ene 2027: "está hablando muy rápido, ¿qué
-  pasó con las pausas?")* Descarga la voz **en piezas, una por escena** (`result.lines[].audioUrl` →
+- **La voz NUNCA se acelera ni se estira.** La actuada va en UNA llamada y sin `process_voice.py`. *Lo que sigue es solo para piezas
+  viejas con voz plana:* descarga la voz **en piezas, una por escena** (`result.lines[].audioUrl` →
   `audio/voice_part1.mp3`…), no el MP3 combinado, que las pega sin aire. Y corre
   `process_voice.py --wpm 155 --aire 0.55`: sin `--wpm`, el script estira el tempo hasta **1.10x** para
   cuadrar una duración fija. **Comprueba que `whisper.json` no traiga `tempo` mayor que 1.0**; si lo trae,
@@ -122,7 +128,7 @@ actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. 
   archivo y se vuelve a correr `build_timeline.py`. *(1 ene 2027)*
 - El tema y el título se eligen con **`keyword_research`**, no por intuición. *(Ojo: van tres búsquedas
   objetivo seguidas con volumen 0 — la palabra sola se lleva el volumen, la frase larga da cero.)*
-- Maqueta 3D: `node engine3d/qc3d.js <carpeta>` en **cero errores** antes de cualquier render.
+- **Taller nuevo: `python3 blender3d/taller.py qc <carpeta>` limpio** antes de cualquier render. (Piezas viejas: `node engine3d/qc3d.js`.)
 - Comprueba la duración del MP4 con `ffprobe` antes de entregar.
 - **Un solo MP4 por pieza en GitHub:** sin renders de prueba ni versiones alternas.
 

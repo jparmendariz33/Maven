@@ -22,13 +22,14 @@ def beto():
     gorra(B,sep=.020); c,n=B['borde_gorra']; hebras(B,n=42000,largo=.036,col='#2A1C14',canas=.06,grosor=.0003,oculta=True,alza=.002,solo=lambda v:(v-c).dot(n)<-.004); bigote(B,ancho=1.62,alto=.5,sube=.62)
     return B
 def jp(camisa='#2F5CB4'):
-    # JP, el anfitrión: caricatura (cabeza y ojos grandes), con los rasgos fijos de engine3d/host.js: pelo oscuro corto con copete, cejas marcadas, sin barba
-    R=dict([(f'{s}-cheek-volume-incr',.15) for s in 'lr']+[('head-round',.25),('nose-volume-incr',.15),('chin-width-incr',.25)])
-    J=persona('JP',dict(gender=1.0,age=.40,muscle=.55,weight=.50,height=.50,proportions=.62,cupsize=.5,firmness=.5,race=dict(asian=.15,caucasian=.80,african=.05)),rasgos=R,
-      piel='young_caucasian_male',pelo='culturalibre_hair_05',cejas='eyebrow009',pestanas=None,ropa=['namuhekam_male_polo_shirt','cortu_cargo_pants','shoes04'],cabeza=1.50)
-    unidades(J); l,r,q=centros_ojos(J); my=(l+r)/2
-    esculpe(J,[infla(l,(q*3.9,q*7,q*3.7),1.74),infla(r,(q*3.9,q*7,q*3.7),1.74),mueve(my+np.array([0,0,-q*7.5]),(q*5,q*7,q*3.5),(0,0,q*.45)),infla(my+np.array([0,q*5,q*5.5]),(q*10,q*12,q*8),1.06)])
-    h=l[2]; quita_piel(J,lambda v:(.14<v.z<h*.585 and abs(v.x)<.27) or (h*.58<v.z<h*.86 and abs(v.x)<.15 and v.z<h*.80+(.6 if v.y<-.02 else 0)))
-    iris(J,1.14); piel_mat(J,'#E6BC9A',.85,.95,1.08,arruga=.15); ojos_mat(J,claro='#6A4220',oscuro='#22120A',esclera='#F6F2EC'); parpados(J); cornea(J)
-    tinta(J['partes']['Hair'],None,0,.45,.55); tinta(J['partes']['Eyebrows'],None,0,.4,.3); tinta(J['partes']['namuhekam_male_polo_shirt'],camisa,1,0,1.3); tinta(J['partes']['cortu_cargo_pants'],'#D9C49A',1,0,3.6)
-    hebras(J,n=26000,largo=.030,col='#2A1C14',canas=0,grosor=.00030,alza=.003); return J
+    # JP, el anfitrión: caricatura (cabeza y ojos grandes), con los rasgos fijos de engine3d/host.js: pelo oscuro corto con copete, cejas marcadas, sin barba.
+    # PROTOTIPO: no sale en ningún video hasta que JP lo apruebe.
+    R=dict([(f'{s}-cheek-volume-incr',.35) for s in 'lr']+[('head-round',.55),('nose-volume-incr',.25),('nose-point-width-incr',.30),('chin-width-incr',.2),('mouth-lowerlip-volume-incr',.3)])
+    J=persona('JP',dict(gender=1.0,age=.34,muscle=.55,weight=.58,height=.46,proportions=.50,cupsize=.5,firmness=.5,race=dict(asian=.25,caucasian=.65,african=.10)),rasgos=R,
+      piel='young_caucasian_male',pelo='culturalibre_hair_05',cejas='eyebrow009',pestanas=None,ropa=['namuhekam_male_polo_shirt','cortu_cargo_pants','shoes04'],cabeza=1.60)
+    unidades(J); l,r,q=centros_ojos(J); my=(l+r)/2; h=l[2]
+    esculpe(J,[infla(l,(q*3.9,q*7,q*3.7),1.70),infla(r,(q*3.9,q*7,q*3.7),1.70),infla(my+np.array([0,-q*1.6,-q*2.6]),(q*2.2,q*3.2,q*2.4),.86),mueve(my+np.array([0,0,-q*7.5]),(q*5,q*7,q*3.5),(0,0,q*.55)),infla(my+np.array([0,q*5,q*5.5]),(q*10,q*12,q*8),1.06)])
+    quita_piel(J,lambda v:(.14<v.z<h*.585 and abs(v.x)<.27) or (h*.58<v.z<h*.86 and abs(v.x)<.15 and v.z<h*.80+(.6 if v.y<-.02 else 0)))
+    iris(J,1.10); piel_mat(J,'#E6BC9A',.85,.95,1.05,arruga=.05); ojos_mat(J,claro='#6A4220',oscuro='#22120A',esclera='#F6F2EC'); parpados(J); cornea(J)
+    tinta(J['partes']['Hair'],None,0,.45,.62); tinta(J['partes']['Eyebrows'],None,0,.35,.22); tinta(J['partes']['namuhekam_male_polo_shirt'],camisa,1,0,1.3); tinta(J['partes']['cortu_cargo_pants'],'#D9C49A',1,0,3.6)
+    hebras(J,n=22000,largo=.030,col='#2A1C14',canas=0,grosor=.00028,alza=.002); return J

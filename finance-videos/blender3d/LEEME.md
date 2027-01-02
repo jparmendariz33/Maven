@@ -21,11 +21,43 @@ CARA=1 …                                                                      
 Argumentos: ancho, alto, muestras, paso, carpeta, y cuadros (`a-b` o `a,b,c`). Si un cuadro ya existe, lo salta: un render
 cortado se retoma con el mismo comando.
 
+## El flujo de un video (desde el 1 ene 2027)
+Cada video tiene `escenas.py` (una función por escena) y `montaje.json` (texto, fuentes, efectos). **Plantilla: `videos/2027-01-08-REFRI/`.**
+```
+python3 blender3d/taller.py prueba videos/<id> e3 8.5,9.2   # cuadros sueltos, ~7 s cada uno
+python3 blender3d/taller.py qc     videos/<id>              # LA PUERTA: sin esto limpio, render se niega
+python3 blender3d/taller.py render videos/<id>              # se retoma solo si se corta
+python3 blender3d/taller.py hoja   videos/<id>              # 24 cuadros ya con subtítulos y fuentes
+python3 blender3d/taller.py monta  videos/<id>              # el MP4
+```
+Un short de 54 s son ~640 cuadros y unas 2 horas y media de render con 4 núcleos. Se hace una vez.
+
+## Datos como objetos (`datos.py`): así se ven ahora las gráficas
+| Antes (2D) | Ahora | Pieza |
+|---|---|---|
+| Cifra gigante sobre fondo plano | Cartel sólido parado en la escena | `cartel` |
+| Columnas | Pilas de monedas, 1 moneda = una cantidad redonda que se dice | `pila` |
+| Ranking de barras | Una repisa por puesto, con su ficha y su rollo de monedas | `repisas` |
+| Estado de resultados (cascada) | Las mismas repisas: cada resta empieza donde acaba lo que queda | `repisas(cascada=True)` |
+| Curva | Listón de madera con patas y una moneda que rueda por encima | `liston` |
+| Pastel | Rueda que se parte en rebanadas, con el cartel afuera | `rueda_queso` |
+| Escalera | Escalones de madera; arriba cabe un personaje | `escalones` |
+| Mapa | Maqueta de México con objetos encima | `mexico.json` + `mini_refri`, `mini_tienda` |
+| Fecha o catalizador | Calendario de pared | `calendario` |
+| Precio o etiqueta | Etiqueta de cartón con cordón | `etiqueta` |
+
+Todas están probadas en `escena_datos.py` (`ranking`, `curva`, `cascada`, `pastel`, `escalera`, `fecha`, `anfitrion`).
+**El cartel nunca se sienta sobre la pieza:** va arriba, al lado o afuera. `revisa()` lo comprueba cada cuarto de segundo.
+
 ## Qué hay en cada archivo
 | Archivo | Qué hace |
 |---|---|
+| `taller.py` | El comando único: prueba, control, render, hoja y montaje |
+| `rodaje.py` | Actores con poses clave, cámara, el control `revisa()` y las zonas reservadas (`ZONAS`) |
+| `datos.py` | Los datos como objetos (tabla de arriba) |
+| `monta.py` | Firma, subtítulos con la voz, fuente de cada cifra y audio → MP4 |
 | `gente.py` | La fábrica: persona, piel, pelo, ojos, párpados, ropa, gestos, poses por dirección del mundo, actuación con poses clave |
-| `reparto.py` | Los personajes con nombre. Hoy: **Doña Lety**, 60 y tantos, dueña de la tiendita |
+| `reparto.py` | Los personajes con nombre. Hoy: **Doña Lety**, 60 y tantos, dueña de la tiendita; **Beto**, el refresquero; y **JP** (`jp()`, prototipo: no sale hasta que él lo apruebe) |
 | `tienda.py` | El escenario de la tiendita, sus luces y la calidad del render |
 | `labios.py` | Voz → forma de la boca, cuadro por cuadro |
 | `escena_prueba.py` | La escena de Lety presumiendo su refri: la plantilla para las siguientes |

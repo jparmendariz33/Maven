@@ -22,9 +22,9 @@ en español, para público mexicano. Todo vive en la rama **`costa-studio-financ
 |---|---|
 | **planear o empezar CUALQUIER pieza** | **`reglas/ANTES-DE-EMPEZAR.md`** (la hoja única) |
 | escribir un `guion.md` (cualquier formato) | **`reglas/editorial.md`** |
-| **crear un personaje o un escenario 3D nuevo** | **`blender3d/LEEME.md`** |
+| **hacer CUALQUIER video nuevo, también los de datos** | **`blender3d/LEEME.md`** (todo va en el 3D nuevo desde el 1 ene 2027) |
 | **tocar un `story.js` o cualquier maqueta 3D** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
-| generar voz, meter aire o mezclar música | **`reglas/audio.md`** |
+| generar voz (Francisco actuado, elegida por JP) o mezclar música | **`reglas/audio.md`** |
 | entregarle una pieza a JP | **`reglas/produccion.md`** |
 | **tocar `engine/engine.js` o un `storyboard.json` de short** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
 | programar o reemplazar un video en YouTube | **`reglas/produccion.md`** |
@@ -152,9 +152,13 @@ finance-videos/
 
 ## 🎬 Los motores, en una línea cada uno
 
-**Taller 3D realista** (desde el 1 ene 2027) — `blender3d/`: Blender con personas de verdad (piel, pelo de hebras, ropa,
-gestos, labios que siguen la voz) y utilería real. **Es el estándar de todo personaje nuevo**: JP pidió *"que parezcan lo más
-humanos posible, manteniendo este diseño 3D"*. Cómo se usa: `blender3d/LEEME.md`. El motor de abajo queda para lo ya hecho.
+**Taller 3D realista — EL MOTOR DEL CANAL** (desde el 1 ene 2027) — `blender3d/`: personas de verdad, utilería real y **las gráficas
+convertidas en objetos** (monedas, repisas, listón, maqueta). JP: *"actualiza absolutamente todo para que mantengamos este diseño en 3D"*.
+```
+python3 blender3d/taller.py qc|render|hoja|monta videos/<id>      # en ese orden; sin qc limpio, render se niega
+```
+Plantilla de video completo: `videos/2027-01-08-REFRI/`. Plan y estado por formato: `plan/plan-3d.md`.
+**Los dos motores de abajo quedan solo para lo ya publicado.** Ningún video nuevo sale de ahí.
 
 **Historias 3D** (verticales, 75–90 s) — `engine3d/`, carpeta `videos/<fecha>-<SLUG>-historia/` con `story.js`.
 ```
@@ -167,7 +171,7 @@ Todo es maqueta propia: aquí no entran fotos ni logos reales.
 **Largos y shorts** — `engine/`, `scripts/render.js`, con fotos reales de licencia libre
 (`scripts/fetch_images.py`, solo Openverse/Wikimedia/salas de prensa, `size=large`).
 
-**JP en 3D** sale como recorte pequeño (≈1/8 de pantalla) en shorts (gancho y cierre), largos (inicio, 3–5
+**JP en 3D** *(su versión nueva, `reparto.py → jp()`, es prototipo: no sale hasta que la apruebe; la de abajo ya no se usa en piezas nuevas)* sale como recorte pequeño (≈1/8 de pantalla) en shorts (gancho y cierre), largos (inicio, 3–5
 puntos y cierre) y publicaciones (primera y última imagen). `node engine3d/render_host.js <carpeta>`.
 
 ---

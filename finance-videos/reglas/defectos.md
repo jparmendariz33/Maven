@@ -1157,3 +1157,13 @@ es un texto cuya palabra clave cae al final de la escena y no alcanza a terminar
 
 El límite no era de ajuste sino de herramienta: `guy()` y `actor()` son cápsulas y esferas. Se montó `blender3d/`. Lo que salió
 mal en el camino está en su `LEEME.md` (párpados dentro del ojo, pupila perdida de perfil, piel demasiado naranja).
+
+## Del muñeco al taller, y de la gráfica plana al objeto (1 ene 2027)
+| Lo que se vio | La causa real | La cura |
+|---|---|---|
+| «Los otros videos ya parecen basura comparado con esto» (JP) | los de datos salían de otro motor, con otro lenguaje visual | un solo taller para todo: la gráfica es un objeto de la escena (`datos.py`) |
+| La voz robotizada, o muy rápida, o muy lenta (JP, dos veces) | se generaba plana y luego se estiraba o se apretaba con un programa | voz actuada en una toma; el ritmo viene de la actuación y no se toca |
+| Triángulos negros en las esquinas del listón | dos tramos con la cara exactamente en el mismo plano | un tramo de cada dos va 3 mm más grueso |
+| Monedas acostadas que parecían cápsulas de gelatina | cantos redondeados de más para verse de lado | `moneda_filo` para rollos; `moneda` solo apilada |
+| El nombre de la 4ª fila no se leía | texto negro sobre el zoclo azul | `foro(hz=.42)` cuando hay texto abajo |
+| JP en 3D con sonrisa exagerada se veía viejo | la sonrisa al 100% marca el surco de la foto de piel | sonrisa ≤ .75, piel joven, cara redonda |

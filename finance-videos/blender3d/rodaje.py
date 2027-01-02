@@ -69,7 +69,9 @@ def revisa(E,cam,c,cv,paso=.25):
     for (n,q),v in R.items(): print(f'  ✗ «{n}» {q}: {min(v)}–{max(v)} s')
     print('QC','LIMPIO' if not R else f'{len(R)} problemas',flush=True); return R
 def rueda(escenas,args=None):
-    a=args or sys.argv[1:]; n,W,H,SP,D=a[0],int(a[1]),int(a[2]),int(a[3]),a[4]; r=a[5] if len(a)>5 else ''; t0=time.time(); nuevo(); E=escenas[n](); S=bpy.context.scene
+    a=args or sys.argv[1:]
+    if a==['lista']: print(' '.join(escenas)); return
+    n,W,H,SP,D=a[0],int(a[1]),int(a[2]),int(a[3]),a[4]; r=a[5] if len(a)>5 else ''; t0=time.time(); nuevo(); E=escenas[n](); S=bpy.context.scene
     i0,i1=math.ceil(E['t0']*FPS-.001),math.ceil(E['t1']*FPS-.001); I=list(range(i0,i1))
     if '-' in r: x,y=map(int,r.split('-')); I=[i for i in I if x<=i<y]
     elif r.startswith('s'): I=[round(float(q)*FPS) for q in r[1:].split(',')]      # s8.5,9.2 = segundos

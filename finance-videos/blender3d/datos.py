@@ -138,7 +138,7 @@ class liston:
     def __init__(s,pts,x0,x1,z0,z1,y=0,cols=None,g=.055,fondo_=.16):
         lo,hi=min(pts),max(pts); s.P=[(x0+(x1-x0)*i/(len(pts)-1),z0+(z1-z0)*(p-lo)/(hi-lo)) for i,p in enumerate(pts)]; s.y=y; s.g=g; s.S=[]; s.N=[]; M=[mat('liston%d'%i,(cols[i] if cols else '#4173D1'),.35,coat=.5) for i in range(len(pts)-1)]
         for i,((a,b),(c,d)) in enumerate(zip(s.P,s.P[1:])):
-            L=math.hypot(c-a,d-b); o=caja(0,0,0,1,fondo_,g,M[i],0); o.location=((a+c)/2,y,(b+d)/2); o.rotation_euler=(0,-math.atan2(d-b,c-a),0); s.S.append((o,a,b,c,d,L))
+            L=math.hypot(c-a,d-b); o=caja(0,0,0,1,fondo_+(i%2)*.003,g-(i%2)*.001,M[i],0); o.location=((a+c)/2,y,(b+d)/2); o.rotation_euler=(0,-math.atan2(d-b,c-a),0); s.S.append((o,a,b,c,d,L))
         for i,(a,b) in enumerate(s.P):   # codo redondo en cada punto, y una pata al piso: se lee como maqueta, no como línea flotando
             bpy.ops.mesh.primitive_cylinder_add(radius=g/2+.0015,depth=fondo_+.006,location=(a,y,b),rotation=(math.pi/2,0,0),vertices=40); q=bpy.context.object; q.data.materials.append(M[min(i,len(M)-1)]); bpy.ops.object.shade_smooth_by_angle(); s.N.append((q,a)); s.N.append((caja(a,y,(b-g/2)/2,.012,.05,b-g/2,mat('pata','#DCCF8E',.7),.002),a))
     def pon(s,k):   # k de 0 a n-1, con decimales: el tramo que va a la mitad crece hasta donde va la moneda

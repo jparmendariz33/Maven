@@ -1,7 +1,7 @@
 # «La cuenta de la calle» 1 · El refri que Coca le presta a la tiendita
 
 **Formato:** short 3D realista (`blender3d/`), 9:16, 50–58 s · **Publica:** viernes 8 de enero de 2027, 19:00 CDMX, si JP lo aprueba
-**Estado:** guion, fuentes y cuadro real (`cuadro.jpg`, hecho con `blender3d/escena_calle.py`) listos. Falta el OK de JP. No se ha gastado voz ni render.
+**Estado:** aprobado por JP el 1 ene 2027 ("Adelante" al short, "Vámonos por la voz C"). Voz grabada: 14 créditos. Escenas en `escenas.py`, montaje en `montaje.json`.
 **Empresa:** Arca Continental (BMV: AC). JP no tiene posición declarada. **Por confirmar con JP:** si la agencia Costa Studio
 trabaja o ha trabajado con Coca-Cola, Arca Continental o FEMSA (`plan/clientes-agencia.md` está vacío). Si la respuesta es sí, se declara.
 
@@ -12,17 +12,19 @@ trabaja o ha trabajado con Coca-Cola, Arca Continental o FEMSA (`plan/clientes-a
 - **Lo justo:** comprar uno propio tampoco ahorra la luz. El trato le quita a Doña Lety un gasto de ~26 mil pesos. Por eso es dilema
   y no denuncia.
 
-## Guion (150 palabras, 825 caracteres)
-| # | Quién | Lo que se oye | Lo que se ve | Marcador |
+## Guion final (grabado con la voz C, 1 ene 2027)
+Una sola llamada, con etiquetas de actuación. Los personajes actúan; quien cuenta es el narrador.
+
+| # | Segundos | Lo que se oye | Lo que se ve | En pantalla (objeto 3D) |
 |---|---|---|---|---|
-| 1 | Beto | *(esfuerzo)* «¡Ahí le va, Doña Lety!» | Beto mete el refri de un empujón. Cae y tiembla todo el anaquel | |
-| 2 | Lety | «¡Y no me costó ni un peso! Me lo prestó el refresquero.» | Lety palmea el refri, orgullosa | **Le costó $0** |
-| 3 | Narra | «Comprarlo, no. Pero en diez años, la luz de ese refri suma unos cuarenta y ocho mil pesos. Casi el doble de lo que vale nuevo.» | El cable se enchufa solo; el medidor de la pared empieza a girar. Lety voltea despacio hacia él | **Luz: $48 mil en 10 años** |
-| 4 | Narra | «Se llama comodato: el refri sigue siendo de la embotelladora. La tienda pone el espacio y la luz.» | Detalle: una etiqueta "Prestado" cuelga de la puerta. Beto la acomoda con cariño | |
-| 5 | Narra | «¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental, que embotella Coca-Cola, tiene cuatrocientos ochenta y cinco mil refris prestados en México. Más refris que tiendas a las que visita.» | La cámara sale a la calle y sube: en cada esquina se prende un refri | **485,000 refris · 358,209 puntos de venta** |
-| 6 | Narra | «Y algo que casi nadie le cuenta: en dos mil siete, Coca-Cola se comprometió ante la autoridad de competencia a no exigirle exclusividad a los pequeños comercios.» | Lety mira a Beto. Beto mira al techo | **Compromiso de 2007** |
-| 7 | Narra | «Ahora, si Doña Lety compra el suyo, paga la misma luz… más veintiséis mil pesos del refri.» | Dos refris lado a lado, cada uno con su cuenta | **Prestado $48 mil · Propio $74 mil** |
-| 8 | Lety | «¿Entonces qué hago? ¿Me lo quedo, o junto para el mío?» | Lety, a cámara, con la mano en la puerta | *Contenido educativo. No es asesoría financiera.* |
+| 1 | 0–3.6 | ¡Doña Lety estrena refri! ¡Y no le costó ni un peso! | El refri cae y tiembla el anaquel. Lety lo presume | «¿Gratis?» → **$0** |
+| 2 | 3.6–8.4 | Se lo prestó el refresquero. ¿Regalo? Pues… échale cuentas. | Beto le da palmadas al refri. Lety lo mira de reojo | |
+| 3 | 8.4–14.9 | La luz de ese refri, en 10 años, suma unos 48 mil pesos. ¡Casi el doble de lo que cuesta nuevo! | Se apilan 48 monedas junto a las 26 del refri (1 moneda = $1,000) | **$48 mil** · **$26 mil** |
+| 4 | 14.9–21.1 | Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz. | Etiqueta de cartón en la puerta; el cable se enchufa solo | «Prestado» |
+| 5 | 21.1–33.5 | ¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental, que embotella Coca-Cola, tiene 485 mil refris prestados en México. ¡Más refris que tiendas a las que visita! | Refri con vaho; después, maqueta de México donde van cayendo refritos y tienditas (un objeto = 5,000) | **485 mil refris** · **358 mil tiendas** |
+| 6 | 33.5–42.5 | Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió ante la autoridad de competencia a no exigirles exclusividad a los pequeños comercios. | Lety cuenta el secreto con la mano junto a la boca | «2007» |
+| 7 | 42.5–48.1 | Ahora… si Doña Lety compra el suyo, paga la misma luz, más 26 mil pesos del refri. | Dos refris con sus pilas de monedas | **Prestado $48 mil · Propio $74 mil** |
+| 8 | 48.1–53.5 | ¿Tú qué harías? ¿Te quedas con el prestado… o juntas para el tuyo? | Lety pregunta a cámara con la alcancía en el mostrador | «¿Tú qué harías?» |
 
 ## Tabla de verdad
 | Cifra | Estado | Fuente primaria | Cómo entra |
@@ -33,7 +35,7 @@ trabaja o ha trabajado con Coca-Cola, Arca Continental o FEMSA (`plan/clientes-a
 | La temperatura es "parte vital en la estrategia" | Hecho | Mismo reporte, p. 101 | Sostiene la escena 5 |
 | El comodato es gratuito y se devuelve; los gastos ordinarios de uso son de quien lo recibe | Ley | Código Civil Federal, arts. 2497 y 2508 | Escena 4. Que la luz sea gasto ordinario es interpretación: el contrato puede decir otra cosa |
 | Consumo 3.291 kWh por día | Ficha comercial | Imbera VR17, código 1024175, ficha del distribuidor Equipamiento Élite | Supuesto rotulado |
-| $3.4298 por kWh, sin IVA | Hecho, nov 2026 | DOF, Tarifas Finales del Suministro Básico desde el 1 nov 2026, PDBT, División Golfo Norte | Supuesto rotulado. **Revisar si ya salió la de enero antes del render** |
+| $3.4298 por kWh, sin IVA | Hecho, nov 2026 | DOF, Tarifas Finales del Suministro Básico desde el 1 nov 2026, PDBT, División Golfo Norte | Supuesto rotulado. Revisado el DOF del 23 dic al 1 ene: no aparece la de enero. **Volver a mirar antes del 8** |
 | $48 mil en 10 años | **Cálculo propio** | 3.291 × 365 × 10 × 3.4298 × 1.16 = **$47,791** | Rotulado con su supuesto |
 | El refri nuevo vale ~$26 mil | Precio de tienda, ene 2027 | Mismo modelo: $25,978 (Equipamiento Élite) y $27,079 (Torrey Store), con IVA | "Más veintiséis mil pesos" |
 | Propio: $74 mil | Cálculo propio | 47,791 + 25,978 = **73,769** | Redondeado |

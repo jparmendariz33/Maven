@@ -150,4 +150,14 @@ locución ganan las pausas, y lo que media rápido en pal/min no es lo mismo que
 ## Costo real de la voz (medido el 1 ene 2027)
 Un monólogo de ~300 caracteres costó **14 créditos**, no 28: la herramienta anuncia 28 como máximo por cada 1,000 caracteres.
 Un **diálogo** de 306 caracteres costó **4** (1 por cada 100). Las etiquetas de actuación van en inglés y entre corchetes
-(`[excited]`, `[whispers]`): se actúan, no se leen. La voz definitiva depende de la prueba a ciegas que JP está por contestar.
+(`[excited]`, `[whispers]`): se actúan, no se leen. 
+
+## LA VOZ DEL CANAL: Francisco actuado (JP, 1 ene 2027: "Vámonos por la voz C")
+JP la eligió a ciegas entre tres. Vale para todos los formatos, también largos (Daniel queda retirado).
+- **Una sola llamada** con `script` (no `scriptLines`, no piezas), voz `EK54is7sa3aPFLD9BwCC`, y de 6 a 10 etiquetas de actuación donde cambia el
+  ánimo: `[excited]`, `[curious]`, `[whispers]`, `[sighs]`, `[surprised]`, `[impressed]`. Nunca dos frases seguidas con la misma.
+- **Se escribe para actuarse:** signos de admiración, puntos suspensivos, preguntas cortas. Números con letra en lo que se manda a la voz.
+- **No se acelera ni se estira** (`process_voice.py` no se usa con esta voz). Solo volumen: `loudnorm` a −16. El ritmo lo pone la actuación:
+  el short del refri salió en 51.9 s para 147 palabras (~170 por minuto) con pausas de verdad.
+- El tiempo de cada palabra sale de la transcripción (`build/palabras.json`) y **las escenas se cortan donde cambia la idea**, no al revés.
+- Esto sustituye lo de arriba sobre `--wpm`, `--aire` y las piezas por escena: eso era para la voz plana.
