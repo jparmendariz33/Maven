@@ -10,3 +10,6 @@ se declara la relación en voz y descripción, o se elige otro tema.
 **Confirmado por JP el 11 de diciembre de 2026:** Costa Studio **no tiene ni ha tenido** como cliente a
 ningún banco, ni a Visa, Mastercard o American Express. Se preguntó al preparar el largo del 13 de
 diciembre, que compara tarjetas de crédito mexicanas por nombre. No hubo nada que declarar en pantalla.
+
+**Confirmado por JP el 1 de enero de 2027:** Costa Studio **no trabaja ni ha trabajado** con Coca-Cola, Arca Continental ni
+FEMSA. Se preguntó por el short del refri (8 ene 2027). No hay nada que declarar en pantalla.

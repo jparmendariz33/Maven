@@ -2,8 +2,8 @@
 
 **Formato:** short 3D realista (`blender3d/`), 9:16, 50–58 s · **Publica:** viernes 8 de enero de 2027, 19:00 CDMX, si JP lo aprueba
 **Estado:** aprobado por JP el 1 ene 2027 ("Adelante" al short, "Vámonos por la voz C"). Voz grabada: 14 créditos. Escenas en `escenas.py`, montaje en `montaje.json`.
-**Empresa:** Arca Continental (BMV: AC). JP no tiene posición declarada. **Por confirmar con JP:** si la agencia Costa Studio
-trabaja o ha trabajado con Coca-Cola, Arca Continental o FEMSA (`plan/clientes-agencia.md` está vacío). Si la respuesta es sí, se declara.
+**Empresa:** Arca Continental (BMV: AC). JP no tiene posición declarada. **Confirmado por JP (1 ene 2027):** la agencia
+Costa Studio no trabaja ni ha trabajado con Coca-Cola, Arca Continental ni FEMSA. No hay nada que declarar.
 
 ## El ángulo
 - **Lo que todos creen:** el refri es un regalo.

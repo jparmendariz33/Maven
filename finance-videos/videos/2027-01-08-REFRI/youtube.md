@@ -51,4 +51,4 @@ refrigerador tienda, tiendita, tienda de abarrotes, comodato, refri coca cola, a
 | Apto para niños | No, no es contenido para niños |
 | Comentario fijado | ¿Prestado o propio? Te leo 👇 |
 | Encuesta (publicación aparte) | ¿Refri prestado o propio? · Me quedo el prestado · Junto para el mío · Ninguno, vendo al tiempo |
-| Falta | Que JP confirme si la agencia trabaja o trabajó con Coca-Cola, Arca Continental o FEMSA |
+| Conflicto de interés | Ninguno: JP confirmó el 1 ene 2027 que la agencia no trabaja ni ha trabajado con Coca-Cola, Arca Continental ni FEMSA |
