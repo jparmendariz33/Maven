@@ -7,7 +7,7 @@ todo para que mantengamos este diseño en 3D"*. La versión para él, con antes 
 | Shorts de datos como objetos (10 piezas) | `blender3d/datos.py`, pruebas en `escena_datos.py` | Hecho |
 | Voz C, actuada, una sola toma | `reglas/audio.md` | Hecho |
 | Subtítulos, firma y fuentes | `blender3d/monta.py` | Hecho |
-| Puerta: sin control limpio no hay render | `blender3d/taller.py` | Hecho para texto · falta detectar objetos que se atraviesan |
+| Puerta: sin control limpio no hay render | `blender3d/taller.py` | Hecho para texto y para objetos que atraviesan un letrero · falta personaje contra mueble |
 | Personajes | `blender3d/reparto.py` | Lety y Beto listos · JP en borrador, espera su OK · faltan temas 2, 3 y 4 |
 | Escenarios | `tienda.py`, `calle.py` | Tiendita y calle · faltan sala de tanda, farmacia, tortillería |
 | Publicaciones | `/publicacion` | Falta la primera con escenas 3D |
