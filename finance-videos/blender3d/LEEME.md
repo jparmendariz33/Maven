@@ -41,3 +41,12 @@ cortado se retoma con el mismo comando.
 - Un cuadro de 540×960 tarda de 6 a 8 s; uno de 720×1280, unos 11 s con la máquina libre. Se anima a 12 cuadros por segundo.
 
 Cuerpos, ropa, pelo, texturas y objetos son CC0 (MakeHuman y Poly Haven): uso comercial libre y sin crédito obligatorio.
+
+## La cara: lo que hizo que dejara de parecer muñeca (1 ene 2027)
+- **Córnea aparte** (`cornea()`): una esfera transparente y pulida sobre el ojo. Sin ella, el ojo se ve mate y sin vida.
+- **La chispa de luz la recibe solo la córnea** (`light_linking`). Cuando iluminaba todo, lavaba el iris y la pupila se veía gris.
+- **El globo del ojo va liso:** el iris hundido de MakeHuman se veía de lado como una franja que partía la pupila.
+- **La mirada sube 11°**, porque el hueco del párpado queda más arriba que el centro del ojo.
+- **Sin pestañas de abajo** (`sin_pestana_baja()`): con los ojos abiertos parecían púas.
+- **La edad se hace con relieve** (`arruga` en `piel_mat`): los surcos de la foto de piel se vuelven sombra.
+- Revisa SIEMPRE la cara de cerca (`CARA=1`) en cinco momentos: reposo, parpadeo, sorpresa, de perfil y sonrisa.

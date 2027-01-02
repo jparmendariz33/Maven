@@ -17,7 +17,11 @@ K=completa([(0,{**POSE0,**dict(torso=(0,-4,0),cara=(-3,6,0))}),
 J=json.load(open(os.environ.get('LABIOS','labios.json'))); fps=J['fps']; sin_mallas(L); t1=time.time(); P=[]
 for i in range(len(J['cuadros'])): P.append(resuelve(L,K,i/fps,base))
 sin_mallas(L,False); print('actuación resuelta',round(time.time()-t1,1),'s',len(P),flush=True)
-luces(L,T_['fx'],T_['fy']); luz('AREA',(-.35,-2.3,1.9),7,.22,(1,.97,.92),mira=cabeza_mundo(L)); calidad(S,SP,W_,H_); c=bpy.data.cameras.new('c'); c.lens=56; cam=bpy.data.objects.new('c',c); S.collection.objects.link(cam); S.camera=cam; c.dof.use_dof=True; c.dof.focus_distance=3.9; c.dof.aperture_fstop=2.4
+luces(L,T_['fx'],T_['fy']); luz('AREA',(-.35,-2.3,1.9),7,.22,(1,.97,.92),mira=cabeza_mundo(L)); calidad(S,SP,W_,H_)
+for o_ in bpy.data.objects:
+    if o_.type=='LIGHT': o_.visible_glossy=False
+ch=luz('AREA',(-.65,-2.47,2.30),260,.55,(1,1,1),mira=cabeza_mundo(L)); ch.visible_diffuse=False; cc=bpy.data.collections.new('chispa'); cc.objects.link(L['partes']['cornea']); ch.light_linking.receiver_collection=cc   # solo la córnea recibe esta luz
+c=bpy.data.cameras.new('c'); c.lens=56; cam=bpy.data.objects.new('c',c); S.collection.objects.link(cam); S.camera=cam; c.dof.use_dof=True; c.dof.focus_distance=3.9; c.dof.aperture_fstop=2.4
 PAR=[1.08,2.33,3.92]
 os.makedirs(DEST,exist_ok=True)
 for i in (LISTA or range(max(0,RANGO[0]),min(len(P),RANGO[1]),PASO)):
@@ -29,6 +33,6 @@ for i in (LISTA or range(max(0,RANGO[0]),min(len(P),RANGO[1]),PASO)):
     d=dict(ex); d['mouthSmile']*=1-.55*o; d['mouthUpperUp']=.5*q['jawOpen']+.12*(1-o)*q['vol']; d['mouthLowerDown']=.35*q['jawOpen']; d['eyeBlink']=min(1,par*1.4)
     for k in ('jawOpen','mouthStretch','mouthFunnel','mouthPucker','mouthPress','mouthRollLower'): d[k]=q[k]
     d['browOuterUp']+=.15*q['vol']; cara(L,**d)
-    k=eio(t/4.5); a=Vector((.14,-2.45,1.40))*(1-k)+Vector((.18,-2.02,1.39))*k; m=Vector((.15,.4,1.19))*(1-k)+Vector((.14,.4,1.24))*k; cam.location=a; cam.rotation_euler=(m-a).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=(Vector((0,.3,1.2))-a).length
-    if os.environ.get('CARA'): S.render.use_border=True; S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=(0,.55,.48,.74)
+    k=eio(t/4.5); a=Vector((.06,-2.72,1.40))*(1-k)+Vector((.10,-2.30,1.39))*k; m=Vector((.075,.4,1.17))*(1-k)+Vector((.07,.4,1.21))*k; cam.location=a; cam.rotation_euler=(m-a).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=(Vector((0,.3,1.2))-a).length
+    if os.environ.get('CARA'): S.render.use_border=True; S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=eval(os.environ.get('CAJA','(0,.55,.48,.74)'))
     S.render.filepath=os.path.abspath(f); t2=time.time(); bpy.ops.render.render(write_still=True); print('f',i,round(time.time()-t2,1),flush=True)

@@ -96,8 +96,9 @@ actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. 
 
 | | |
 |---|---|
-| Short: escena mínima | **7 s** → ≥ **22 palabras** (`ritmo_check.py`, 185 wpm, tope 190) |
-| Short: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse sube un escalón el coste de voz) |
+| **«La cuenta de la calle»** | **45–60 s · 130–155 palabras · cambio de plano cada 2–3 s · marcador de dinero siempre visible** |
+| Short 2D: escena mínima | **7 s** → ≥ **22 palabras** (`ritmo_check.py`, 185 wpm, tope 190) |
+| Short 2D: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse sube un escalón el coste de voz) |
 | Largo | 720–850 palabras (6–7 min) · cada `say` ≤ 45 palabras |
 | Historia 3D | 75–90 s |
 | Voz | corta (Francisco `EK54is7sa3aPFLD9BwCC`) · largos (Daniel `onwK4e9ZLuTAKqWW03F9`, ~141 créd.) |

@@ -130,7 +130,7 @@ def centros_ojos(p):
     o=p['partes']['Eyes']; a=np.empty(len(o.data.vertices)*3,'f'); _bloques(o)[0].foreach_get('co',a); a=a.reshape(-1,3); L_=a[a[:,0]>0]; R_=a[a[:,0]<0]
     return L_.mean(0),R_.mean(0),float(np.ptp(L_[:,0])/2)
 # ---------- materiales propios
-def piel_mat(p,tono='#D9A07A',mezcla=.8,sat=1.1,val=1.0,rubor=.5):
+def piel_mat(p,tono='#D9A07A',mezcla=.8,sat=1.1,val=1.0,rubor=.5,arruga=0):
     b=p['cuerpo']; img=None
     def busca_img(nt):
         for n in nt.nodes:
@@ -146,6 +146,8 @@ def piel_mat(p,tono='#D9A07A',mezcla=.8,sat=1.1,val=1.0,rubor=.5):
     B.inputs['Subsurface Weight'].default_value=.22; B.inputs['Subsurface Radius'].default_value=(1,.32,.16); B.inputs['Subsurface Scale'].default_value=.018
     B.inputs['Roughness'].default_value=.46; B.inputs['Specular IOR Level'].default_value=.42
     nz=N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=420; nz.inputs['Detail'].default_value=3; bu=N('ShaderNodeBump'); bu.inputs['Strength'].default_value=.07; bu.inputs['Distance'].default_value=.002; K(nz.outputs[0],bu.inputs['Height']); K(bu.outputs[0],B.inputs['Normal'])
+    if arruga:   # los surcos de la foto de piel (oscuros) se vuelven relieve: la edad se lee en la luz, no solo en el color
+        bw=N('ShaderNodeRGBToBW'); K(t.outputs[0],bw.inputs[0]); b2=N('ShaderNodeBump'); b2.inputs['Strength'].default_value=arruga; b2.inputs['Distance'].default_value=.012; K(bw.outputs[0],b2.inputs['Height']); K(bu.outputs[0],b2.inputs['Normal']); K(b2.outputs[0],B.inputs['Normal'])
     for s in b.material_slots: s.material=m
     return m
 # ---------- PELO DE HEBRAS: peina miles de hebras siguiendo la dirección (UV) del peinado de malla
@@ -277,8 +279,8 @@ def ojos_mat(p,claro='#8A4B22',oscuro='#2A130A',esclera='#F2ECE4'):
         d=N('ShaderNodeVectorMath'); d.operation='DISTANCE'; d.inputs[1].default_value=(*c,0); K(u.outputs[0],d.inputs[0]); ds.append(d)
     mn=N('ShaderNodeMath'); mn.operation='MINIMUM'; K(ds[0].outputs['Value'],mn.inputs[0]); K(ds[1].outputs['Value'],mn.inputs[1])
     nz=N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=60; K(u.outputs[0],nz.inputs[0]); ad=N('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.012; K(nz.outputs[0],ad.inputs[0]); K(mn.outputs[0],ad.inputs[2])
-    r=N('ShaderNodeValToRGB'); K(ad.outputs[0],r.inputs[0]); e=r.color_ramp.elements; e[0].position=.046; e[0].color=(.003,.002,.002,1); e[1].position=.140; e[1].color=(*lin(esclera),1)
-    for pos,c in ((.056,claro),(.088,claro),(.112,oscuro),(.124,'#120806')): x=e.new(pos); x.color=(*lin(c),1)
+    r=N('ShaderNodeValToRGB'); K(ad.outputs[0],r.inputs[0]); e=r.color_ramp.elements; e[0].position=.050; e[0].color=(.003,.002,.002,1); e[1].position=.140; e[1].color=(*lin(esclera),1)
+    for pos,c in ((.058,claro),(.088,claro),(.112,oscuro),(.124,'#120806')): x=e.new(pos); x.color=(*lin(c),1)
     K(r.outputs[0],B.inputs['Base Color']); B.inputs['Roughness'].default_value=.4; B.inputs['Coat Weight'].default_value=1; B.inputs['Coat Roughness'].default_value=.03; B.inputs['Subsurface Weight'].default_value=.08; B.inputs['Subsurface Scale'].default_value=.004
     o.data.materials.clear(); o.data.materials.append(m); co=bpy.data.materials.new('cornea'); co.use_nodes=True; ct=co.node_tree; ct.nodes.clear(); tr=ct.nodes.new('ShaderNodeBsdfTransparent'); ot=ct.nodes.new('ShaderNodeOutputMaterial'); ct.links.new(tr.outputs[0],ot.inputs[0]); o.data.materials.append(co)  # la córnea reflejaba el azul del refri: el brillo lo da el barniz del ojo
     uv=o.data.uv_layers[0].data
@@ -312,12 +314,13 @@ def mandil(p,ropa,zb=.50,zc=.885,zt=1.045,xf=.235,xb=.135):
       [((0,0,zb),Z),((0,0,zc),Z),((0,0,zt),Z)]+[((s*x,0,0),X) for s in (-1,1) for x in (xf,xb,xb-.032)],t)
     recorte(p,ropa,'cinta',lambda c,n:zc-.016<c.z<zc+.016 and abs(c.x)<.3,[((0,0,zc-.016),Z),((0,0,zc+.016),Z)],tela('cinta','#2F5CB4'),sep=.0125)
 # ---------- ACTUACIÓN: poses clave con suavizado + micro movimiento. Se resuelve una vez (rápido, sin mallas) y se guarda.
-def mira_a(p,meta,abre=3.0):
+def mira_a(p,meta,abre=3.0,sube=11.0):
     r=p['rig']; bpy.context.view_layer.update()
     for l,sg in (('L',1),('R',-1)):
         pb=r.pose.bones['eye.'+l]; c=r.matrix_world@pb.head; d=(Vector(meta)-c).normalized(); d=Matrix.Rotation(math.radians(abre*sg),3,'Z')@d
         h=r.pose.bones['head']; fr=(r.matrix_world.to_3x3()@(h.matrix@h.bone.matrix_local.inverted()).to_3x3()@Vector((0,-1,0))).normalized(); a=fr.angle(d); tope=math.radians(20)
         if a>tope: d=(Quaternion(fr.cross(d).normalized(),tope)@fr)   # el ojo humano no gira más que esto sin que gire la cabeza
+        d=Quaternion((1,0,0),-math.radians(sube))@d   # el hueco del párpado queda más arriba que el centro del ojo: sin esto mira al piso
         apunta(r,'eye.'+l,d)
 def pierna_ik(p,l,pie,rod=(0,-1,0)):
     r=p['rig']; bpy.context.view_layer.update(); W=r.matrix_world; P=r.pose.bones; A=W@P['upperleg01.'+l].head; a=(W@P['lowerleg01.'+l].head-A).length; E_=W@P['lowerleg01.'+l].head; b=(W@P['foot.'+l].head-E_).length
@@ -365,7 +368,7 @@ def parpados(p,encoge=.95,aire=.0006):
         for i in ix: o.data.vertices[i].co=Vector(c+(xs[i]-c)*encoge)
         for b in bl:
             for i in ix: b[i].co=Vector(c+(np.array(b[i].co)-c)*encoge)
-    for m,ai in [(p['cuerpo'],aire)]+([(p['partes']['Eyelashes'],aire*3)] if 'Eyelashes' in p['partes'] else []):
+    for m,ai in [(p['cuerpo'],aire)]+([(p['partes']['Eyelashes'],aire*1.2)] if 'Eyelashes' in p['partes'] else []):
         g=m.vertex_groups.new(name='parpado'); est=[(x,x.show_viewport) for x in m.modifiers]
         for x,_ in est: x.show_viewport=False
         bpy.context.view_layer.update(); V=np.array([v.co for v in m.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices])  # la cara real = base + claves de edad y complexión
@@ -376,3 +379,37 @@ def parpados(p,encoge=.95,aire=.0006):
         sub=[i for i,x in enumerate(m.modifiers) if x.type=='SUBSURF']
         if sub: m.modifiers.move(len(m.modifiers)-1,sub[0])
     print('ojos',[(c.round(4).tolist(),round(float(R),4)) for c,R in C],[ (x.type) for x in p['cuerpo'].modifiers],flush=True)
+def cornea(p,brillo=.55):
+    # capa transparente y pulida sobre el ojo: da la chispa de luz. Sin ella el ojo se ve mate, como de muñeco
+    o=p['partes']['Eyes']; c_=o.copy(); c_.data=o.data.copy(); c_.name='cornea'; bpy.context.scene.collection.objects.link(c_)
+    if c_.data.shape_keys: c_.shape_key_clear()
+    X=np.array([v.co for v in c_.data.vertices])
+    for s in (X[:,0]>0,X[:,0]<0):
+        c=(X[s].max(0)+X[s].min(0))/2; R=np.ptp(X[s][:,0])/2*1.006
+        for bl in [o.data.vertices]+([k.data for k in o.data.shape_keys.key_blocks] if o.data.shape_keys else []):   # ojo = esfera lisa: el iris hundido se veía de lado como una franja
+            Y=np.array([bl[int(i)].co for i in np.where(s)[0]]); cy=(Y.max(0)+Y.min(0))/2; r_=np.ptp(Y[:,0])/2
+            for i,y in zip(np.where(s)[0],Y): d=y-cy; bl[int(i)].co=Vector(cy+d/max(1e-9,np.linalg.norm(d))*r_)
+        for i in np.where(s)[0]: d=X[i]-c; c_.data.vertices[i].co=Vector(c+d/max(1e-9,np.linalg.norm(d))*R)
+    m=bpy.data.materials.new('cornea2'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); N=t.nodes.new
+    tr=N('ShaderNodeBsdfTransparent'); gl=N('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.012; fr=N('ShaderNodeFresnel'); fr.inputs[0].default_value=1.38; mx=N('ShaderNodeMixShader'); ot=N('ShaderNodeOutputMaterial')
+    mu=N('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=brillo; t.links.new(fr.outputs[0],mu.inputs[0]); t.links.new(mu.outputs[0],mx.inputs[0]); t.links.new(tr.outputs[0],mx.inputs[1]); t.links.new(gl.outputs[0],mx.inputs[2]); t.links.new(mx.outputs[0],ot.inputs[0])
+    c_.data.materials.clear(); c_.data.materials.append(m)
+    for f in c_.data.polygons: f.material_index=0; f.use_smooth=True
+    c_.visible_shadow=False; p['partes']['cornea']=c_; B=o.data.materials[0].node_tree.nodes['Principled BSDF']; B.inputs['Coat Weight'].default_value=0; B.inputs['Roughness'].default_value=.6; B.inputs['Specular IOR Level'].default_value=0   # el brillo lo pone solo la córnea
+def sin_pestana_baja(p):
+    import bmesh; o=p['partes'].get('Eyelashes')
+    if not o: return
+    bm=bmesh.new(); bm.from_mesh(o.data); l,r,q=centros_ojos(p); z=(l[2]+r[2])/2
+    isl=[]; vis=set()   # cada pestaña es una isla: se quita la que cuelga del párpado de abajo
+    for v in bm.verts:
+        if v in vis: continue
+        pila=[v]; g_=[]
+        while pila:
+            a=pila.pop()
+            if a in vis: continue
+            vis.add(a); g_.append(a); pila+=[e.other_vert(a) for e in a.link_edges]
+        isl.append(g_)
+    k=o.data.shape_keys.reference_key.data if o.data.shape_keys else None
+    med=[sum((k[v.index].co.z if k else v.co.z) for v in g_)/len(g_) for g_ in isl]; pass
+    fuera=[v for g_,m in zip(isl,med) if m<z for v in g_]
+    bmesh.ops.delete(bm,geom=fuera,context='VERTS'); bm.to_mesh(o.data); bm.free()
