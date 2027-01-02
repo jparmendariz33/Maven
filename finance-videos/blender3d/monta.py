@@ -5,9 +5,10 @@ Lee de la carpeta del video: montaje.json (texto, fuentes, sfx, dur), build/pala
 --hoja: en vez del MP4, una hoja con 24 cuadros ya montados (build/hoja.jpg). Es lo que se revisa antes de entregar.
 Las franjas que usa aquí el texto son las mismas de ZONAS en rodaje.py: si cambias una, cambia la otra."""
 import json,sys,os,re,subprocess,unicodedata,difflib
+import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 V,D,SAL=sys.argv[1:4]; HOJA='--hoja' in sys.argv; B=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets')+'/'
-M=json.load(open(V+'/montaje.json')); W=json.load(open(V+'/build/palabras.json')); FPS,IN=24,12; CREMA,AZUL,NEGRO=(246,240,214),'#1F48A0','#0A0A0A'
+M=json.load(open(V+'/montaje.json')); W=json.load(open(V+'/build/palabras.json')); FPS=IN=30; CREMA,AZUL,NEGRO=(246,240,214),'#1F48A0','#0A0A0A'
 F=lambda n,s: ImageFont.truetype(B+'fonts/'+n+'.ttf',s); nz=lambda s: ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if c.isalnum())
 # ---- el texto que se lee es el del guion; el tiempo, el de la voz
 T=M['texto'].split(); w=[]
@@ -27,9 +28,20 @@ for i,x in enumerate(T):
     g.append(i)
     if re.search(r'[.!?…:,]$',x) and (len(g)>1 or re.search(r'[.!?…]$',x)): G.append(g); g=[]
 if g: G.append(g)
-FS,FF,FL=F('SpaceGrotesk-700',58),F('SpaceGrotesk-500',27) if os.path.exists(B+'fonts/SpaceGrotesk-500.ttf') else F('SpaceGrotesk-700',27),F('Unbounded-800',26); h=86; lg=Image.open(B+'brand/costa_logo.png').convert('RGBA'); lg=lg.resize((int(lg.width*h/lg.height),h),Image.LANCZOS)
+FS,FF=F('SpaceGrotesk-700',58),F('SpaceGrotesk-500',27); CM,MA=(246,240,214),(16,24,48)
+def _firma(tinta,halo):
+    # la firma va directo sobre la imagen, sin tarjeta (JP, 2 ene 2027); un halo suave la separa de lo que tenga detrás
+    o=Image.new('RGBA',(1080,220),(0,0,0,0)); d=ImageDraw.Draw(o); d.text((56,128),'Costa Studio Finance',font=F('Unbounded-600',30),fill=tinta+(255,),anchor='ls'); d.text((56,164),'by JP Armendáriz',font=F('SpaceGrotesk-500',25),fill=tinta+(255,),anchor='ls')
+    h=Image.new('RGBA',o.size,halo+(0,)); h.putalpha(o.split()[3].filter(ImageFilter.GaussianBlur(7)).point(lambda p:min(255,int(p*.9)))); return Image.alpha_composite(h,o)
+FIRMA={'clara':_firma(CM,(18,26,56)),'oscura':_firma(MA,CM)}; LUZ={}
+def tinta(t):
+    # la tinta se decide una vez por escena: clara si la zona de la firma es, en promedio, más oscura que el papel; nunca parpadea a media escena
+    c=next((k for k,(a,b) in enumerate(M['cortes']) if a<=t<b),0)
+    if c not in LUZ:
+        a,b=M['cortes'][c]; v=[np.asarray(base(int((a+(b-a)*q)*IN))[1].crop((56,96,470,172)).convert('L')).mean() for q in (.08,.3,.5,.7,.92)]; LUZ[c]='clara' if np.mean(v)<150 else 'oscura'; print('firma',c,LUZ[c],[round(x) for x in v])
+    return FIRMA[LUZ[c]]
 def capa(t):
-    o=Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(o); wl=lg.width+18+d.textlength('FINANCE',font=FL); d.rounded_rectangle((44,118,44+wl+40,118+h+28),28,fill=CREMA+(255,)); o.paste(lg,(64,132),lg); d.text((64+lg.width+18,132+h/2),'FINANCE',font=FL,fill=NEGRO,anchor='lm')
+    o=Image.new('RGBA',(1080,1920),(0,0,0,0)); o.paste(tinta(t),(0,0)); d=ImageDraw.Draw(o)
     for a,b,s in M.get('fuentes',[]):
         if a<=t<b:
             L=s.split('\n'); tw=max(d.textlength(x,font=FF) for x in L); hh=34*len(L)+16; y=1584-hh-4; d.rounded_rectangle((540-tw/2-24,y,540+tw/2+24,y+hh),20,fill=CREMA+(232,))
@@ -53,9 +65,8 @@ if HOJA:
     H.save(SAL,quality=90); sys.exit()
 falta=[i for i in range(int(M['dur']*IN)) if not os.path.exists(f'{D}/f_{i:04d}.png')]
 if falta: sys.exit(f'faltan {len(falta)} cuadros: {falta[:12]}…')
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-framerate',str(FPS),'-i','-','-i',V+'/audio/mix.wav','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(M['dur']),SAL],stdin=subprocess.PIPE); u=None
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-framerate',str(FPS),'-i','-','-i',V+'/audio/mix.wav','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(M['dur']),SAL],stdin=subprocess.PIPE)
 for k in range(N):
-    t=k/FPS
-    if k//2!=u: u=k//2; im=base(u)[1].convert('RGBA')
+    t=k/FPS; im=base(k)[1].convert('RGBA')
     p.stdin.write(Image.alpha_composite(im,capa(t)).convert('RGB').tobytes())
 p.stdin.close(); sys.exit(p.wait())

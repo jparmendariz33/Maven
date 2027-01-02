@@ -154,10 +154,23 @@ Un **diálogo** de 306 caracteres costó **4** (1 por cada 100). Las etiquetas d
 
 ## LA VOZ DEL CANAL: Francisco actuado (JP, 1 ene 2027: "Vámonos por la voz C")
 JP la eligió a ciegas entre tres. Vale para todos los formatos, también largos (Daniel queda retirado).
-- **Una sola llamada** con `script` (no `scriptLines`, no piezas), voz `EK54is7sa3aPFLD9BwCC`, y de 6 a 10 etiquetas de actuación donde cambia el
-  ánimo: `[excited]`, `[curious]`, `[whispers]`, `[sighs]`, `[surprised]`, `[impressed]`. Nunca dos frases seguidas con la misma.
-- **Se escribe para actuarse:** signos de admiración, puntos suspensivos, preguntas cortas. Números con letra en lo que se manda a la voz.
+- **Una sola llamada** con `script` (no `scriptLines`, no piezas), voz `EK54is7sa3aPFLD9BwCC`.
+- **UN TONO POR MUNDO** *(JP, 2 ene 2027: "siempre que haya un cambio de mundo, ahí puedes cambiar de tono; si no, hay que mantener uno")*. El ánimo del gancho se
+  sostiene en todo el gancho: la misma etiqueta (`[cheerful]`) se repite al inicio de cada frase suya, porque sola se apaga a las dos frases. Del cuerpo en
+  adelante, sin etiquetas o una suave (`[curious]`) donde cambia el mundo. Nada de `[whispers]`, `[excited]` ni signos de admiración sueltos a media idea.
+- **Las preguntas de una palabra se caen de tono** («¿Regalo?» bajó 11 semitonos): se escriben completas («¿Entonces fue un regalo?»).
+- **Puerta:** `.venv/bin/python blender3d/voz.py <mp3> <carpeta> "palabras guía" --mundos 0,4,6…` mide cada frase, hace `voice.wav` y `palabras.json`. Si no dice
+  TONO PAREJO, se reescribe la frase que falla y se pide otra toma (14 créditos; el refri salió en tres).
+- **Se escribe para actuarse:** puntos suspensivos, comas, preguntas completas. Números con letra en lo que se manda a la voz.
 - **No se acelera ni se estira** (`process_voice.py` no se usa con esta voz). Solo volumen: `loudnorm` a −16. El ritmo lo pone la actuación:
   el short del refri salió en 51.9 s para 147 palabras (~170 por minuto) con pausas de verdad.
 - El tiempo de cada palabra sale de la transcripción (`build/palabras.json`) y **las escenas se cortan donde cambia la idea**, no al revés.
 - Esto sustituye lo de arriba sobre `--wpm`, `--aire` y las piezas por escena: eso era para la voz plana.
+
+## LA CANCIÓN DE CADA VIDEO (JP, 2 ene 2027)
+*"La música de fondo no me encanta, eso era para los videos pasados… crear una canción diferente según el video, y que haga sentido."*
+- **Una canción original por video**, instrumental, que suene al lugar donde pasa la historia (la tiendita: cumbia de barrio). Va en `audio/musica.mp3`.
+- Se hace con `vidiq_audio_generate` (`lyria_3_pro`, instrumental): **25 créditos**. Como pasa de 20, el costo va en el mensaje del lunes y se aprueba junto con el guion.
+- Se mezcla con `.venv/bin/python blender3d/sonido.py videos/<id>`: 10–18% de la voz mientras habla y más arriba en las pausas.
+- **Canciones famosas, no desde aquí:** la biblioteca con licencia de Shorts solo se puede poner a mano en la app de YouTube. Un video que se sube ya con la
+  canción pegada puede recibir un reclamo de derechos, y la ganancia se va al dueño o lo bloquean.

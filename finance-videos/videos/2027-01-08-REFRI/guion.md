@@ -13,25 +13,27 @@ Costa Studio no trabaja ni ha trabajado con Coca-Cola, Arca Continental ni FEMSA
 - **Lo justo:** comprar uno propio tampoco ahorra la luz. El trato le quita a Doña Lety un gasto de ~26 mil pesos. Por eso es dilema
   y no denuncia.
 
-## Guion final (grabado con la voz C, 1 ene 2027)
-Una sola llamada, con etiquetas de actuación. Los personajes actúan; quien cuenta es el narrador.
+## Guion final (versión 2, grabada el 2 ene 2027 con las correcciones de JP)
+Una sola llamada, un solo tono por mundo (el salto más grande es de 5 semitonos; en la versión 1 era de 11). Quien cuenta es el narrador.
 
 | # | Segundos | Lo que se oye | Lo que se ve | En pantalla (objeto 3D) |
 |---|---|---|---|---|
-| 1 | 0–3.6 | ¡Doña Lety estrena refri! ¡Y no le costó ni un peso! | El refri cae y tiembla el anaquel. Lety lo presume | «¿Gratis?» → **$0** |
-| 2 | 3.6–8.4 | Se lo prestó el refresquero. ¿Regalo? Pues… échale cuentas. | Beto le da palmadas al refri. Lety lo mira de reojo | |
-| 3 | 8.4–14.9 | La luz de ese refri, en 10 años, suma unos 48 mil pesos. ¡Casi el doble de lo que cuesta nuevo! | Se apilan 48 monedas junto a las 26 del refri (1 moneda = $1,000) | **$48 mil** · **$26 mil** |
-| 4 | 14.9–21.1 | Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz. | Etiqueta de cartón en la puerta; el cable se enchufa solo | «Prestado» |
-| 5 | 21.1–33.5 | ¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental, que embotella Coca-Cola, tiene 485 mil refris prestados en México. ¡Más refris que tiendas a las que visita! | Refri con vaho; después, maqueta de México donde van cayendo refritos y tienditas (un objeto = 5,000) | **485 mil refris** · **358 mil tiendas** |
-| 6 | 33.5–42.5 | Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió ante la autoridad de competencia a no exigirles exclusividad a los pequeños comercios. | Lety cuenta el secreto con la mano junto a la boca | «2007» |
-| 7 | 42.5–48.1 | Ahora… si Doña Lety compra el suyo, paga la misma luz, más 26 mil pesos del refri. | Dos refris con sus pilas de monedas | **Prestado $48 mil · Propio $74 mil** |
-| 8 | 48.1–53.5 | ¿Tú qué harías? ¿Te quedas con el prestado… o juntas para el tuyo? | Lety pregunta a cámara con la alcancía en el mostrador | «¿Tú qué harías?» |
+| 1 | 0–3.9 | Doña Lety estrena refri… y no le costó ni un peso. | El refri cae y tiembla el anaquel. Lety lo presume | «¿Gratis?» → **$0** |
+| 2 | 3.9–9.0 | Se lo prestó el refresquero. ¿Entonces fue un regalo? Pues, échale cuentas. | Beto saluda con el diablito. Lety lo mira de reojo | |
+| 3 | 9.0–15.5 | La luz de ese refri, en 10 años, suma unos 48 mil pesos. Casi el doble de lo que cuesta nuevo. | Se apilan 48 monedas junto a las 26 del refri (1 moneda = $1,000) | **$48 mil** · **$26 mil** |
+| 4 | 15.5–22.0 | Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz. | Etiqueta de cartón en la puerta; el cable se enchufa solo | «Prestado» |
+| 5 | 22.0–35.1 | ¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental embotella Coca-Cola en el norte y occidente de México. Ahí tiene 485 mil refris prestados. Más refris que tiendas a las que visita. | Botella con escarcha; después, el mapa: refris rojos de Arca en sus 14 estados y verdes de las demás en los otros 18 | **485 mil** · «Otras embotelladoras» · **358 mil** |
+| 6 | 35.1–44.1 | Y esto casi nadie se lo cuenta. En 2007, Coca-Cola se comprometió ante la autoridad de competencia a no exigirles exclusividad a los pequeños comercios. | Lety cuenta el secreto con la mano junto a la boca | «2007» |
+| 7 | 44.1–49.5 | Ahora, si Doña Lety compra el suyo, paga la misma luz, más 26 mil pesos del refri. | Dos refris con sus pilas de monedas | **Prestado $48 mil · Propio $74 mil** |
+| 8 | 49.5–55.2 | Tú, en su lugar, ¿te quedas con el prestado… o juntas para el tuyo? | Lety pregunta a cámara con la alcancía en el banco | «¿Tú qué harías?» |
 
 ## Tabla de verdad
 | Cifra | Estado | Fuente primaria | Cómo entra |
 |---|---|---|---|
 | 485 mil refrigeradores en comodato en México | Hecho, al 31 dic 2025 | Arca Continental, Reporte Anual BMV 2025, p. 99 | "Tiene 485 mil refris prestados en México" |
 | Más de 358,209 puntos de venta visitados | Hecho, misma fecha | Mismo reporte, p. 99 | "Más refris que tiendas a las que visita" (1.35 por punto de venta) |
+| Opera en el norte y occidente (14 estados) | Hecho | Mismo reporte, p. 66, y arcacontal.com/es/acerca-de-nosotros/bebidas: "operando en el norte y occidente de México" | Voz y mapa |
+| En el resto del país ponen refris otras embotelladoras | Hecho, sin cifra para México | Coca-Cola FEMSA, 20-F 2025: "placing coolers with retailers"; Bepensa, citada ahí como embotelladora del sureste | Refris verdes, rotulados «sin escala» |
 | Los refris se colocan en comodato | Hecho | Mismo reporte, p. 101 | Escena 4 |
 | La temperatura es "parte vital en la estrategia" | Hecho | Mismo reporte, p. 101 | Sostiene la escena 5 |
 | El comodato es gratuito y se devuelve; los gastos ordinarios de uso son de quien lo recibe | Ley | Código Civil Federal, arts. 2497 y 2508 | Escena 4. Que la luz sea gasto ordinario es interpretación: el contrato puede decir otra cosa |

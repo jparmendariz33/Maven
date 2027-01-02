@@ -1,4 +1,4 @@
-# «El refri que Coca le presta a la tiendita». Ocho escenas; los tiempos salen de build/palabras.json (voz C).
+# «El refri que Coca le presta a la tiendita». Nueve escenas, escritas con los tiempos de la primera voz; tiempo.json las lleva a la definitiva.
 import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','blender3d'))
 from rodaje import *; from calle import *
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; ROJO='#C4232B'; AZUL='#2F5CB4'
@@ -121,21 +121,26 @@ def e5a():
     return dict(t0=21.08,t1=24.28,cuadro=cuadro,f=2.0,brillo=True,cam=[(21.08,(.26,-1.15,1.25),(.03,0,1.19),50,1.15),(22.6,(.06,-.92,1.19),(0,-.1,1.16),56,.80),(24.2,(-.05,-.80,1.17),(0,-.1,1.155),58,.64)])
 
 # ---------- 5b · 24.28–33.46 · «Arca Continental… 485 mil refris prestados en México. ¡Más refris que tiendas a las que visita!»
-# 1 refrito = 5,000 refris (97) · 1 tiendita = 5,000 puntos de venta (72). Solo en los 14 estados donde opera.
+# Rojo: 1 refrito = 5,000 refris de Arca (97) y 1 tiendita = 5,000 puntos de venta (72), solo en los 14 estados donde opera.
+# Verde: otras embotelladoras en los otros 18, sin escala (no hay cifra verificada). JP vio vacío el centro y el sur: el país se llena, pero sin atribuirle a Arca lo que no es suyo.
 def e5b():
-    fondo('#BFD3EE',.55); E=.1; M=json.load(open(AQUI+'../../blender3d/mexico.json')); Q=json.load(open(AQUI+'puntos-mapa.json'))
+    fondo('#BFD3EE',.55); E=.1; M=json.load(open(AQUI+'../../blender3d/mexico.json')); Q=json.load(open(AQUI+'puntos-mapa.json')); O=json.load(open(AQUI+'puntos-resto.json')); O.sort(key=lambda q:-q[1]+q[0]*.35)
     mar=mat('mar','#4173D1',.28,coat=.6); tierra=mat('tierra','#E9DDA6',.85); base=mat('basem','#CDB878',.8)
     caja(0,20,-.06,90,60,.1,mar,0); lamina([[(x*E,y*E) for x,y in p] for p in M],tierra,.07,'mexico',canto=.012).location.z=.03; lamina([[(x*E,y*E) for x,y in p] for p in M],base,.03,'playa',canto=.03).location.z=-.01
-    top=.077; mr,mt=mini_refri(),mini_tienda(); rs=np.random.RandomState(5); ix=list(range(169)); rs.shuffle(ix); RI,TI=sorted(ix[:97],key=lambda i:Q[i][0]),sorted(ix[97:],key=lambda i:Q[i][0])
-    fr=[(pon(mr,(Q[i][0]*E,Q[i][1]*E,top),rs.uniform(-.2,.2),1),25.9+2.9*k/96) for k,i in enumerate(RI)]; ti=[(pon(mt,(Q[i][0]*E,Q[i][1]*E,top),rs.uniform(-.15,.15)),31.0+1.3*k/71) for k,i in enumerate(TI)]
+    top=.077; mr,mt,mv=mini_refri(),mini_tienda(),mini_refri('#5F7A3A'); rs=np.random.RandomState(5); ix=list(range(169)); rs.shuffle(ix); RI,TI=sorted(ix[:97],key=lambda i:Q[i][0]),sorted(ix[97:],key=lambda i:Q[i][0])
+    fr=[(pon(mr,(Q[i][0]*E,Q[i][1]*E,top),rs.uniform(-.2,.2),1),26.15+1.9*k/96) for k,i in enumerate(RI)]; ti=[(pon(mt,(Q[i][0]*E,Q[i][1]*E,top),rs.uniform(-.15,.15)),31.6+1.2*k/71) for k,i in enumerate(TI)]
+    ot=[(pon(mv,(x*E,y*E,top),rs.uniform(-.2,.2),1),27.35+1.25*k/len(O)) for k,(x,y) in enumerate(O)]
     # los carteles van de pie detrás del mapa, sobre el mar: nunca encima de él
-    c1=cartel('485 mil',(-.05,1.75,.50),'Refris prestados en México',tam=.36,tsub=.38); c2=cartel('358 mil',(-.05,1.75,.50),'Tiendas que visita',tam=.36,tsub=.38,tinta='#8E2A1C')
+    c1=cartel('485 mil',(-.05,1.75,.50),'Prestados por Arca Continental',tam=.36,tsub=.38); c2=cartel('358 mil',(-.05,1.75,.50),'Tiendas que visita',tam=.36,tsub=.38,tinta='#8E2A1C')
+    c3=cartel('Otras embotelladoras',(-.74,-.95,.16),tam=.115,tinta='#46602A',aire=.05); c3.rotation_euler=(-.62,0,0)
     s=bpy.data.lights.new('s','SUN'); s.energy=3.6; s.angle=math.radians(3); s.color=(1,.90,.76); o=bpy.data.objects.new('s',s); o.rotation_euler=(math.radians(38),math.radians(-26),0); bpy.context.scene.collection.objects.link(o)
     def cuadro(t):
-        for q,a in fr: k=sale(t,a,.42,.5); b=.030*max(0,math.sin((t-31.0)*9+q.location.x*4))*(1 if 30.9<t<32.4 else 0); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0; q.location.z=top+b
+        for q,a in fr: k=sale(t,a,.42,.5); b=.030*max(0,math.sin((t-31.6)*9+q.location.x*4))*(1 if 31.5<t<33.0 else 0); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0; q.location.z=top+b
         for q,a in ti: k=sale(t,a,.4,.4); q.scale=(.86*k+1e-4,)*3; q.hide_render=k<=0
-        k=sale(t,27.1); c1.scale=(k+1e-4,)*3; c1.location.z=.50+.80*eio(rampa(t,30.9,31.5)); k2=sale(t,31.6); c2.scale=(k2+1e-4,)*3; c2.hide_render=k2<=0
-    return dict(t0=24.28,t1=33.46,cuadro=cuadro,f=5.6,brillo=True,cam=[(24.28,(-1.30,-1.30,1.15),(-.80,.50,.05),42,2.1),(27.0,(-.10,-4.05,5.1),(.05,.22,.12),42,6.6),(30.8,(.05,-4.15,5.2),(.05,.26,.15),42,6.7),(33.4,(.10,-4.25,5.3),(.05,.40,.25),42,6.9)])
+        for q,a in ot: k=sale(t,a,.42,.5); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0
+        k=sale(t,27.9); c3.scale=(k+1e-4,)*3; c3.hide_render=k<=0
+        k=sale(t,28.5); c1.scale=(k+1e-4,)*3; c1.location.z=.50+.80*eio(rampa(t,31.4,32.0)); k2=sale(t,32.2); c2.scale=(k2+1e-4,)*3; c2.hide_render=k2<=0
+    return dict(t0=24.28,t1=33.46,cuadro=cuadro,f=5.6,brillo=True,cam=[(24.28,(-1.30,-1.30,1.15),(-.80,.50,.05),42,2.1),(26.5,(-.10,-4.05,5.1),(.05,.22,.12),42,6.6),(31.3,(.05,-4.15,5.2),(.05,.26,.15),42,6.7),(33.4,(.10,-4.25,5.3),(.05,.40,.25),42,6.9)])
 
 # ---------- 6 · 33.46–42.54 · «Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió… a no exigirles exclusividad a los pequeños comercios.»
 def e6():

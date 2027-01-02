@@ -56,6 +56,8 @@ quede bajo la firma, la fuente o los subtítulos (también mientras el letrero c
 | `taller.py` | El comando único: prueba, control, render, hoja y montaje |
 | `rodaje.py` | Actores con poses clave, cámara, el control `revisa()` y las zonas reservadas (`ZONAS`) |
 | `datos.py` | Los datos como objetos (tabla de arriba) |
+| `voz.py` | La puerta de la voz: tono de cada frase, `voice.wav` y `palabras.json` |
+| `sonido.py` | Voz + efectos + la canción de ese video |
 | `monta.py` | Firma, subtítulos con la voz, fuente de cada cifra y audio → MP4 |
 | `gente.py` | La fábrica: persona, piel, pelo, ojos, párpados, ropa, gestos, poses por dirección del mundo, actuación con poses clave |
 | `reparto.py` | Los personajes con nombre. Hoy: **Doña Lety**, 60 y tantos, dueña de la tiendita; **Beto**, el refresquero; y **JP** (`jp()`, prototipo: no sale hasta que él lo apruebe) |
@@ -71,7 +73,8 @@ quede bajo la firma, la fuente o los subtítulos (también mientras el letrero c
 - **Las posiciones se piden por dirección del mundo** (`mano(p,'L',(x,y,z))`), nunca por ángulos locales del hueso.
 - La cara de MakeHuman es la base MÁS las claves de edad y complexión: para medirla se usa la malla evaluada.
 - La utilería va sin marcas. Un letrero que la cámara corta se quita o se encuadra completo.
-- Un cuadro de 540×960 tarda de 6 a 8 s; uno de 720×1280, unos 11 s con la máquina libre. Se anima a 12 cuadros por segundo.
+- Un cuadro de 540×960 tarda de 6 a 8 s; uno de 720×1280, de 10 a 28 s según la escena. **Se anima a 30 cuadros por segundo** (JP vio trabado el de 12): un short de 55 s son ~1,650 cuadros y unas 4.5 horas. Se deja corriendo de noche.
+- **Si cambia la voz, no se tocan las escenas:** `tiempo.json` lleva cada segundo del video al segundo en que se escribió la escena.
 
 Cuerpos, ropa, pelo, texturas y objetos son CC0 (MakeHuman y Poly Haven): uso comercial libre y sin crédito obligatorio.
 

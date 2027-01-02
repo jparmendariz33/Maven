@@ -107,7 +107,10 @@ actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. 
 | Short 2D: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse sube un escalón el coste de voz) |
 | Largo | 720–850 palabras (6–7 min) · cada `say` ≤ 45 palabras |
 | Historia 3D | 75–90 s |
-| **Voz** | **Francisco ACTUADO** (`EK54is7sa3aPFLD9BwCC`) en todos los formatos, una sola llamada con etiquetas. La eligió JP a ciegas el 1 ene 2027. Ver `reglas/audio.md` |
+| **Voz** | **Francisco ACTUADO** (`EK54is7sa3aPFLD9BwCC`) en todos los formatos, una sola llamada. **Un tono por mundo: no cambia a media idea** (`blender3d/voz.py` lo mide; sin TONO PAREJO no se usa). La eligió JP a ciegas el 1 ene 2027. Ver `reglas/audio.md` |
+| **Música** | **Una canción original por video**, según dónde pasa la historia (JP, 2 ene 2027). 25 créditos: se aprueba el lunes con el guion. `blender3d/sonido.py` |
+| **Fluidez** | **30 cuadros de verdad por segundo.** Nunca 12 repetidos |
+| **Firma** | Sin tarjeta ni fondo: «Costa Studio Finance / by JP Armendáriz» sobre la imagen. La pone `monta.py` |
 | Coste voz | Una voz: **14 créditos por cada 1,000 caracteres** (medido el 1 ene 2027; la herramienta anuncia 28 como máximo) · **diálogo: 1 por cada 100 caracteres** |
 | vidIQ | `score_title` y `keyword_research`: 5 créditos cada llamada |
 | Efectos de sonido | máximo 6–8 por pieza, ninguno repetido seguido |

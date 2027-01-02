@@ -13,7 +13,7 @@ El refri de la tiendita no es un regalo #finanzas #tiendita
 ```
 A Doña Lety le prestaron un refri y no pagó ni un peso por él. Pero la luz la pone ella: en 10 años suma unos 48 mil pesos, casi el doble de lo que cuesta el refri nuevo.
 
-Ese trato se llama comodato. El refri sigue siendo de la embotelladora, que gana algo muy simple: que el refresco se venda frío. Arca Continental, que embotella Coca-Cola, tiene 485 mil refris prestados en México, más que los 358 mil puntos de venta que visita.
+Ese trato se llama comodato. El refri sigue siendo de la embotelladora, que gana algo muy simple: que el refresco se venda frío. Arca Continental, que embotella Coca-Cola en el norte y occidente de México, tiene ahí 485 mil refris prestados, más que los 358 mil puntos de venta que visita. En el resto del país los ponen otras embotelladoras.
 
 ¿Y si compra el suyo? Paga la misma luz más unos 26 mil pesos del refri: cerca de 74 mil en 10 años.
 

@@ -1,13 +1,117 @@
 {
- "dur": 53.5,
- "texto": "¡Doña Lety estrena refri! ¡Y no le costó ni un peso! Se lo prestó el refresquero. ¿Regalo? Pues… échale cuentas. La luz de ese refri, en 10 años, suma unos 48 mil pesos. ¡Casi el doble de lo que cuesta nuevo! Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz. ¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental, que embotella Coca-Cola, tiene 485 mil refris prestados en México. ¡Más refris que tiendas a las que visita! Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió ante la autoridad de competencia a no exigirles exclusividad a los pequeños comercios. Ahora… si Doña Lety compra el suyo, paga la misma luz, más 26 mil pesos del refri. ¿Tú qué harías? ¿Te quedas con el prestado… o juntas para el tuyo?",
+ "dur": 55.2,
+ "texto": "Doña Lety estrena refri… y no le costó ni un peso. Se lo prestó el refresquero. ¿Entonces fue un regalo? Pues, échale cuentas. La luz de ese refri, en 10 años, suma unos 48 mil pesos. Casi el doble de lo que cuesta nuevo. Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz. ¿Y qué gana la embotelladora? Que el refresco se venda frío. Arca Continental embotella Coca-Cola en el norte y occidente de México. Ahí tiene 485 mil refris prestados. Más refris que tiendas a las que visita. Y esto casi nadie se lo cuenta. En 2007, Coca-Cola se comprometió ante la autoridad de competencia a no exigirles exclusividad a los pequeños comercios. Ahora, si Doña Lety compra el suyo, paga la misma luz, más 26 mil pesos del refri. Tú, en su lugar, ¿te quedas con el prestado… o juntas para el tuyo?",
  "fuentes": [
-  [9.1, 14.8, "Supone 3.3 kWh al día y la tarifa de negocio de CFE en el\nnoreste (nov 2026), con IVA y sin cambios de precio"],
-  [15.4, 21.0, "Código Civil Federal, arts. 2497 y 2508"],
-  [27.1, 33.4, "Arca Continental, Reporte Anual 2025 · Un objeto = 5,000"],
-  [35.8, 42.5, "Comisión Federal de Competencia, comunicado 07-2007"],
-  [43.5, 48.0, "A 10 años, con el mismo supuesto de luz\nRefri: precio de tienda, enero de 2027"],
-  [49.2, 53.5, "Contenido educativo. No es asesoría financiera."]
+  [
+   9.69,
+   15.42,
+   "Supone 3.3 kWh al día y la tarifa de negocio de CFE en el\nnoreste (nov 2026), con IVA y sin cambios de precio"
+  ],
+  [
+   16.07,
+   21.95,
+   "Código Civil Federal, arts. 2497 y 2508"
+  ],
+  [
+   27.7,
+   34.95,
+   "Rojo: Arca Continental, Reporte Anual 2025 · Un refri = 5,000\nVerde: otras embotelladoras, sin escala"
+  ],
+  [
+   37.43,
+   44.07,
+   "Comisión Federal de Competencia, comunicado 07-2007"
+  ],
+  [
+   44.9,
+   49.43,
+   "A 10 años, con el mismo supuesto de luz\nRefri: precio de tienda, enero de 2027"
+  ],
+  [
+   51.05,
+   55.2,
+   "Contenido educativo. No es asesoría financiera."
+  ]
  ],
- "sfx": [[0.30,"door",1.0],[9.2,"coins",0.7],[20.56,"shine",0.45],[26.0,"ticks",0.6,2.6],[31.6,"pop",0.7],[35.8,"vote",0.8],[45.9,"coins",0.6],[51.45,"pop",0.8]]
+ "sfx": [
+  [
+   0.3,
+   "door",
+   1.0
+  ],
+  [
+   9.79,
+   "coins",
+   0.7
+  ],
+  [
+   21.43,
+   "shine",
+   0.45
+  ],
+  [
+   27.76,
+   "ticks",
+   0.6,
+   2.0
+  ],
+  [
+   33.64,
+   "pop",
+   0.7
+  ],
+  [
+   37.43,
+   "vote",
+   0.8
+  ],
+  [
+   47.4,
+   "coins",
+   0.6
+  ],
+  [
+   53.22,
+   "pop",
+   0.8
+  ]
+ ],
+ "cortes": [
+  [
+   0.0,
+   3.9
+  ],
+  [
+   3.9,
+   9.04
+  ],
+  [
+   9.04,
+   15.48
+  ],
+  [
+   15.48,
+   22.04
+  ],
+  [
+   22.04,
+   25.7
+  ],
+  [
+   25.7,
+   35.1
+  ],
+  [
+   35.1,
+   44.12
+  ],
+  [
+   44.12,
+   49.52
+  ],
+  [
+   49.52,
+   55.2
+  ]
+ ]
 }

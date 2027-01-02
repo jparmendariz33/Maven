@@ -1,8 +1,9 @@
 # El rodaje: cada video trae su escenas.py con una función por escena; aquí vive lo que todas comparten.
 #   $COSTA3D/v/bin/python videos/<id>/escenas.py <escena> <ancho> <alto> <muestras> <carpeta> [a-b | a,b,c]
-# El cuadro i es el segundo i/12 del VIDEO (no de la escena): así la voz, los subtítulos y la imagen usan el mismo reloj.
+# El cuadro i es el segundo i/FPS del VIDEO (no de la escena): así la voz, los subtítulos y la imagen usan el mismo reloj.
+# tiempo.json (opcional, junto a escenas.py) = [[segundo del video, segundo en que se escribió la escena], …]. Si la voz cambia, se cambia esto y no las escenas.
 import sys,os,math,time,json; from reparto import *; from tienda import *; from datos import *
-FPS=12
+FPS=30   # cuadros de verdad. A 12 se veía trabado (JP, 2 ene 2027); 30 cae parejo en la pantalla de un celular (60 Hz)
 REPOSO=dict(cadera=(0,0,0),giro=0,torso=(0,0,0),cara=(0,0,0),ojos=(0,-4,1.4),manoL=(.28,-.25,.88),codoL=(1,.6,-.4),munL=(-.5,-.5,.1),dedosL=24,manoR=(-.28,-.25,.88),codoR=(-1,.6,-.4),munR=(.5,-.5,.1),dedosR=24,
   f_browInnerUp=.3,f_browOuterUp=.25,f_browDown=0,f_mouthSmile=.5,f_mouthFrown=0,f_cheekSquint=.25,f_eyeWide=.28,f_eyeSquint=0,f_jawOpen=0,f_mouthPucker=0,f_eyeBlink=0)
 # gestos en coordenadas del propio personaje (pies en el origen, viendo hacia -Y). Medidos en Doña Lety (1.5 m)
@@ -40,7 +41,7 @@ def cielo_tienda(f=.4):
 def luces_foro(x=0,y=0,z=1.1,k=1):
     # las mismas luces de la tienda, para sets sin personaje
     luz('AREA',(x-1.9,y-2.6,z+1.5),150*k,1.5,(1,.90,.76),mira=(x,y,z)); luz('AREA',(x+2.0,y-2.4,z+.5),40*k,2.4,(.80,.88,1),mira=(x,y,z)); luz('AREA',(x,y,z+2.3),70*k,2.6,(1,.95,.86),mira=(x,y+.3,z-.6))
-ZONAS=dict(firma=(0,.055,.40,.135),fuente=(.05,.775,.95,.825),subtitulos=(.05,.825,.95,.905))   # franjas que ocupa la capa de texto (x0,y0,x1,y1 desde arriba)
+ZONAS=dict(firma=(0,.045,.46,.100),fuente=(.05,.775,.95,.825),subtitulos=(.05,.825,.95,.905))   # franjas que ocupa la capa de texto (x0,y0,x1,y1 desde arriba)
 def _choques(dg,F,t):
     # ningún objeto atraviesa un letrero: se cruzan las mallas de verdad, no sus cajas
     from mathutils.bvhtree import BVHTree
@@ -100,17 +101,21 @@ def revisa(E,cam,c,cv,paso=.25):
     for t,n,q in F: R.setdefault((n,q),[]).append(t)
     for (n,q),v in R.items(): print(f'  ✗ «{n}» {q}: {min(v)}–{max(v)} s')
     print('QC','LIMPIO' if not R else f'{len(R)} problemas',flush=True); return R
+def reloj(carpeta):
+    f=os.path.join(carpeta,'tiempo.json'); P=json.load(open(f)) if os.path.exists(f) else [[0,0],[1e4,1e4]]; n,v=[q[0] for q in P],[q[1] for q in P]
+    return (lambda t: float(np.interp(t,n,v))),(lambda t: float(np.interp(t,v,n)))      # video → escena, escena → video
 def rueda(escenas,args=None):
     a=args or sys.argv[1:]
     if a==['lista']: print(' '.join(escenas)); return
     n,W,H,SP,D=a[0],int(a[1]),int(a[2]),int(a[3]),a[4]; r=a[5] if len(a)>5 else ''; t0=time.time(); nuevo(); E=escenas[n](); S=bpy.context.scene
-    i0,i1=math.ceil(E['t0']*FPS-.001),math.ceil(E['t1']*FPS-.001); I=list(range(i0,i1))
+    aE,aV=reloj(os.path.dirname(os.path.abspath(sys.argv[0])))
+    i0,i1=math.ceil(aV(E['t0'])*FPS-.001),math.ceil(aV(E['t1'])*FPS-.001); I=list(range(i0,i1))
     if '-' in r: x,y=map(int,r.split('-')); I=[i for i in I if x<=i<y]
     elif r.startswith('s'): I=[round(float(q)*FPS) for q in r[1:].split(',')]      # s8.5,9.2 = segundos
     elif r=='qc': I=[]
     elif r: I=[int(q) for q in r.split(',')]
     os.makedirs(D,exist_ok=True); I=[i for i in I if not os.path.exists(f'{D}/f_{i:04d}.png')]; A=E.get('actores',[])
-    for x in A: x.resuelve([(i,i/FPS) for i in I])
+    for x in A: x.resuelve([(i,aE(i/FPS)) for i in I])
     print(n,'armado',round(time.time()-t0,1),'s ·',len(I),'cuadros',flush=True); calidad(S,SP,W,H)
     if A or E.get('sin_brillo',True):
         for o in bpy.data.objects:
@@ -129,7 +134,7 @@ def rueda(escenas,args=None):
     if os.environ.get('CAJA'): S.render.use_border=True; S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=eval(os.environ['CAJA'])
     SUP=E.get('tiembla',())
     for i in I:
-        t=i/FPS; f=f'{D}/f_{i:04d}.png'
+        t=aE(i/FPS); f=f'{D}/f_{i:04d}.png'
         for x in A: x.actua(i,t)
         if E.get('cuadro'): E['cuadro'](t)
         p,m,l,*foco=cv(t); p,m=Vector(p),Vector(m); q=sum(g*math.exp(-(t-x)*9)*math.sin((t-x)*58) for x,g in SUP if t>=x); m=m+Vector((q*.3,0,q)); p=p+Vector((math.sin(t*1.1)*.006,0,math.sin(t*.83+1)*.005))

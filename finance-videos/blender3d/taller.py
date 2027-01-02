@@ -2,7 +2,7 @@
 """LA PUERTA del 3D. Un solo comando por paso, y sin control limpio no hay render.
    python3 blender3d/taller.py qc     videos/<id>            # revisa TODAS las escenas: texto encimado, tapado, cortado o bajo los subtítulos
    python3 blender3d/taller.py prueba videos/<id> e3 8.5,9.2 # cuadros sueltos a 360x640 (5 s cada uno), en build/prueba
-   python3 blender3d/taller.py render videos/<id>            # 720x1280 a 12 cuadros/s, dos escenas a la vez. Si se corta, el mismo comando lo retoma
+   python3 blender3d/taller.py render videos/<id>            # 720x1280 a 30 cuadros/s, dos escenas a la vez. Si se corta, el mismo comando lo retoma
    python3 blender3d/taller.py hoja   videos/<id>            # build/hoja.jpg: 24 cuadros ya con subtítulos y fuentes
    python3 blender3d/taller.py monta  videos/<id>            # el MP4 final
 El visto bueno del qc guarda la huella de escenas.py y de las piezas del taller: si algo cambia después, hay que volver a pasarlo."""

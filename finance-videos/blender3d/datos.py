@@ -93,10 +93,10 @@ def une(obs,nombre):
         for q in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=q.name)
     bpy.context.view_layer.objects.active=obs[0]; bpy.ops.object.join(); o=obs[0]; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); me=o.data; me.name=nombre; bpy.data.objects.remove(o); return me
 def mini_refri(col='#C8252B'):
-    r=mat('mr',col,.35,coat=.6); v=mat('mv','#DFF0FF',.2,emi=.75); cs=['#2A0F08','#F07A12','#3E8E2F','#C8203A','#F2C230']; o=[caja(0,0,.085,.075,.060,.17,r,.006),caja(0,-.0305,.088,.056,.004,.105,v,.001)]
+    r=mat('mr'+col,col,.35,coat=.6); v=mat('mv','#DFF0FF',.2,emi=.75); cs=['#2A0F08','#F07A12','#3E8E2F','#C8203A','#F2C230']; o=[caja(0,0,.085,.075,.060,.17,r,.006),caja(0,-.0305,.088,.056,.004,.105,v,.001)]
     for f in range(3):
         for i in range(4): o.append(caja(-.0195+i*.013,-.0335,.050+f*.034,.0075,.003,.020,mat('mb'+str((i+f)%5),cs[(i+f)%5],.3),0))
-    return une(o,'mini_refri')
+    return une(o,'mini_refri'+col)
 def mini_tienda():
     c=mat('mc','#F3EED2',.7); a=mat('ma','#4173D1',.5); p=mat('mp','#2F5CB4',.5); b=mat('mbl','#FFFFFF',.6); o=[caja(0,0,.045,.095,.075,.09,c,.003),caja(0,0,.094,.103,.083,.009,a,.002),caja(-.020,-.038,.028,.024,.004,.052,p,0),caja(.022,-.038,.040,.034,.004,.026,mat('mvn','#FFD98A',.4,emi=.8),0)]
     for i in range(6): q=caja(-.0395+i*.0158,-.052,.066,.0158,.034,.004,a if i%2 else b,0); q.rotation_euler=(.55,0,0); o.append(q)

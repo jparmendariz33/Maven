@@ -4,7 +4,7 @@
 **a qué archivo ir antes de cada tipo de trabajo**. El detalle vive en `reglas/`, y se abre solo cuando toca.
 
 Costa Studio es una agencia de influencer marketing; **Costa Studio Finance** es su canal de finanzas, aparte
-pero con la misma marca. Firma en pantalla: logo + "FINANCE". El canal es de **JP Armendáriz** (@jparmendariz),
+pero con la misma marca. Firma en pantalla: «Costa Studio Finance / by JP Armendáriz», sin tarjeta ni fondo (JP, 2 ene 2027). El canal es de **JP Armendáriz** (@jparmendariz),
 en español, para público mexicano. Todo vive en la rama **`costa-studio-finance`** de `jparmendariz33/Maven`.
 
 ---
