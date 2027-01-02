@@ -23,7 +23,7 @@ Cómo hice la cuenta: refri vertical de una puerta que gasta 3.291 kWh al día (
 
 Fuentes: Arca Continental, Reporte Anual 2025 a la Bolsa Mexicana de Valores (págs. 99 y 101) · Diario Oficial de la Federación, tarifas finales del suministro básico, noviembre de 2026 · Código Civil Federal, artículos 2497 y 2508 · Comisión Federal de Competencia, comunicado 07-2007. El compromiso de 2007 se vigilaba durante cinco años; tu contrato puede decir otra cosa, léelo.
 
-Personajes y escenarios animados en 3D. Voz generada con inteligencia artificial.
+Personajes y escenarios animados en 3D. Voz y música original generadas con inteligencia artificial.
 
 Contenido educativo. No es asesoría financiera.
 Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa Studio.
@@ -44,9 +44,10 @@ refrigerador tienda, tiendita, tienda de abarrotes, comodato, refri coca cola, a
 ## Datos de la pieza
 | | |
 |---|---|
-| Duración | 53.5 s |
+| Duración | 55.2 s |
 | Publica | Viernes 8 de enero de 2027, 19:00 CDMX |
 | Voz | IA, Francisco actuado (`EK54is7sa3aPFLD9BwCC`), una sola llamada · 14 créditos |
+| Música | Canción original hecha escena por escena para este video (`musica.md`) · 25 créditos |
 | Contenido alterado o sintético | Sí |
 | Apto para niños | No, no es contenido para niños |
 | Comentario fijado | ¿Prestado o propio? Te leo 👇 |

@@ -4,7 +4,7 @@ Uso:  python3 blender3d/monta.py videos/<id> <carpeta_de_cuadros> <salida.mp4> [
 Lee de la carpeta del video: montaje.json (texto, fuentes, sfx, dur), build/palabras.json (palabras con tiempo) y audio/mix.wav.
 --hoja: en vez del MP4, una hoja con 24 cuadros ya montados (build/hoja.jpg). Es lo que se revisa antes de entregar.
 Las franjas que usa aquí el texto son las mismas de ZONAS en rodaje.py: si cambias una, cambia la otra."""
-import json,sys,os,re,subprocess,unicodedata,difflib
+import json,sys,os,re,subprocess,unicodedata,difflib,multiprocessing as mp
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 V,D,SAL=sys.argv[1:4]; HOJA='--hoja' in sys.argv; B=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets')+'/'
@@ -68,8 +68,10 @@ if HOJA:
     H.save(SAL,quality=90); sys.exit()
 falta=[i for i in range(int(M['dur']*IN)) if not os.path.exists(f'{D}/f_{i:04d}.png')]
 if falta: sys.exit(f'faltan {len(falta)} cuadros: {falta[:12]}…')
+def cuadro(k): return Image.alpha_composite(base(k)[1].convert('RGBA'),capa(k/FPS)).convert('RGB').tobytes()
+CTX=mp.get_context('fork'); tinta(0)      # la tinta de la firma se calcula una vez, antes de repartir
 p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-framerate',str(FPS),'-i','-','-i',V+'/audio/mix.wav','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(M['dur']),SAL],stdin=subprocess.PIPE)
-for k in range(N):
-    t=k/FPS; im=base(k)[1].convert('RGBA')
-    p.stdin.write(Image.alpha_composite(im,capa(t)).convert('RGB').tobytes())
+with CTX.Pool(os.cpu_count()) as P:      # los cuadros se arman en paralelo, por bloques para no llenar la memoria, y salen en orden
+    for a in range(0,N,48):
+        for x in P.map(cuadro,range(a,min(N,a+48)),2): p.stdin.write(x)
 p.stdin.close(); sys.exit(p.wait())
