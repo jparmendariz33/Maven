@@ -47,8 +47,8 @@ Un short de 54 s son ~640 cuadros y unas 2 horas y media de render con 4 núcleo
 | Precio o etiqueta | Etiqueta de cartón con cordón | `etiqueta` |
 
 Todas están probadas en `escena_datos.py` (`ranking`, `curva`, `cascada`, `pastel`, `escalera`, `fecha`, `anfitrion`).
-**El cartel nunca se sienta sobre la pieza:** va arriba, al lado o afuera. `revisa()` comprueba el texto cada cuarto de segundo
-y, en cada cuadro, que ningún objeto atraviese un letrero. Si algo cae detrás, el letrero va por delante (y = −.27 con pilas en y = −.05).
+**El cartel nunca se sienta sobre la pieza:** va arriba, al lado o afuera. `revisa()` comprueba en cada cuadro que nada
+quede bajo la firma, la fuente o los subtítulos (también mientras el letrero crece) y que ningún objeto lo atraviese; lo tapado, cada cuarto de segundo. Si algo cae detrás, el letrero va por delante (y = −.27 con pilas en y = −.05).
 
 ## Qué hay en cada archivo
 | Archivo | Qué hace |

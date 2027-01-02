@@ -40,7 +40,7 @@ def cielo_tienda(f=.4):
 def luces_foro(x=0,y=0,z=1.1,k=1):
     # las mismas luces de la tienda, para sets sin personaje
     luz('AREA',(x-1.9,y-2.6,z+1.5),150*k,1.5,(1,.90,.76),mira=(x,y,z)); luz('AREA',(x+2.0,y-2.4,z+.5),40*k,2.4,(.80,.88,1),mira=(x,y,z)); luz('AREA',(x,y,z+2.3),70*k,2.6,(1,.95,.86),mira=(x,y+.3,z-.6))
-ZONAS=dict(firma=(0,.055,.40,.135),fuente=(.05,.79,.95,.825),subtitulos=(.05,.825,.95,.905))   # franjas que ocupa la capa de texto (x0,y0,x1,y1 desde arriba)
+ZONAS=dict(firma=(0,.055,.40,.135),fuente=(.05,.775,.95,.825),subtitulos=(.05,.825,.95,.905))   # franjas que ocupa la capa de texto (x0,y0,x1,y1 desde arriba)
 def _choques(dg,F,t):
     # ningún objeto atraviesa un letrero: se cruzan las mallas de verdad, no sus cajas
     from mathutils.bvhtree import BVHTree
@@ -84,8 +84,17 @@ def revisa(E,cam,c,cv,paso=.25):
             if tap>=2: F.append((round(t,2),n,'tapado por un objeto'))
         # los letreros se revisan en CADA cuadro: una moneda cruza uno en menos de un cuarto de segundo
         for k in range(max(1,round(paso*FPS))):
-            if k and E.get('cuadro'): E['cuadro'](t+k/FPS); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
-            if (k==0 or E.get('cuadro')) and t+k/FPS<E['t1']: _choques(dg,F,t+k/FPS)
+            tk=t+k/FPS
+            if tk>=E['t1']: break
+            if k:
+                if E.get('cuadro'): E['cuadro'](tk)
+                p,m,l=cv(tk)[:3]; c.lens=float(l); cam.location=Vector(p); cam.rotation_euler=(Vector(m)-Vector(p)).to_track_quat('-Z','Y').to_euler(); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+            if k==0 or E.get('cuadro'): _choques(dg,F,tk)
+            for o in TX:      # ni siquiera mientras crece puede nacer debajo de la fuente o de los subtítulos
+                if o.hide_render or min(o.matrix_world.to_scale())<.3 or (o.parent and o.parent.hide_render): continue
+                u=[w2c(S,cam,o.matrix_world@Vector(v)) for v in o.bound_box]; x0,x1=min(v.x for v in u),max(v.x for v in u); y0,y1=1-max(v.y for v in u),1-min(v.y for v in u)
+                for z,(a,b,d,e) in ZONAS.items():
+                    if max(v.z for v in u)>0 and x0<d and x1>a and y0<e and y1>b: F.append((round(tk,2),o.data.body,'bajo '+z))
         t+=paso
     R={}
     for t,n,q in F: R.setdefault((n,q),[]).append(t)

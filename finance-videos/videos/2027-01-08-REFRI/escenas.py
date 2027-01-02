@@ -65,7 +65,7 @@ def e3():
     c1=cartel('$48 mil',(0,0,0),'De luz en 10 años',tam=.125); c2=cartel('$26 mil',(0,0,0),'El refri nuevo',tam=.100,tinta='#8E2A1C')
     def cuadro(t):
         k1=48*eio(rampa(t,8.55,11.6)); k2=26*eio(rampa(t,12.5,13.9)); P1.pon(k1); P2.pon(k2); disco.rotation_euler[2]=t*5
-        s1=sale(t,9.1); c1.scale=(s1+1e-4,)*3; c1.location=(-.13,-.27,P1.alto(k1)+c1['h']/2+.07); s2=sale(t,12.85); c2.scale=(s2+1e-4,)*3; c2.location=(.44,-.27,P2.alto(k2)+c2['h']/2+.07); R.location.z=0
+        s1=sale(t,9.58); c1.scale=(s1+1e-4,)*3; c1.location=(-.13,-.27,P1.alto(k1)+c1['h']/2+.07); s2=sale(t,13.18); c2.scale=(s2+1e-4,)*3; c2.location=(.44,-.27,P2.alto(k2)+c2['h']/2+.07); R.location.z=0
     return dict(t0=8.38,t1=14.86,actores=[A],cuadro=cuadro,f=4.0,cam=[(8.38,(-.10,-3.20,.98),(-.10,.2,.94),40,3.2),(11.6,(-.08,-3.55,1.14),(-.09,.2,1.12),40,3.55),(14.8,(-.06,-3.40,1.16),(-.07,.2,1.12),40,3.4)])
 
 # ---------- 4 · 14.86–21.08 · «Se llama comodato: el refri sigue siendo de la embotelladora. Doña Lety pone el espacio… y la luz.»
