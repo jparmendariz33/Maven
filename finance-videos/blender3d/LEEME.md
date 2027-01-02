@@ -30,7 +30,7 @@ python3 blender3d/taller.py render videos/<id>              # se retoma solo si 
 python3 blender3d/taller.py hoja   videos/<id>              # 24 cuadros ya con subtítulos y fuentes
 python3 blender3d/taller.py monta  videos/<id>              # el MP4
 ```
-Un short de 54 s son ~640 cuadros y unas 2 horas y media de render con 4 núcleos. Se hace una vez.
+Un short de 55 s a 30 cuadros por segundo son 1,656 cuadros: unas 4 horas y media de render con 4 núcleos, en dos carriles. Se hace una vez, y no se abre otro Blender pesado mientras tanto (se llena la memoria).
 
 ## Datos como objetos (`datos.py`): así se ven ahora las gráficas
 | Antes (2D) | Ahora | Pieza |
@@ -49,6 +49,7 @@ Un short de 54 s son ~640 cuadros y unas 2 horas y media de render con 4 núcleo
 Todas están probadas en `escena_datos.py` (`ranking`, `curva`, `cascada`, `pastel`, `escalera`, `fecha`, `anfitrion`).
 **El cartel nunca se sienta sobre la pieza:** va arriba, al lado o afuera. `revisa()` comprueba en cada cuadro que nada
 quede bajo la firma, la fuente o los subtítulos (también mientras el letrero crece) y que ningún objeto lo atraviese; lo tapado, cada cuarto de segundo. Si algo cae detrás, el letrero va por delante (y = −.27 con pilas en y = −.05).
+**Un mapa o una fila que debe verse completa** se declara en la escena con `entero=(desde, [objeto, …])`: el `qc` la rechaza si queda a menos de 2.5% de cualquier orilla.
 
 ## Qué hay en cada archivo
 | Archivo | Qué hace |

@@ -83,6 +83,11 @@ def revisa(E,cam,c,cv,paso=.25):
                 d=v-O; ok,loc,_,_,h,_=S.ray_cast(dg,O,d.normalized(),distance=d.length-.02)
                 if ok and h.original is not o and h.original.parent is not o.parent and not any(s.material and s.material.name.startswith(('vidrio','vaho')) for s in h.material_slots): tap+=1
             if tap>=2: F.append((round(t,2),n,'tapado por un objeto'))
+        # lo que la escena declara `entero` (un mapa, una fila completa) cabe con aire: nada al ras de la orilla
+        if 'entero' in E and t>=E['entero'][0]:
+            o0=E['entero'][1][0]; e0=o0.evaluated_get(dg); m0=e0.to_mesh(); u=[w2c(S,cam,o0.matrix_world@x.co) for x in m0.vertices]; e0.to_mesh_clear()      # la primera por su contorno real; las demás por su caja
+            u+=[w2c(S,cam,o.matrix_world@Vector(v)) for o in E['entero'][1][1:] if not o.hide_render for v in o.bound_box]; g=min(min(v.x for v in u),1-max(v.x for v in u),min(v.y for v in u),1-max(v.y for v in u))
+            if g<.025: F.append((round(t,2),E['entero'][1][0].name,'al ras de la orilla o cortado'))
         # los letreros se revisan en CADA cuadro: una moneda cruza uno en menos de un cuarto de segundo
         for k in range(max(1,round(paso*FPS))):
             tk=t+k/FPS

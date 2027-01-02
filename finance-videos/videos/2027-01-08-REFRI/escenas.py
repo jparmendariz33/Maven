@@ -140,7 +140,7 @@ def e5b():
         for q,a in ot: k=sale(t,a,.42,.5); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0
         k=sale(t,27.9); c3.scale=(k+1e-4,)*3; c3.hide_render=k<=0
         k=sale(t,28.5); c1.scale=(k+1e-4,)*3; c1.location.z=.50+.80*eio(rampa(t,31.4,32.0)); k2=sale(t,32.2); c2.scale=(k2+1e-4,)*3; c2.hide_render=k2<=0
-    return dict(t0=24.28,t1=33.46,cuadro=cuadro,f=5.6,brillo=True,cam=[(24.28,(-1.30,-1.30,1.15),(-.80,.50,.05),42,2.1),(26.5,(-.10,-4.05,5.1),(.05,.22,.12),42,6.6),(31.3,(.05,-4.15,5.2),(.05,.26,.15),42,6.7),(33.4,(.10,-4.25,5.3),(.05,.40,.25),42,6.9)])
+    return dict(t0=24.28,t1=33.46,cuadro=cuadro,entero=(26.5,[bpy.data.objects['mexico']]+[q for q,_ in fr+ot]),f=5.6,brillo=True,cam=[(24.28,(-1.30,-1.30,1.15),(-.80,.50,.05),42,2.1),(26.5,(-.08,-4.05,5.1),(.07,.22,.12),39,6.6),(31.3,(.07,-4.15,5.2),(.07,.26,.15),39,6.7),(33.4,(.11,-4.25,5.3),(.06,.40,.25),39,6.9)])
 
 # ---------- 6 · 33.46–42.54 · «Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió… a no exigirles exclusividad a los pequeños comercios.»
 def e6():
