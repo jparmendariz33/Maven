@@ -6,7 +6,7 @@ Lee de la carpeta del video: montaje.json (texto, fuentes, sfx, dur), build/pala
 Las franjas que usa aquí el texto son las mismas de ZONAS en rodaje.py: si cambias una, cambia la otra."""
 import json,sys,os,re,subprocess,unicodedata,difflib
 import numpy as np
-from PIL import Image,ImageDraw,ImageFont,ImageFilter
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 V,D,SAL=sys.argv[1:4]; HOJA='--hoja' in sys.argv; B=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets')+'/'
 M=json.load(open(V+'/montaje.json')); W=json.load(open(V+'/build/palabras.json')); FPS=IN=30; CREMA,AZUL,NEGRO=(246,240,214),'#1F48A0','#0A0A0A'
 F=lambda n,s: ImageFont.truetype(B+'fonts/'+n+'.ttf',s); nz=lambda s: ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if c.isalnum())
@@ -32,14 +32,17 @@ FS,FF=F('SpaceGrotesk-700',58),F('SpaceGrotesk-500',27); CM,MA=(246,240,214),(16
 def _firma(tinta,halo):
     # la firma va directo sobre la imagen, sin tarjeta (JP, 2 ene 2027); un halo suave la separa de lo que tenga detrás
     o=Image.new('RGBA',(1080,220),(0,0,0,0)); d=ImageDraw.Draw(o); d.text((56,128),'Costa Studio Finance',font=F('Unbounded-600',30),fill=tinta+(255,),anchor='ls'); d.text((56,164),'by JP Armendáriz',font=F('SpaceGrotesk-500',25),fill=tinta+(255,),anchor='ls')
-    h=Image.new('RGBA',o.size,halo+(0,)); h.putalpha(o.split()[3].filter(ImageFilter.GaussianBlur(7)).point(lambda p:min(255,int(p*.9)))); return Image.alpha_composite(h,o)
-FIRMA={'clara':_firma(CM,(18,26,56)),'oscura':_firma(MA,CM)}; LUZ={}
+    q=o.split()[3]; h=Image.new('RGBA',o.size,halo+(0,)); h.putalpha(ImageChops.lighter(q.filter(ImageFilter.GaussianBlur(4)).point(lambda p:min(215,int(p*1.7))),q.filter(ImageFilter.GaussianBlur(13)).point(lambda p:min(150,int(p*1.5))))); return Image.alpha_composite(h,o)
+FIRMA=[_firma(MA,CM),_firma(CM,(18,26,56))]; TN=[]      # 0 = tinta oscura, 1 = tinta clara
 def tinta(t):
-    # la tinta se decide una vez por escena: clara si la zona de la firma es, en promedio, más oscura que el papel; nunca parpadea a media escena
-    c=next((k for k,(a,b) in enumerate(M['cortes']) if a<=t<b),0)
-    if c not in LUZ:
-        a,b=M['cortes'][c]; v=[np.asarray(base(int((a+(b-a)*q)*IN))[1].crop((56,96,470,172)).convert('L')).mean() for q in (.08,.3,.5,.7,.92)]; LUZ[c]='clara' if np.mean(v)<150 else 'oscura'; print('firma',c,LUZ[c],[round(x) for x in v])
-    return FIRMA[LUZ[c]]
+    # cada sexto de segundo mira qué tan clara es la zona de la firma; cambia de tinta solo si la diferencia es franca, y en un cuarto de segundo, sin parpadeo
+    if not TN:
+        C=[a for a,_ in M['cortes']]; n=int(M['dur']*6)+2; L=[np.asarray(base(min(int(k/6*IN),int(M['dur']*IN)-1))[1].resize((270,480)).crop((14,24,118,43)).convert('L')).mean() for k in range(n)]; e=None
+        for k,l in enumerate(L):
+            nuevo=k==0 or any((k-1)/6<c<=k/6 for c in C); sig=np.median(L[k:k+4]) if nuevo else np.median(L[max(0,k-2):k+3])
+            e=int(sig<152) if nuevo else 1 if sig<138 else 0 if sig>166 else e; TN.append(e)
+    c=max([a for a,_ in M['cortes'] if a<=t+1e-6]); i=int(np.ceil(c*6-1e-6)); f=lambda x: TN[min(len(TN)-1,max(i,int(x*6)))]; v=np.mean([f(t-.25+.05*k) for k in range(11)])
+    return FIRMA[int(v)] if v in(0,1) else Image.blend(FIRMA[0],FIRMA[1],float(v))
 def capa(t):
     o=Image.new('RGBA',(1080,1920),(0,0,0,0)); o.paste(tinta(t),(0,0)); d=ImageDraw.Draw(o)
     for a,b,s in M.get('fuentes',[]):
