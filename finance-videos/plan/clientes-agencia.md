@@ -13,3 +13,6 @@ diciembre, que compara tarjetas de crédito mexicanas por nombre. No hubo nada q
 
 **Confirmado por JP el 1 de enero de 2027:** Costa Studio **no trabaja ni ha trabajado** con Coca-Cola, Arca Continental ni
 FEMSA. Se preguntó por el short del refri (8 ene 2027). No hay nada que declarar en pantalla.
+
+**Confirmado por JP el 2 de enero de 2027, y vale para todas las empresas:** *"Costa Studio no ha trabajado con ninguna empresa… nada más hemos tenido un
+cliente y fue mini."* **Ya no se le pregunta empresa por empresa.** Solo se vuelve a preguntar si él avisa que entró un cliente nuevo.

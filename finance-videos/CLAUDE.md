@@ -116,7 +116,7 @@ Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin co
 | 14–30 ene | **2 shorts por semana** de «La cuenta de la calle»: jueves y sábado, 19:00 CDMX |
 | Febrero | **3 por semana** (martes, jueves y sábado) **solo si** los de enero salieron a la primera y hay uno terminado de reserva |
 | Marzo | 3 por semana; la pregunta que más jaló se vuelve serie |
-| 1 de cada 6 o 7 | Liga sutil con **influencer marketing**: mismo barrio y personajes. La agencia no se anuncia en el video; se declara que Costa vive de eso |
+| 1 de cada 6 o 7 | Liga sutil con **influencer marketing**: mismo barrio y personajes. La agencia no se anuncia en el video; se declara que Costa Studio es una agencia de influencer marketing |
 
 **EN PAUSA, no se produce ni se propone:** largos, historias 3D, publicaciones, encuestas, rankings y noticias del día. **Cero pauta.** Cuándo vuelve cada uno, en el plan.
 

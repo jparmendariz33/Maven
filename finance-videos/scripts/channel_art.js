@@ -20,7 +20,7 @@ if('${kind}'==='banner'){const cx=W/2,cy=H/2; const lw=250,lh=lw*img.height/img.
  txt('COSTA STUDIO',cx-420,cy-60,'800 92px Unbounded',C.arena,'left',4);txt('FINANCE',cx-420,cy+40,'800 92px Unbounded',C.mostaza,'left',18);
  txt('by JP Armendáriz  ·  Inversiones y qué hacer con tu dinero',cx-420,cy+110,'500 40px "Space Grotesk"',C.arena);
  txt('Desde la costa, todo se ve con claridad.',cx,cy+190,'italic 54px "Instrument Serif"',C.arena,'center');
- txt('Nuevo video largo cada domingo · Shorts lun, mar, mié y jue',cx,H*.80-30,'700 34px "Space Grotesk"','rgba(235,230,186,.85)','center');}
+ txt('Shorts nuevos cada semana',cx,H*.80-30,'700 34px "Space Grotesk"','rgba(235,230,186,.85)','center');}
 else{const lw=W*.62,lh=lw*img.height/img.width;X.drawImage(t,(W-lw)/2,H*.42-lh/2,lw,lh);txt('FINANCE',W/2,H*.78,'800 74px Unbounded',C.mostaza,'center',10);}
 return document.getElementById('c').toDataURL('image/png')}</script></body></html>`;
 (async () => { const b = await chromium.launch(); for (const [k, W, H] of [['banner', 2560, 1440], ['perfil', 800, 800]]) {

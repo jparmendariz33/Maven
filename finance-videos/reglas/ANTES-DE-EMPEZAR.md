@@ -35,7 +35,8 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 - Un portafolio con nombres de empresas reales (va por sectores).
 - Un número proyectado sin su **SUPUESTO** rotulado. Nunca la palabra `ilustrativo`.
 - **Posiciones de JP: GAPB.MX / PAC y MELI.** Si salen, se declara en pantalla y en la descripción.
-  Cualquier relación con la empresa analizada se declara aunque nadie pregunte.
+  Cualquier relación con la empresa analizada se declara aunque nadie pregunte. **La agencia no tiene relación con ninguna empresa** (un solo cliente, muy
+  pequeño; JP, 2 ene 2027): no se le pregunta tema por tema, salvo que avise de un cliente nuevo.
 
 ## 3. Composición: lo que se revisa en CADA hoja de QA
 

@@ -8,7 +8,7 @@ Sin esto no puedes subir miniaturas propias ni videos de más de 15 minutos.
 ## 2. Personalización → Perfil
 - **Nombre:** `Costa Studio Finance by JP Armendáriz`
 - **Handle:** `@jparmendariz` (si quieres cambiarlo: `@costastudiofinance`; YouTube conserva el viejo 14 días)
-- **Foto:** `canal/perfil.png` · **Portada:** `canal/banner.png` (2560x1440; nueva el 2 ene 2027, sale de `canal/portada.py`; lo importante cabe en lo que enseña el celular)
+- **Foto:** `canal/perfil.png` · **Portada:** `canal/banner.png` (2560x1440; la azul, sin el anuncio de los largos; sale de `scripts/channel_art.js`. La barda 3D no va aquí, por decisión de JP)
 - **Descripción** (copia y pega):
 
 ```
