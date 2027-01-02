@@ -1,0 +1,43 @@
+# Taller 3D realista
+
+JP, 1 ene 2027: *"que parezcan lo más humanos posible o lo más realistas posibles, manteniendo este diseño 3D… dar un paso
+más allá"*. Los muñecos anteriores (`engine3d/`) están hechos de cápsulas; estos son personas: cuerpo, piel, pelo de hebras,
+ropa, gestos y labios que siguen la voz. Siguen siendo 3D estilizado: cabeza y ojos grandes, sin imitar a nadie real.
+
+## Instalar (una vez por contenedor)
+```
+bash blender3d/instalar.sh                     # ~3 GB en ~/.costa3d, fuera del repo
+export COSTA3D=~/.costa3d BLENDER_USER_RESOURCES=~/.costa3d/home
+```
+
+## Usar
+```
+ffmpeg -i voz.mp3 -ac 1 -ar 16000 -f f32le voz.f32
+.venv/bin/python blender3d/labios.py voz.f32 12 "El texto exacto de la línea" labios.json
+LABIOS=labios.json $COSTA3D/v/bin/python blender3d/escena_prueba.py 540 960 8 1 salida/ 5,12,31   # cuadros sueltos
+LABIOS=labios.json $COSTA3D/v/bin/python blender3d/escena_prueba.py 720 1280 10 1 salida/ 0-27    # un tramo
+CARA=1 …                                                                                          # solo el recorte de la cara
+```
+Argumentos: ancho, alto, muestras, paso, carpeta, y cuadros (`a-b` o `a,b,c`). Si un cuadro ya existe, lo salta: un render
+cortado se retoma con el mismo comando.
+
+## Qué hay en cada archivo
+| Archivo | Qué hace |
+|---|---|
+| `gente.py` | La fábrica: persona, piel, pelo, ojos, párpados, ropa, gestos, poses por dirección del mundo, actuación con poses clave |
+| `reparto.py` | Los personajes con nombre. Hoy: **Doña Lety**, 60 y tantos, dueña de la tiendita |
+| `tienda.py` | El escenario de la tiendita, sus luces y la calidad del render |
+| `labios.py` | Voz → forma de la boca, cuadro por cuadro |
+| `escena_prueba.py` | La escena de Lety presumiendo su refri: la plantilla para las siguientes |
+| `mide_ojo.py` | Comprueba que ningún punto de la piel se meta en el ojo (en reposo, al parpadear y al mirar de lado) |
+
+## Lo que ya costó aprender
+- **Los párpados se apoyan en el ojo** (`parpados()`, al final de la receta del personaje). Al agrandar los ojos, 384 puntos de
+  la piel quedaban dentro y el blanco se salía por la orilla.
+- **El ojo gira 20° como máximo.** Más que eso, voltea la cabeza: de perfil se le iba la pupila.
+- **Las posiciones se piden por dirección del mundo** (`mano(p,'L',(x,y,z))`), nunca por ángulos locales del hueso.
+- La cara de MakeHuman es la base MÁS las claves de edad y complexión: para medirla se usa la malla evaluada.
+- La utilería va sin marcas. Un letrero que la cámara corta se quita o se encuadra completo.
+- Un cuadro de 540×960 tarda de 6 a 8 s; uno de 720×1280, unos 11 s con la máquina libre. Se anima a 12 cuadros por segundo.
+
+Cuerpos, ropa, pelo, texturas y objetos son CC0 (MakeHuman y Poly Haven): uso comercial libre y sin crédito obligatorio.

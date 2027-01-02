@@ -1134,5 +1134,26 @@ ya "corregido", 20 siguen fallando. La regla estaba escrita cinco veces y ningú
   Sigue siendo opcional hasta calibrarlo.
 - `line` en `engine/long.js` usaba `niceStep`, que vivía solo en `engine.js`. Copiada. **Pendiente:** le falta también
   `pin` (solo afecta a `line` con `annotations`).
-- **Pendiente de origen:** `R.curva` (10 de 13 escenas) y `R.bars` tienen que reservarle su espacio al número.
+- **Resuelto de origen el 1 ene 2027:** el número ya no busca hueco dentro de la gráfica, tiene su **carril** (abajo).
 Diagnóstico completo y plan: `plan/diagnostico-2027-01/`.
+
+## El carril del número, y un medidor que medía mal (1 ene 2027)
+
+**Causa de origen de los encimados:** cada número buscaba un hueco DENTRO de la gráfica, y siempre había un trazo que acababa
+pasándole por encima. Se arreglaba la escena, no el motor. Ahora `carril()` y `reserva()` (`engine/engine.js`) apartan su
+franja antes de dibujar: eje Y en una columna a la izquierda, etiquetas encima o debajo del área, etiquetas vecinas separadas
+entre ellas, montos de barras en una tabla bajo el eje. **Lo que se encoge es la gráfica, nunca el dato.**
+Medido en los mismos 31 shorts: **motor anterior, 20 con choques (36 en total); motor nuevo, 1**, y ese uno (CUERVO, escena 5)
+es un texto cuya palabra clave cae al final de la escena y no alcanza a terminar de entrar: se arregla en el guion.
+
+- **El medidor no cargaba las tipografías de marca**: medía con la de reemplazo, más angosta, y podía dar por bueno un texto
+  que en el video sí se encimaba. `qc2d.js` ahora las pide igual que `render.js` y se niega a medir si faltan.
+- **Terracota y musgo no se leen sobre azul.** En gráficas sobre azul el color se aclara solo (`claro()`), y línea y eje van en arena.
+- `R.metric` se sale con cifras largas: ahora se mide la cifra final. Fuentes largas bajan a dos líneas en vez de salirse.
+- Los montos de miles de millones llevan un decimal: "$3B, $3B, $3B" no decía nada.
+
+## Personajes que parecían muñecos (JP, 1 ene 2027)
+> *"Que parezcan lo más humanos posible o lo más realistas posibles, manteniendo este diseño 3D."*
+
+El límite no era de ajuste sino de herramienta: `guy()` y `actor()` son cápsulas y esferas. Se montó `blender3d/`. Lo que salió
+mal en el camino está en su `LEEME.md` (párpados dentro del ojo, pupila perdida de perfil, piel demasiado naranja).

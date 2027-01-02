@@ -146,3 +146,8 @@ iban a 190, 177 y 197 pal/min y yo anoté que me quedaba corto con `--aire 0.7`.
 contrario oyendo el nuestro. **Manda su oído sobre el mío y sobre la estadística:** en velocidad de
 locución ganan las pausas, y lo que media rápido en pal/min no es lo mismo que una pista acelerada al
 1.10x, que suena comprimida aunque el conteo salga igual.
+
+## Costo real de la voz (medido el 1 ene 2027)
+Un monólogo de ~300 caracteres costó **14 créditos**, no 28: la herramienta anuncia 28 como máximo por cada 1,000 caracteres.
+Un **diálogo** de 306 caracteres costó **4** (1 por cada 100). Las etiquetas de actuación van en inglés y entre corchetes
+(`[excited]`, `[whispers]`): se actúan, no se leen. La voz definitiva depende de la prueba a ciegas que JP está por contestar.

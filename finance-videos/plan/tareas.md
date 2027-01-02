@@ -1,3 +1,9 @@
+> # Estado al 1 ene 2027 (manda sobre todo lo de abajo)
+> **Apagadas** ese día porque producían con el ritmo y las puertas viejas; ninguna se borró y se pueden volver a encender:
+> Pieza 1 (16:30), Pieza 2 (19:30), largo del lunes e historia 3D puente del miércoles.
+> **Activas:** la del **lunes** (arma el mensaje semanal con las tres piezas), revisión de números del día 9, check-up
+> trimestral del 4 de febrero, y el radar de promociones bancarias (no es del canal: no se toca).
+
 > **Calendario vigente (27 nov 2026) — UNA PIEZA AL DÍA.** Lun 19:00: 🏆 ranking de cómo arranca la semana ·
 > Mar ≈17:00: 📌 publicación · Mié 19:00: análisis + potencial · **Jue 12:00: 🎬 historia 3D puente, que anuncia
 > el largo** · Vie 19:00: 🏆 ranking de cómo cierra la semana · Sáb ≈17:00: 📌 publicación (**la primera que se

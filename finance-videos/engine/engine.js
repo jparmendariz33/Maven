@@ -528,21 +528,61 @@ R.company = (s, t) => {
   });
 };
 
+// ---------------- EL CARRIL DEL NÚMERO (1 ene 2027) ----------------
+// Regla de JP, repetida cinco veces: un número y su gráfica nunca se tocan. Hasta hoy cada número buscaba
+// hueco DENTRO de la gráfica, y siempre había un trazo que acababa pasándole por encima. Ahora no viven ahí:
+//   · el eje Y tiene su columna a la izquierda, fuera del área;
+//   · lo que se señala hacia arriba va en una franja ENCIMA del área, y lo de abajo en otra DEBAJO;
+//   · las etiquetas de una franja se separan entre ellas a lo ancho y se encogen juntas si no caben.
+// La gráfica se hace más baja para pagar esas franjas: lo que cede espacio es el dibujo, nunca el dato.
+const AIRE = 26, PISO = 1426;                                     // PISO: debajo de esta Y solo vive la línea de "Fuente:"
+function carril(items, o = {}) {                                   // items: [{x, label, sub, ...}] → les pone cx, ls, ss
+  const X0 = o.x0 || 90, X1 = o.x1 || 990, n = items.length; if (!n) return { alto: 0 };
+  const cupo = (X1 - X0 - AIRE * (n - 1)) / n, ordenados = items.slice().sort((a, b) => a.x - b.x);
+  let esc = 1;
+  for (; esc > .5; esc -= .06) {
+    ordenados.forEach(m => { const lw = Math.max(cupo, 240);
+      m.ls = fit(m.label || '', F.d, m.w || 600, Math.round((o.size || 38) * esc), lw, 20); m.ss = m.sub ? fit(m.sub, F.b, 500, Math.round((o.sub || 27) * esc), lw, 17) : 0;
+      m.an = Math.max(m.label ? tw(m.label, F.d, m.w || 600, m.ls) : 0, m.sub ? tw(m.sub, F.b, 500, m.ss) : 0); });
+    if (ordenados.reduce((a, m) => a + m.an, 0) + AIRE * (n - 1) <= X1 - X0) break;
+  }
+  let izq = X0; ordenados.forEach(m => { m.cx = Math.max(izq + m.an / 2, cl(m.x, X0 + m.an / 2, X1 - m.an / 2)); izq = m.cx + m.an / 2 + AIRE; });
+  let der = X1; ordenados.slice().reverse().forEach(m => { m.cx = Math.min(m.cx, der - m.an / 2); der = m.cx - m.an / 2 - AIRE; });
+  const L = Math.max(...items.map(m => m.ls)), Sx = Math.max(0, ...items.map(m => m.ss));
+  return { L, S: Sx, alto: L + (Sx ? Sx + 12 : 0) };
+}
+// Reserva las franjas ANTES de dibujar y devuelve dónde se escribe cada etiqueta. Encoge `box`, no el texto.
+function reserva(pts, marks, box, o = {}) {
+  const n = pts.length, vals = pts.map(p => p[1]);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
+  const step = niceStep((hi - lo) / 4); let ejeW = 0;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ejeW = Math.max(ejeW, tw('$' + fmtNum(v, step < 1 ? 1 : 0), F.b, 500, 24));
+  box.x0 = Math.max(box.x0, 84 + ejeW + 20);
+  const px = i => box.x0 + (box.x1 - box.x0) * i / (n - 1), sube = [], baja = [];
+  marks.forEach(m => { m.x = px(m.i); (m.dir < 0 ? sube : baja).push(m); });
+  const A = carril(sube), Z = carril(baja), cab = o.cabeza || 0;    // cabeza: lo que mide el personaje montado en la curva
+  if (A.alto) { const y0 = Math.max(box.y0, (o.techo || 0) + A.alto + AIRE + 14 + cab); box.y0 = y0;
+    sube.forEach(m => { m.ly = y0 - cab - AIRE - (A.S ? A.S + 12 : 0); m.sy = y0 - cab - AIRE; m.punta = m.sy + 12; }); }
+  if (Z.alto) { const debajo = o.debajo || 0, y1 = Math.min(box.y1, (o.piso || PISO) - Z.alto - AIRE - debajo); box.y1 = y1;
+    baja.forEach(m => { m.ly = y1 + debajo + AIRE + Z.L; m.sy = m.ly + (Z.S ? Z.S + 12 : 0); m.punta = m.ly - m.ls - 6; }); }
+  return { A, Z };
+}
+
 // --- gráfica de línea compartida por price y zoom ---
+// Sobre azul, el terracota y el musgo no se leen (contraste menor a 2): ahí el color se aclara hasta que sí.
+function claro(col) { let c = col, k = 0; while (contrast(c, B.azul) < 2.6 && k < .8) { k += .05; c = toward0(col, k); } return c; }
+function toward0(c, k) { const [r, g, b] = hex(c), [R_, G_, B_] = hex('#FFF6DC'); return '#' + [[r, R_], [g, G_], [b, B_]].map(([p, q]) => Math.round(p + (q - p) * k).toString(16).padStart(2, '0')).join(''); }
 function lineChart(s, t, pts, box, opt) {
+  const dkL = isDarkBg(themeOf(s)), trazo = dkL ? B.arena : B.negro, rej = dkL ? rgba(B.arena, .18) : B.grid, rot = dkL ? rgba(B.arena, .8) : B.gridt;
   const n = pts.length, vals = pts.map(p => p[1]);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
   const px = i => box.x0 + (box.x1 - box.x0) * i / (n - 1), py = v => box.y1 - (v - lo) / (hi - lo) * (box.y1 - box.y0);
   // rejilla
-  C.save(); C.strokeStyle = B.grid; C.lineWidth = 2;
+  C.save(); C.strokeStyle = rej; C.lineWidth = 2;
   const step = niceStep((hi - lo) / 4);
-  // Los rótulos del eje se APUNTAN aquí y se dibujan hasta el final, encima de la línea y sobre una
-  // placa del color del fondo. Dibujados antes, la curva les pasaba por encima y "$11,000" quedaba
-  // tachado por el trazo negro (17 dic 2026). Es la misma regla del eje de columnas: un rótulo que
-  // no se lee es un rótulo que no está.
-  const ejeY = [];
+  // El rótulo del eje vive FUERA del área, a la izquierda: ahí no hay trazo que lo pueda tachar.
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = py(v); C.beginPath(); C.moveTo(box.x0, y); C.lineTo(box.x1, y); C.stroke();
-    ejeY.push([('$' + fmtNum(v, step < 1 ? 1 : 0)), y]); }
+    txt('$' + fmtNum(v, step < 1 ? 1 : 0), box.x0 - 16, y + 8, { f: F.b, w: 500, s: 24, al: 'right', c: rot }); }
   C.restore();
   // progreso con keyframes por cue
   const K = [[s.t0 + .5, 0]];
@@ -567,8 +607,8 @@ function lineChart(s, t, pts, box, opt) {
     g.addColorStop(0, rgba(col, .42)); g.addColorStop(1, rgba(col, .06));
     C.fillStyle = g; C.fill();
   };
-  if (opt.zones && opt.zones.length) opt.zones.forEach(z => area(z.i0, z.i1, toneC(z.tone)));
-  else area(0, n - 1, B.azul);
+  if (opt.zones && opt.zones.length) opt.zones.forEach(z => area(z.i0, z.i1, dkL ? claro(toneC(z.tone)) : toneC(z.tone)));
+  else area(0, n - 1, dkL ? B.arena : B.azul);
   // línea: el color lo manda la zona; sin zonas, los tramos de bajada en terracota
   C.lineCap = 'round'; C.lineJoin = 'round';
   for (let i = 1; i <= Math.ceil(p); i++) {
@@ -576,46 +616,27 @@ function lineChart(s, t, pts, box, opt) {
     const x0 = px(i - 1), y0 = py(vals[i - 1]), x1 = lerp(x0, px(i), k), y1 = lerp(y0, py(vals[i]), k);
     const z = zonaDe(i);
     const dn = opt.toneSegments && vals[i] < vals[i - 1] * (1 - (opt.toneThreshold || 0));
-    C.strokeStyle = z ? toneC(z.tone) : dn ? B.terracota : B.negro;
+    C.strokeStyle = z ? (dkL ? claro(toneC(z.tone)) : toneC(z.tone)) : dn ? (dkL ? '#F0A58C' : B.terracota) : trazo;
     C.lineWidth = opt.thick || 5; C.beginPath(); C.moveTo(x0, y0); C.lineTo(x1, y1); C.stroke();
   }
-  if (opt.dots) for (let i = 0; i <= m; i++) { C.fillStyle = B.negro; C.beginPath(); C.arc(px(i), py(vals[i]), 6, 0, 7); C.fill(); }
+  if (opt.dots) for (let i = 0; i <= m; i++) { C.fillStyle = trazo; C.beginPath(); C.arc(px(i), py(vals[i]), 6, 0, 7); C.fill(); }
   // cabeza
   if (t > K[0][0]) { const pulse = (t * 1.2) % 1;
-    C.strokeStyle = rgba(B.azul, 1 - pulse); C.lineWidth = 3; C.beginPath(); C.arc(head[0], head[1], 12 + 22 * pulse, 0, 7); C.stroke();
-    C.fillStyle = B.azul; C.beginPath(); C.arc(head[0], head[1], 12, 0, 7); C.fill(); }
-  const bgc = bgColor(themeOf(s));                                  // el eje, al final y legible
-  ejeY.forEach(([lab, y]) => {
-    const w = tw(lab, F.b, 500, 22);
-    C.save(); C.globalAlpha *= .88; C.fillStyle = bgc; C.fillRect(box.x0 - 8, y - 30, w + 16, 28); C.restore();
-    txt(lab, box.x0, y - 10, { f: F.b, w: 500, s: 22, c: B.gridt });
-  });
+    C.strokeStyle = rgba(dkL ? B.mostaza : B.azul, 1 - pulse); C.lineWidth = 3; C.beginPath(); C.arc(head[0], head[1], 12 + 22 * pulse, 0, 7); C.stroke();
+    C.fillStyle = dkL ? B.mostaza : B.azul; C.beginPath(); C.arc(head[0], head[1], 12, 0, 7); C.fill(); }
   return { px, py, p, vals, head, n };
 }
 function niceStep(r) { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
 function idxOf(pts, date) { let best = 0; for (let i = 0; i < pts.length; i++) if (pts[i][0] <= date) best = i; return best; }
-function pin(t, x, y, m, dir, col) {
+function pin(t, x, y, m, col, inks) {                            // la etiqueta ya trae su sitio (carril + reserva)
   const k = seg(t, m.t, m.t + .45); if (k <= 0) return;
-  let L = m.len || 120;
-  if (dir < 0 && y - L - 90 < (m.minY || 0)) { L = y - (m.minY || 0) - 90; if (L < 45) { dir = 1; L = m.len || 120; } }
-  let len = (dir < 0 ? -1 : 1) * L;
+  const e = ex(k), codo = m.punta + (m.punta < y ? 22 : -22);      // baja recta por su X (una curva solo la toca en su punto) y dobla al final
   C.save(); C.globalAlpha *= k;
-  if (dir > 0) len = Math.max(L, (1450 - (m.sub ? 42 : 0) - (m.row || 0) * 150) - 50 - y);
-  C.strokeStyle = col; C.lineWidth = 2; C.setLineDash([6, 7]); C.beginPath(); C.moveTo(x, y); C.lineTo(x, y + len * ex(k)); C.stroke(); C.setLineDash([]);
+  C.strokeStyle = col; C.lineWidth = 3; C.setLineDash([7, 8]); C.beginPath(); C.moveTo(x, y); C.lineTo(x, lerp(y, codo, e));
+  if (k >= 1) C.lineTo(m.cx, m.punta); C.stroke(); C.setLineDash([]);
   C.fillStyle = B.arena; C.strokeStyle = col; C.lineWidth = 4; C.beginPath(); C.arc(x, y, 10, 0, 7); C.fill(); C.stroke();
-  const al = x < 260 ? 'left' : x > 820 ? 'right' : 'center', tx = cl(x, 90, 990);
-  // El pie de fuente vive en y=1508: una etiqueta colgada hacia abajo se le echaba encima
-  // (JP, 11 dic 2026: cada cosa con su espacio medido). Se topa aquí, no escena por escena.
-  // Una etiqueta que cuelga NO flota donde caiga: baja a su carril, y cada etiqueta tiene el suyo
-  // (m.row). Con dos marcas colgando libres, las dos acababan en la misma banda y se encimaban.
-  const BOT = 1450 - (m.sub ? 42 : 0);
-  let ty = y + len + (dir < 0 ? -44 : 50);
-  if (dir > 0) ty = Math.max(y + 50, BOT - (m.row || 0) * 150);
-  // Y el ancho: a 38 px fijos, "de 50 a 100 pesos" alineado a la derecha se salía del lienzo.
-  const aw = al === 'center' ? Math.min(tx - 90, 990 - tx) * 2 : al === 'right' ? tx - 90 : 990 - tx;
-  rise(m.label, tx, ty, k, { f: F.d, w: 600, s: fit(m.label, F.d, 600, 38, aw, 24), al, c: col });
-  if (m.sub) rise(m.sub, tx, ty + (dir < 0 ? -48 : 42), seg(t, m.t + .15, m.t + .6),
-    { f: F.b, w: 500, s: fit(m.sub, F.b, 500, 27, aw, 18), al, c: B.g4 });
+  if (m.label) rise(m.label, m.cx, m.ly, k, { f: F.d, w: m.w || 600, s: m.ls, al: 'center', c: col });
+  if (m.sub) rise(m.sub, m.cx, m.sy, seg(t, m.t + .15, m.t + .6), { f: F.b, w: 500, s: m.ss, al: 'center', c: inks || B.g4 });
   C.restore();
 }
 
@@ -628,8 +649,11 @@ R.price = (s, t) => {
   const box = { x0: 90, x1: 930, y0: 760, y1: 1200 };
   const marks = (s.annotations || []).map(a => ({ ...a, i: idxOf(S, a.date), t: typeof a.cue === 'number' ? a.cue : s.t0 + 1.5 }));
   const endT = typeof s.cue_end === 'number' ? s.cue_end : Math.max(...marks.map(m => m.t), s.t0 + 1) + 1.2;
+  const mitad = (Math.max(...S.map(p => p[1])) + Math.min(...S.map(p => p[1]))) / 2;
+  marks.forEach(m => { m.dir = m.dir || (S[m.i][1] > mitad ? -1 : 1); });
+  reserva(S, marks, box, { techo: s.subtitle ? 575 : 520, piso: (s.chips || []).length ? 1272 : PISO });
   const G = lineChart(s, t, S, box, { marks, endT: Math.min(endT, s.t1 - .8), toneSegments: false });
-  marks.forEach(m => { const v = S[m.i][1]; const dir = m.dir || (v > (Math.max(...G.vals) + Math.min(...G.vals)) / 2 ? -1 : 1); pin(t, G.px(m.i), G.py(v), { ...m, minY: 580 }, dir, toneC(m.tone)); });
+  marks.forEach(m => pin(t, G.px(m.i), G.py(S[m.i][1]), m, toneC(m.tone)));
   (s.chips || []).forEach((c, i) => {
     const tc = typeof c.cue === 'number' ? c.cue : s.t1 - 2.2 + i * .25, k = seg(t, tc, tc + .45); if (k <= 0) return;
     const w = 280, x = 90 + i * 310, y = 1300;
@@ -648,6 +672,10 @@ R.zoom = (s, t) => {
   const box = { x0: 100, x1: 920, y0: 640, y1: 1010 }, vb = { y0: 1060, y1: 1200 };
   const marks = (s.events || []).map(e => ({ ...e, i: idxOf(pts, e.date), t: typeof e.cue === 'number' ? e.cue : s.t0 + 1.5 }));
   const endT = Math.min(s.t1 - .8, Math.max(...marks.map(m => m.t), s.t0 + 1) + 1.6);
+  marks.forEach(m => { m.dir = m.dir || 1; });
+  const conVol = s.show_volume !== false, hueco = conVol ? 246 : 62;   // volumen + fechas: la franja de etiquetas va debajo de las dos
+  reserva(pts, marks, box, { techo: 500, debajo: hueco });
+  if (conVol) { vb.y0 = box.y1 + 50; vb.y1 = box.y1 + 190; } else vb.y1 = box.y1 + 6;
   const G = lineChart(s, t, pts, box, { marks, endT, toneSegments: true, dots: true, thick: 6 });
   // precio en vivo
   const m = Math.floor(G.p), cur = m < N - 1 ? lerp(pts[m][1], pts[m + 1][1], G.p - m) : pts[N - 1][1], chg = (cur / pts[0][1] - 1) * 100;
@@ -657,12 +685,15 @@ R.zoom = (s, t) => {
   // volumen
   if (s.show_volume !== false) {
     const vmax = Math.max(...pts.map(p => p[2])), ev = new Set(marks.map(x => x.i));
-    txt('VOLUMEN', 920, vb.y0 - 10, { f: F.b, w: 500, s: 22, ls: 3, al: 'right', c: B.g4 });
+    { const xs = marks.filter(m => m.dir > 0).map(m => G.px(m.i)), w = tw('VOLUMEN', F.b, 500, 20, 2);   // donde no baje ninguna guía
+      const x = [box.x0, box.x0 + 160, box.x0 + 320, box.x1 - w].find(x => !xs.some(v => v > x - 14 && v < x + w + 14));
+      if (x != null) txt('VOLUMEN', x, vb.y0 - 12, { f: F.b, w: 500, s: 20, ls: 2, c: B.g4 }); }
     pts.forEach((p, i) => { const g = cl(G.p - i + 1); if (g <= 0) return; const h = p[2] / vmax * (vb.y1 - vb.y0) * eo(g);
       C.fillStyle = ev.has(i) ? B.terracota : rgba(B.azul, .45); rr(G.px(i) - 18, vb.y1 - h, 36, h, 6); C.fill(); });
   }
-  [0, Math.floor((N - 1) / 2), N - 1].forEach(i => txt(fmtD(pts[i][0]), G.px(i), vb.y1 + 40, { f: F.b, w: 500, s: 24, al: 'center', c: B.g4 }));
-  marks.forEach(mm => { const v = pts[mm.i][1]; pin(t, G.px(mm.i), G.py(v), { ...mm, len: 90 }, mm.dir || 1, toneC(mm.tone || (mm.i > 0 && v < pts[mm.i - 1][1] ? 'down' : 'up'))); });
+  // la fecha del eje no se escribe donde baja la guía de una marca: esa marca ya trae su fecha
+  [0, Math.floor((N - 1) / 2), N - 1].filter(i => !marks.some(m => m.dir > 0 && Math.abs(G.px(m.i) - G.px(i)) < 60)).forEach(i => txt(fmtD(pts[i][0]), G.px(i), vb.y1 + 40, { f: F.b, w: 500, s: 24, al: 'center', c: B.g4 }));
+  marks.forEach(mm => { const v = pts[mm.i][1]; pin(t, G.px(mm.i), G.py(v), mm, toneC(mm.tone || (mm.i > 0 && v < pts[mm.i - 1][1] ? 'down' : 'up'))); });
 };
 
 R.news = (s, t) => {
@@ -702,7 +733,9 @@ R.bars = (s, t) => {
   rise(bt, 90, 470, seg(t, s.t0 + .2, s.t0 + .8), { f: F.d, w: 800, s: fit(bt, F.d, 800, 70, 900) });
   const Q = (s.quarters || D.quarterly || []).slice(-(s.count || 6));
   const maxv = Math.max(...Q.map(q => Math.max(q.revenue || 0, Math.abs(q.net_income || 0))));
-  const x0 = 110, x1 = 920, base = 1190, top = 680, gw = (x1 - x0) / Q.length, bw = Math.min(56, gw * .32);
+  // Los montos van en una TABLA bajo el eje, no sobre las barras: con dos barras juntas, el número de una
+  // siempre caía encima de la otra ($642M contra la barra vecina).
+  const x0 = 110, x1 = 970, base = 1130, top = 660, gw = (x1 - x0) / Q.length, bw = Math.min(56, gw * .32);
   const tr = cueT(s, 'cue_revenue', .9), tn = cueT(s, 'cue_net', 2.2);
   // leyenda
   [[B.azul, 'Ingresos', tr], [B.negro, 'Utilidad neta', tn]].forEach(([c, l, tt], i) => { const k = seg(t, tt - .2, tt + .3); if (k <= 0) return;
@@ -714,15 +747,16 @@ R.bars = (s, t) => {
     const hr = (q.revenue || 0) / maxv * (base - top) * kr, hn = Math.abs(q.net_income || 0) / maxv * (base - top) * kn;
     C.fillStyle = B.azul; rr(cx - bw - 4, base - hr, bw, hr, [10, 10, 0, 0]); C.fill();
     C.fillStyle = (q.net_income || 0) < 0 ? B.terracota : B.negro; rr(cx + 4, base - hn, bw, hn, [10, 10, 0, 0]); C.fill();
-    if (kr > .9) txt(money(q.revenue, 0).replace(' ', ''), cx - bw / 2 - 4, base - hr - 14, { f: F.b, w: 700, s: 22, al: 'center', c: B.azul });
-    if (kn > .9) txt(money(q.net_income, 0).replace(' ', ''), cx + bw / 2 + 4, base - hn - 14, { f: F.b, w: 700, s: 22, al: 'center' });
+    const celda = (v, y, c, a) => { const m_ = money(v, Math.abs(v) >= 1e9 ? 1 : 0).replace(' ', ''); txt(m_, cx, y, { f: F.b, w: 700, s: fit(m_, F.b, 700, 30, gw - 14, 18), al: 'center', c, a }); };
+    if (q.revenue != null) celda(q.revenue, base + 104, B.azul, seg(kr, .7, 1));
+    if (q.net_income != null) celda(q.net_income, base + 150, q.net_income < 0 ? B.terracota : B.negro, seg(kn, .7, 1));
     const d = new Date(q.period + 'T00:00:00Z'), qq = Math.floor(d.getUTCMonth() / 3) + 1;
     txt(`T${qq} '${String(d.getUTCFullYear()).slice(2)}`, cx, base + 44, { f: F.b, w: last ? 700 : 500, s: 26, al: 'center', c: last ? B.negro : B.g4, a: seg(t, s.t0 + .5, s.t0 + 1) });
-    if (last && s.note) { const k = seg(t, cueT(s, 'cue_note', 3.4), cueT(s, 'cue_note', 3.4) + .5); if (k > 0) { C.save(); C.globalAlpha *= k; C.fillStyle = B.mostaza; C.fillRect(cx - gw / 2 + 6, base + 62, gw - 12, 5); C.restore(); } }
+    if (last && s.note) { const k = seg(t, cueT(s, 'cue_note', 3.4), cueT(s, 'cue_note', 3.4) + .5); if (k > 0) { C.save(); C.globalAlpha *= k; C.fillStyle = B.mostaza; C.fillRect(cx - gw / 2 + 6, base + 166, gw - 12, 5); C.restore(); } }
   });
   if (s.note) { const tc = cueT(s, 'cue_note', 3.4);
-    rise(s.note, 90, 1340, seg(t, tc, tc + .6), { f: F.d, w: 600, s: fit(s.note, F.d, 600, 52, 900, 32), c: toneC(s.note_tone || 'up') });
-    if (s.note_sub) rise(s.note_sub, 90, 1400, seg(t, tc + .2, tc + .8), { f: F.b, w: 500, s: fit(s.note_sub, F.b, 500, 36, 900, 24), c: B.g4 }); }
+    rise(s.note, 90, 1366, seg(t, tc, tc + .6), { f: F.d, w: 600, s: fit(s.note, F.d, 600, 52, 900, 32), c: toneC(s.note_tone || 'up') });
+    if (s.note_sub) rise(s.note_sub, 90, 1420, seg(t, tc + .2, tc + .8), { f: F.b, w: 500, s: fit(s.note_sub, F.b, 500, 36, 900, 24), c: B.g4 }); }
 };
 
 // ---------------- COLUMNAS VERTICALES con eje X y eje Y (regla del 20 nov 2026, repetida por JP el 11 dic) ----------------
@@ -738,7 +772,7 @@ R.columnas = (s, t) => {
     riseLines(sf.lines, 90, y + 66, slh, s.t0 + .4, t, { f: F.b, w: 500, s: sf.size, c: soft });
     y += 66 + (sf.lines.length - 1) * slh; }
   const rows = (s.rows || []).slice(0, 6); if (!rows.length) return;
-  const base = s.base || 1290, top = Math.max(y + 140, 780);
+  const base = Math.min(s.base || 1290, PISO - (s.note ? 150 : 86)), top = Math.max(y + 140, 780);
   const mx = Math.max(1e-9, ...rows.map(r => Math.abs(r.value)));
   const step = niceStep(mx / 4);                                   // eje Y: rejilla tenue rotulada
   // El rótulo del eje Y cuelga a la IZQUIERDA del eje, así que su ancho decide dónde puede empezar la
@@ -773,10 +807,10 @@ R.columnas = (s, t) => {
     // 48 px de aire, no 26, y sin vaivén: pegado al tope de la barra el número se leía montado
     // (JP, 1 ene 2027: "tiene que estar totalmente separado una de otra en todos los videos").
     if (k > .9) txt(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || ''), cx, base - h - 48,
-      { f: F.d, w: 800, s: 46, al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
+      { f: F.d, w: 800, s: fit(String(r.text != null ? r.text : fmtNum(r.value, 0) + (s.suffix || '')), F.d, 800, 46, gw - 12, 22), al: 'center', c: r.tone ? toneC(r.tone) : ink });   // el valor no se escribe hasta que la columna llegó
   });
   if (s.note) { const tc = cueT(s, 'cue_note', 3.2);
-    rise(s.note, 90, Math.min(1520, base + 160), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
+    rise(s.note, 90, base + 150, seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 34, 900, 22), c: soft }); }
 };
 
 // ---------------- ESCALERA: un número que crece y el personaje que lo sube ----------------
@@ -893,37 +927,25 @@ R.curva = (s, t) => {
     i0: Math.max(0, Math.min(pts.length - 1, z.i0 | 0)),
     i1: Math.max(0, Math.min(pts.length - 1, z.i1 | 0)),
     t: typeof z.cue === 'number' ? z.cue : s.t0 + 1.2 }));
+  // ZONAS y marcas comparten el mismo orden: gráfica, debajo la etiqueta grande de cada zona (con un corchete
+  // que dice de qué tramo habla) y debajo las marcas. Nada se escribe dentro del área.
+  marks.forEach(m => { m.dir = m.dir || 1; });
+  const px0 = i => box.x0 + (box.x1 - box.x0) * i / (pts.length - 1);
+  zones.forEach(z => { z.x = (px0(z.i0) + px0(z.i1)) / 2; z.w = 800; });
+  const ZC = carril(zones, { size: 66, sub: 32 }), zAlto = ZC.alto ? ZC.alto + 48 : 0;
+  const notaAlto = s.note ? 62 : 0;
+  box.y1 = Math.min(box.y1, PISO - notaAlto - zAlto);
+  reserva(pts, marks, box, { techo: y + 24, piso: PISO - notaAlto, debajo: zAlto, cabeza: conHost ? (typeof s.host === 'object' && s.host.size || 200) + 24 : 0 });
+  if (box.y1 - box.y0 < 230) box.y0 = Math.max(y + 60, box.y1 - 230);
   const G = lineChart(s, t, pts, box, { marks, zones, endT: Math.min(endT, (s.t1 || endT + 1) - .6),
     toneSegments: !zones.length, thick: s.thick || 7, dots: !!s.dots });
   zones.forEach(z => {
     const k = seg(t, z.t, z.t + .5); if (k <= 0) return;
-    const xa = G.px(z.i0), xb = G.px(z.i1), w = Math.max(160, xb - xa - 30), col = toneC(z.tone);
-    // Una zona pegada al borde derecho (el salto de HOY, dos sesiones) centraba su etiqueta en x=950
-    // y la mitad del número se salía del lienzo (17 dic 2026). La etiqueta se recorre lo justo para
-    // caber: vale más leerla un poco corrida que no leerla.
-    const cx = cl((xa + xb) / 2, 90 + w / 2, 990 - w / 2);
-    // La etiqueta se coloca RESPECTO A LA LÍNEA, no en una Y fija: por encima si hay sitio arriba,
-    // y si no, por debajo. Clavada en box.y1 - 54 se montaba sobre la curva en los tramos bajos
-    // (JP, 26 dic 2026: "los 200,000 se están transponiendo con la línea negra").
-    // La etiqueta de la zona NUNCA toca la línea. Se mide contra el punto MÁS ALTO y el MÁS BAJO
-    // de todo el tramo, no contra el del medio: una zona que sube cruza por encima de su propia
-    // etiqueta si solo se mira el centro (JP, 1 ene 2027: "se está transponiendo los números
-    // encima de la gráfica, o al revés… tiene que estar totalmente separado una de otra").
-    // Si no cabe ni arriba ni abajo, la etiqueta SALE del área de la curva y se va bajo el eje:
-    // vale más leerla fuera que encimada.
-    let fuera = false;
-    if (z.label) { const ls = fit(z.label, F.d, 800, 76, w, 40);
-      let yAlto = Infinity, yBajo = -Infinity;
-      for (let i = z.i0; i <= z.i1; i++) { const yy = G.py(pts[i][1]);
-        if (yy < yAlto) yAlto = yy; if (yy > yBajo) yBajo = yy; }
-      const HOL = 30;                                    // aire mínimo entre el número y el trazo
-      let ly;
-      if (yAlto - box.y0 >= ls + HOL) ly = yAlto - HOL;            // cabe sobre el punto más alto
-      else if (box.y1 - yBajo >= ls + HOL) ly = yBajo + ls + HOL;  // cabe bajo el punto más bajo
-      else { ly = box.y1 + 66 + ls; fuera = true; }                // no cabe: fuera del área
-      rise(z.label, cx, ly, k, { f: F.d, w: 800, s: ls, al: 'center', c: col }); }
-    if (z.sub) rise(z.sub, cx, box.y1 + 66 + (fuera ? 130 : 0), seg(t, z.t + .15, z.t + .65),
-      { f: F.b, w: 500, s: fit(z.sub, F.b, 500, 32, w, 20), al: 'center', c: col });
+    const col = dk ? claro(toneC(z.tone)) : toneC(z.tone), xa = G.px(z.i0) + 4, xb = G.px(z.i1) - 4, yc = box.y1 + 20;
+    C.save(); C.globalAlpha *= k; C.fillStyle = col; rr(xa, yc, Math.max(10, (xb - xa) * ex(k)), 7, 3.5); C.fill(); C.restore();   // el corchete
+    const ly = yc + 28 + ZC.L;
+    if (z.label) rise(z.label, z.cx, ly, k, { f: F.d, w: 800, s: z.ls, al: 'center', c: col });
+    if (z.sub) rise(z.sub, z.cx, ly + ZC.S + 12, seg(t, z.t + .15, z.t + .65), { f: F.b, w: 500, s: z.ss, al: 'center', c: dk ? B.arena : col });
   });
   // EL CARRITO (JP, 20 nov 2026, regla permanente: "una curva con movimiento → el personaje va en
   // un carrito sobre la línea; sube con ella, se le cae encima cuando baja"). Llevaba 24 días
@@ -944,11 +966,9 @@ R.curva = (s, t) => {
     const [sx, sy] = camPt(s, t, hx, hy - plat + 6);                // compensa la deriva de drawScene
     o.size = size; o.x = sx - size / 2; o.y = sy;
   }
-  let row = 0;
-  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]),
-    { ...m, minY: box.y0 - 110, row: (m.dir || 1) > 0 ? row++ : 0 }, m.dir || 1, toneC(m.tone)));
+  marks.forEach(m => pin(t, G.px(m.i), G.py(pts[m.i][1]), m, dk ? claro(toneC(m.tone)) : toneC(m.tone), soft));
   if (s.note) { const tc = cueT(s, 'cue_note', 3.4);
-    rise(s.note, 90, Math.min(1530, box.y1 + 150), seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
+    rise(s.note, 90, PISO, seg(t, tc, tc + .6), { f: F.b, w: 500, s: fit(s.note, F.b, 500, 36, 900, 22), c: soft }); }
 };
 
 // ---------------- PIE CHART: repartir un todo en sus partes ----------------
@@ -1093,10 +1113,11 @@ R.metric = (s, t) => {
   const dkM = isDarkBg(themeOf(s)), inkM = dkM ? B.arena : B.negro, numM = dkM ? B.mostaza : B.azul;
   kicker(s.kicker || 'Valuación', 90, 360, s.t0 + .1, t, inkM);
   rise(s.label, 90, 520, seg(t, s.t0 + .2, s.t0 + .8), { f: F.d, w: 800, s: fit(s.label, F.d, 800, 120, 900), c: inkM });
-  if (s.fullname) rise(s.fullname, 90, 590, seg(t, s.t0 + .35, s.t0 + .9), { f: F.b, w: 500, s: 38, c: dkM ? rgba(B.arena, .8) : B.g3 });
+  if (s.fullname) rise(s.fullname, 90, 590, seg(t, s.t0 + .35, s.t0 + .9), { f: F.b, w: 500, s: fit(s.fullname, F.b, 500, 38, 900, 22), c: dkM ? rgba(B.arena, .8) : B.g3 });
   const tv = cueT(s, 'cue_value', .7), k = eo(seg(t, tv, tv + 1.1));
   const str = (s.prefix || '') + fmtNum((s.value || 0) * k, s.decimals ?? 1) + (s.suffix || '');
-  txt(str, 90, 850, { f: F.d, w: 800, s: 210, c: numM, a: seg(t, tv - .1, tv + .25) });
+  const fin = (s.prefix || '') + fmtNum(s.value || 0, s.decimals ?? 1) + (s.suffix || '');   // se mide la cifra FINAL: así no cambia de tamaño mientras cuenta
+  txt(str, 90, 850, { f: F.d, w: 800, s: fit(fin, F.d, 800, 210, 900, 60), c: numM, a: seg(t, tv - .1, tv + .25) });
   if (s.explain) { const te = cueT(s, 'cue_explain', 1.6); riseLines(wrap(s.explain, F.b, 500, 46, 900), 90, 960, 60, te, t, { f: F.b, w: 500, s: 46, c: inkM }); }
   // regla tipo "horizonte" con bandas
   const sc = s.scale; if (!sc) return;
@@ -1290,7 +1311,9 @@ R.outro = (s, t) => {
   // Las dos preguntas comparten un PRESUPUESTO de alto: se busca el tamaño más grande con el que las dos
   // juntas caben antes del pie. Sin esto, dos preguntas de tres líneas empujan el tagline, el botón y el
   // handle hasta la banda del subtítulo y por debajo del personaje (27 nov 2026).
-  const budget = isHost(s) ? 520 : 680;
+  // Y el presupuesto sale de lo que queda ENTRE la pregunta y los subtítulos (que empiezan en 1590), no de un número fijo:
+  // con 680 fijos, dos preguntas de tres líneas mandaban el @handle encima de los subtítulos.
+  const hTag = V.brand.tagline ? 130 : 44, budget = Math.min(isHost(s) ? 520 : 680, 1540 - 640 - 30 - hTag - 170 - 150 - (s.disclosure ? 42 : 0));
   const hayB = !!(s.question_b || '').trim();      // con UNA sola pregunta no se reserva hueco para la segunda
   let qa, qb = { lines: [], size: 0 }, lha, lhb = 0, qs = 104;
   for (;; qs -= 6) {
@@ -1307,7 +1330,7 @@ R.outro = (s, t) => {
   const yFin = yB + (hayB ? qb.lines.length * lhb : 0) + 30;
   const tl = tb + .9;
   if (V.brand.tagline) rise(V.brand.tagline, 540, yFin + 60, seg(t, tl, tl + .6), { f: F.s, w: 400, s: 50, al: 'center', c: ink });
-  const yCta = yFin + 130;
+  const yCta = yFin + hTag;
   const kc = seg(t, tl + .4, tl + 1);
   if (kc > 0) { const label = s.cta || V.brand.cta, w = tw(label, F.b, 700, 40) + 90;
     C.save(); C.globalAlpha *= kc; scaleAt(540, yCta + 50, .9 + .1 * back(kc));
@@ -1319,12 +1342,13 @@ R.outro = (s, t) => {
   if (V.brand.handle) txt(V.brand.handle, 540, yPie, { f: F.d, w: 600, s: 40, al: 'center', c: ink, a: kd });
   if (V.brand.name) txt(V.brand.name.toUpperCase() + (V.brand.byline ? '  ·  ' + V.brand.byline.toUpperCase() : ''), 540, yPie + 48, { f: F.d, w: 800, s: 19, ls: 3, al: 'center', c: B.mostaza, a: kd });
   const src = s.sources ? 'Datos: ' + s.sources : 'Datos: Yahoo Finance';
-  txt(src, 540, yPie + 100, { f: F.b, w: 400, s: fit(src, F.b, 400, 28, 740, 20), al: 'center', c: ink, a: kd * .85 });
-  txt(V.brand.disclaimer, 540, yPie + 142, { f: F.b, w: 400, s: fit(V.brand.disclaimer, F.b, 400, 28, 740, 20), al: 'center', c: ink, a: kd * .85 });
+  const sl_ = fitLines(src, F.b, 400, 28, 740, 2, 18); let yp = yPie + 100;   // una fuente larga baja de línea, no se sale
+  sl_.lines.forEach(l => { txt(l, 540, yp, { f: F.b, w: 400, s: sl_.size, al: 'center', c: ink, a: kd * .85 }); yp += Math.round(sl_.size * 1.3); }); yp += 6;
+  txt(V.brand.disclaimer, 540, yp, { f: F.b, w: 400, s: fit(V.brand.disclaimer, F.b, 400, 28, 740, 20), al: 'center', c: ink, a: kd * .85 }); yp += 42;
   // declaración de conflicto de interés: tiene que LEERSE. Se parte en dos líneas y va en pastilla (JP, 14 nov 2026).
   // una sola línea, debajo del aviso legal, con fit para que nunca se corte. La declaración FUERTE va como chip en la
   // escena de cada empresa, que es donde el espectador la necesita (14 nov 2026).
-  if (s.disclosure) txt(s.disclosure, 540, yPie + 184, { f: F.b, w: 700, s: fit(s.disclosure, F.b, 700, 28, 900, 18), al: 'center', c: B.mostaza, a: kd });
+  if (s.disclosure) txt(s.disclosure, 540, yp, { f: F.b, w: 700, s: fit(s.disclosure, F.b, 700, 28, 900, 18), al: 'center', c: B.mostaza, a: kd });
 };
 
 // ---------------- subtítulos ----------------
@@ -1368,8 +1392,9 @@ function drawScene(ctx, s, t) {
     const hp = isHost(s) ? ((s.host && s.host.pos) || 'br') : null;
     const fx = hp === 'bl' ? 990 : 90, fal = hp === 'bl' ? 'right' : 'left';
     const fw = hp ? 490 : 900, ft = 'Fuente: ' + s.source;
-    txt(ft, fx, 1508, { f: F.b, w: 500, s: fit(ft, F.b, 500, 28, fw, 18), al: fal,
-      c: dkF ? rgba(B0.arena, .62) : rgba(B0.negro, .55), a: seg(t, s.t0 + .8, s.t0 + 1.4) });
+    const fl = fitLines(ft, F.b, 500, 28, fw, 2, 18), fh = Math.round(fl.size * 1.25);          // fuente larga: dos líneas, nunca fuera del cuadro
+    fl.lines.forEach((l, i) => txt(l, fx, 1508 - (fl.lines.length - 1 - i) * fh + (fl.lines.length > 1 ? 14 : 0), { f: F.b, w: 500, s: fl.size, al: fal,
+      c: dkF ? rgba(B0.arena, .62) : rgba(B0.negro, .55), a: seg(t, s.t0 + .8, s.t0 + 1.4) }));
     C.restore(); }
   chrome(s, t);
   Object.assign(B, B0); BR = null; BGB = null;

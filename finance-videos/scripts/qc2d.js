@@ -55,7 +55,14 @@ function espia() {
   await pg.addInitScript(espia);
   const rot = []; pg.on('pageerror', e => rot.push(e.message));
   await pg.goto('file://' + path.join(ROOT, 'engine', long ? 'long.html' : 'index.html') + '?render=1&v=' + encodeURIComponent('file://' + vjs));
-  await pg.evaluate(() => window.ENGINE_READY); await pg.evaluate(() => window.IMAGES_READY); await pg.evaluate(() => document.fonts.ready.then(() => new Promise(r => setTimeout(r, 300))));
+  await pg.evaluate(() => window.ENGINE_READY); await pg.evaluate(() => window.IMAGES_READY);
+  // las tipografías de marca se piden a mano, igual que en render.js: un lienzo no espera a que bajen y mide con la de
+  // reemplazo, que es más angosta (1 ene 2027: el medidor daba por buenos textos que en el video sí se encimaban)
+  await pg.evaluate(async () => { await document.fonts.ready;
+    await Promise.all(['800 40px Unbounded', '600 40px Unbounded', '500 40px "Space Grotesk"', '700 40px "Space Grotesk"', '400 40px "Space Grotesk"', 'italic 400 40px "Instrument Serif"'].map(f => document.fonts.load(f)));
+    await new Promise(r => setTimeout(r, 300)); });
+  const faltan = await pg.evaluate(() => ['800 40px Unbounded', '700 40px "Space Grotesk"', 'italic 400 40px "Instrument Serif"'].filter(f => !document.fonts.check(f)));
+  if (faltan.length) { console.error('❌ faltan tipografías de marca: ' + faltan.join(', ')); process.exit(2); }
   const area = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
   const inter = (a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])];
   const cruzaSeg = (p, q, b) => { let t0 = 0, t1 = 1; const d = [q[0] - p[0], q[1] - p[1]];

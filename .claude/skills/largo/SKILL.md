@@ -3,6 +3,11 @@ name: largo
 description: Produce el video largo semanal (6–7 min, 16:9) de Costa Studio Finance, by JP Armendáriz, listo para que JP solo le ponga su voz — guion con datos verificados, storyboard, render 1920x1080 con teleprompter, miniatura y youtube.md. Úsala cuando digan "/largo", "haz el video largo de la semana", "produce el video del domingo", o cuando la tarea programada de los lunes lo pida.
 ---
 
+> # 🔁 CAMBIÓ EL 1 ENE 2027 — esto manda sobre lo que diga abajo
+> **Una sola aprobación por semana** (mensaje del lunes) en lugar de las puertas pieza por pieza, y lo aprobado se publica
+> solo. Calendario nuevo: 3 shorts por semana; largos en pausa hasta febrero. Los personajes nuevos salen de `blender3d/`.
+> Lee `finance-videos/reglas/ANTES-DE-EMPEZAR.md`: con esa hoja basta para planear.
+
 > **ANTES DE EMPEZAR, abre `finance-videos/CLAUDE.md`** (el mapa) y de ahi el archivo que toque:
 > `reglas/editorial.md` para el guion | `reglas/maqueta-3d.md` + `reglas/defectos.md` para cualquier maqueta 3D |
 > `reglas/audio.md` para la voz y la mezcla | `reglas/produccion.md` para entregar.

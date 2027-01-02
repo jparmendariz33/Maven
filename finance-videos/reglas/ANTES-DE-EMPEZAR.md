@@ -11,22 +11,22 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 
 ---
 
-## 1. Las puertas (lo que NO se hace sin OK)
+## 1. Cómo se aprueba y cuándo se publica *(cambió el 1 ene 2027)*
 
-1. **tema → OK → `guion.md` → OK → maqueta/QA → OK → voz y render.** *"Haz el contenido de hoy" no es
-   luz verde de ninguna.*
-2. **Shorts 2D:** las dos últimas son UNA. JP pidió ver solo la maqueta. Sigue sin gastarse voz antes.
-3. **Nunca publiques tú.** Excepción vigente, solo shorts 2D: si JP no contesta, se programa con
-   `publishAt`. **El largo y la historia 3D los sube él.**
-4. **Nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`).
+1. **UNA aprobación por semana.** Lunes: un mensaje con las tres piezas (gancho, guion, **un cuadro real** de cada una).
+   JP contesta con números. **Lo aprobado se publica solo, también en 3D. Lo no aprobado no sale**, aunque no conteste.
+2. Entre semana solo se le interrumpe por: **gasto fuera de lo aprobado · dato sin verificar · algo que toque sus posiciones.**
+3. **Nada de voz ni render completo antes de ese OK.** Un cuadro suelto sí: es lo que se le enseña.
+4. **Ritmo:** 3 shorts por semana del 11 al 31 de enero, 19:00 CDMX. Largos en pausa hasta febrero. Cero pauta en enero.
+5. **Nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`).
    **`plan/posiciones-jp.md` solo lo llena JP.**
-5. El calendario es **propuesta**, no orden. Dos piezas al día: 16:30 y 19:30 CDMX.
 
 ## 2. Contenido: lo que no se publica jamás
 
 - Recomendaciones de compra/venta o precios objetivo.
 - Un número sin **fuente primaria**. Si no se puede verificar, no se publica.
-- Empresas que no coticen (ni cerca de su IPO). Nada de religión ni política.
+- Empresas que no coticen (ni cerca de su IPO) **durante los primeros cinco temas de «La cuenta de la calle»**; después se
+  abre a dinero cotidiano mexicano. Nada de religión ni política, nunca.
 - Imágenes de IA de marcas o personas reales; fotos de agencia (Getty, Bloomberg, Reuters).
   Capturas de la app de JP: ni se usan ni se guardan.
   *Sí* se permiten logos reales (Wikimedia / sala de prensa) en maqueta 3D cuando el video compara
@@ -62,12 +62,21 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
    y si se reconoce de un vistazo **al tamaño al que sale**. Si no, se rehace o se cambia por un dato
    dibujado. Una **punta de flecha es un triángulo**, no una campana: el trazo acaba ANTES de la punta.
 5. **Toda frase en pantalla empieza con mayúscula.**
+   **El número NO vive dentro de la gráfica: tiene su carril** (eje a la izquierda, etiquetas encima o debajo del área,
+   montos de barras en una tabla bajo el eje). Lo hace el motor desde el 1 ene 2027; no se le ponen `len` ni posiciones a mano.
    **El render 2D se niega a salir si un texto toca algo** (`node scripts/qc2d.js <carpeta>`): se corrige, no se salta.
 6. Gráficas: crece algo → **escaleras con el personaje** · curva con movimiento → **personaje en
    carrito** · comparar cantidades → **columnas verticales con ejes visibles**. Una gráfica donde solo
    se mueve la línea está prohibida. **Un video, UNA paleta.**
 7. Estado de resultados / márgenes / cómo gana dinero → lleva **cascada**. Negativos entre paréntesis
    y sin signo: `($709 M)`.
+
+## 3b. Personajes y escenarios 3D *(1 ene 2027)*
+
+*"Que parezcan lo más humanos posible o lo más realistas posibles, manteniendo este diseño 3D."* Todo personaje nuevo sale de
+`blender3d/` (`LEEME.md`), no de los muñecos de cápsulas. **Un personaje tiene nombre, edad, oficio y un gesto propio**, y
+actúa lo que se dice: se sorprende, señala, voltea. Los labios siguen la voz. Nada de logos en la utilería.
+**Ojo de párpado:** la piel siempre por fuera del ojo (`parpados()`); se mide con `mide_ojo.py`.
 
 ## 4. Escritura
 
@@ -88,11 +97,11 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 | | |
 |---|---|
 | Short: escena mínima | **7 s** → ≥ **22 palabras** (`ritmo_check.py`, 185 wpm, tope 190) |
-| Short: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse **duplica** el coste de voz) |
+| Short: duración | 60–95 s · **guion ≤ 1,000 caracteres** (pasarse sube un escalón el coste de voz) |
 | Largo | 720–850 palabras (6–7 min) · cada `say` ≤ 45 palabras |
 | Historia 3D | 75–90 s |
 | Voz | corta (Francisco `EK54is7sa3aPFLD9BwCC`) · largos (Daniel `onwK4e9ZLuTAKqWW03F9`, ~141 créd.) |
-| Coste voz | 28 créditos por cada 1,000 caracteres · `scriptLines` los cobra **juntos** |
+| Coste voz | Una voz: **14 créditos por cada 1,000 caracteres** (medido el 1 ene 2027; la herramienta anuncia 28 como máximo) · **diálogo: 1 por cada 100 caracteres** |
 | vidIQ | `score_title` y `keyword_research`: 5 créditos cada llamada |
 | Efectos de sonido | máximo 6–8 por pieza, ninguno repetido seguido |
 

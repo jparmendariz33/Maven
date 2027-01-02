@@ -3,6 +3,11 @@ name: publicacion
 description: Crea una publicación de YouTube (pestaña Publicaciones) de 3–4 imágenes cuadradas que cuenta UNA noticia del día del mercado, en el estilo Costa Studio Finance, con el personaje 3D de JP recortado en la primera y la última imagen, más el texto y una encuesta para copiar. Úsala cuando digan "/publicacion", "haz la publicación de hoy", "post de la noticia", o cuando la tarea programada de lunes, miércoles y viernes lo pida.
 ---
 
+> # 🔁 CAMBIÓ EL 1 ENE 2027 — esto manda sobre lo que diga abajo
+> **Una sola aprobación por semana** (mensaje del lunes) en lugar de las puertas pieza por pieza, y lo aprobado se publica
+> solo. Calendario nuevo: 3 shorts por semana; largos en pausa hasta febrero. Los personajes nuevos salen de `blender3d/`.
+> Lee `finance-videos/reglas/ANTES-DE-EMPEZAR.md`: con esa hoja basta para planear.
+
 > **ANTES DE EMPEZAR, abre `finance-videos/CLAUDE.md`** (el mapa) y de ahi el archivo que toque:
 > `reglas/editorial.md` para el guion | `reglas/maqueta-3d.md` + `reglas/defectos.md` para cualquier maqueta 3D |
 > `reglas/audio.md` para la voz y la mezcla | `reglas/produccion.md` para entregar.

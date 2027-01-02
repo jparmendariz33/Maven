@@ -22,6 +22,7 @@ en español, para público mexicano. Todo vive en la rama **`costa-studio-financ
 |---|---|
 | **planear o empezar CUALQUIER pieza** | **`reglas/ANTES-DE-EMPEZAR.md`** (la hoja única) |
 | escribir un `guion.md` (cualquier formato) | **`reglas/editorial.md`** |
+| **crear un personaje o un escenario 3D nuevo** | **`blender3d/LEEME.md`** |
 | **tocar un `story.js` o cualquier maqueta 3D** | **`reglas/maqueta-3d.md` + `reglas/defectos.md`** |
 | generar voz, meter aire o mezclar música | **`reglas/audio.md`** |
 | entregarle una pieza a JP | **`reglas/produccion.md`** |
@@ -36,14 +37,13 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 
 ## ⛔ LAS DIEZ QUE NO SE NEGOCIAN
 
-1. **Nunca publiques nada tú.** JP sube todo a mano.
-   **Excepción vigente, y solo para los shorts 2D (JP, 13 dic 2026):** *"Si no te contesto porque estoy
-   ocupado, tú sube el video."* Los shorts se programan con `publishAt` a su hora y salen sin que JP
-   conteste. El largo y la historia 3D **los sigue subiendo él**. El detalle, con lo que el silencio NO
-   autoriza, en `reglas/produccion.md`.
+1. **Solo se publica lo que JP aprobó en el mensaje del lunes.** Lo aprobado se publica solo, a su hora, también en 3D
+   *(decisión de JP, 1 ene 2027: "una sola aprobación por semana, y lo aprobado se publica solo")*. Lo que no está
+   aprobado no sale, aunque JP no conteste.
 2. **Nunca recomendaciones de compra/venta ni precios objetivo.**
 3. **Datos siempre verificados con fuente primaria.** Un número que no se puede verificar, no se publica.
-4. **Solo empresas que coticen en bolsa o estén cerca de su IPO.** Nada de religión ni política.
+4. **Solo empresas que coticen en bolsa o estén cerca de su IPO, durante los primeros cinco temas de «La cuenta de la
+   calle».** Después se abre a dinero cotidiano mexicano (JP, 1 ene 2027). **Nada de religión ni política, nunca.**
 5. **Nunca imágenes de IA de marcas o personas reales**, nunca fotos de agencia (Getty, Bloomberg,
    Reuters). Las capturas de la app de JP no se usan ni se guardan.
    **Cambio del 14 dic 2026, decidido por JP:** los **logos reales sí pueden entrar en una maqueta 3D**
@@ -56,11 +56,10 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 7. **Cualquier relación entre quien escribe y la empresa analizada se declara**, aunque nadie pregunte.
 8. **Un número proyectado o simulado se rotula con su SUPUESTO** ("Supone 1% sobre $8,000 al mes"),
    nunca con la palabra `ilustrativo`. Y **toda frase en pantalla empieza con mayúscula.**
-9. **Las tres puertas, en orden, y ninguna se salta:** tema → **OK** → `guion.md` → **OK** → maqueta/QA → **OK**
-   → voz y render. *"Haz el contenido de hoy" NO es luz verde de ninguna.*
-   **En los shorts 2D, desde el 11 dic 2026, las dos últimas son UNA sola:** JP pidió ver solo la maqueta
-   (*"nada más enséñame las maquetas… si quieres renderiza y súbelo ya directo"*). Sigue sin gastarse un
-   crédito de voz antes de esa maqueta.
+9. **UNA aprobación por semana** (JP, 1 ene 2027; sustituye a las tres puertas). El lunes se le manda un solo mensaje con
+   las piezas de la semana: gancho, guion y **un cuadro real** de cada una. Contesta con números. Entre semana solo se le
+   interrumpe por tres cosas: **un gasto fuera de lo aprobado, un dato que no se pudo verificar, o algo que toque sus
+   posiciones.** Sin ese OK no se gasta voz ni render completo.
 10. **El archivo final nunca viaja solo:** el mensaje lleva pegados el TÍTULO, la DESCRIPCIÓN y las etiquetas.
 
 ---
@@ -107,34 +106,19 @@ Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin co
 
 ---
 
-## 📅 DOS piezas al día: 16:30 y 19:30 (JP, 11 dic 2026)
+## 📅 El calendario (plan de 90 días, aprobado por JP el 1 ene 2027)
 
-*"Súbelo uno a las 4:30 y otro a las 7:30. Siempre, siempre, siempre."* Hora de CDMX. Sustituye el ritmo
-de **una pieza al día** del 27 nov. La tabla de abajo sigue diciendo **qué formato** toca cada día; lo que
-cambió es cuántas piezas y a qué hora. El largo y la historia 3D los sigue haciendo JP en persona.
+Sustituye al ritmo de dos piezas al día. **Menos piezas y mucho mejores.** Detalle y metas: `plan/plan-90-dias.md`.
 
+| Cuándo | Qué |
+|---|---|
+| Lunes | **El mensaje de la semana**: tres piezas con gancho, guion y cuadro real → JP contesta con números |
+| 11–31 ene | **3 shorts por semana** de «La cuenta de la calle», 19:00 CDMX |
+| Febrero | 5 por semana **solo si** pasan el control a la primera · un largo, sobre el short que haya ganado |
+| Siempre | Dos encuestas por semana con el dilema del short · **cero pauta en enero** |
 
-| Día | Qué | Formato |
-|---|---|---|
-| Lunes 19:00 | 🏆 Ranking — cómo arranca la semana | short |
-| Martes ≈17:00 | 📌 Publicación del día | publicación |
-| Miércoles 19:00 | Análisis + Potencial | short |
-| **Jueves 19:00** | 🎬 **Historia 3D puente** — anuncia el largo del domingo | historia |
-| Viernes 19:00 | 🏆 Ranking — cómo cierra la semana | short |
-| Sábado ≈17:00 | 📌 Publicación — el dato de la semana (la primera que se cae) | publicación |
-| **Domingo** | **Largo** (16:9, 6–7 min) | largo |
-
-**El calendario es una PROPUESTA, no una orden.** El primer mensaje a JP cada día es: qué toca según el
-calendario, qué alternativa veo mejor y por qué. Se espera su respuesta antes de escribir nada. Es la puerta
-cero y es la más barata de todas.
-
-**La historia del jueves promete el largo del domingo en pantalla**, así que ese largo deja de ser negociable:
-su borrador empieza el lunes anterior. Y **la hora ya no se dice ni se rotula nunca.**
-
-Lo que hace cada formato: publicaciones = lo de hoy · shorts = contexto que dura meses · historia 3D = alcance
-y marca · largos = horas de reproducción y búsqueda.
-
-**Los videos con datos del día se hacen DESPUÉS del cierre** (`python3 scripts/market_close.py`).
+**Largos en pausa hasta febrero**, y con ellos la historia 3D del jueves, que existía para anunciarlos. Mientras, el 3D va en los shorts.
+**Los videos con datos del día se hacen DESPUÉS del cierre** (`python3 scripts/market_close.py`). La hora no se dice ni se rotula.
 
 ---
 
@@ -149,7 +133,8 @@ finance-videos/
     defectos.md          la bitácora de correcciones de JP
     audio.md             voz, aire, música, créditos
     produccion.md        calendario, puertas, entrega
-  engine3d/              motor de las historias 3D (Three.js: lib.js + cine.js)
+  blender3d/             taller 3D realista (Blender): personas, utilería, labios
+  engine3d/              motor anterior de las historias 3D (Three.js: lib.js + cine.js)
   engine/                motor 2D de shorts y largos (long.js, engine.js)
   scripts/               la tubería (cada uno con su docstring)
   videos/<fecha>-<SLUG>/ historias 3D y shorts
@@ -165,7 +150,11 @@ finance-videos/
 
 ---
 
-## 🎬 Los dos motores, en una línea cada uno
+## 🎬 Los motores, en una línea cada uno
+
+**Taller 3D realista** (desde el 1 ene 2027) — `blender3d/`: Blender con personas de verdad (piel, pelo de hebras, ropa,
+gestos, labios que siguen la voz) y utilería real. **Es el estándar de todo personaje nuevo**: JP pidió *"que parezcan lo más
+humanos posible, manteniendo este diseño 3D"*. Cómo se usa: `blender3d/LEEME.md`. El motor de abajo queda para lo ya hecho.
 
 **Historias 3D** (verticales, 75–90 s) — `engine3d/`, carpeta `videos/<fecha>-<SLUG>-historia/` con `story.js`.
 ```
