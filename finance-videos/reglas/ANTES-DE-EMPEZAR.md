@@ -13,11 +13,12 @@ necesita su porqué, el porqué está en `reglas/defectos.md`, pero **para cumpl
 
 ## 1. Cómo se aprueba y cuándo se publica *(cambió el 1 ene 2027)*
 
-1. **UNA aprobación por semana.** Lunes: un mensaje con las tres piezas (gancho, guion, **un cuadro real** de cada una).
+1. **UNA aprobación por semana.** Lunes: un mensaje con las dos piezas, tres desde febrero (gancho, guion, costo y **un cuadro real** de cada una).
    JP contesta con números. **Lo aprobado se publica solo, también en 3D. Lo no aprobado no sale**, aunque no conteste.
 2. Entre semana solo se le interrumpe por: **gasto fuera de lo aprobado · dato sin verificar · algo que toque sus posiciones.**
 3. **Nada de voz ni render completo antes de ese OK.** Un cuadro suelto sí: es lo que se le enseña.
-4. **Ritmo:** 3 shorts por semana del 11 al 31 de enero, 19:00 CDMX. Largos en pausa hasta febrero. Cero pauta en enero.
+4. **SOLO SHORTS 3D** *(JP, 2 ene 2027)*: 2 por semana en enero (jueves y sábado, 19:00 CDMX), 3 desde febrero (martes, jueves y sábado) si salen a la primera. **Largos,
+   historias, publicaciones, encuestas, rankings y noticias del día: en pausa.** Cero pauta. La receta de todos es la del refri: `videos/2027-01-08-REFRI/`.
 5. **Nunca toques `main`** (solo el espejo `git push origin costa-studio-finance:main`).
    **`plan/posiciones-jp.md` solo lo llena JP.**
 

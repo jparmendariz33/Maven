@@ -1,9 +1,10 @@
-> # Estado al 1 ene 2027 (manda sobre todo lo de abajo)
-> **Apagadas** ese día porque producían con el ritmo y las puertas viejas; ninguna se borró y se pueden volver a encender:
-> Pieza 1 (16:30), Pieza 2 (19:30), largo del lunes e historia 3D puente del miércoles.
-> **Activas:** la del **lunes 7:13 CDMX** (arma el mensaje semanal con las tres piezas; creada el 1 ene 2027), revisión de números del día 9, check-up
-> trimestral del 4 de febrero, y el radar de promociones bancarias (no es del canal: no se toca).
+> # Estado al 2 ene 2027 (manda sobre todo lo de abajo)
+> **SOLO SHORTS 3D** (`plan/plan-solo-shorts.md`, aprobado por JP). Ninguna tarea produce ni propone largos, historias, publicaciones, encuestas, rankings ni noticias.
+> **Activas:** la del **lunes 7:13 CDMX** (las dos piezas de la semana; tres desde febrero) · revisión de números del día 9 · check-up trimestral (4 feb, may y ago) · re-plan
+> anual de nov 2027 (todavía habla de largos y de la rama vieja: se reescribe antes de que dispare) · radar de promociones bancarias (no es del canal: no se toca).
+> **Apagadas** el 1 ene 2027, sin borrar: Pieza 1 (16:30), Pieza 2 (19:30), largo del lunes e historia 3D puente del miércoles.
 
+> *Lo que sigue es historia: no describe lo que se hace hoy.*
 > **Calendario vigente (27 nov 2026) — UNA PIEZA AL DÍA.** Lun 19:00: 🏆 ranking de cómo arranca la semana ·
 > Mar ≈17:00: 📌 publicación · Mié 19:00: análisis + potencial · **Jue 12:00: 🎬 historia 3D puente, que anuncia
 > el largo** · Vie 19:00: 🏆 ranking de cómo cierra la semana · Sáb ≈17:00: 📌 publicación (**la primera que se
@@ -112,9 +113,9 @@ decisión. Pide a JP la tabla de YouTube Studio (video, duración, vistas, % rep
 reescribirla**: si falló, dilo. Si la variación de duraciones es menor a 20 s, la muestra no puede concluir y se dice eso, no se
 fuerza una conclusión. Escribe `plan/checkups/2026-11-28-revision.md` y manda 5 líneas: qué se predijo, qué pasó, y qué se decide.
 
-## Revisión de números (día 9 de cada mes)
-No produce video. Si `plan/metricas.md` no tiene datos de las últimas 4 semanas, pídele a JP capturas de YouTube Studio (vistas y retención
-por video de 28 días; "Cuándo están tus espectadores en YouTube"; suscriptores y horas; alcance de publicaciones) y termina. Con datos: qué
-pegó y por qué, dónde se cae la audiencia, si los shorts de contexto retienen más que los de noticia, cómo van publicaciones y rankings, si
-el personaje 3D ayuda, y si conviene mover horarios. Separa dato de interpretación y di cuándo la muestra es muy chica. Escribe
-`plan/checkups/<fecha>-revision.md`, guarda cifras en `metricas.md`, commit + push. Mensaje: 5 líneas y 2–3 cambios que necesitan el OK de JP.
+## Revisión de números (día 9 de cada mes) · reescrita el 2 ene 2027
+No produce video. Solo mira los **shorts 3D de «La cuenta de la calle»**. Con vidIQ (`vidiq_channel_analytics`, `vidiq_user_videos`; 5 créditos por llamada, máximo 6 llamadas):
+mediana de vistas orgánicas, puntos que se pierden entre el segundo 4 y el 8, interacción real y comentarios por cada mil vistas, contra las metas de `plan/plan-90-dias.md`.
+Contesta cuatro cosas: qué pregunta jaló y por qué, en qué segundo se va la gente, si el short de influencer marketing retiene igual que los demás, y si jueves y sábado a las
+19:00 funcionan. Aplica las reglas de `plan/plan-solo-shorts.md` (*Cuándo cambiar de rumbo* y *Cuándo vuelve cada formato*). Separa dato de interpretación y di cuándo la muestra es
+muy chica. Escribe `plan/checkups/<fecha>-revision.md`, guarda las cifras en `metricas.md`, commit + push. Mensaje a JP: 5 líneas y como máximo 2 cambios que necesiten su OK.

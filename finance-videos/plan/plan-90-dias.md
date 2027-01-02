@@ -1,5 +1,8 @@
 # Plan de 90 días (aprobado por JP el 1 ene 2027: "Va con las cinco, adelante")
 
+> **Desde el 2 ene 2027 el calendario lo manda `plan/plan-solo-shorts.md`** (solo shorts: 2 por semana en enero, 3 desde febrero, todo lo demás en pausa).
+> De aquí siguen vivas: la aprobación semanal, el formato, las metas y la regla para no estancarse.
+
 Objetivo: **primero audiencia, después alcance.** El diagnóstico completo está en `plan/diagnostico-2027-01/index.html`.
 
 ## Las cinco decisiones

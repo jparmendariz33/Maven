@@ -57,7 +57,7 @@ Cada corrección nueva se anota ahí **el mismo día**, en un renglón. Esa es l
 8. **Un número proyectado o simulado se rotula con su SUPUESTO** ("Supone 1% sobre $8,000 al mes"),
    nunca con la palabra `ilustrativo`. Y **toda frase en pantalla empieza con mayúscula.**
 9. **UNA aprobación por semana** (JP, 1 ene 2027; sustituye a las tres puertas). El lunes se le manda un solo mensaje con
-   las piezas de la semana: gancho, guion y **un cuadro real** de cada una. Contesta con números. Entre semana solo se le
+   las dos piezas de la semana (tres desde febrero): gancho, guion, costo y **un cuadro real** de cada una. Contesta con números. Entre semana solo se le
    interrumpe por tres cosas: **un gasto fuera de lo aprobado, un dato que no se pudo verificar, o algo que toque sus
    posiciones.** Sin ese OK no se gasta voz ni render completo.
 10. **El archivo final nunca viaja solo:** el mensaje lleva pegados el TÍTULO, la DESCRIPCIÓN y las etiquetas.
@@ -106,19 +106,19 @@ Y dos de operación: **nunca toques `main`** (solo el espejo `git push origin co
 
 ---
 
-## 📅 El calendario (plan de 90 días, aprobado por JP el 1 ene 2027)
+## 📅 El calendario: SOLO SHORTS 3D (aprobado por JP el 2 ene 2027)
 
-Sustituye al ritmo de dos piezas al día. **Menos piezas y mucho mejores.** Detalle y metas: `plan/plan-90-dias.md`.
+*"Por ahora solamente hay que enfocarnos en hacer este tipo de shorts… hay que enfocarnos en algo que funcione y que hagamos bien."* Detalle: `plan/plan-solo-shorts.md`.
 
 | Cuándo | Qué |
 |---|---|
-| Lunes | **El mensaje de la semana**: tres piezas con gancho, guion y cuadro real → JP contesta con números |
-| 11–31 ene | **3 shorts por semana** de «La cuenta de la calle», 19:00 CDMX |
-| Febrero | 5 por semana **solo si** pasan el control a la primera · un largo, sobre el short que haya ganado |
-| Siempre | Dos encuestas por semana con el dilema del short · **cero pauta en enero** |
+| Lunes | **El mensaje de la semana**: las piezas con gancho, guion, cuadro real y costo → JP contesta con números |
+| 14–30 ene | **2 shorts por semana** de «La cuenta de la calle»: jueves y sábado, 19:00 CDMX |
+| Febrero | **3 por semana** (martes, jueves y sábado) **solo si** los de enero salieron a la primera y hay uno terminado de reserva |
+| Marzo | 3 por semana; la pregunta que más jaló se vuelve serie |
+| 1 de cada 6 o 7 | Liga sutil con **influencer marketing**: mismo barrio y personajes. La agencia no se anuncia en el video; se declara que Costa vive de eso |
 
-**Largos en pausa hasta febrero**, y con ellos la historia 3D del jueves, que existía para anunciarlos. Mientras, el 3D va en los shorts.
-**Los videos con datos del día se hacen DESPUÉS del cierre** (`python3 scripts/market_close.py`). La hora no se dice ni se rotula.
+**EN PAUSA, no se produce ni se propone:** largos, historias 3D, publicaciones, encuestas, rankings y noticias del día. **Cero pauta.** Cuándo vuelve cada uno, en el plan.
 
 ---
 
