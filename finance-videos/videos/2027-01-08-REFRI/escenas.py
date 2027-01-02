@@ -132,7 +132,7 @@ def e5b():
     ot=[(pon(mv,(x*E,y*E,top),rs.uniform(-.2,.2),1),27.35+1.25*k/len(O)) for k,(x,y) in enumerate(O)]
     # los carteles van de pie detrás del mapa, sobre el mar: nunca encima de él
     c1=cartel('485 mil',(-.05,1.75,.50),'Prestados por Arca Continental',tam=.36,tsub=.38); c2=cartel('358 mil',(-.05,1.75,.50),'Tiendas que visita',tam=.36,tsub=.38,tinta='#8E2A1C')
-    c3=cartel('Otras embotelladoras',(-.74,-.95,.16),tam=.115,tinta='#46602A',aire=.05); c3.rotation_euler=(-.62,0,0)
+    c3=cartel('Otras embotelladoras',(-.68,-1.02,.16),tam=.110,tinta='#46602A',aire=.05); c3.rotation_euler=(-.62,0,0)
     s=bpy.data.lights.new('s','SUN'); s.energy=3.6; s.angle=math.radians(3); s.color=(1,.90,.76); o=bpy.data.objects.new('s',s); o.rotation_euler=(math.radians(38),math.radians(-26),0); bpy.context.scene.collection.objects.link(o)
     def cuadro(t):
         for q,a in fr: k=sale(t,a,.42,.5); b=.030*max(0,math.sin((t-31.6)*9+q.location.x*4))*(1 if 31.5<t<33.0 else 0); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0; q.location.z=top+b
