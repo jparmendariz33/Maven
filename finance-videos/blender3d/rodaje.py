@@ -41,6 +41,25 @@ def luces_foro(x=0,y=0,z=1.1,k=1):
     # las mismas luces de la tienda, para sets sin personaje
     luz('AREA',(x-1.9,y-2.6,z+1.5),150*k,1.5,(1,.90,.76),mira=(x,y,z)); luz('AREA',(x+2.0,y-2.4,z+.5),40*k,2.4,(.80,.88,1),mira=(x,y,z)); luz('AREA',(x,y,z+2.3),70*k,2.6,(1,.95,.86),mira=(x,y+.3,z-.6))
 ZONAS=dict(firma=(0,.055,.40,.135),fuente=(.05,.79,.95,.825),subtitulos=(.05,.825,.95,.905))   # franjas que ocupa la capa de texto (x0,y0,x1,y1 desde arriba)
+def _choques(dg,F,t):
+    # ningún objeto atraviesa un letrero: se cruzan las mallas de verdad, no sus cajas
+    from mathutils.bvhtree import BVHTree
+    def malla(o):
+        e=o.evaluated_get(dg); m=e.to_mesh(); M=o.matrix_world; v=[M@x.co for x in m.vertices]; p=[tuple(q.vertices) for q in m.polygons]; e.to_mesh_clear(); return v,p
+    def caja(o): q=[o.matrix_world@Vector(v) for v in o.bound_box]; return [min(v[i] for v in q) for i in range(3)],[max(v[i] for v in q) for i in range(3)]
+    V=[e for e in bpy.data.objects if e.name.startswith('cartel') and e.type=='EMPTY' and e.children and not e.hide_render and min(e.matrix_world.to_scale())>.9]
+    if not V: return
+    O=[(o,*caja(o)) for o in bpy.data.objects if o.type in('MESH','CURVE') and not o.hide_render and (o.type=='CURVE' or o.data.polygons) and not (o.parent and o.parent in V) and not (o.parent and o.parent.hide_render)]
+    for e in V:
+        for h in e.children:
+            if h.type not in('MESH','CURVE'): continue
+            a,b=caja(h); T=None
+            for o,c,d in O:
+                if any(c[i]>b[i] or d[i]<a[i] for i in range(3)): continue
+                v,p=malla(o)
+                if not p: continue
+                T=T or BVHTree.FromPolygons(*malla(h)); n=next((x.data.body for x in e.children if x.type=='FONT'),e.name)
+                if T.overlap(BVHTree.FromPolygons(v,p)): F.append((round(t,2),n,'atravesado por '+o.name.split('.')[0]))
 def revisa(E,cam,c,cv,paso=.25):
     # CONTROL: ningún texto 3D se sale del cuadro, se encima con otro texto, cae bajo la firma o los subtítulos, ni queda tapado por un objeto
     from bpy_extras.object_utils import world_to_camera_view as w2c
@@ -63,6 +82,10 @@ def revisa(E,cam,c,cv,paso=.25):
                 d=v-O; ok,loc,_,_,h,_=S.ray_cast(dg,O,d.normalized(),distance=d.length-.02)
                 if ok and h.original is not o and h.original.parent is not o.parent and not any(s.material and s.material.name.startswith(('vidrio','vaho')) for s in h.material_slots): tap+=1
             if tap>=2: F.append((round(t,2),n,'tapado por un objeto'))
+        # los letreros se revisan en CADA cuadro: una moneda cruza uno en menos de un cuarto de segundo
+        for k in range(max(1,round(paso*FPS))):
+            if k and E.get('cuadro'): E['cuadro'](t+k/FPS); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+            if (k==0 or E.get('cuadro')) and t+k/FPS<E['t1']: _choques(dg,F,t+k/FPS)
         t+=paso
     R={}
     for t,n,q in F: R.setdefault((n,q),[]).append(t)

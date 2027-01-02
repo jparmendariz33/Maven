@@ -1167,3 +1167,7 @@ mal en el camino está en su `LEEME.md` (párpados dentro del ojo, pupila perdid
 | Monedas acostadas que parecían cápsulas de gelatina | cantos redondeados de más para verse de lado | `moneda_filo` para rollos; `moneda` solo apilada |
 | El nombre de la 4ª fila no se leía | texto negro sobre el zoclo azul | `foro(hz=.42)` cuando hay texto abajo |
 | JP en 3D con sonrisa exagerada se veía viejo | la sonrisa al 100% marca el surco de la foto de piel | sonrisa ≤ .75, piel joven, cara redonda |
+| Una moneda se asomaba a través del «$48 mil» | el letrero iba en el mismo plano por donde caían las monedas | el letrero va por delante de la pila (y = −.27), y `revisa()` cruza cada letrero con todas las mallas en CADA cuadro |
+| Cinco monedas flotando quietas cuatro segundos | `pila(0)` ya dejaba cinco en el aire | con 0 no hay ninguna en el aire; con n, todas abajo |
+| El letrero decía «$74 mil» con la pila todavía en 48 | salía antes que las monedas que lo justifican | una cifra sale cuando su pila ya va por ahí: primero «$48 mil», luego «$74 mil» |
+| El control nuevo aprobó la versión mala | solo miraba mallas, y la base del letrero es una curva | **un control se prueba primero contra el error que debe atrapar**; si no lo atrapa, no existe |

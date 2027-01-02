@@ -46,10 +46,12 @@ class pila:
     def __init__(s,x,y,n,mats=None,g=.024,r=.15,cae=.9,cola=5,z0=0,semilla=1):
         rs=np.random.RandomState(semilla); s.x,s.y,s.n,s.g,s.cae,s.cola,s.z0=x,y,n,g,cae,cola,z0; s.r=r
         s.m=[pon(moneda(mats[j] if mats else oro(),r,g),(x+rs.randn()*.0035,y+rs.randn()*.0035,0),rs.rand()*6) for j in range(n)]; s.pon(0)
+    def _k(s,k): return k*(s.n+s.cola-1)/s.n-(s.cola-1)     # k=0: ninguna en el aire. k=n: todas abajo. Así no se quedan monedas flotando
     def pon(s,k):
+        k=s._k(k)
         for j,o in enumerate(s.m):
             u=max(0,min(1,(k-j+s.cola-1)/s.cola)); o.hide_render=u<=0; o.location.z=s.z0+j*s.g+(1-u**1.8)*s.cae; o.rotation_euler[0]=(1-u)*.5*(1 if j%2 else -1)
-    def alto(s,k=None): return s.z0+s.g*min(s.n,max(0,s.n if k is None else k))
+    def alto(s,k=None): return s.z0+s.g*min(s.n,max(0,s.n if k is None else s._k(k)))
 # ---------- foro: pared arena, zoclo azul, piso de la tienda. Para comparar cosas sin distracciones
 def foro(ancho=7,zoclo='#4173D1',pared='#EBE6BA',yp=1.5,hz=1.0):   # hz = alto del zoclo: bájalo si va a quedar detrás de un texto
     p=mat('pared',pared,tex='painted_plaster_wall',esc=.5,tinte=('#F2E3A4',.15,1.5)); z=mat('zoclo',zoclo,tex='painted_plaster_wall',esc=.5,tinte=(zoclo,0,1.5)); s=mat('piso','#cccccc',tex='terrazzo_tiles',esc=.9,tinte=('#EFE6D0',.5,1.25))

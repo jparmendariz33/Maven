@@ -34,6 +34,6 @@ elif paso=='render':
         print(e,'listo' if r.returncode==0 else 'FALLÓ '+r.stderr[-300:],round((time.time()-t)/60,1),'min',flush=True)
     with ThreadPoolExecutor(2) as P: list(P.map(una,sys.argv[3].split(',') if len(sys.argv)>3 else q['escenas']))
 elif paso in('hoja','monta'):
-    sal=B+'/hoja.jpg' if paso=='hoja' else f'{V}/{os.path.basename(V)}.mp4'; c=subprocess.run([R+'/.venv/bin/python',A+'/monta.py',V,os.environ.get('CUADROS',B+'/cuadros'),sal]+(['--hoja'] if paso=='hoja' else [])).returncode
+    sal=B+'/hoja.jpg' if paso=='hoja' else f'{V}/{os.path.basename(V)}.mp4'; c=subprocess.run([sys.executable,A+'/monta.py',V,os.environ.get('CUADROS',B+'/cuadros'),sal]+(['--hoja'] if paso=='hoja' else [])).returncode
     if c==0: print(sal)
     sys.exit(c)

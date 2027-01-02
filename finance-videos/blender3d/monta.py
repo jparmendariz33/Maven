@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cuadros de Blender + voz + música → MP4 final, con firma, subtítulos que siguen la voz y la fuente de cada cifra.
-Uso:  .venv/bin/python blender3d/monta.py videos/<id> <carpeta_de_cuadros> <salida.mp4> [--hoja]
+Uso:  python3 blender3d/monta.py videos/<id> <carpeta_de_cuadros> <salida.mp4> [--hoja]
 Lee de la carpeta del video: montaje.json (texto, fuentes, sfx, dur), build/palabras.json (palabras con tiempo) y audio/mix.wav.
 --hoja: en vez del MP4, una hoja con 24 cuadros ya montados (build/hoja.jpg). Es lo que se revisa antes de entregar.
 Las franjas que usa aquí el texto son las mismas de ZONAS en rodaje.py: si cambias una, cambia la otra."""
