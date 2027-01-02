@@ -134,7 +134,7 @@ def e5b():
     def cuadro(t):
         for q,a in fr: k=sale(t,a,.42,.5); b=.030*max(0,math.sin((t-31.0)*9+q.location.x*4))*(1 if 30.9<t<32.4 else 0); q.scale=(.98,.98,.98*k+1e-4) if k>0 else (1e-4,)*3; q.hide_render=k<=0; q.location.z=top+b
         for q,a in ti: k=sale(t,a,.4,.4); q.scale=(.86*k+1e-4,)*3; q.hide_render=k<=0
-        k=sale(t,27.1); c1.scale=(k+1e-4,)*3; c1.location.z=.50+.92*eio(rampa(t,30.9,31.5)); k2=sale(t,31.6); c2.scale=(k2+1e-4,)*3; c2.hide_render=k2<=0
+        k=sale(t,27.1); c1.scale=(k+1e-4,)*3; c1.location.z=.50+.80*eio(rampa(t,30.9,31.5)); k2=sale(t,31.6); c2.scale=(k2+1e-4,)*3; c2.hide_render=k2<=0
     return dict(t0=24.28,t1=33.46,cuadro=cuadro,f=5.6,brillo=True,cam=[(24.28,(-1.30,-1.30,1.15),(-.80,.50,.05),42,2.1),(27.0,(-.10,-4.05,5.1),(.05,.22,.12),42,6.6),(30.8,(.05,-4.15,5.2),(.05,.26,.15),42,6.7),(33.4,(.10,-4.25,5.3),(.05,.40,.25),42,6.9)])
 
 # ---------- 6 · 33.46–42.54 · «Y esto casi nadie se lo cuenta… En 2007, Coca-Cola se comprometió… a no exigirles exclusividad a los pequeños comercios.»
