@@ -11,7 +11,7 @@ todo para que mantengamos este diseño en 3D"*. La versión para él, con antes 
 | Personajes | `blender3d/reparto.py` | Lety y Beto listos · JP en borrador, espera su OK · faltan temas 2, 3 y 4 |
 | Escenarios | `tienda.py`, `calle.py` | Tiendita y calle · faltan sala de tanda, farmacia, tortillería |
 | Publicaciones | `/publicacion` | Falta la primera con escenas 3D |
-| Portada del canal | `canal/banner.png` | Falta: la actual anuncia un largo cada domingo. La sube JP |
+| Portada del canal | `canal/banner.png` | Lista el 2 ene 2027 (`canal/portada.py`). La sube JP |
 | Historias y largos | `/historia`, `/largo` | En pausa hasta febrero |
 
 Los videos ya publicados no se rehacen.

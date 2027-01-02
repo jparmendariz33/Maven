@@ -8,19 +8,17 @@ Sin esto no puedes subir miniaturas propias ni videos de más de 15 minutos.
 ## 2. Personalización → Perfil
 - **Nombre:** `Costa Studio Finance by JP Armendáriz`
 - **Handle:** `@jparmendariz` (si quieres cambiarlo: `@costastudiofinance`; YouTube conserva el viejo 14 días)
-- **Foto:** `canal/perfil.png` · **Banner:** `canal/banner.png` (2560x1440; el texto principal está en la zona segura)
+- **Foto:** `canal/perfil.png` · **Portada:** `canal/banner.png` (2560x1440; nueva el 2 ene 2027, sale de `canal/portada.py`; lo importante cabe en lo que enseña el celular)
 - **Descripción** (copia y pega):
 
 ```
-Inversiones y qué hacer con tu dinero, explicado fácil y con datos reales. 🌊
+El refri de la tiendita, el kilo de tortilla, la tanda de la oficina: detrás de las cosas de todos los días hay una cuenta que casi nadie saca.
 
-Soy JP Armendáriz. Cada semana te explico cómo funciona la bolsa, cómo leer una empresa, por qué tu cerebro te hace tomar malas decisiones con el dinero (finanzas conductuales) y cómo hacer crecer tu patrimonio en México: CETES, AFORE, ETFs, impuestos y más.
+Aquí la sacamos en menos de un minuto, en 3D y con cifras de fuente oficial.
 
-📅 Video nuevo cada domingo a las 10:00 · Shorts lunes, martes, miércoles y jueves a las 19:00.
+Shorts nuevos cada semana, a las 19:00 (hora de la Ciudad de México).
 
-Desde la costa, todo se ve con claridad.
-
-Costa Studio Finance es la división de finanzas de Costa Studio.
+Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa Studio, agencia de influencer marketing.
 Contenido educativo. No es asesoría financiera ni recomendación de compra o venta.
 ```
 
@@ -56,7 +54,7 @@ Costa Studio Finance, by JP Armendáriz, es la división de finanzas de Costa St
 
 Cada largo va a su lista (lo indica su `youtube.md`). Las listas aumentan el tiempo de visualización por sesión.
 
-## 5. Para cada video largo (2 min extra al subir)
+## 5. Para cada video largo (EN PAUSA desde el 2 ene 2027)
 - **Pantalla final** (últimos 20 s): "Video" → *el más reciente del mismo pilar* (o "Mejor para el espectador") + botón **Suscribirse**.
   El cierre del video ya deja espacio libre al centro para esos elementos.
 - **Tarjeta** a la mitad del video → otro largo relacionado.
@@ -65,9 +63,9 @@ Cada largo va a su lista (lo indica su `youtube.md`). Las listas aumentan el tie
 - Programa la publicación para el **domingo 10:00**.
 
 ## 6. Para cada short (30 s extra al subir)
-- **Video relacionado** → el video largo del pilar o el de esa semana. Es lo que convierte vistas de Shorts en horas de reproducción
-  (las vistas de Shorts NO cuentan para las 4,000 horas).
-- Visibilidad pública, "No es para niños", contenido alterado o sintético: **No** (la voz es tuya).
+- **Video relacionado** → el short anterior de «La cuenta de la calle».
+- Visibilidad pública, "No es para niños", contenido alterado o sintético: **Sí** (la voz y la canción son de IA).
+- **Comentario fijado:** la pregunta del cierre (está en `youtube.md`).
 
 ## 7. Tráiler del canal (opcional, más adelante)
 Cuando tengas 3–4 largos, usa el short derivado del video 1 como tráiler para no suscriptores

@@ -25,7 +25,7 @@ mediana, los siguientes dos son variaciones de ese.
 | De la tele al celular: por qué Unilever mueve su publicidad | La cifra de 30% a 50% en un documento de la empresa; solo la hay en prensa |
 
 ## Al aprobarse (2 ene 2027)
-1. Actualizar `CLAUDE.md`, `plan-90-dias.md` y `ANTES-DE-EMPEZAR.md` (solo shorts, 2 → 3 por semana).
-2. Tarea del lunes: de tres piezas a dos. Revisión mensual, check-up trimestral y re-plan anual: dejan de pedir largos (y dos de ellas apuntan a la rama vieja `costa-studio`).
-3. Portada nueva del canal para que JP la suba.
+1. **Hecho.** Actualizar `CLAUDE.md`, `plan-90-dias.md` y `ANTES-DE-EMPEZAR.md` (solo shorts, 2 → 3 por semana).
+2. **Hecho** (falta el re-plan anual de nov 2027). Tarea del lunes: de tres piezas a dos. Revisión mensual, check-up trimestral y re-plan anual: dejan de pedir largos (y dos de ellas apuntan a la rama vieja `costa-studio`).
+3. Portada nueva del canal: **hecha** (`canal/banner.png`), la sube JP. La descripción nueva está en `canal/configuracion.md`.
 4. Lunes 11: tanda y tortilla. Preguntar por Gentera, Compartamos, Gruma y Maseca.
