@@ -1,8 +1,8 @@
 from gente import *
-def tienda(letrero=True):
+def tienda(letrero=True,frente=-4,refri='#4173D1'):   # frente = hasta dónde llega el piso; refri = color del mueble
     # ---- cuarto
     pared=mat('pared','#EBE6BA',tex='painted_plaster_wall',esc=.5,tinte=('#F2E3A4',.15,1.5)); zoc=mat('zoclo','#4173D1',tex='painted_plaster_wall',esc=.5,tinte=('#4173D1',0,1.5)); piso=mat('piso','#cccccc',tex='terrazzo_tiles',esc=.9,tinte=('#EFE6D0',.5,1.25)); mad=mat('mad','#8A5A34',.55); blanco=mat('blanco','#F3EFE2',.35,coat=.4); azul=mat('azul','#2F5CB4',.32,coat=.7); metal=mat('metal','#C9CCD2',.3,1); negro=mat('goma','#1B1D22',.6)
-    caja(0,0,-.05,8,8,.1,piso,0); caja(0,1.75,1.7,6,.1,3.4,pared,0); caja(0,1.69,.5,6,.03,1.0,zoc,.004); caja(-2.0,0,1.7,.1,4,3.4,pared,0); caja(-1.945,0,.5,.03,4,1.0,zoc,.004)
+    caja(0,(4+frente)/2,-.05,8,4-frente,.1,piso,0); caja(0,1.75,1.7,6,.1,3.4,pared,0); caja(0,1.69,.5,6,.03,1.0,zoc,.004); caja(-2.0,0,1.7,.1,4,3.4,pared,0); caja(-1.945,0,.5,.03,4,1.0,zoc,.004)
     # ---- refri vitrina
     fx,fy=.78,1.18; A,P_,H=.92,.74,2.12; caja(fx,fy+P_/2-.03,H/2,A,.06,H,blanco,.01); 
     for sx in (-1,1): caja(fx+sx*(A/2-.03),fy,H/2,.06,P_,H,azul,.02)
@@ -44,7 +44,7 @@ def tienda(letrero=True):
         try: p=prop(*a); print(a[0],[round(x,2) for x in p['dim']],flush=True)
         except Exception as ex_: print('NO',a[0],ex_)
 
-    return dict(fx=fx,fy=fy,A=A,P=P_,H=H)
+    return dict(fx=fx,fy=fy,A=A,P=P_,H=H,bot=B_)
 def luces(L,fx,fy):
     C=cabeza_mundo(L); luz('AREA',(-1.9,-2.6,2.6),130,1.5,(1,.90,.76),mira=(0,.3,1.15)); luz('AREA',(2.0,-2.4,1.6),34,2.4,(.80,.88,1),mira=(0,.3,1.1)); luz('AREA',(-.6,1.35,2.7),40,.9,(1,.9,.75),mira=C); luz('AREA',(fx,fy-.5,1.25),8,.7,(.8,.9,1),mira=(-.3,-.4,1.1)); luz('AREA',(0,0,3.3),60,2.6,(1,.95,.86),mira=(0,.5,0))
 def calidad(S,n,w,h,umbral=.08):

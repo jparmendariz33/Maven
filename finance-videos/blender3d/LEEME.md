@@ -50,3 +50,11 @@ Cuerpos, ropa, pelo, texturas y objetos son CC0 (MakeHuman y Poly Haven): uso co
 - **Sin pestañas de abajo** (`sin_pestana_baja()`): con los ojos abiertos parecían púas.
 - **La edad se hace con relieve** (`arruga` en `piel_mat`): los surcos de la foto de piel se vuelven sombra.
 - Revisa SIEMPRE la cara de cerca (`CARA=1`) en cinco momentos: reposo, parpadeo, sorpresa, de perfil y sonrisa.
+
+## Beto el refresquero y la calle (1 ene 2027)
+- `reparto.py → beto()`: gorra (`gorra`), bigote de hebras que sigue al labio (`bigote` + `bigote_sigue` **después de cada `cara()`**) y panza.
+- `calle.py → calle()`: fachada pintada, toldo, azotea con tinaco, varillas y ropa tendida, poste con cables, papel picado, banqueta y
+  jacarandas en flor. Va delante de `tienda(frente=-2.0)`, así que por la puerta se ve la tienda de verdad. `sol()` pone el cielo y la luz de la tarde.
+- Ejemplo completo: `escena_calle.py W H muestras salida.png` (armado ~50 s; 1080×1920 a 12 muestras, ~2 min). `CAJA="(x0,x1,y0,y1)"` renderiza solo un pedazo.
+- **La piel bajo la ropa se borra** (`quita_piel`): si existe, tarde o temprano se asoma por la tela.
+- El letrero de la fachada es texto 3D: nada se le pone encima, y el papel picado y los cables pasan por arriba de él.

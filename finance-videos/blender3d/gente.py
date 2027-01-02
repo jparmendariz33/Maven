@@ -151,7 +151,7 @@ def piel_mat(p,tono='#D9A07A',mezcla=.8,sat=1.1,val=1.0,rubor=.5,arruga=0):
     for s in b.material_slots: s.material=m
     return m
 # ---------- PELO DE HEBRAS: peina miles de hebras siguiendo la dirección (UV) del peinado de malla
-def hebras(p,n=14000,largo=.10,pasos=7,col='#3A2A20',canas=0,grosor=.00042,alza=.004,rizo=.0,semilla=3,oculta=False,vel=.5):
+def hebras(p,n=14000,largo=.10,pasos=7,col='#3A2A20',canas=0,grosor=.00042,alza=.004,rizo=.0,semilla=3,oculta=False,vel=.5,solo=None):
     import bmesh; from mathutils.bvhtree import BVHTree; from mathutils import Vector
     o=p['partes']['Hair']; me=o.data; rs=np.random.RandomState(semilla); me.calc_loop_triangles(); uv=me.uv_layers[0].data
     V=[v.co.copy() for v in me.vertices]; tri=[tuple(t.vertices) for t in me.loop_triangles]; lo=[tuple(t.loops) for t in me.loop_triangles]
@@ -163,7 +163,9 @@ def hebras(p,n=14000,largo=.10,pasos=7,col='#3A2A20',canas=0,grosor=.00042,alza=
     for i in idx:
         r1,r2=rs.rand(2)
         if r1+r2>1: r1,r2=1-r1,1-r2
-        a,b_,c=(V[j] for j in tri[i]); q=a+(b_-a)*r1+(c-a)*r2; d=D[i]; L_=largo*(.55+.6*rs.rand()); al=alza*(.3+rs.rand()); fase=rs.rand()*6.28; ruido=Vector(rs.randn(3)*.16); cur=[]
+        a,b_,c=(V[j] for j in tri[i]); q=a+(b_-a)*r1+(c-a)*r2
+        if solo and not solo(q): continue
+        d=D[i]; L_=largo*(.55+.6*rs.rand()); al=alza*(.3+rs.rand()); fase=rs.rand()*6.28; ruido=Vector(rs.randn(3)*.16); cur=[]
         for k in range(pasos):
             h,nor,fi,_=bvh.find_nearest(q)
             if h is None: break
@@ -413,3 +415,70 @@ def sin_pestana_baja(p):
     med=[sum((k[v.index].co.z if k else v.co.z) for v in g_)/len(g_) for g_ in isl]; pass
     fuera=[v for g_,m in zip(isl,med) if m<z for v in g_]
     bmesh.ops.delete(bm,geom=fuera,context='VERTS'); bm.to_mesh(o.data); bm.free()
+# ---------- BIGOTE de hebras que sigue al labio de arriba
+def _linea_labio(p):
+    # centro del labio de arriba: el vértice del centro que más sube con 'mouthUpperUp'
+    b=p['cuerpo']; kb=b.data.shape_keys.key_blocks; n=len(b.data.vertices); g=lambda k:(lambda a:(k.data.foreach_get('co',a),a.reshape(-1,3))[1])(np.empty(n*3,'f'))
+    B=g(kb[0]); d=np.zeros(n)
+    for k in kb:
+        if k.name.startswith('mouthUpperUp'): d+=np.linalg.norm(g(k)-B,axis=1)
+    l,r,q=centros_ojos(p); ok=(np.abs(B[:,0])<q*.25)&(B[:,2]<l[2]-q*2)&(d>d.max()*.5)
+    return B,B[ok][np.argmin(B[ok][:,1])],q
+def bigote(p,n=5200,ancho=2.15,alto=.62,largo=.020,sube=.55,col='#2A1C14',canas=0,grosor=.00026,semilla=5,pasos=5,caida=.9):
+    from mathutils.bvhtree import BVHTree; b=p['cuerpo']; B,c,q=_linea_labio(p); rs=np.random.RandomState(semilla)
+    cara_=[tuple(f.vertices) for f in b.data.polygons if all(abs(B[v][0])<q*4 and abs(B[v][2]-c[2])<q*4 and B[v][1]<c[1]+q*3 for v in f.vertices)]
+    bvh=BVHTree.FromPolygons([Vector(v) for v in B],cara_); P=[];Ro=[]
+    while len(P)<n:
+        u=rs.rand()*2-1; v=rs.rand(); h=alto*(1-.45*abs(u)**2.2); x=c[0]+u*ancho*q; z=c[2]+q*(sube+v*h-abs(u)**2*.55)
+        if abs(u)<.05 and rs.rand()<.75: continue        # el surco del centro
+        h_,no,_,_=bvh.ray_cast(Vector((x,c[1]-q*6,z)),Vector((0,1,0)))
+        if h_ is None: continue
+        d=(Vector((math.copysign(.35+.75*abs(u),u),-.12,-caida))+Vector(rs.randn(3)*.13)).normalized(); L_=largo*(.65+.5*rs.rand())*(1-.25*abs(u)); cur=[]; pt=h_.copy()
+        for k in range(pasos):
+            s=k/(pasos-1); near,nn,_,_=bvh.find_nearest(pt); cur.append(near+nn*(.0004+.0028*math.sin(math.pi*min(1,s*.9+.1)))); pt=near+d*L_/(pasos-1)
+        P.append(cur); Ro.append(h_)
+    hc=bpy.data.hair_curves.new('bigote'); hc.add_curves([pasos]*n); base=np.array([[tuple(a) for a in c_] for c_ in P],'f'); hc.points.foreach_set('position',base.ravel())
+    hc.points.foreach_set('radius',np.tile([grosor*(1-.7*(k/(pasos-1))**2) for k in range(pasos)],n).astype('f'))
+    h=bpy.data.objects.new('bigote',hc); bpy.context.scene.collection.objects.link(h); hc.materials.append(mat_pelo(col,canas)); amarra_cabeza(p,h)
+    from mathutils.kdtree import KDTree; kd=KDTree(len(B)); [kd.insert(Vector(v),i) for i,v in enumerate(B)]; kd.balance(); idx=np.array([kd.find(r_)[1] for r_ in Ro])
+    D={}
+    for k in b.data.shape_keys.key_blocks[1:]:
+        a=np.empty(len(B)*3,'f'); k.data.foreach_get('co',a); d=a.reshape(-1,3)[idx]-B[idx]
+        if np.abs(d).max()>1e-5: D[k.name]=d
+    p['bigote']=(h,base,D); return h
+def bigote_sigue(p):
+    if 'bigote' not in p: return
+    h,base,D=p['bigote']; kb=p['cuerpo'].data.shape_keys.key_blocks; s=sum((D[k]*kb[k].value for k in D if abs(kb[k].value)>1e-4),start=np.zeros((len(base),3),'f'))
+    h.data.points.foreach_set('position',(base+s[:,None,:]).astype('f').ravel()); h.data.update_tag()
+def mat_pelo(col,canas=0):
+    m=bpy.data.materials.new('pelo'); m.use_nodes=True; nt=m.node_tree; B=nt.nodes['Principled BSDF']; N=nt.nodes.new; K=nt.links.new
+    inf=N('ShaderNodeHairInfo'); r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements; c0=np.array(lin(col)); e[0].color=(*(c0*.55),1); e[1].color=(*np.clip(c0*1.7,0,1),1)
+    if canas>0: e[1].position=1-canas; x=e.new(min(.999,1-canas+.03)); x.color=(.62,.6,.57,1)
+    K(inf.outputs['Random'],r.inputs[0]); K(r.outputs[0],B.inputs['Base Color']); B.inputs['Roughness'].default_value=.38; B.inputs['Specular IOR Level'].default_value=.55; B.inputs['Anisotropic'].default_value=.6; return m
+def amarra_cabeza(p,h):
+    bone=p['rig'].data.bones['head']; h.parent=p['rig']; h.parent_type='BONE'; h.parent_bone='head'; h.matrix_parent_inverse=(p['rig'].matrix_world@bone.matrix_local@Matrix.Translation((0,bone.length,0))).inverted()
+def quita_piel(p,prueba):
+    # borra la piel que va debajo de la ropa: lo que no existe no se puede asomar
+    import bmesh; o=p['cuerpo']; bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if prueba(v.co)],context='VERTS'); bm.to_mesh(o.data); bm.free(); o.data.update()
+def gorra(p,col='#2F5CB4',col2='#F3EED2',alza=.45,sep=.017):
+    # cachucha cortada del cráneo: le queda exacta a cualquier cabeza. `alza` = qué tanto sube el borde sobre los ojos (en ojos)
+    l,r,q=centros_ojos(p); my=(l+r)/2; zf=l[2]+q*(2.6+alza); yb=my[1]+q*9.5; za=zf-q*1.0
+    n=Vector((0,(zf-za)/(yb-my[1]),1)).normalized(); c=Vector((0,my[1],zf)); m=tela('gorra',col)
+    o=recorte(p,None,'gorra',lambda a,no:(a-c).dot(n)>0 and a.z>zf-q*3 and a.y<my[1]+q*14,[(tuple(c),tuple(n))],m,sep=sep,grueso=.003)
+    import bmesh; bm=bmesh.new(); bm.from_mesh(o.data)          # solo la pieza más grande (fuera pestañas y ojos del modelo)
+    for _ in range(6): bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+    ce=Vector((0,my[1]+q*4.6,zf))
+    for v in bm.verts:
+        k=max(0,min(1,(v.co-c).dot(n)/(q*5))); v.co+=Vector((0,-.004,.020))*k
+    bm.to_mesh(o.data); bm.free()
+    for f in o.data.polygons: f.use_smooth=True
+    X=np.array([v.co for v in o.data.vertices]); d=np.abs((X-np.array(c))@np.array(n)); bo=X[(d<q*.35)&(X[:,1]<my[1]+q*3.2)]; 
+    ang=np.arctan2(bo[:,0],-(bo[:,1]-(my[1]+q*4.6))); bo=bo[np.argsort(ang)]; ang=np.sort(ang); A=np.linspace(-1.02,1.02,25); V=[];F=[]; R=np.hypot(bo[:,0],bo[:,1]-(my[1]+q*4.6))
+    for i,a in enumerate(A):
+        r0=np.interp(a,ang,R)+.001; z0=np.interp(a,ang,bo[:,2]); la=q*3.9*(1-(abs(a)/1.02)**2.6)**.5
+        for j in range(6):
+            s=j/5; rr=r0+la*s; V.append((math.sin(a)*rr,my[1]+q*4.6-math.cos(a)*rr,z0+.002-q*.8*s*s-q*.75*(abs(a)/1.02)**2*s))
+    for i in range(24):
+        for j in range(5): k=i*6+j; F.append((k,k+1,k+7,k+6))
+    me=bpy.data.meshes.new('visera'); me.from_pydata(V,[],F); me.polygons.foreach_set('use_smooth',[True]*len(F)); v=bpy.data.objects.new('visera',me); bpy.context.scene.collection.objects.link(v); me.materials.append(tela('visera',col2)); so=v.modifiers.new('g','SOLIDIFY'); so.thickness=.0035; su=v.modifiers.new('s','SUBSURF'); su.levels=su.render_levels=1; amarra_cabeza(p,v)
+    bt=torno([(0,0),(.006,0),(.006,.003),(0,.005)],m,'boton'); z=X[:,2].max(); t=X[X[:,2].argmax()]; b_=pon(bt,(float(t[0]),float(t[1]),float(z)-.014)); amarra_cabeza(p,b_); p['partes']['gorra']=o; p['visera']=v; p['borde_gorra']=(c,n); return o

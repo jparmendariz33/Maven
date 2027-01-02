@@ -9,3 +9,15 @@ def lety():
     tinta(L['partes']['Hair'],None,0,.3,.55); tinta(L['partes']['Eyebrows'],None,0,.5,.55); tinta(L['partes']['female_elegantsuit01'],'#F3D9C4',1,.25,2.3); tinta(L['partes']['toigo_ballet_flats'],None,0,1,1)
     hebras(L,n=26000,largo=.085,col='#54453B',canas=.42,grosor=.0003); mandil(L,'female_elegantsuit01')
     return L
+def beto():
+    R=dict([(f'{s}-cheek-volume-incr',.45) for s in 'lr']+[('nose-volume-incr',.5),('nose-point-width-incr',.6),('head-round',.35),('chin-width-incr',.3),('mouth-lowerlip-volume-incr',.3)])
+    B=persona('Beto',dict(gender=1.0,age=.56,muscle=.55,weight=.74,height=.42,proportions=.42,cupsize=.5,firmness=.5,race=dict(asian=.3,caucasian=.5,african=.2)),rasgos=R,
+      piel='middleage_asian_male',pelo='short02',cejas='eyebrow009',pestanas=None,ropa=['namuhekam_male_polo_shirt','cortu_cargo_pants','toigo_ankle_boots_male'],cabeza=1.56)
+    unidades(B); l,r,q=centros_ojos(B); my=(l+r)/2; h=l[2]
+    esculpe(B,[infla(l,(q*3.9,q*7,q*3.7),1.58),infla(r,(q*3.9,q*7,q*3.7),1.58),mueve(my+np.array([0,0,-q*7.5]),(q*5,q*7,q*3.5),(0,0,q*.45)),infla(my+np.array([0,q*5,q*5.5]),(q*10,q*12,q*8),1.05),
+      mueve((0,-.10,h*.655),(.27,.36,.27),(0,-.115,0))])
+    quita_piel(B,lambda v:(.14<v.z<h*.585 and abs(v.x)<.27) or (h*.58<v.z<h*.86 and abs(v.x)<.15 and v.z<h*.80+(.6 if v.y<-.02 else 0)))
+    iris(B,1.08); piel_mat(B,'#D09A74',.9,.9,1.0,arruga=.45); ojos_mat(B,claro='#5A3016',oscuro='#1D0D06',esclera='#F4EFE8'); parpados(B); cornea(B)
+    tinta(B['partes']['Hair'],None,0,.5,.3); tinta(B['partes']['Eyebrows'],None,0,.4,.35); tinta(B['partes']['namuhekam_male_polo_shirt'],'#D0765A',1,0,1.25); tinta(B['partes']['cortu_cargo_pants'],'#8FA6D8',1,0,1.5)
+    gorra(B,sep=.020); c,n=B['borde_gorra']; hebras(B,n=42000,largo=.036,col='#2A1C14',canas=.06,grosor=.0003,oculta=True,alza=.002,solo=lambda v:(v-c).dot(n)<-.004); bigote(B,ancho=1.62,alto=.5,sube=.62)
+    return B
