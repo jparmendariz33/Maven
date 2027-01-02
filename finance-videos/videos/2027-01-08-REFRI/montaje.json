@@ -113,5 +113,53 @@
    49.52,
    55.2
   ]
+ ],
+ "pulso": 96,
+ "partitura": [
+  [
+   -3,
+   0,
+   "Fiesta: estrena refri, el tema de Doña Lety completo"
+  ],
+  [
+   56,
+   0,
+   "Ceja levantada: se adelgaza, queda el güiro y el bajo"
+  ],
+  [
+   12,
+   0,
+   "La cuenta: el ritmo empuja moneda por moneda"
+  ],
+  [
+   20,
+   0,
+   "La trampa: sigue el paso y remata justo en la luz"
+  ],
+  [
+   32,
+   0,
+   "Frío: se abre el espacio, brilla y respira"
+  ],
+  [
+   40,
+   1,
+   "El mapa: dos compases de camino y entra toda la banda con los refris"
+  ],
+  [
+   60,
+   -1,
+   "El secreto: baja la voz, casi sin brillo"
+  ],
+  [
+   4,
+   0,
+   "Vuelve el ritmo: las dos opciones lado a lado"
+  ],
+  [
+   76,
+   0.5,
+   "La pregunta: regresa el tema, sube y cierra con remate"
+  ]
  ]
 }

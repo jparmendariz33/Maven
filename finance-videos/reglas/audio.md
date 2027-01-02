@@ -171,6 +171,11 @@ JP la eligió a ciegas entre tres. Vale para todos los formatos, también largos
 *"La música de fondo no me encanta, eso era para los videos pasados… crear una canción diferente según el video, y que haga sentido."*
 - **Una canción original por video**, instrumental, que suene al lugar donde pasa la historia (la tiendita: cumbia de barrio). Va en `audio/musica.mp3`.
 - Se hace con `vidiq_audio_generate` (`lyria_3_pro`, instrumental): **25 créditos**. Como pasa de 20, el costo va en el mensaje del lunes y se aprueba junto con el guion.
+- **Es una BANDA SONORA, no un fondo** *(JP, 2 ene 2027: "que haga todo el sentido del mundo, cada escena, con cada tono… que sea literal como un soundtrack diseñado
+  para el video en sí. Y eso mismo para todos los videos")*. El pedido se escribe DESPUÉS de tener la voz, con los segundos reales y una línea por escena: qué siente y qué
+  instrumentos suenan, con un tema corto que es del personaje y vuelve cambiado. Plantilla del pedido: `videos/2027-01-08-REFRI/musica.md`.
+- `blender3d/partitura.py videos/<id> --mapa` enseña la canción compás por compás; en `montaje.json` va `partitura`, un renglón por corte. Sale con error si un cambio de
+  escena no cae en un golpe o si un tramo se estira más de 6%.
 - Se mezcla con `.venv/bin/python blender3d/sonido.py videos/<id>`: 10–18% de la voz mientras habla y más arriba en las pausas.
 - **Canciones famosas, no desde aquí:** la biblioteca con licencia de Shorts solo se puede poner a mano en la app de YouTube. Un video que se sube ya con la
   canción pegada puede recibir un reclamo de derechos, y la ganancia se va al dueño o lo bloquean.
