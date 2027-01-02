@@ -22,6 +22,7 @@ def e1():
     luces(L,T['fx'],T['fy']); relleno((.35,-2.9),cabeza_mundo(L))
     def cuadro(t):
         g=eio(rampa(t,1.95,2.35)); h1.rotation_euler[2]=math.pi*min(.5,g); h2.rotation_euler[2]=math.pi*(max(.5,g)-1)
+        for e in (h1,h2): e.location.y=1.20-(e['w']/2+.02)*math.sin(math.pi*g)   # se adelanta mientras voltea, para no cortar el anaquel
         for e,v in ((h1,g<.5),(h2,g>=.5)): e.scale=(1 if v else 1e-4,)*3; e.hide_render=not v
         # cae, aplasta tantito, rebota y se queda
         if t<.30: z,s=1.15*(1-(t/.30)**2),1.03
@@ -165,7 +166,7 @@ def e7():
 
 # ---------- 8 · 48.08–53.6 · «¿Tú qué harías? ¿Te quedas con el prestado… o juntas para el tuyo?»
 def e8():
-    cielo_tienda(); L=lety(); T=tienda(refri_=ROJO,sin=('bananas','wall_clock')); fin=cartel('¿Tú qué harías?',(.0,.80,2.10),'Prestado o propio',tam=.115,tsub=.48); et=etiqueta('PRESTADO',(.70,.735,1.70),w=.40,h=.165,tam=.056)
+    cielo_tienda(); L=lety(); T=tienda(refri_=ROJO,sin=('bananas','wall_clock')); fin=cartel('¿Tú qué harías?',(.0,.70,2.10),'Prestado o propio',tam=.115,tsub=.48); et=etiqueta('PRESTADO',(.70,.735,1.70),w=.40,h=.165,tam=.056)
     # banquito con la alcancía
     md=mat('banco','#8A5A34',.55); caja(-.33,-.44,.66,.34,.34,.035,md,.01)
     for sx in (-1,1):

@@ -1170,4 +1170,5 @@ mal en el camino está en su `LEEME.md` (párpados dentro del ojo, pupila perdid
 | Una moneda se asomaba a través del «$48 mil» | el letrero iba en el mismo plano por donde caían las monedas | el letrero va por delante de la pila (y = −.27), y `revisa()` cruza cada letrero con todas las mallas en CADA cuadro |
 | Cinco monedas flotando quietas cuatro segundos | `pila(0)` ya dejaba cinco en el aire | con 0 no hay ninguna en el aire; con n, todas abajo |
 | El letrero decía «$74 mil» con la pila todavía en 48 | salía antes que las monedas que lo justifican | una cifra sale cuando su pila ya va por ahí: primero «$48 mil», luego «$74 mil» |
+| «$0» cortaba el anaquel al voltear y «¿Tú qué harías?» iba metido 1 cm en el refri | nadie lo veía a simple vista; lo encontró el control nuevo | el letrero se adelanta mientras gira; el del cierre va delante del refri |
 | El control nuevo aprobó la versión mala | solo miraba mallas, y la base del letrero es una curva | **un control se prueba primero contra el error que debe atrapar**; si no lo atrapa, no existe |
