@@ -101,7 +101,7 @@ def jacaranda_morada():
                 if not B: continue
                 hoja=B.inputs['Alpha'].is_linked; print('jac',o.name,m.name,hoja,flush=True)
                 if not hoja: continue
-                l=B.inputs['Base Color'].links; src=l[0].from_socket if l else None; x=nt.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[0].default_value=.82; x.inputs[7].default_value=(*lin('#9C84E6'),1)
+                l=B.inputs['Base Color'].links; src=l[0].from_socket if l else None; x=nt.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[0].default_value=.82; x.inputs[7].default_value=(*lin('#AE8FE2'),1)
                 if src: nt.links.new(src,x.inputs[6])
                 nt.links.new(x.outputs[2],B.inputs['Base Color']); nt.links.new(x.outputs[2],B.inputs['Emission Color']); B.inputs['Emission Strength'].default_value=.22; B.inputs['Roughness'].default_value=.8
 def sol(az=-40,al=34,f=4.2,cielo=.9,giro=0):

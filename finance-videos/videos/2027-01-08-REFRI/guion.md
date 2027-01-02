@@ -1,7 +1,7 @@
 # «La cuenta de la calle» 1 · El refri que Coca le presta a la tiendita
 
 **Formato:** short 3D realista (`blender3d/`), 9:16, 50–58 s · **Publica:** viernes 8 de enero de 2027, 19:00 CDMX, si JP lo aprueba
-**Estado:** guion y fuentes listos. Falta el OK de JP. No se ha gastado voz ni render.
+**Estado:** guion, fuentes y cuadro real (`cuadro.jpg`, hecho con `blender3d/escena_calle.py`) listos. Falta el OK de JP. No se ha gastado voz ni render.
 **Empresa:** Arca Continental (BMV: AC). JP no tiene posición declarada. **Por confirmar con JP:** si la agencia Costa Studio
 trabaja o ha trabajado con Coca-Cola, Arca Continental o FEMSA (`plan/clientes-agencia.md` está vacío). Si la respuesta es sí, se declara.
 
